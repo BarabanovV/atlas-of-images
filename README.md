@@ -4,7 +4,7 @@ Atlas of Images is a desktop wallpaper app that brings paintings and images from
 
 ## Install Atlas of Images
 
-The public Windows installer is pending. [GitHub Releases](https://github.com/BarabanovV/wallpaper-atlas/releases) is where downloadable releases will appear. The GitHub **Download ZIP** option gives you the source code.
+The public Windows installer is pending. [GitHub Releases](https://github.com/BarabanovV/atlas-of-images/releases) is where downloadable releases will appear. The GitHub **Download ZIP** option gives you the source code.
 
 To try Atlas today with Python installed, use the [Windows source preview](#windows-source-preview) or the [Ubuntu GNOME instructions](#run-on-ubuntu-gnome). Once Atlas opens, choose **Settings → Language → Català** to switch the interface to Catalan.
 
