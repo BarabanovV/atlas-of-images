@@ -19,6 +19,8 @@ The app keeps the current wallpaper, a few recent images, and a small queue of u
 
 For a 4K desktop, the app should check the actual image size and watch for borders already baked into the file. A wide image can be cropped to fill the screen. A tall painting can be shown whole against a neutral background.
 
+On Windows, paintings are displayed in full with their original proportions. A gradient sampled from the painting fills the rest of each monitor. Space images use the fill layout.
+
 ## Initial sources
 
 - **Painting.** Start with the Cleveland Museum of Art’s CC0 images and catalog data. Exhibitions can span any school, period, or region. [Museum API](https://www.clevelandart.org/open-access-api)
@@ -42,6 +44,8 @@ python -m wallpaper_atlas gui
 ```
 
 Choose **Painting** or **Space**, use **Previous** and **Next** to browse, and click **Set wallpaper** to apply the preview. Use **Open source** to visit the original. Pause other wallpaper changers when trying this feature so they don't immediately replace the selected image.
+
+The window uses English or Russian based on the system language. Pass `gui --language ru` or `gui --language en` to choose explicitly. Museum and NASA descriptions stay in the source language.
 
 The CLI also supports fetching metadata and downloading images without changing the desktop:
 

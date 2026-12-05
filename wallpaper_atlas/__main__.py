@@ -30,13 +30,15 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("current", help="Show the last selected image")
     next_command = commands.add_parser("next", help="Download and select an image")
     next_command.add_argument("--source", choices=("cma", "apod"))
-    commands.add_parser("gui", help="Open the desktop preview and controls")
+    gui = commands.add_parser("gui", help="Open the desktop preview and controls")
+    gui.add_argument("--language", choices=("en", "ru"))
+    gui.add_argument("--image-id", type=int, help="Open an existing catalog image")
     block = commands.add_parser("block", help="Exclude an image by its local ID")
     block.add_argument("image_id", type=int)
     args = parser.parse_args(argv)
     if args.command == "gui":
         from .desktop import run
-        run(args.data_dir.resolve())
+        run(args.data_dir.resolve(), args.language, args.image_id)
         return 0
     library = Library(args.data_dir.resolve())
     try:
