@@ -1,0 +1,62 @@
+param(
+    [Parameter(Mandatory)]
+    [string] $MakeAppx,
+    [string] $Python = 'python',
+    [string] $IdentityName,
+    [string] $Publisher
+)
+
+$ErrorActionPreference = 'Stop'
+$project = Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..')
+$makeAppxPath = (Resolve-Path -LiteralPath $MakeAppx).Path
+$signature = Get-AuthenticodeSignature -LiteralPath $makeAppxPath
+if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') {
+    throw 'MakeAppx must have a valid Microsoft signature.'
+}
+Push-Location $project
+try {
+    $build = New-Item -ItemType Directory -Force -Path 'build\windows'
+    $dist = New-Item -ItemType Directory -Force -Path 'dist'
+    $env:ATLAS_BUILD_ICON = Join-Path $build.FullName 'WallpaperAtlas.ico'
+    @'
+import os
+from wallpaper_atlas.branding import icon_image
+icon_image(256).save(os.environ["ATLAS_BUILD_ICON"], sizes=[(16, 16), (32, 32), (48, 48), (256, 256)])
+'@ | & $Python -
+    if ($LASTEXITCODE -ne 0) { throw 'Could not generate the application icon.' }
+
+    $stage = New-Item -ItemType Directory -Path (Join-Path $build.FullName ([guid]::NewGuid().ToString('N')))
+    $arguments = @(
+        '--noconfirm', '--onedir', '--windowed', '--log-level', 'WARN', '--name', 'WallpaperAtlas',
+        '--workpath', $build.FullName, '--distpath', $stage.FullName, '--specpath', $build.FullName,
+        '--icon', $env:ATLAS_BUILD_ICON, '--hidden-import', 'pystray._win32',
+        '--collect-data', 'wallpaper_atlas', 'windows_entry.py'
+    )
+    & $Python -m PyInstaller @arguments
+    if ($LASTEXITCODE -ne 0) { throw 'PyInstaller failed.' }
+
+    $layout = Join-Path $stage.FullName 'WallpaperAtlas'
+    Copy-Item -LiteralPath (Join-Path $layout 'WallpaperAtlas.exe') -Destination (Join-Path $layout 'WallpaperAtlasStartup.exe')
+    [xml] $manifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'AppxManifest.xml') -Raw
+    if ($IdentityName) { $manifest.Package.Identity.Name = $IdentityName }
+    if ($Publisher) { $manifest.Package.Identity.Publisher = $Publisher }
+    $manifest.Save((Join-Path $layout 'AppxManifest.xml'))
+    $env:ATLAS_BUILD_ASSETS = (New-Item -ItemType Directory -Path (Join-Path $layout 'Assets')).FullName
+    @'
+import os
+from pathlib import Path
+from wallpaper_atlas.branding import icon_image
+assets = Path(os.environ["ATLAS_BUILD_ASSETS"])
+for size, name in [(50, "StoreLogo"), (150, "Square150x150Logo"), (44, "Square44x44Logo")]:
+    icon_image(size).save(assets / f"{name}.png")
+'@ | & $Python -
+    if ($LASTEXITCODE -ne 0) { throw 'Could not create MSIX assets.' }
+
+    $output = Join-Path $dist.FullName 'WallpaperAtlas-preview-x64.msix'
+    & $makeAppxPath pack /d $layout /p $output /o | Select-Object -Last 8
+    if ($LASTEXITCODE -ne 0) { throw 'MSIX packaging failed.' }
+    Get-Item -LiteralPath $output
+} finally {
+    Remove-Item Env:ATLAS_BUILD_ICON,Env:ATLAS_BUILD_ASSETS -ErrorAction SilentlyContinue
+    Pop-Location
+}

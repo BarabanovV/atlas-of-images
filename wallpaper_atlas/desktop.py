@@ -1,0 +1,625 @@
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict
+import json
+import logging
+import os
+from pathlib import Path
+import sqlite3
+import sys
+from threading import Event
+import tkinter as tk
+from tkinter import font, messagebox, ttk
+import webbrowser
+
+from PIL import Image, ImageOps, ImageTk
+
+from .atlas import prepare_discovery
+from .branding import icon_image
+from .catalog import active_selection, read_preferences
+from .library import Library
+from .localization import LANGUAGES, STRINGS
+from .platforms import set_wallpaper
+from .source_dialog import choose_catalog
+from .widgets import switch, switch_style
+
+
+PAPER = "#F5F0E7"
+SURFACE = "#FFFCF6"
+MAT = "#EBE3D6"
+INK = "#272320"
+MUTED = "#66594F"
+BORDER = "#CDB99D"
+DIVIDER = "#DED2C2"
+OXBLOOD = "#622D3B"
+OXBLOOD_HOVER = "#4E202D"
+OUTLINE = "#8B7864"
+INTERVALS = ("1", "5", "10", "15", "30", "60")
+logger = logging.getLogger(__name__)
+
+
+def set_window_icon(root: tk.Tk):
+    icons = [ImageTk.PhotoImage(icon_image(size), master=root) for size in (64, 32, 16)]
+    root.iconphoto(True, *icons)
+
+
+def preload_next(directory: Path, selection, exclude: int, stop: Event):
+    library = Library(directory)
+    try:
+        row, _ = prepare_discovery(library, selection, exclude, stop=stop)
+        return row["id"]
+    finally:
+        library.close()
+
+
+def load_card(directory: Path, selection, selected_id: int | None, exclude: int | None,
+              preview_size: tuple[int, int], preload=None):
+    library = Library(directory)
+    try:
+        new_image = selected_id is None
+        if preload is not None:
+            try:
+                selected_id = preload.result()
+            except (OSError, ValueError):
+                logger.debug("Background image loading failed; retrying discovery", exc_info=True)
+        if selected_id is None:
+            row, path = prepare_discovery(library, selection, exclude)
+        else:
+            row = library.image(selected_id)
+            if row is None:
+                raise ValueError("This image is missing from the catalog.")
+            if preload is not None and row["blocked"]:
+                row, path = prepare_discovery(library, selection, exclude)
+            else:
+                path = library.prepare(row)
+        if new_image:
+            library.select(row["id"])
+        library.trim_cache(protected=path)
+        with Image.open(path) as image:
+            image.draft("RGB", preview_size)
+            return dict(row), path, image.convert("RGB")
+    finally:
+        library.close()
+
+
+class Desktop:
+    def __init__(self, root: tk.Tk, directory: Path, language: str,
+                 image_id: int | None, preferences=None, *, auto: bool = False, interval: str = "10"):
+        self.root = root
+        self.directory = directory
+        self.language = language
+        self.executor = ThreadPoolExecutor(max_workers=1)
+        self.preferences = preferences or read_preferences(None)
+        self.selection = active_selection(self.preferences)
+        self.status = "loading"
+        self.ids = [] if image_id is None else [image_id]
+        self.cursor = -1
+        self.current = None
+        self.photo = None
+        self.preview_job = None
+        self.preload_job = None
+        self.preload = None
+        self.preload_stop = None
+        self.busy = False
+        self.auto = auto
+        self.rotation_job = None
+        self.tray = None
+        self.startup_control = None
+        self.wallpaper_info = None
+
+        root.title("Wallpaper Atlas")
+        root.configure(background=PAPER)
+        scale = max(1.0, float(root.tk.call("tk", "scaling")) * 72 / 96)
+        self.ui_scale = scale
+        width = min(round(1060 * scale), round(root.winfo_screenwidth() * 0.9))
+        height = min(round(660 * scale), round(root.winfo_screenheight() * 0.85))
+        root.geometry(f"{width}x{height}")
+        root.minsize(min(width, 720), min(height, 420))
+
+        self.style = ttk.Style(root)
+        self.style.theme_use("clam")
+        family = "Segoe UI" if os.name == "nt" else font.nametofont("TkDefaultFont").actual("family")
+        available_fonts = set(font.families(root))
+        serif = next((name for name in ("Georgia", "DejaVu Serif", "Liberation Serif")
+                      if name in available_fonts), family)
+        self.style.configure(".", font=(family, 10), background=PAPER, foreground=INK,
+                             bordercolor=BORDER, focuscolor=OXBLOOD, lightcolor=PAPER,
+                             darkcolor=PAPER, troughcolor=MAT)
+        self.style.configure("TButton", padding=(11, 7), bordercolor=BORDER,
+                             background=SURFACE, foreground=INK)
+        self.style.map("TButton", background=[("disabled", PAPER), ("active", MAT)],
+                       foreground=[("disabled", MUTED)], bordercolor=[("focus", OXBLOOD)])
+        self.style.configure("Quiet.TButton", background=PAPER, bordercolor=PAPER)
+        self.style.configure("Accent.TButton", background=OXBLOOD, foreground=SURFACE,
+                             bordercolor=OXBLOOD, lightcolor=OXBLOOD, darkcolor=OXBLOOD,
+                             focuscolor=SURFACE)
+        self.style.map("Accent.TButton",
+                       background=[("disabled", MAT), ("active", OXBLOOD_HOVER)],
+                       foreground=[("disabled", MUTED), ("!disabled", SURFACE)],
+                       bordercolor=[("disabled", BORDER), ("!disabled", OXBLOOD)])
+        self.style.configure("TCombobox", padding=(7, 4), background=MAT, arrowcolor=OXBLOOD)
+        self.style.map("TCombobox", fieldbackground=[("readonly", SURFACE)],
+                       selectbackground=[("readonly", SURFACE)], selectforeground=[("readonly", INK)],
+                       bordercolor=[("focus", OXBLOOD)])
+        root.option_add("*TCombobox*Listbox.background", SURFACE)
+        root.option_add("*TCombobox*Listbox.foreground", INK)
+        root.option_add("*TCombobox*Listbox.selectBackground", OXBLOOD)
+        root.option_add("*TCombobox*Listbox.selectForeground", SURFACE)
+        for control in ("TCheckbutton", "TRadiobutton"):
+            self.style.map(control, background=[("active", MAT)],
+                           indicatorcolor=[("disabled", MAT), ("selected", OXBLOOD), ("!selected", SURFACE)])
+        self.style.configure("TSeparator", background=DIVIDER)
+        self.style.configure("Vertical.TScrollbar", background=MAT, arrowcolor=MUTED,
+                             bordercolor=DIVIDER, arrowsize=11)
+        self.style.configure("Brand.TLabel", font=(serif, 22), foreground=OXBLOOD)
+        self.style.configure("Section.TLabel", font=(family, 10, "bold"), foreground=OXBLOOD)
+        self.style.configure("Hint.TLabel", foreground=MUTED, font=(family, 9))
+        self.switch_images = switch_style(root, scale)
+        self.article_fonts = (family, serif)
+
+        header = ttk.Frame(root, padding=(20, 12, 20, 10))
+        header.pack(fill="x")
+        self.brand_icon = ImageTk.PhotoImage(icon_image(round(36 * scale)), master=root)
+        ttk.Label(header, image=self.brand_icon).pack(side="left", padx=(0, 9))
+        ttk.Label(header, text="Wallpaper Atlas", style="Brand.TLabel").pack(side="left")
+        self.language_picker = ttk.Combobox(header, values=list(LANGUAGES.values()), state="readonly", width=10)
+        self.language_picker.pack(side="right")
+        self.language_label = ttk.Label(header, style="Hint.TLabel")
+        self.language_label.pack(side="right", padx=(0, 8))
+
+        ttk.Separator(root).pack(fill="x", padx=20)
+        controls = ttk.Frame(root, padding=(20, 11, 20, 6))
+        controls.pack(fill="x")
+        self.catalog_button = ttk.Button(controls, command=self.open_catalog)
+        self.catalog_button.pack(side="left", padx=(0, 8))
+        self.buttons = {
+            "previous": ttk.Button(controls, command=lambda: self.navigate(-1)),
+            "next": ttk.Button(controls, command=lambda: self.navigate(1)),
+            "apply": ttk.Button(controls, command=self.apply, style="Accent.TButton"),
+            "source": ttk.Button(controls, command=self.open_source, style="Quiet.TButton"),
+        }
+        for button in self.buttons.values():
+            button.pack(side="left", padx=(0, 6))
+
+        rotation = ttk.Frame(root, padding=(20, 0, 20, 16))
+        rotation.pack(fill="x")
+        self.auto_button = ttk.Button(rotation, command=self.toggle_rotation, style="Quiet.TButton")
+        self.auto_button.pack(side="left", padx=(0, 8))
+        self.interval_label = ttk.Label(rotation, style="Hint.TLabel")
+        self.interval_label.pack(side="left", padx=(0, 6))
+        self.interval = ttk.Combobox(rotation, values=INTERVALS, state="readonly", width=4)
+        self.interval.set(interval)
+        self.interval.pack(side="left")
+        self.interval.bind("<<ComboboxSelected>>", self.change_interval)
+
+        footer = ttk.Frame(root, padding=(20, 4, 20, 10))
+        footer.pack(side="bottom", fill="x")
+        ttk.Separator(footer).pack(fill="x", pady=(0, 7))
+        footer_row = ttk.Frame(footer)
+        footer_row.pack(fill="x")
+        self.status_label = ttk.Label(footer_row, style="Hint.TLabel")
+        self.status_label.pack(side="left")
+        body = ttk.Frame(root, padding=(20, 0, 20, 0))
+        body.pack(fill="both", expand=True)
+        body.columnconfigure(0, weight=3, uniform="columns")
+        body.columnconfigure(1, weight=2, uniform="columns")
+        body.rowconfigure(1, weight=1)
+        self.preview_label = ttk.Label(body, style="Section.TLabel")
+        self.preview_label.grid(row=0, column=0, sticky="w", pady=(0, 6))
+        self.info_label = ttk.Label(body, style="Section.TLabel")
+        self.info_label.grid(row=0, column=1, sticky="w", padx=(14, 0), pady=(0, 6))
+        self.preview = tk.Canvas(body, width=1, height=1, background=MAT,
+                                 highlightthickness=0)
+        self.preview.grid(row=1, column=0, sticky="nsew")
+        self.outline_label = ttk.Label(body, style="Hint.TLabel")
+        self.outline_label.grid(row=2, column=0, sticky="w", pady=(6, 0))
+        card = ttk.Frame(body)
+        card.grid(row=1, column=1, sticky="nsew", padx=(14, 0))
+        if os.name == "nt":
+            from .platforms.windows.startup import is_packaged, startup_enabled
+
+            self.packaged = is_packaged()
+            if self.packaged:
+                self.startup_control = ttk.Button(footer_row, style="Quiet.TButton",
+                                                  command=lambda: os.startfile("ms-settings:startupapps"))
+            else:
+                self.starts_with_windows = tk.BooleanVar(root, value=startup_enabled())
+                self.startup_control = switch(footer_row, self.switch_images,
+                                              variable=self.starts_with_windows, command=self.change_startup)
+            self.startup_control.pack(side="right")
+        self.article = self.make_article(card)
+
+        self.language_picker.bind("<<ComboboxSelected>>", self.choose_language)
+        self.preview.bind("<Configure>", self.schedule_preview)
+        root.bind("<Alt-Left>", lambda _: self.navigate(-1))
+        root.bind("<Alt-Right>", lambda _: self.navigate(1))
+        self.translate()
+        self.update_controls()
+        root.after_idle(lambda: self.navigate(1, automatic=self.auto and image_id is None))
+
+    def make_article(self, parent):
+        family, serif = self.article_fonts
+        article = tk.Text(parent, wrap="word", state="disabled", width=1, height=1,
+                          background=SURFACE, foreground=INK, font=(family, 11),
+                          relief="flat", highlightthickness=0,
+                          padx=round(22 * self.ui_scale), pady=round(18 * self.ui_scale),
+                          spacing1=2, spacing3=4)
+        scrollbar = ttk.Scrollbar(parent, orient="vertical", command=article.yview)
+        article.configure(yscrollcommand=scrollbar.set)
+        scrollbar.pack(side="right", fill="y")
+        article.pack(side="left", fill="both", expand=True)
+        article.tag_configure("title", font=(serif, 21), foreground=INK, spacing3=12)
+        article.tag_configure("meta", foreground=MUTED)
+        article.tag_configure("rights", font=(family, 9), foreground=MUTED)
+        return article
+
+    @property
+    def strings(self):
+        return STRINGS[self.language]
+
+    def preference(self, key: str, value: str):
+        library = Library(self.directory)
+        try:
+            library.set_preference(key, value)
+        finally:
+            library.close()
+
+    def change_interval(self, _event):
+        try:
+            self.preference("rotation_interval", self.interval.get())
+        except sqlite3.Error:
+            self.show_status("preference_error")
+        self.schedule_rotation()
+
+    def change_startup(self):
+        from .platforms.windows.startup import set_startup
+
+        enabled = self.starts_with_windows.get()
+        try:
+            set_startup(self.directory, enabled)
+        except OSError:
+            self.starts_with_windows.set(not enabled)
+            self.show_status("preference_error")
+
+    def show_window(self):
+        self.root.deiconify()
+        self.root.lift()
+        self.root.focus_set()
+
+    def close_window(self):
+        if self.tray is not None and self.tray.ready.is_set():
+            self.root.withdraw()
+        else:
+            self.quit()
+
+    def quit(self):
+        self.cancel_rotation()
+        self.discard_preload()
+        self.root.destroy()
+
+    def translate(self):
+        strings = self.strings
+        self.language_label.configure(text=strings["language"])
+        self.language_picker.set(LANGUAGES[self.language])
+        self.catalog_button.configure(text=strings["sources"] + "…")
+        self.interval_label.configure(text=strings["interval"])
+        self.auto_button.configure(text=strings["auto_stop" if self.auto else "auto_start"])
+        if self.startup_control is not None:
+            self.startup_control.configure(text=strings["startup_settings" if self.packaged else "startup"])
+        for key, button in self.buttons.items():
+            button.configure(text=strings[key])
+        self.preview_label.configure(text=strings["preview"])
+        self.info_label.configure(text=strings["information"])
+        self.outline_label.configure(text=strings["outline"])
+        self.show_status(self.status)
+        if self.tray is not None:
+            self.tray.update()
+
+    def show_status(self, key: str):
+        self.status = key
+        self.status_label.configure(text=STRINGS[self.language][key])
+
+    def choose_language(self, _event):
+        new_language = tuple(LANGUAGES)[self.language_picker.current()]
+        try:
+            save_language(self.directory, new_language)
+        except sqlite3.Error:
+            self.language_picker.set(LANGUAGES[self.language])
+            self.show_status("language_error")
+            return
+        self.language = new_language
+        self.translate()
+
+    def update_controls(self):
+        self.catalog_button.state(["disabled"] if self.busy else ["!disabled"])
+        enabled = {"previous": self.cursor > 0, "next": True,
+                   "apply": self.current is not None, "source": self.current is not None}
+        for key, button in self.buttons.items():
+            button.state(["!disabled"] if enabled[key] and not self.busy else ["disabled"])
+
+    def open_catalog(self):
+        self.cancel_rotation()
+        dialog = choose_catalog(self.root, self.strings, self.preferences, self.save_selection, self.switch_images)
+        self.root.wait_window(dialog)
+        self.schedule_rotation()
+
+    def save_selection(self, chosen):
+        if self.preferences == chosen:
+            return True
+        try:
+            self.preference("catalog_selection", json.dumps({source: asdict(value) for source, value in chosen.items()}))
+        except sqlite3.Error:
+            logger.exception("Could not save catalog selection")
+            return False
+        self.preferences = chosen
+        selection = active_selection(chosen)
+        if self.selection != selection:
+            self.selection = selection
+            self.discard_preload()
+            self.ids = [self.current[0]["id"]] if self.current else []
+            self.cursor = len(self.ids) - 1
+            self.update_controls()
+        self.show_status("selection_saved")
+        return True
+
+    def discard_preload(self):
+        if self.preload_job is not None:
+            self.root.after_cancel(self.preload_job)
+            self.preload_job = None
+        if self.preload is not None:
+            self.preload_stop.set()
+            self.preload.cancel()
+            self.preload = None
+            self.preload_stop = None
+
+    def warm_next(self):
+        self.preload_job = None
+        self.preload_stop = Event()
+        self.preload = self.executor.submit(preload_next, self.directory, self.selection,
+                                           self.current[0]["id"], self.preload_stop)
+
+    def next_wallpaper(self):
+        self.navigate(1, apply_now=True)
+
+    def navigate(self, direction: int, *, automatic: bool = False, apply_now: bool = False):
+        target = len(self.ids) if automatic or apply_now else self.cursor + direction
+        if self.busy or target < 0:
+            return
+        selected_id = self.ids[target] if target < len(self.ids) else None
+        exclude = self.current[0]["id"] if self.current else None
+        preload = self.preload if selected_id is None else None
+        if preload is not None and preload.done() and preload.exception() is not None:
+            preload = None
+        if preload is None:
+            self.discard_preload()
+        else:
+            self.preload = None
+            self.preload_stop = None
+        self.cancel_rotation()
+        self.busy = True
+        self.update_controls()
+        self.show_status("loading")
+        preview_size = (self.root.winfo_screenwidth() * 3 // 5, self.root.winfo_screenheight())
+        future = self.executor.submit(load_card, self.directory, self.selection, selected_id, exclude,
+                                      preview_size, preload)
+
+        def finish():
+            if not future.done():
+                self.root.after(100, finish)
+                return
+            try:
+                self.current = future.result()
+                record, _, _ = self.current
+                if selected_id is None:
+                    self.ids.append(record["id"])
+                self.cursor = target
+                self.write_article(self.article, record)
+                self.schedule_preview()
+                self.show_status("ready")
+                if apply_now or (automatic and self.auto):
+                    self.apply()
+                if self.auto or self.root.state() != "withdrawn":
+                    self.preload_job = self.root.after(500, self.warm_next)
+            except Exception:
+                logger.exception("Could not load the image")
+                self.show_status("load_error")
+            finally:
+                self.busy = False
+                self.update_controls()
+                self.schedule_rotation()
+
+        self.root.after(100, finish)
+
+    def cancel_rotation(self):
+        if self.rotation_job is not None:
+            self.root.after_cancel(self.rotation_job)
+            self.rotation_job = None
+
+    def schedule_rotation(self):
+        self.cancel_rotation()
+        if self.auto and not self.busy:
+            self.rotation_job = self.root.after(int(self.interval.get()) * 60_000, self.rotate)
+
+    def rotate(self):
+        if self.auto:
+            self.navigate(1, automatic=True)
+
+    def toggle_rotation(self):
+        try:
+            self.preference("rotation_enabled", "0" if self.auto else "1")
+        except sqlite3.Error:
+            self.show_status("preference_error")
+            return
+        self.auto = not self.auto
+        self.translate()
+        if self.auto:
+            self.show_status("auto_on")
+            if not self.busy:
+                self.rotate()
+        else:
+            self.cancel_rotation()
+            self.show_status("auto_off")
+
+    def write_article(self, article, record):
+        article.configure(state="normal")
+        article.delete("1.0", "end")
+        article.insert("end", record["title"] + "\n", "title")
+        byline = "\n".join(record[key] for key in ("creator", "date") if record[key])
+        if byline:
+            article.insert("end", byline + "\n\n", "meta")
+        if record["description"]:
+            article.insert("end", record["description"] + "\n\n")
+        if record["rights"]:
+            article.insert("end", record["rights"], "rights")
+        article.configure(state="disabled")
+        article.yview_moveto(0)
+
+    def show_wallpaper_info(self):
+        strings = self.strings
+        library = Library(self.directory)
+        try:
+            record = library.applied()
+        finally:
+            library.close()
+        if record is None:
+            messagebox.showinfo(strings["tray_about"], strings["no_applied_wallpaper"], parent=self.root)
+            return
+        if self.wallpaper_info is not None and self.wallpaper_info.winfo_exists():
+            self.wallpaper_info.destroy()
+        dialog = self.wallpaper_info = tk.Toplevel(self.root)
+        dialog.title(strings["tray_about"])
+        dialog.geometry(f"{round(540 * self.ui_scale)}x{round(390 * self.ui_scale)}")
+        frame = ttk.Frame(dialog, padding=16)
+        frame.pack(fill="both", expand=True)
+        ttk.Button(frame, text=strings["source"], style="Quiet.TButton",
+                   command=lambda: webbrowser.open(record["page_url"])).pack(side="bottom", anchor="e", pady=(8, 0))
+        card = ttk.Frame(frame)
+        card.pack(fill="both", expand=True)
+        self.write_article(self.make_article(card), record)
+        dialog.bind("<Escape>", lambda _: dialog.destroy())
+        dialog.lift()
+        dialog.focus_force()
+
+    def schedule_preview(self, _event=None):
+        if self.preview_job is not None:
+            self.root.after_cancel(self.preview_job)
+        self.preview_job = self.root.after(50, self.draw_preview)
+
+    def draw_preview(self):
+        self.preview_job = None
+        if self.current is None:
+            return
+        _, _, original = self.current
+        width, height = self.preview.winfo_width(), self.preview.winfo_height()
+        margin = round(15 * self.ui_scale)
+        bounds = (width - 2 * margin, height - 2 * margin)
+        if min(bounds) < 2:
+            return
+        ratio = self.root.winfo_screenwidth() / self.root.winfo_screenheight()
+        frame_width = min(bounds[0], max(1, round(bounds[1] * ratio)))
+        frame_height = max(1, round(frame_width / ratio))
+        frame = (frame_width, frame_height)
+        fitted = ImageOps.contain(original, frame, Image.Resampling.LANCZOS)
+        self.photo = ImageTk.PhotoImage(fitted)
+        self.preview.delete("all")
+        self.preview.create_image(width // 2, height // 2, image=self.photo)
+        left, top = (width - frame_width) // 2, (height - frame_height) // 2
+        self.preview.create_rectangle(left - 1, top - 1, left + frame_width, top + frame_height,
+                                      outline=OUTLINE, dash=(3, 3))
+
+    def apply(self):
+        record, path, _ = self.current
+        try:
+            set_wallpaper(path)
+            library = Library(self.directory)
+            try:
+                library.mark_applied(record["id"])
+            finally:
+                library.close()
+        except (OSError, NotImplementedError, sqlite3.Error):
+            logger.exception("Could not set the wallpaper")
+            if self.auto:
+                self.auto = False
+                self.cancel_rotation()
+                try:
+                    self.preference("rotation_enabled", "0")
+                except sqlite3.Error:
+                    logger.exception("Could not save paused rotation state")
+                self.translate()
+                self.show_status("auto_error")
+            else:
+                self.show_status("apply_error")
+        else:
+            self.show_status("applied")
+
+    def open_source(self):
+        webbrowser.open(self.current[0]["page_url"])
+
+
+def save_language(directory: Path, language: str):
+    library = Library(directory)
+    try:
+        library.set_preference("language", language)
+    finally:
+        library.close()
+
+
+def run(directory: Path, language: str | None = None, image_id: int | None = None,
+        *, startup: bool = False):
+    if os.name != "nt":
+        run_window(directory, language, image_id, startup=startup)
+        return
+
+    from .platforms.windows.session import single_instance
+
+    with single_instance(directory) as acquired:
+        if acquired:
+            run_window(directory, language, image_id, startup=startup)
+        elif not startup:
+            messagebox.showinfo("Wallpaper Atlas", "Wallpaper Atlas is already running. Open it from the tray.")
+
+
+def run_window(directory: Path, language: str | None, image_id: int | None, *, startup: bool):
+    directory.mkdir(parents=True, exist_ok=True)
+    if sys.stderr is None:
+        logging.basicConfig(filename=directory / "atlas.log", encoding="utf-8", level=logging.WARNING)
+    dpi = None
+    if os.name == "nt":
+        from .platforms.windows.session import enable_dpi, set_app_identity
+
+        dpi = enable_dpi()
+        set_app_identity()
+    library = Library(directory)
+    try:
+        saved = library.preference("language")
+        preferences = read_preferences(library.preference("catalog_selection"))
+        auto = library.preference("rotation_enabled") == "1"
+        interval = library.preference("rotation_interval")
+        if language is not None:
+            library.set_preference("language", language)
+    finally:
+        library.close()
+    root = tk.Tk()
+    set_window_icon(root)
+    if startup and os.name == "nt":
+        root.withdraw()
+    if dpi:
+        root.tk.call("tk", "scaling", dpi / 72)
+    desktop = Desktop(root, directory, language or (saved if saved in LANGUAGES else "en"), image_id,
+                      preferences, auto=auto, interval=interval if interval in INTERVALS else "10")
+    root.protocol("WM_DELETE_WINDOW", desktop.close_window)
+    if os.name == "nt":
+        try:
+            from .platforms.windows.tray import WindowsTray
+            desktop.tray = WindowsTray(desktop)
+            if startup:
+                root.after(3500, lambda: None if desktop.tray.ready.is_set() else desktop.show_window())
+        except (ImportError, OSError):
+            logger.exception("Could not start the Windows tray icon")
+            if startup:
+                desktop.show_window()
+    try:
+        root.mainloop()
+    finally:
+        if desktop.tray is not None:
+            desktop.tray.stop()
+        desktop.executor.shutdown(wait=False, cancel_futures=True)
