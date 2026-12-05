@@ -1,6 +1,6 @@
 # Wallpaper Atlas
 
-Wallpaper Atlas is a planned desktop app for Windows and Ubuntu that changes your wallpaper and tells you what you're looking at. Choose a theme, set an interval, and let the next painting or space image find you. When something catches your eye, open its card to see what it is and where it came from.
+Wallpaper Atlas is a desktop app in development for Windows and Ubuntu. It changes your wallpaper and tells you what you're looking at. The first prototype lets you browse paintings and space images, read their cards, and set the selected image as your Windows wallpaper.
 
 ## Two ways to explore
 
@@ -21,7 +21,7 @@ For a 4K desktop, the app should check the actual image size and watch for borde
 
 ## Initial sources
 
-- **Painting.** Start with the Art Institute of Chicago’s open-access images and catalog data. Exhibitions can span any school, period, or region. [Museum API](https://api.artic.edu/docs/)
+- **Painting.** Start with the Cleveland Museum of Art’s CC0 images and catalog data. Exhibitions can span any school, period, or region. [Museum API](https://www.clevelandart.org/open-access-api)
 - **Space.** Start with still images from NASA’s Astronomy Picture of the Day. The feed supplies explanations and full-size image links when available. Credits and usage terms matter for each image, especially when it comes from a third party. [APOD feeds and API](https://api.nasa.gov/assets/files/apod/APOD-APIs-and-RSS-info.pdf) · [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)
 
 Use official APIs and feeds where available. Keep the source link and any rights information with each record.
@@ -32,6 +32,26 @@ The first release targets Windows and Ubuntu with GNOME. The two versions share 
 
 Test both desktop environments for timed rotation, manual controls, dark mode, monitor changes, and recovery after a restart. macOS can be considered when there is a machine to test it on.
 
-## Project status
+## Run the Windows prototype
 
-This is the project manifesto. The app is in the planning stage.
+From the repository folder, use Python 3.12 or later with Tk installed:
+
+```powershell
+python -m pip install -e .
+python -m wallpaper_atlas gui
+```
+
+Choose **Painting** or **Space**, use **Previous** and **Next** to browse, and click **Set wallpaper** to apply the preview. Use **Open source** to visit the original. Pause other wallpaper changers when trying this feature so they don't immediately replace the selected image.
+
+The CLI also supports fetching metadata and downloading images without changing the desktop:
+
+```text
+python -m wallpaper_atlas refresh cma --query landscape
+python -m wallpaper_atlas refresh apod
+python -m wallpaper_atlas list
+python -m wallpaper_atlas next --source cma
+python -m wallpaper_atlas current
+python -m wallpaper_atlas block IMAGE_ID
+```
+
+Settings and cached assets are local. Use `--data-dir PATH` before the command to run against a separate catalog. Timer-based rotation, ordered exhibitions, tray integration, and the desktop shortcut are still planned. On Ubuntu GNOME/Wayland, the next integration task is to verify wallpaper updates and the available shortcut mechanisms in a local user session. Public Windows binaries require a separate packaging and signing decision.
