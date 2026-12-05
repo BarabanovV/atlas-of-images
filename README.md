@@ -12,13 +12,15 @@ The app caches a few recent images and prepares one upcoming image when the wind
 
 On Windows, paintings and space images are displayed in full with their original proportions. A gradient sampled from the image fills the rest of each monitor. The app preview shows the original image against a neutral surface and uses a thin outline to indicate the screen proportions.
 
-## Initial sources
+### Display resolution
 
-- **Painting.** Start with the Cleveland Museum of Art’s CC0 images and catalog data. Exhibitions can span any school, period, or region. [Museum API](https://www.clevelandart.org/open-access-api)
-- **Catalan museum collections.** A curated selection of paintings from the Museu Nacional d’Art de Catalunya uses high-resolution reproductions marked public domain or CC0 on Wikimedia Commons. The card links to the Commons record for the image and its rights information. [MNAC paintings on Commons](https://commons.wikimedia.org/wiki/Paintings_in_the_Museu_Nacional_d%27Art_de_Catalunya)
-- **Space.** Start with still images from NASA’s Astronomy Picture of the Day. The feed supplies explanations and full-size image links when available. Credits and usage terms matter for each image, especially when it comes from a third party. [APOD feeds and API](https://api.nasa.gov/assets/files/apod/APOD-APIs-and-RSS-info.pdf) · [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+Windows reports the active resolution of each monitor when Atlas applies a wallpaper. Atlas renders a canvas at each reported size, so 1080p, 1440p, 4K, ultrawide, and portrait displays use their own dimensions. Ubuntu delegates proportional placement to GNOME.
 
-Use official APIs and feeds where available. Keep the source link and any rights information with each record.
+The image cache caps the longest edge at 3840 pixels, without upscaling during caching. That cap is independent of the display resolution. The final canvas can be larger than the cached image, with fine detail limited by the source.
+
+## Image sources
+
+Atlas currently supports the Cleveland Museum of Art, a curated Museu Nacional d’Art de Catalunya selection via Wikimedia Commons, and NASA Astronomy Picture of the Day. See [supported sources and planned additions](SOURCES.md) for available themes, credits, and reuse information.
 
 ## Project structure
 
