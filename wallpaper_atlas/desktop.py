@@ -13,7 +13,7 @@ import webbrowser
 
 from PIL import Image, ImageOps, ImageTk
 
-from . import __version__
+from . import APP_NAME, REPOSITORY_URL, __version__
 from .atlas import prepare_discovery
 from .branding import icon_image
 from .catalog import active_selection, read_preferences
@@ -108,7 +108,7 @@ class Desktop:
         self.settings = None
         self.wallpaper_info = None
 
-        root.title("Wallpaper Atlas")
+        root.title(APP_NAME)
         root.configure(background=PAPER)
         scale = max(1.0, float(root.tk.call("tk", "scaling")) * 72 / 96)
         self.ui_scale = scale
@@ -332,7 +332,7 @@ class Desktop:
         sheet = ttk.Frame(dialog, padding=20)
         sheet.pack(fill="both", expand=True)
         emblem = ImageTk.PhotoImage(icon_image(round(36 * self.ui_scale)), master=dialog)
-        ttk.Label(sheet, text="Wallpaper Atlas", image=emblem, compound="left",
+        ttk.Label(sheet, text=APP_NAME, image=emblem, compound="left",
                   style="Brand.TLabel").pack(anchor="w")
         byline = strings["about_details"].format(version=__version__, author="Vladimir Barabanov")
         ttk.Label(sheet, text=byline, style="Hint.TLabel").pack(anchor="w", pady=(4, 14))
@@ -340,8 +340,7 @@ class Desktop:
                   wraplength=round(415 * self.ui_scale)).pack(anchor="w")
         actions = ttk.Frame(sheet)
         actions.pack(fill="x", pady=(16, 0))
-        repository = "https://github.com/BarabanovV/wallpaper-atlas"
-        ttk.Button(actions, text="GitHub", command=lambda: webbrowser.open(repository),
+        ttk.Button(actions, text="GitHub", command=lambda: webbrowser.open(REPOSITORY_URL),
                    style="Quiet.TButton").pack(side="left")
         close = ttk.Button(actions, text=strings["close"], command=dialog.destroy)
         close.pack(side="right")
@@ -658,7 +657,7 @@ def run(directory: Path, language: str | None = None, image_id: int | None = Non
         if acquired:
             run_window(directory, language, image_id, startup=startup)
         elif not startup:
-            messagebox.showinfo("Wallpaper Atlas", "Wallpaper Atlas is already running. Open it from the tray.")
+            messagebox.showinfo(APP_NAME, f"{APP_NAME} is already running. Open it from the tray.")
 
 
 def run_window(directory: Path, language: str | None, image_id: int | None, *, startup: bool):

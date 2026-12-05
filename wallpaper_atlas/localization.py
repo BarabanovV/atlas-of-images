@@ -1,3 +1,6 @@
+from . import APP_NAME
+
+
 LANGUAGES = {"en": "English", "ru": "Русский", "es": "Español", "ca": "Català"}
 
 CATALOG_TEXT = {
@@ -93,28 +96,28 @@ for code, labels in CATALOG_TEXT.items():
     STRINGS[code].update(zip(CATALOG_KEYS, labels, strict=True))
 
 for code, labels in {
-    "en": ("Settings", "About Wallpaper Atlas", "Close", "Pause", "Start",
+    "en": ("Settings", f"About {APP_NAME}", "Close", "Pause", "Start",
            "Auto rotation is on", "Auto rotation is paused",
            "Version {version}\nAuthor: {author}\nLicense: MIT",
-           "Wallpaper Atlas changes your wallpaper and tells you what you’re looking at. "
+           f"{APP_NAME} changes your wallpaper and tells you what you’re looking at. "
            "Choose sources and an interval in Settings, or browse with Previous and Next. "
            "On Windows, use the tray to change the wallpaper, see its details, or pause rotation."),
     "ru": ("Настройки", "О программе", "Закрыть", "Пауза", "Включить",
            "Автосмена включена", "Автосмена на паузе",
            "Версия {version}\nАвтор: {author}\nЛицензия: MIT",
-           "Wallpaper Atlas меняет обои и рассказывает, что на них изображено. "
+           f"{APP_NAME} меняет обои и рассказывает, что на них изображено. "
            "Выберите источники и интервал в настройках или листайте изображения кнопками «Назад» и «Вперёд». "
            "В Windows из трея можно сменить обои, открыть их описание или поставить автосмену на паузу."),
-    "es": ("Ajustes", "Acerca de Wallpaper Atlas", "Cerrar", "Pausar", "Activar",
+    "es": ("Ajustes", f"Acerca de {APP_NAME}", "Cerrar", "Pausar", "Activar",
            "Cambio automático activo", "Cambio automático en pausa",
            "Versión {version}\nAutor: {author}\nLicencia: MIT",
-           "Wallpaper Atlas cambia el fondo de escritorio y te cuenta qué aparece en él. "
+           f"{APP_NAME} cambia el fondo de escritorio y te cuenta qué aparece en él. "
            "Elige las fuentes y el intervalo en Ajustes o explora las imágenes con Anterior y Siguiente. "
            "En Windows puedes cambiar el fondo, ver su descripción o pausar el cambio automático desde la bandeja del sistema."),
-    "ca": ("Configuració", "Quant a Wallpaper Atlas", "Tanca", "Pausa", "Activa",
+    "ca": ("Configuració", f"Quant a {APP_NAME}", "Tanca", "Pausa", "Activa",
            "Canvi automàtic actiu", "Canvi automàtic en pausa",
            "Versió {version}\nAutor: {author}\nLlicència: MIT",
-           "Wallpaper Atlas canvia el fons d’escriptori i t’explica què hi veus. "
+           f"{APP_NAME} canvia el fons d’escriptori i t’explica què hi veus. "
            "Tria les fonts i l’interval a Configuració o explora les imatges amb Anterior i Següent. "
            "Al Windows pots canviar el fons, veure’n la descripció o posar en pausa el canvi automàtic des de l’àrea de notificació."),
 }.items():
@@ -122,21 +125,21 @@ for code, labels in {
                               "rotation_on", "rotation_off", "about_details", "about_description"), labels, strict=True))
 
 for code, labels in {
-    "en": ("Next wallpaper", "About this image", "Wallpaper Atlas has not set a wallpaper yet."),
-    "ru": ("Следующие обои", "Об этом изображении", "Wallpaper Atlas ещё не устанавливал обои."),
-    "es": ("Siguiente fondo", "Sobre esta imagen", "Wallpaper Atlas todavía no ha aplicado ningún fondo."),
-    "ca": ("Fons següent", "Sobre aquesta imatge", "Wallpaper Atlas encara no ha aplicat cap fons."),
+    "en": ("Next wallpaper", "About this image", f"{APP_NAME} has not set a wallpaper yet."),
+    "ru": ("Следующие обои", "Об этом изображении", f"{APP_NAME} ещё не устанавливал обои."),
+    "es": ("Siguiente fondo", "Sobre esta imagen", f"{APP_NAME} todavía no ha aplicado ningún fondo."),
+    "ca": ("Fons següent", "Sobre aquesta imatge", f"{APP_NAME} encara no ha aplicat cap fons."),
 }.items():
     STRINGS[code].update(zip(("tray_next", "tray_about", "no_applied_wallpaper"), labels, strict=True))
 
 for code, labels in {
-    "en": ("Open Wallpaper Atlas", "Quit", "Start at Windows sign-in", "Windows startup settings…",
+    "en": (f"Open {APP_NAME}", "Quit", "Start at Windows sign-in", "Windows startup settings…",
            "Could not save this setting."),
-    "ru": ("Открыть Wallpaper Atlas", "Выход", "Запускать при входе в Windows", "Автозагрузка Windows…",
+    "ru": (f"Открыть {APP_NAME}", "Выход", "Запускать при входе в Windows", "Автозагрузка Windows…",
            "Не удалось сохранить настройку."),
-    "es": ("Abrir Wallpaper Atlas", "Salir", "Iniciar al entrar en Windows", "Inicio de Windows…",
+    "es": (f"Abrir {APP_NAME}", "Salir", "Iniciar al entrar en Windows", "Inicio de Windows…",
            "No se pudo guardar el ajuste."),
-    "ca": ("Obre Wallpaper Atlas", "Surt", "Inicia en entrar al Windows", "Inici del Windows…",
+    "ca": (f"Obre {APP_NAME}", "Surt", "Inicia en entrar al Windows", "Inici del Windows…",
            "No s’ha pogut desar la configuració."),
 }.items():
     STRINGS[code].update(zip(("tray_open", "tray_quit", "startup", "startup_settings",

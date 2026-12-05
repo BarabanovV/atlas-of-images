@@ -1,6 +1,7 @@
 from queue import Empty, SimpleQueue
 from threading import Event, Thread
 
+from ... import APP_NAME
 from ...branding import icon_image
 
 
@@ -13,7 +14,7 @@ class WindowsTray:
         self.ready = Event()
         self.menu = pystray.Menu
         self.item = pystray.MenuItem
-        self.icon = pystray.Icon("WallpaperAtlas", icon_image(), "Wallpaper Atlas", self.items())
+        self.icon = pystray.Icon("WallpaperAtlas", icon_image(), APP_NAME, self.items())
         self.thread = Thread(target=self.icon.run, kwargs={"setup": self.show}, daemon=True)
         self.thread.start()
         desktop.root.after(100, self.poll)

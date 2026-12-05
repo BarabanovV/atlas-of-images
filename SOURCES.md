@@ -1,6 +1,6 @@
 # Image sources
 
-Wallpaper Atlas uses the sources and topics enabled under **Sources** for both browsing and automatic rotation. The image card displays available metadata and links to the source record. Image rights vary by file.
+Atlas of Images uses the sources and topics enabled under **Sources** for both browsing and automatic rotation. The image card displays available metadata and links to the source record. Image rights vary by file.
 
 ## Supported
 

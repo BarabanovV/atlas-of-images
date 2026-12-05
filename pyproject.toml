@@ -13,6 +13,7 @@ requires-python = ">=3.12"
 dependencies = ["Pillow>=11", "pystray==0.19.5; sys_platform == 'win32'"]
 
 [project.scripts]
+atlas-of-images = "wallpaper_atlas.__main__:main"
 wallpaper-atlas = "wallpaper_atlas.__main__:main"
 
 [tool.setuptools.packages.find]
