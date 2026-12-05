@@ -7,7 +7,13 @@ name = "wallpaper-atlas"
 version = "0.1.0"
 description = "Explore painting and space through your desktop wallpaper."
 requires-python = ">=3.12"
-dependencies = ["Pillow>=11"]
+dependencies = ["Pillow>=11", "pystray==0.19.5; sys_platform == 'win32'"]
 
 [project.scripts]
 wallpaper-atlas = "wallpaper_atlas.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["wallpaper_atlas", "wallpaper_atlas.*"]
+
+[tool.setuptools.package-data]
+wallpaper_atlas = ["assets/*.png"]

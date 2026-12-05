@@ -47,19 +47,22 @@ def https_url(value: str | None) -> bool:
     return parsed.scheme == "https" and bool(parsed.hostname) and parsed.username is None
 
 
-def open_url(url: str, accept: str):
+def open_url(url: str, accept: str, *, timeout: float = 15):
     if not https_url(url):
         raise ValueError(f"Expected an HTTPS URL: {url}")
-    request = Request(url, headers={"Accept": accept, "User-Agent": "WallpaperAtlas/0.1"})
-    response = urlopen(request, timeout=15)
+    request = Request(url, headers={
+        "Accept": accept,
+        "User-Agent": "WallpaperAtlas/0.1 (https://github.com/BarabanovV/wallpaper-atlas)",
+    })
+    response = urlopen(request, timeout=timeout)
     if not https_url(response.geturl()):
         response.close()
         raise ValueError("Source redirected outside HTTPS")
     return response
 
 
-def fetch_json(url: str, params: dict):
-    with open_url(f"{url}?{urlencode(params)}", "application/json") as response:
+def fetch_json(url: str, params: dict, *, timeout: float = 15):
+    with open_url(f"{url}?{urlencode(params)}", "application/json", timeout=timeout) as response:
         limit = 4 * 1024 * 1024
         data = response.read(limit + 1)
         if len(data) > limit:
@@ -67,14 +70,20 @@ def fetch_json(url: str, params: dict):
         return json.loads(data)
 
 
-def museum_images(query: str, limit: int) -> list[ImageRecord]:
+def museum_images(query: str, limit: int, *, skip: int = 0) -> list[ImageRecord]:
+    records, _, _ = museum_page(query, limit, skip)
+    return records
+
+
+def museum_page(query: str, limit: int, skip: int, *, timeout: float = 15) -> tuple[list[ImageRecord], int, bool]:
     data = fetch_json("https://openaccess-api.clevelandart.org/api/artworks/", {
         "q": query,
         "type": "Painting",
         "cc0": 1,
         "has_image": 1,
         "limit": limit,
-    })
+        "skip": skip,
+    }, timeout=timeout)
     records = []
     for row in data["data"]:
         sizes = row.get("images") or {}
@@ -90,13 +99,20 @@ def museum_images(query: str, limit: int) -> list[ImageRecord]:
                        or row.get("digital_description")),
             row["url"], image, "CC0 — Cleveland Museum of Art Open Access.",
         ))
-    return records
+    next_offset = skip + len(data["data"])
+    return records, next_offset, next_offset >= int(data["info"]["total"]) or not data["data"]
 
 
 def space_images(limit: int) -> list[ImageRecord]:
+    records, _ = space_page(limit, 1)
+    return records
+
+
+def space_page(limit: int, page: int, *, timeout: float = 15) -> tuple[list[ImageRecord], bool]:
     data = fetch_json("https://science.nasa.gov/wp-json/wp/v2/apod-basic", {
         "per_page": limit,
-    })
+        "page": page,
+    }, timeout=timeout)
     records = []
     for row in data:
         image = row.get("hdurl") or row.get("url")
@@ -111,4 +127,4 @@ def space_images(limit: int) -> list[ImageRecord]:
             f"APOD copyright field: {rights}. Check the source for usage terms." if rights
             else None,
         ))
-    return records
+    return records, len(data) < limit

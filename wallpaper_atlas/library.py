@@ -1,7 +1,9 @@
+from concurrent.futures import CancelledError
 import os
 from pathlib import Path
 import sqlite3
 import tempfile
+from time import monotonic
 
 from PIL import Image, ImageOps
 
@@ -41,12 +43,32 @@ class Library:
                 slot INTEGER PRIMARY KEY CHECK (slot=1),
                 image_id INTEGER NOT NULL REFERENCES images(id)
             );
+            CREATE TABLE IF NOT EXISTS preferences (
+                key TEXT PRIMARY KEY,
+                value TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS topic_images (
+                topic TEXT NOT NULL,
+                image_id INTEGER NOT NULL REFERENCES images(id),
+                PRIMARY KEY(topic, image_id)
+            );
         """)
 
     def close(self):
         self.db.close()
 
-    def import_records(self, records: list[ImageRecord]):
+    def preference(self, key: str) -> str | None:
+        row = self.db.execute("SELECT value FROM preferences WHERE key=?", (key,)).fetchone()
+        return row["value"] if row else None
+
+    def set_preference(self, key: str, value: str):
+        with self.db:
+            self.db.execute("""
+                INSERT INTO preferences VALUES (?, ?)
+                ON CONFLICT(key) DO UPDATE SET value=excluded.value
+            """, (key, value))
+
+    def import_records(self, records: list[ImageRecord], *, topic: str | None = None):
         with self.db:
             self.db.executemany("""
                 INSERT INTO images (source, source_id, title, creator, date, description,
@@ -58,6 +80,11 @@ class Library:
                     description=excluded.description, page_url=excluded.page_url,
                     image_url=excluded.image_url, rights=excluded.rights
             """, [vars(record) for record in records])
+            if topic is not None:
+                self.db.executemany("""
+                    INSERT OR IGNORE INTO topic_images (topic, image_id)
+                    SELECT ?, id FROM images WHERE source=? AND source_id=?
+                """, [(topic, record.source, record.source_id) for record in records])
 
     def list_images(self):
         return self.db.execute("SELECT * FROM images WHERE blocked=0 ORDER BY id").fetchall()
@@ -79,6 +106,35 @@ class Library:
             ORDER BY coalesce((SELECT max(id) FROM history WHERE image_id=images.id), 0),
                      random() LIMIT 8
         """, (source, source)).fetchall()
+
+    def topic_candidates(self, routes: list[tuple[str, str]], exclude: int | None, *, unseen: bool,
+                         cached_only: bool = False):
+        pairs = ", ".join("(?, ?)" for _ in routes)
+        route_values = [value for route in routes for value in route]
+        cached_filter = ""
+        if cached_only:
+            cached_ids = [int(path.stem) for path in self.cache.glob("*.jpg") if path.stem.isascii()
+                          and path.stem.isdecimal()]
+            if not cached_ids:
+                return []
+            cached_filter = "AND images.id IN (" + ", ".join("?" for _ in cached_ids) + ")"
+            route_values.extend(cached_ids)
+        return self.db.execute("""
+            SELECT images.* FROM images
+            LEFT JOIN (
+                SELECT image_id, max(id) AS last_seen FROM history GROUP BY image_id
+            ) AS visits ON visits.image_id=images.id
+            WHERE images.blocked=0
+                AND EXISTS (
+                    SELECT 1 FROM topic_images AS membership
+                    WHERE membership.image_id=images.id
+                      AND (images.source, membership.topic) IN (VALUES """ + pairs + """)
+                )
+                """ + cached_filter + """
+                AND (? IS NULL OR images.id != ?)
+                AND (?=0 OR visits.last_seen IS NULL)
+            ORDER BY coalesce(visits.last_seen, 0), random() LIMIT 8
+        """, (*route_values, exclude, exclude, unseen)).fetchall()
 
     def image(self, image_id: int):
         return self.db.execute("SELECT * FROM images WHERE id=?", (image_id,)).fetchone()
@@ -105,7 +161,12 @@ class Library:
         with self.db:
             self.db.execute("INSERT OR REPLACE INTO desktop (slot, image_id) VALUES (1, ?)", (image_id,))
 
-    def prepare(self, row: sqlite3.Row) -> Path:
+    def applied(self):
+        return self.db.execute("""
+            SELECT images.* FROM desktop JOIN images ON images.id = desktop.image_id WHERE desktop.slot = 1
+        """).fetchone()
+
+    def prepare(self, row: sqlite3.Row, *, timeout: float = 15, stop=None) -> Path:
         destination = self.cache / f"{row['id']}.jpg"
         if destination.exists():
             destination.touch()
@@ -114,9 +175,14 @@ class Library:
             original = Path(staging) / "download"
             rendered = Path(staging) / "wallpaper.jpg"
             limit = 48 * 1024 * 1024
-            with open_url(row["image_url"], "image/*") as response, original.open("wb") as file:
+            deadline = monotonic() + timeout
+            with open_url(row["image_url"], "image/*", timeout=timeout) as response, original.open("wb") as file:
                 total = 0
-                while chunk := response.read(64 * 1024):
+                while chunk := response.read1(64 * 1024):
+                    if stop is not None and stop.is_set():
+                        raise CancelledError()
+                    if monotonic() >= deadline:
+                        raise TimeoutError("Image download took too long")
                     total += len(chunk)
                     if total > limit:
                         raise ValueError("Source image exceeds the download size limit")

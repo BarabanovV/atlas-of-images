@@ -1,38 +1,32 @@
 # Wallpaper Atlas
 
-Wallpaper Atlas is a desktop app in development for Windows and Ubuntu. It changes your wallpaper and tells you what you're looking at. The first prototype lets you browse paintings and space images, read their cards, and set the selected image as your Windows wallpaper.
-
-## Two ways to explore
-
-- **Shuffle.** Pick one or more themes and let the app rotate through them. Set an interval much as you would in a wallpaper changer.
-- **Mini-exhibitions.** Follow a short introduction and a curated sequence of works. Each image appears in a fixed order, and its card explains how it fits the theme. An exhibition on light in painting, for example, could show how different artists use the same technique.
-
-Both modes can advance on a timer or run manually. Open the controls to go **Previous**, **Next**, or **Show information** at any time. The controls are available from a small desktop button and the system tray, with a shortcut to open them from the keyboard. The shortcut and its scope will be tested on both desktops.
+Wallpaper Atlas is a desktop wallpaper app that brings paintings and images from space to your desktop. Browse a randomized selection, read the image card, or let the app rotate wallpapers on a timer. The Windows preview has a tray menu and optional sign-in launch. Ubuntu GNOME support is experimental.
 
 ## What’s on my desktop?
 
-The card shows the title, creator, date, and explanation where the source provides them. It links back to the original and shows available credits and usage terms. You can save the image to a folder of your choice or choose **Don’t show again** to keep it out of future rotations. Descriptions appear in the source language, with a language choice where the source provides translations. On-demand translation can come later.
+The card shows the title, creator, date, and explanation where the source provides them. It links back to the source and shows available credits and usage terms. Descriptions appear in the source language. The development CLI can exclude catalog images from future rotations.
 
 ## A bounded cache
 
-The app keeps the current wallpaper, a few recent images, and a small queue of upcoming ones within a configurable disk limit. A lightweight history can retain about 100 entries without keeping all their image files. Exclusions survive cache cleanup. If the connection drops, the app uses the images already queued and keeps the last wallpaper once the queue runs out.
+The app caches a few recent images and prepares one upcoming image when the window is open or rotation is running. It retains up to 100 browsing history entries separately from image files. If the connection drops, matching cached images can still be selected.
 
-For a 4K desktop, the app should check the actual image size and watch for borders already baked into the file. A wide image can be cropped to fill the screen. A tall painting can be shown whole against a neutral background.
-
-On Windows, paintings are displayed in full with their original proportions. A gradient sampled from the painting fills the rest of each monitor. Space images use the fill layout.
+On Windows, paintings and space images are displayed in full with their original proportions. A gradient sampled from the image fills the rest of each monitor. The app preview shows the original image against a neutral surface and uses a thin outline to indicate the screen proportions.
 
 ## Initial sources
 
 - **Painting.** Start with the Cleveland Museum of Art’s CC0 images and catalog data. Exhibitions can span any school, period, or region. [Museum API](https://www.clevelandart.org/open-access-api)
+- **Catalan museum collections.** A curated selection of paintings from the Museu Nacional d’Art de Catalunya uses high-resolution reproductions marked public domain or CC0 on Wikimedia Commons. The card links to the Commons record for the image and its rights information. [MNAC paintings on Commons](https://commons.wikimedia.org/wiki/Paintings_in_the_Museu_Nacional_d%27Art_de_Catalunya)
 - **Space.** Start with still images from NASA’s Astronomy Picture of the Day. The feed supplies explanations and full-size image links when available. Credits and usage terms matter for each image, especially when it comes from a third party. [APOD feeds and API](https://api.nasa.gov/assets/files/apod/APOD-APIs-and-RSS-info.pdf) · [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)
 
 Use official APIs and feeds where available. Keep the source link and any rights information with each record.
 
-## Windows and Ubuntu
+## Project structure
 
-The first release targets Windows and Ubuntu with GNOME. The two versions share the same selection, exhibition, cache, history, and card logic. Wallpaper updates and desktop controls use each system’s desktop interfaces. The app runs under a regular user account and keeps its settings and cache in that user’s profile. The user chooses where to save favorites.
+- `wallpaper_atlas/` contains the shared catalog, network sources, SQLite library, image composition, CLI, and Tk interface.
+- `wallpaper_atlas/platforms/` selects the wallpaper backend. `windows/` contains Windows wallpaper, tray, and sign-in integration. `ubuntu.py` applies wallpaper through the GNOME session.
+- `packaging/windows/` contains Windows packaging. [BRAND.md](BRAND.md) documents the visual style.
 
-Test both desktop environments for timed rotation, manual controls, dark mode, monitor changes, and recovery after a restart. macOS can be considered when there is a machine to test it on.
+To add another platform, implement a wallpaper backend and register it in `wallpaper_atlas/platforms/__init__.py`. Keep system APIs inside that backend. Add packaging and tray or startup integration in platform-specific modules.
 
 ## Run the Windows prototype
 
@@ -43,9 +37,15 @@ python -m pip install -e .
 python -m wallpaper_atlas gui
 ```
 
-Choose **Painting** or **Space**, use **Previous** and **Next** to browse, and click **Set wallpaper** to apply the preview. Use **Open source** to visit the original. Pause other wallpaper changers when trying this feature so they don't immediately replace the selected image.
+Use **Sources** to enable the Cleveland Museum of Art, the Museu Nacional d’Art de Catalunya selection, and NASA Astronomy Picture of the Day. Each source can contribute its entire supported catalog or only selected topics. Cleveland themes use catalog searches, MNAC themes are curated, and APOD groups are derived from image titles. The app shuffles matching images across enabled sources, prioritizes unseen items, and fetches more Cleveland and NASA catalog pages as the selection runs low. Overlapping topics do not give an image extra chances. **Previous** and **Next** also let you revisit images in the current browsing session.
 
-The window uses English or Russian based on the system language. Pass `gui --language ru` or `gui --language en` to choose explicitly. Museum and NASA descriptions stay in the source language.
+Click **Set wallpaper** to apply the preview, or **Start auto rotation** to fetch and apply a new image immediately and repeat at the selected interval. Manual browsing and auto rotation both use the enabled sources and topics. Saving source changes leaves the preview in place and updates the next draw. Each source’s topic choices are saved even when it is off. Wallpaper Atlas prepares one matching image in the background when the window is open or auto rotation is running. **Pause auto rotation** cancels the timer. The interval and rotation state are remembered. Use **Open source** to visit the source record.
+
+On Windows, closing the window hides it in the notification area while rotation continues. Click the tray icon to reopen the window. **Next wallpaper** applies a new image from your enabled sources, including when rotation is paused. **About this image** opens the card for the wallpaper last applied by Atlas. The menu also lets you pause rotation or quit. The **Start at Windows sign-in** switch in the footer enables background launch for the source build. In the packaged version, use **Windows startup settings…** after opening the application once.
+
+Atlas works with Windows' native virtual desktop controls and needs no hotkey remapper. On Windows 11 build 26300 with one active display, Atlas also synchronizes the wallpaper across virtual desktops. On other builds and with multiple displays, it applies wallpapers to the active desktop.
+
+The interface defaults to English. Choose English, Russian, Spanish, or Catalan from the language picker. The choice is saved locally. You can also pass `gui --language en|ru|es|ca` with a single language code. Museum and NASA descriptions stay in the source language.
 
 The CLI also supports fetching metadata and downloading images without changing the desktop:
 
@@ -58,4 +58,36 @@ python -m wallpaper_atlas current
 python -m wallpaper_atlas block IMAGE_ID
 ```
 
-Settings and cached assets are local. Use `--data-dir PATH` before the command to run against a separate catalog. Timer-based rotation, ordered exhibitions, tray integration, and the desktop shortcut are still planned. On Ubuntu GNOME/Wayland, the next integration task is to verify wallpaper updates and the available shortcut mechanisms in a local user session. Public Windows binaries require a separate packaging and signing decision.
+## Run on Ubuntu GNOME
+
+Use Ubuntu's regular GNOME session and Python 3.12 or later. These steps install Tk and run the shared interface inside a virtual environment:
+
+```bash
+sudo apt install python3-tk python3-venv
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+python -m wallpaper_atlas gui
+```
+
+The experimental adapter sets the same picture for light and dark mode and uses GNOME's proportional `scaled` placement. Live GNOME Wayland behavior still needs verification on Ubuntu. Tray controls and sign-in launch are currently Windows features. Ordered exhibitions are planned.
+
+## Local data
+
+Atlas keeps settings, history, image metadata, exclusions, cached images, and rendered wallpapers in a per-user folder on each device.
+
+- Windows uses `%LOCALAPPDATA%/WallpaperAtlas`.
+- Ubuntu uses `${XDG_DATA_HOME:-~/.local/share}/wallpaper-atlas`.
+
+Use `--data-dir PATH` before the command to select a separate profile. These source integrations need no API keys. The repository excludes local databases, cache directories, logs, build output, and common credential files. If you choose a custom profile, keep it outside the checkout.
+
+## Build a Windows preview package
+
+Use an x64 Python virtual environment with the project dependencies and PyInstaller installed. With the Microsoft Windows SDK's x64 MakeAppx available, run:
+
+```powershell
+python -m pip install . "PyInstaller>=6,<7"
+./packaging/windows/build.ps1 -MakeAppx "C:\path\to\x64\makeappx.exe"
+```
+
+The script builds a self-contained layout and writes `dist/WallpaperAtlas-preview-x64.msix`. The output is unsigned and intended for packaging validation. For a Store submission, pass the Partner Center identity and publisher via `-IdentityName` and `-Publisher`. Test signed installation, startup after sign-in, and uninstallation before releasing it.

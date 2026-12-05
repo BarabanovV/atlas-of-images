@@ -1,19 +1,20 @@
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 import ctypes
 import os
 from pathlib import Path
+import sys
 import tempfile
 from uuid import UUID
 
-from PIL import Image, ImageOps
+from PIL import Image
 
-from .composition import frame_painting
+from ...composition import compose_wallpaper
 
 
 @contextmanager
 def desktop_wallpaper():
     if os.name != "nt":
-        raise NotImplementedError("Wallpaper integration is awaiting testing on Ubuntu GNOME.")
+        raise NotImplementedError("This wallpaper backend requires Windows.")
     ole32 = ctypes.OleDLL("ole32")
     ole32.CoInitializeEx(None, 2)
     instance = ctypes.c_void_p()
@@ -63,13 +64,50 @@ def display_sizes() -> list[tuple[int, int]]:
         return [size for _, size in monitors(call) if min(size) > 0]
 
 
-def set_wallpaper(path: Path, *, preserve_painting: bool = False):
-    with desktop_wallpaper() as call:
-        if not preserve_painting:
-            call(10, ctypes.HRESULT, (ctypes.c_int,), 4)  # DWPOS_FILL
-            call(3, ctypes.HRESULT, (ctypes.c_wchar_p, ctypes.c_wchar_p), None, str(path.resolve()))
-            return
+def _sync_virtual_desktops(path: str):
+    # Private Explorer ABI. Only use the tested build and exact interface IID.
+    # MScholtes/VirtualDesktop, VirtualDesktop11-24H2.cs, slot 18 incl. IUnknown.
+    if sys.getwindowsversion().build != 26300:
+        return
 
+    pointer = ctypes.c_void_p
+
+    def guid(value):
+        return (ctypes.c_ubyte * 16).from_buffer_copy(UUID(value).bytes_le)
+
+    def method(instance, index, result, *types):
+        table = ctypes.cast(instance, ctypes.POINTER(ctypes.POINTER(pointer))).contents
+        return ctypes.WINFUNCTYPE(result, pointer, *types)(table[index])
+
+    try:
+        with ExitStack() as cleanup:
+            shell = pointer()
+            ctypes.OleDLL("ole32").CoCreateInstance(
+                guid("C2F03A33-21F5-47FA-B4BB-156362A2F239"), None, 4,
+                guid("6D5140C1-7436-11CE-8034-00AA006009FA"), ctypes.byref(shell))
+            cleanup.callback(method(shell, 2, ctypes.c_ulong), shell)
+            manager = pointer()
+            query_service = method(shell, 3, ctypes.HRESULT, pointer, pointer, ctypes.POINTER(pointer))
+            status = query_service(
+                shell, guid("C5E0CDCA-7B6E-41B2-9FC4-D93975CC467B"),
+                guid("53F5CA0B-158F-4124-900C-057158060B27"), ctypes.byref(manager))
+            if status < 0 or not manager:
+                return
+            cleanup.callback(method(manager, 2, ctypes.c_ulong), manager)
+            combase = ctypes.OleDLL("combase")
+            handle = pointer()
+            units = len(path.encode("utf-16-le")) // 2
+            combase.WindowsCreateString(ctypes.c_wchar_p(path), units, ctypes.byref(handle))
+            cleanup.callback(combase.WindowsDeleteString, handle)
+            update = method(manager, 18, ctypes.HRESULT, pointer)
+            update(manager, handle)
+    except (OSError, AttributeError):
+        # The normal monitor assignment already succeeded, even if Explorer restarted.
+        return
+
+
+def set_wallpaper(path: Path):
+    with desktop_wallpaper() as call:
         targets = [(device, size) for device, size in monitors(call) if min(size) > 0]
         if not targets:
             raise OSError("Windows reported no active monitors.")
@@ -87,7 +125,7 @@ def set_wallpaper(path: Path, *, preserve_painting: bool = False):
                 with tempfile.NamedTemporaryFile(dir=rendered_dir, delete=False) as file:
                     staging = Path(file.name)
                 try:
-                    frame_painting(image, size).save(staging, format="JPEG", quality=94)
+                    compose_wallpaper(image, size).save(staging, format="JPEG", quality=94)
                     staging.replace(output)
                 finally:
                     staging.unlink(missing_ok=True)
@@ -97,6 +135,8 @@ def set_wallpaper(path: Path, *, preserve_painting: bool = False):
         for device, size in targets:
             call(3, ctypes.HRESULT, (ctypes.c_wchar_p, ctypes.c_wchar_p),
                  device, str(rendered[size].resolve()))
+        if len(targets) == 1:
+            _sync_virtual_desktops(str(rendered[targets[0][1]].resolve()))
         marker.write_text(str(slot), encoding="ascii")
         for old in rendered_dir.glob(f"wallpaper-{slot}-*.jpg"):
             if old not in rendered.values():
