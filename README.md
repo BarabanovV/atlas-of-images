@@ -39,15 +39,15 @@ python -m pip install -e .
 python -m wallpaper_atlas gui
 ```
 
-Use **Sources** to enable the Cleveland Museum of Art, the Museu Nacional d’Art de Catalunya selection, and NASA Astronomy Picture of the Day. Each source can contribute its entire supported catalog or only selected topics. Cleveland themes use catalog searches, MNAC themes are curated, and APOD groups are derived from image titles. The app shuffles matching images across enabled sources, prioritizes unseen items, and fetches more Cleveland and NASA catalog pages as the selection runs low. Overlapping topics do not give an image extra chances. **Previous** and **Next** also let you revisit images in the current browsing session.
+Use **Settings → Sources** to enable the Cleveland Museum of Art, the Museu Nacional d’Art de Catalunya selection, and NASA Astronomy Picture of the Day. Each source can contribute its entire supported catalog or only selected topics. Cleveland themes use catalog searches, MNAC themes are curated, and APOD groups are derived from image titles. The app shuffles matching images across enabled sources, prioritizes unseen items, and fetches more Cleveland and NASA catalog pages as the selection runs low. Overlapping topics do not give an image extra chances. **Previous** and **Next** also let you revisit images in the current browsing session.
 
-Click **Set wallpaper** to apply the preview, or **Start auto rotation** to fetch and apply a new image immediately and repeat at the selected interval. Manual browsing and auto rotation both use the enabled sources and topics. Saving source changes leaves the preview in place and updates the next draw. Each source’s topic choices are saved even when it is off. Wallpaper Atlas prepares one matching image in the background when the window is open or auto rotation is running. **Pause auto rotation** cancels the timer. The interval and rotation state are remembered. Use **Open source** to visit the source record.
+Click **Set wallpaper** to apply the preview, or **Start** in the footer to fetch and apply a new image immediately and repeat at the interval chosen in Settings. Manual browsing and auto rotation both use the enabled sources and topics. Saving source changes leaves the preview in place and updates the next draw. Each source’s topic choices are saved even when it is off. Wallpaper Atlas prepares one matching image in the background when the window is open or auto rotation is running. **Pause** cancels the timer. The interval and rotation state are remembered. Use **Open source** in the image card to visit the source record.
 
-On Windows, closing the window hides it in the notification area while rotation continues. Click the tray icon to reopen the window. **Next wallpaper** applies a new image from your enabled sources, including when rotation is paused. **About this image** opens the card for the wallpaper last applied by Atlas. The menu also lets you pause rotation or quit. The **Start at Windows sign-in** switch in the footer enables background launch for the source build. In the packaged version, use **Windows startup settings…** after opening the application once.
+On Windows, closing the window hides it in the notification area while rotation continues. Click the tray icon to reopen the window. **Next wallpaper** applies a new image from your enabled sources, including when rotation is paused. **About this image** opens the card for the wallpaper last applied by Atlas. The menu also lets you pause rotation or quit. The **Start at Windows sign-in** switch in Settings enables background launch for the source build. In the packaged version, use **Windows startup settings…** after opening the application once.
 
 Atlas works with Windows' native virtual desktop controls and needs no hotkey remapper. On Windows 11 build 26300 with one active display, Atlas also synchronizes the wallpaper across virtual desktops. On other builds and with multiple displays, it applies wallpapers to the active desktop.
 
-The interface defaults to English. Choose English, Russian, Spanish, or Catalan from the language picker. The choice is saved locally. You can also pass `gui --language en|ru|es|ca` with a single language code. Museum and NASA descriptions stay in the source language.
+The interface defaults to English. Choose English, Russian, Spanish, or Catalan in Settings. The choice is saved locally. You can also pass `gui --language en|ru|es|ca` with a single language code. Museum and NASA descriptions stay in the source language. **Settings → About Wallpaper Atlas** shows the app version, author, and license.
 
 The CLI also supports fetching metadata and downloading images without changing the desktop:
 
@@ -93,3 +93,7 @@ python -m pip install . "PyInstaller>=6,<7"
 ```
 
 The script builds a self-contained layout and writes `dist/WallpaperAtlas-preview-x64.msix`. The output is unsigned and intended for packaging validation. For a Store submission, pass the Partner Center identity and publisher via `-IdentityName` and `-Publisher`. Test signed installation, startup after sign-in, and uninstallation before releasing it.
+
+## License
+
+The application code is available under the [MIT License](LICENSE). Images retrieved through Atlas carry their own rights and credits. See [Image sources](SOURCES.md).

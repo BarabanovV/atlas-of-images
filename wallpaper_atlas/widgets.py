@@ -27,7 +27,7 @@ def switch_style(parent, scale):
     return tuple(images)
 
 
-def switch(parent, images, **options):
+def switch(parent, images, *, compound="right", **options):
     off, on = images
     return ttk.Checkbutton(parent, takefocus=True, style="Switch.TCheckbutton",
-                           compound="right", image=(off, "selected", on), **options)
+                           compound=compound, image=(off, "selected", on), **options)

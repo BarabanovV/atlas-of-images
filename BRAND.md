@@ -30,5 +30,5 @@ Oxblood and ivory have an approximate 10:1 contrast ratio. Keep decorative color
 - Give the artwork the largest area. Use a neutral mat behind the original image, keep its proportions, and draw the screen outline lightly.
 - Treat the information panel as a museum label. Lead with the title, follow with creator and date when available, then show the description and rights. Keep the source link one action away.
 - Use one filled burgundy action in the main toolbar, for applying the wallpaper. Use ivory for navigation and understated controls for secondary actions.
-- Place background settings at the right edge of the footer, opposite the status. Reuse the same switch as the source picker.
+- Keep Settings in the toolbar and the rotation status and quick action in the footer. Reuse the same switch for startup and source selection.
 - Keep labels short enough for English, Russian, Spanish, and Catalan. Use the institution’s supplied metadata unless a translation is available.

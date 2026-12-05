@@ -37,6 +37,7 @@ icon_image(256).save(os.environ["ATLAS_BUILD_ICON"], sizes=[(16, 16), (32, 32), 
 
     $layout = Join-Path $stage.FullName 'WallpaperAtlas'
     Copy-Item -LiteralPath (Join-Path $layout 'WallpaperAtlas.exe') -Destination (Join-Path $layout 'WallpaperAtlasStartup.exe')
+    Copy-Item -LiteralPath 'LICENSE' -Destination (Join-Path $layout 'LICENSE')
     [xml] $manifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'AppxManifest.xml') -Raw
     if ($IdentityName) { $manifest.Package.Identity.Name = $IdentityName }
     if ($Publisher) { $manifest.Package.Identity.Publisher = $Publisher }
