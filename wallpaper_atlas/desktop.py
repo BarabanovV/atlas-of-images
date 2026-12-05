@@ -140,6 +140,7 @@ class Desktop:
                        bordercolor=[("disabled", BORDER), ("!disabled", OXBLOOD)])
         self.style.configure("TCombobox", padding=(7, 4), background=MAT, arrowcolor=OXBLOOD)
         self.style.map("TCombobox", fieldbackground=[("readonly", SURFACE)],
+                       foreground=[("disabled", MUTED), ("readonly", INK)],
                        selectbackground=[("readonly", SURFACE)], selectforeground=[("readonly", INK)],
                        bordercolor=[("focus", OXBLOOD)])
         root.option_add("*TCombobox*Listbox.background", SURFACE)
