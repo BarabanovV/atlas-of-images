@@ -9,6 +9,7 @@ from uuid import UUID
 from PIL import Image
 
 from ...composition import compose_wallpaper
+from .startup import is_packaged
 
 
 @contextmanager
@@ -135,7 +136,7 @@ def set_wallpaper(path: Path):
         for device, size in targets:
             call(3, ctypes.HRESULT, (ctypes.c_wchar_p, ctypes.c_wchar_p),
                  device, str(rendered[size].resolve()))
-        if len(targets) == 1:
+        if len(targets) == 1 and not is_packaged():
             _sync_virtual_desktops(str(rendered[targets[0][1]].resolve()))
         marker.write_text(str(slot), encoding="ascii")
         for old in rendered_dir.glob(f"wallpaper-{slot}-*.jpg"):

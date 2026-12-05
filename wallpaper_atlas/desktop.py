@@ -105,6 +105,8 @@ class Desktop:
         self.interval = interval
         self.rotation_job = None
         self.tray = None
+        self.wallpaper_hotkey = None
+        self.hotkey_unavailable = False
         self.settings = None
         self.wallpaper_info = None
 
@@ -265,6 +267,26 @@ class Desktop:
         else:
             self.settings_error.set("")
 
+    def save_wallpaper_hotkey(self):
+        from .platforms.windows.hotkey import Shortcut
+
+        strings = self.strings
+        modifier = self.hotkey_modifier.get()
+        shortcut = (None if self.hotkey_modifier.current() == 0 else
+                    Shortcut.parse(f"{modifier}+{self.hotkey_key.get()}"))
+        if self.hotkey_modifier.current() != 0 and shortcut is None:
+            self.settings_error.set(strings["hotkey_choose_key"])
+            return
+        try:
+            self.wallpaper_hotkey.change(shortcut, lambda value: self.preference("wallpaper_hotkey", value))
+        except OSError:
+            self.settings_error.set(strings["hotkey_conflict"])
+        except sqlite3.Error:
+            self.settings_error.set(strings["preference_error"])
+        else:
+            self.hotkey_unavailable = False
+            self.settings_error.set("")
+
     def open_settings(self):
         if self.settings is not None and self.settings.winfo_exists():
             return
@@ -297,15 +319,32 @@ class Desktop:
                 self.startup_control = switch(sheet, self.switch_images,
                                               variable=self.starts_with_windows, command=self.change_startup)
             self.startup_control.grid(row=2, columnspan=2, sticky="w", pady=6)
+        if self.wallpaper_hotkey is not None:
+            from .platforms.windows.hotkey import KEYS
+
+            shortcut = self.wallpaper_hotkey.shortcut
+            hotkey_controls = ttk.Frame(sheet)
+            hotkey_controls.grid(row=3, columnspan=2, sticky="ew", pady=(8, 0))
+            self.hotkey_label = ttk.Label(hotkey_controls)
+            self.hotkey_label.grid(row=0, columnspan=3, sticky="w", pady=(0, 4))
+            self.hotkey_modifier = ttk.Combobox(hotkey_controls, state="readonly", width=16)
+            self.hotkey_modifier.grid(row=1, column=0, sticky="w")
+            self.hotkey_key = ttk.Combobox(hotkey_controls, values=tuple(KEYS), state="readonly", width=5)
+            self.hotkey_key.set(shortcut.key if shortcut else "")
+            self.hotkey_key.grid(row=1, column=1, padx=6)
+            self.hotkey_save = ttk.Button(hotkey_controls, command=self.save_wallpaper_hotkey)
+            self.hotkey_save.grid(row=1, column=2, sticky="w")
         self.catalog_button = ttk.Button(sheet, command=self.open_catalog)
-        self.catalog_button.grid(row=3, columnspan=2, sticky="ew", pady=(8, 0))
+        self.catalog_button.grid(row=4, columnspan=2, sticky="ew", pady=(8, 0))
         self.settings_error = tk.StringVar(dialog)
-        ttk.Label(sheet, textvariable=self.settings_error, style="Hint.TLabel").grid(
-            row=4, columnspan=2, sticky="w", pady=(4, 0))
+        if self.hotkey_unavailable:
+            self.settings_error.set(self.strings["hotkey_conflict"])
+        ttk.Label(sheet, textvariable=self.settings_error, style="Hint.TLabel", wraplength=360).grid(
+            row=5, columnspan=2, sticky="w", pady=(4, 0))
         self.about_button = ttk.Button(sheet, command=self.open_about, style="Quiet.TButton")
-        self.about_button.grid(row=5, column=0, sticky="w")
+        self.about_button.grid(row=6, column=0, sticky="w")
         self.settings_close = ttk.Button(sheet, command=dialog.destroy)
-        self.settings_close.grid(row=5, column=1, sticky="e")
+        self.settings_close.grid(row=6, column=1, sticky="e")
         self.translate()
         self.update_controls()
         self.wait_dialog(dialog, self.root, self.settings_close)
@@ -362,6 +401,8 @@ class Desktop:
     def quit(self):
         self.cancel_rotation()
         self.discard_preload()
+        if self.wallpaper_hotkey is not None:
+            self.wallpaper_hotkey.close()
         self.root.destroy()
 
     def translate(self):
@@ -381,6 +422,17 @@ class Desktop:
             self.settings_close.configure(text=strings["close"])
             if self.startup_control is not None:
                 self.startup_control.configure(text=strings["startup_settings" if self.packaged else "startup"])
+            if self.wallpaper_hotkey is not None:
+                from .platforms.windows.hotkey import MODIFIERS
+
+                choice = self.hotkey_modifier.current()
+                self.hotkey_label.configure(text=strings["hotkey_label"])
+                self.hotkey_modifier.configure(values=(strings["hotkey_off"], *MODIFIERS))
+                if choice < 0:
+                    shortcut = self.wallpaper_hotkey.shortcut
+                    choice = tuple(MODIFIERS).index(shortcut.modifier) + 1 if shortcut else 0
+                self.hotkey_modifier.current(choice)
+                self.hotkey_save.configure(text=strings["hotkey_save"])
         self.buttons["previous"].configure(text=f"← {strings['previous']}")
         self.buttons["next"].configure(text=f"{strings['next']} →")
         self.buttons["apply"].configure(text=strings["apply"])
@@ -562,9 +614,6 @@ class Desktop:
             record = library.applied()
         finally:
             library.close()
-        if record is None:
-            messagebox.showinfo(strings["tray_about"], strings["no_applied_wallpaper"], parent=self.root)
-            return
         if self.wallpaper_info is not None and self.wallpaper_info.winfo_exists():
             self.wallpaper_info.destroy()
         dialog = self.wallpaper_info = tk.Toplevel(self.root)
@@ -572,11 +621,16 @@ class Desktop:
         dialog.geometry(f"{round(540 * self.ui_scale)}x{round(390 * self.ui_scale)}")
         frame = ttk.Frame(dialog, padding=16)
         frame.pack(fill="both", expand=True)
-        ttk.Button(frame, text=strings["source"], style="Quiet.TButton",
-                   command=lambda: webbrowser.open(record["page_url"])).pack(side="bottom", anchor="e", pady=(8, 0))
-        card = ttk.Frame(frame)
-        card.pack(fill="both", expand=True)
-        self.write_article(self.make_article(card), record)
+        if record is None:
+            ttk.Label(frame, text=strings["no_applied_wallpaper"], wraplength=round(430 * self.ui_scale)).pack(
+                anchor="w", pady=8)
+        else:
+            ttk.Button(frame, text=strings["source"], style="Quiet.TButton",
+                       command=lambda: webbrowser.open(record["page_url"])).pack(
+                side="bottom", anchor="e", pady=(8, 0))
+            card = ttk.Frame(frame)
+            card.pack(fill="both", expand=True)
+            self.write_article(self.make_article(card), record)
         dialog.bind("<Escape>", lambda _: dialog.destroy())
         dialog.lift()
         dialog.focus_force()
@@ -676,6 +730,7 @@ def run_window(directory: Path, language: str | None, image_id: int | None, *, s
         preferences = read_preferences(library.preference("catalog_selection"))
         auto = library.preference("rotation_enabled") == "1"
         interval = library.preference("rotation_interval")
+        hotkey = library.preference("wallpaper_hotkey")
         if language is not None:
             library.set_preference("language", language)
     finally:
@@ -690,6 +745,14 @@ def run_window(directory: Path, language: str | None, image_id: int | None, *, s
                       preferences, auto=auto, interval=interval if interval in INTERVALS else "10")
     root.protocol("WM_DELETE_WINDOW", desktop.close_window)
     if os.name == "nt":
+        from .platforms.windows.hotkey import Shortcut, WallpaperHotkey
+
+        try:
+            desktop.wallpaper_hotkey = WallpaperHotkey(root, desktop.show_wallpaper_info)
+            desktop.wallpaper_hotkey.change(Shortcut.parse(hotkey))
+        except OSError:
+            desktop.hotkey_unavailable = True
+            logger.exception("Could not register the wallpaper shortcut")
         try:
             from .platforms.windows.tray import WindowsTray
             desktop.tray = WindowsTray(desktop)
@@ -702,6 +765,8 @@ def run_window(directory: Path, language: str | None, image_id: int | None, *, s
     try:
         root.mainloop()
     finally:
+        if desktop.wallpaper_hotkey is not None:
+            desktop.wallpaper_hotkey.close()
         if desktop.tray is not None:
             desktop.tray.stop()
         desktop.executor.shutdown(wait=False, cancel_futures=True)

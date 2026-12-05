@@ -146,6 +146,19 @@ for code, labels in {
                               "preference_error"), labels, strict=True))
 
 for code, labels in {
+    "en": ("Shortcut for About this image", "Off", "Save shortcut",
+           "Choose a key for the shortcut.", "Windows could not register this shortcut. Try another combination."),
+    "ru": ("Хоткей для «Об этом изображении»", "Выключен", "Сохранить хоткей",
+           "Выберите клавишу для хоткея.", "Windows не смогла назначить хоткей. Попробуйте другую комбинацию."),
+    "es": ("Atajo para Sobre esta imagen", "Desactivado", "Guardar atajo",
+           "Elige una tecla para el atajo.", "Windows no pudo registrar este atajo. Prueba otra combinación."),
+    "ca": ("Drecera per a Sobre aquesta imatge", "Desactivada", "Desa la drecera",
+           "Tria una tecla per a la drecera.", "Windows no ha pogut registrar la drecera. Prova una altra combinació."),
+}.items():
+    STRINGS[code].update(zip(("hotkey_label", "hotkey_off", "hotkey_save", "hotkey_choose_key",
+                              "hotkey_conflict"), labels, strict=True))
+
+for code, labels in {
     "en": ("Entire catalog", "Selected topics", "Portraits", "Impressionism", "Milky Way"),
     "ru": ("Весь каталог", "Выбранные темы", "Портреты", "Импрессионизм", "Млечный Путь"),
     "es": ("Todo el catálogo", "Temas seleccionados", "Retratos", "Impresionismo", "Vía Láctea"),
