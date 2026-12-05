@@ -1,10 +1,10 @@
-# Wallpaper Atlas brand guide
+# Atlas of Images brand guide
 
-Wallpaper Atlas brings works from museum collections and images from space to the desktop. The visual identity takes its cues from an exhibition catalogue. Show the image first, then give readers the context they need to understand it.
+Atlas of Images brings works from museum collections and images from space to the desktop. The visual identity takes its cues from an exhibition catalogue. Show the image first, then give readers the context they need to understand it.
 
 ## The mark
 
-![Wallpaper Atlas gallery arch](wallpaper_atlas/assets/atlas-icon.png)
+![Atlas of Images gallery arch](wallpaper_atlas/assets/atlas-icon.png)
 
 A gallery arch holds one warm stone disc. The arch recalls museum architecture. The disc can read as a work on display, a sun, or a distant planet. Use the same mark in the window, in the tray, and on the launcher. Keep the warm paper field behind the mark for contrast on light and dark desktops. Check the arch and disc at 16, 24, and 32 pixels before publishing a new asset.
 

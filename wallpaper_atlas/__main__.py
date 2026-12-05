@@ -5,6 +5,7 @@ import sys
 
 from PIL import Image
 
+from . import APP_NAME
 from .library import Library, data_directory
 from .localization import LANGUAGES
 from .sources import museum_images, space_images
@@ -20,7 +21,7 @@ def show(row, path: Path | None = None):
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Wallpaper Atlas development CLI")
+    parser = argparse.ArgumentParser(description=f"{APP_NAME} development CLI")
     parser.add_argument("--data-dir", type=Path, default=data_directory())
     commands = parser.add_subparsers(dest="command", required=True)
     refresh = commands.add_parser("refresh", help="Fetch metadata from the selected source")
@@ -67,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
             library.trim_cache()
             show(row, path)
     except (OSError, ValueError, Image.DecompressionBombError) as error:
-        print(f"Wallpaper Atlas: {error}", file=sys.stderr)
+        print(f"{APP_NAME}: {error}", file=sys.stderr)
         return 1
     finally:
         library.close()

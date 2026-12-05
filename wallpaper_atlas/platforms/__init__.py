@@ -1,4 +1,4 @@
-"""Operating-system integration for Wallpaper Atlas."""
+"""Operating-system integration for Atlas of Images."""
 
 import sys
 from pathlib import Path

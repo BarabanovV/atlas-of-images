@@ -1,6 +1,12 @@
-# Wallpaper Atlas
+# Atlas of Images
 
-Wallpaper Atlas is a desktop wallpaper app that brings paintings and images from space to your desktop. Browse a randomized selection, read the image card, or let the app rotate wallpapers on a timer. The Windows preview has a tray menu and optional sign-in launch. Ubuntu GNOME support is experimental.
+Atlas of Images is a desktop wallpaper app that brings paintings and images from space to your desktop. Browse a randomized selection, read the image card, or let the app rotate wallpapers on a timer. The Windows preview has a tray menu and optional sign-in launch. Ubuntu GNOME support is experimental.
+
+## Install Atlas of Images
+
+The public Windows installer is pending. [GitHub Releases](https://github.com/BarabanovV/wallpaper-atlas/releases) is where downloadable releases will appear. The GitHub **Download ZIP** option gives you the source code.
+
+To try Atlas today with Python installed, use the [Windows source preview](#windows-source-preview) or the [Ubuntu GNOME instructions](#run-on-ubuntu-gnome). Once Atlas opens, choose **Settings → Language → Català** to switch the interface to Catalan.
 
 ## What’s on my desktop?
 
@@ -30,26 +36,29 @@ Atlas currently supports the Cleveland Museum of Art, a curated Museu Nacional d
 
 To add another platform, implement a wallpaper backend and register it in `wallpaper_atlas/platforms/__init__.py`. Keep system APIs inside that backend. Add packaging and tray or startup integration in platform-specific modules.
 
-## Run the Windows prototype
+## Windows source preview
 
-From the repository folder, use Python 3.12 or later with Tk installed:
+1. Install [Python 3.12 or later](https://www.python.org/downloads/windows/) with Tk support.
+2. Select **Code → Download ZIP** on GitHub and extract the ZIP.
+3. Open the extracted folder containing `pyproject.toml`, choose **Open in Terminal**, and run:
 
 ```powershell
-python -m pip install -e .
-python -m wallpaper_atlas gui
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install .
+.\.venv\Scripts\python.exe -m wallpaper_atlas gui
 ```
 
 Use **Settings → Sources** to enable the Cleveland Museum of Art, the Museu Nacional d’Art de Catalunya selection, and NASA Astronomy Picture of the Day. Each source can contribute its entire supported catalog or only selected topics. Cleveland themes use catalog searches, MNAC themes are curated, and APOD groups are derived from image titles. The app shuffles matching images across enabled sources, prioritizes unseen items, and fetches more Cleveland and NASA catalog pages as the selection runs low. Overlapping topics do not give an image extra chances. **Previous** and **Next** also let you revisit images in the current browsing session.
 
-Click **Set wallpaper** to apply the preview, or **Start** in the footer to fetch and apply a new image immediately and repeat at the interval chosen in Settings. Manual browsing and auto rotation both use the enabled sources and topics. Saving source changes leaves the preview in place and updates the next draw. Each source’s topic choices are saved even when it is off. Wallpaper Atlas prepares one matching image in the background when the window is open or auto rotation is running. **Pause** cancels the timer. The interval and rotation state are remembered. Use **Open source** in the image card to visit the source record.
+Click **Set wallpaper** to apply the preview, or **Start** in the footer to fetch and apply a new image immediately and repeat at the interval chosen in Settings. Manual browsing and auto rotation both use the enabled sources and topics. Saving source changes leaves the preview in place and updates the next draw. Each source’s topic choices are saved even when it is off. Atlas of Images prepares one matching image in the background when the window is open or auto rotation is running. **Pause** cancels the timer. The interval and rotation state are remembered. Use **Open source** in the image card to visit the source record.
 
 On Windows, closing the window hides it in the notification area while rotation continues. Click the tray icon to reopen the window. **Next wallpaper** applies a new image from your enabled sources, including when rotation is paused. **About this image** opens the card for the wallpaper last applied by Atlas. The menu also lets you pause rotation or quit. The **Start at Windows sign-in** switch in Settings enables background launch for the source build. In the packaged version, use **Windows startup settings…** after opening the application once.
 
 Atlas works with Windows' native virtual desktop controls and needs no hotkey remapper. On Windows 11 build 26300 with one active display, Atlas also synchronizes the wallpaper across virtual desktops. On other builds and with multiple displays, it applies wallpapers to the active desktop.
 
-The interface defaults to English. Choose English, Russian, Spanish, or Catalan in Settings. The choice is saved locally. You can also pass `gui --language en|ru|es|ca` with a single language code. Museum and NASA descriptions stay in the source language. **Settings → About Wallpaper Atlas** shows the app version, author, and license.
+The interface defaults to English. Choose English, Russian, Spanish, or Catalan in Settings. The choice is saved locally. You can also pass `gui --language en|ru|es|ca` with a single language code. Museum and NASA descriptions stay in the source language. **Settings → About Atlas of Images** shows the app version, author, and license.
 
-The CLI also supports fetching metadata and downloading images without changing the desktop:
+The installed `atlas-of-images` command accepts the same arguments as `python -m wallpaper_atlas`. Use the CLI to fetch metadata or download images without changing the desktop:
 
 ```text
 python -m wallpaper_atlas refresh cma --query landscape
@@ -92,7 +101,9 @@ python -m pip install . "PyInstaller>=6,<7"
 ./packaging/windows/build.ps1 -MakeAppx "C:\path\to\x64\makeappx.exe"
 ```
 
-The script builds a self-contained layout and writes `dist/WallpaperAtlas-preview-x64.msix`. The output is unsigned and intended for packaging validation. For a Store submission, pass the Partner Center identity and publisher via `-IdentityName` and `-Publisher`. Test signed installation, startup after sign-in, and uninstallation before releasing it.
+The script builds a self-contained layout and writes `dist/AtlasOfImages-preview-x64.msix`. The output is unsigned and intended for packaging validation. For a Store submission, pass the Partner Center identity and publisher via `-IdentityName` and `-Publisher`. Test signed installation, startup after sign-in, and uninstallation before releasing it.
+
+For a release, update `__version__` in [wallpaper_atlas/__init__.py](wallpaper_atlas/__init__.py). The About dialog and the Python package use this `X.Y.Z` version. The Windows build writes `X.Y.Z.0` into the MSIX manifest and rejects versions that cannot be represented in that format. For example, app version `1.0.1` becomes package version `1.0.1.0`.
 
 ## License
 

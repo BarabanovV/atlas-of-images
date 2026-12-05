@@ -4,6 +4,8 @@ import json
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
+from . import REPOSITORY_URL, __version__
+
 
 @dataclass(frozen=True)
 class ImageRecord:
@@ -52,7 +54,7 @@ def open_url(url: str, accept: str, *, timeout: float = 15):
         raise ValueError(f"Expected an HTTPS URL: {url}")
     request = Request(url, headers={
         "Accept": accept,
-        "User-Agent": "WallpaperAtlas/0.1 (https://github.com/BarabanovV/wallpaper-atlas)",
+        "User-Agent": f"AtlasOfImages/{__version__} ({REPOSITORY_URL})",
     })
     response = urlopen(request, timeout=timeout)
     if not https_url(response.geturl()):

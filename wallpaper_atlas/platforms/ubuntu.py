@@ -20,7 +20,7 @@ def gsettings(*args: str) -> str:
 def set_wallpaper(path: Path):
     desktops = os.environ.get("XDG_CURRENT_DESKTOP", "").casefold().split(":")
     if "gnome" not in desktops:
-        raise NotImplementedError("On Linux, Wallpaper Atlas requires a GNOME desktop session.")
+        raise NotImplementedError("On Linux, a GNOME desktop session is required.")
 
     values = {
         "picture-options": "scaled",

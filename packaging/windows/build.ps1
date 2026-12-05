@@ -15,9 +15,17 @@ if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notm
 }
 Push-Location $project
 try {
+    $appVersion = & $Python -c 'from wallpaper_atlas import __version__; print(__version__)' | Out-String
+    if ($LASTEXITCODE -ne 0) { throw 'Could not read the Atlas of Images version.' }
+    $appVersion = $appVersion.Trim()
+    if ($appVersion -cnotmatch '^(0|[1-9][0-9]{0,4})\.(0|[1-9][0-9]{0,4})\.(0|[1-9][0-9]{0,4})$' -or
+        ($appVersion.Split('.') | Where-Object { [int] $_ -gt 65535 })) {
+        throw 'Atlas of Images must use an X.Y.Z version with numeric components from 0 to 65535.'
+    }
+
     $build = New-Item -ItemType Directory -Force -Path 'build\windows'
     $dist = New-Item -ItemType Directory -Force -Path 'dist'
-    $env:ATLAS_BUILD_ICON = Join-Path $build.FullName 'WallpaperAtlas.ico'
+    $env:ATLAS_BUILD_ICON = Join-Path $build.FullName 'AtlasOfImages.ico'
     @'
 import os
 from wallpaper_atlas.branding import icon_image
@@ -27,7 +35,7 @@ icon_image(256).save(os.environ["ATLAS_BUILD_ICON"], sizes=[(16, 16), (32, 32), 
 
     $stage = New-Item -ItemType Directory -Path (Join-Path $build.FullName ([guid]::NewGuid().ToString('N')))
     $arguments = @(
-        '--noconfirm', '--onedir', '--windowed', '--log-level', 'WARN', '--name', 'WallpaperAtlas',
+        '--noconfirm', '--onedir', '--windowed', '--log-level', 'WARN', '--name', 'AtlasOfImages',
         '--workpath', $build.FullName, '--distpath', $stage.FullName, '--specpath', $build.FullName,
         '--icon', $env:ATLAS_BUILD_ICON, '--hidden-import', 'pystray._win32',
         '--collect-data', 'wallpaper_atlas', 'windows_entry.py'
@@ -35,10 +43,11 @@ icon_image(256).save(os.environ["ATLAS_BUILD_ICON"], sizes=[(16, 16), (32, 32), 
     & $Python -m PyInstaller @arguments
     if ($LASTEXITCODE -ne 0) { throw 'PyInstaller failed.' }
 
-    $layout = Join-Path $stage.FullName 'WallpaperAtlas'
-    Copy-Item -LiteralPath (Join-Path $layout 'WallpaperAtlas.exe') -Destination (Join-Path $layout 'WallpaperAtlasStartup.exe')
+    $layout = Join-Path $stage.FullName 'AtlasOfImages'
+    Copy-Item -LiteralPath (Join-Path $layout 'AtlasOfImages.exe') -Destination (Join-Path $layout 'AtlasOfImagesStartup.exe')
     Copy-Item -LiteralPath 'LICENSE' -Destination (Join-Path $layout 'LICENSE')
     [xml] $manifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'AppxManifest.xml') -Raw
+    $manifest.Package.Identity.SetAttribute('Version', "$appVersion.0")
     if ($IdentityName) { $manifest.Package.Identity.Name = $IdentityName }
     if ($Publisher) { $manifest.Package.Identity.Publisher = $Publisher }
     $manifest.Save((Join-Path $layout 'AppxManifest.xml'))
@@ -53,7 +62,7 @@ for size, name in [(50, "StoreLogo"), (150, "Square150x150Logo"), (44, "Square44
 '@ | & $Python -
     if ($LASTEXITCODE -ne 0) { throw 'Could not create MSIX assets.' }
 
-    $output = Join-Path $dist.FullName 'WallpaperAtlas-preview-x64.msix'
+    $output = Join-Path $dist.FullName 'AtlasOfImages-preview-x64.msix'
     & $makeAppxPath pack /d $layout /p $output /o | Select-Object -Last 8
     if ($LASTEXITCODE -ne 0) { throw 'MSIX packaging failed.' }
     Get-Item -LiteralPath $output
