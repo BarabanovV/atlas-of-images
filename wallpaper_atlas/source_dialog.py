@@ -13,8 +13,7 @@ def choose_catalog(parent, strings, preferences, on_save, switch_images):
     style = ttk.Style(dialog)
     sheet = ttk.Frame(dialog, padding=18)
     sheet.pack(fill="both", expand=True)
-    ttk.Label(sheet, text=strings["sources"], style="Brand.TLabel").pack(anchor="w")
-    ttk.Label(sheet, text=strings["catalog_hint"], style="Hint.TLabel").pack(anchor="w", pady=(1, 12))
+    ttk.Label(sheet, text=strings["catalog_hint"], style="Hint.TLabel").pack(anchor="w", pady=(0, 12))
 
     catalogs = ttk.Frame(sheet)
     catalogs.pack(fill="x")
@@ -37,34 +36,39 @@ def choose_catalog(parent, strings, preferences, on_save, switch_images):
         flags = {topic: tk.BooleanVar(dialog, value=topic in preference.topics) for topic in topics[1:]}
         mode_buttons = []
         topic_buttons = []
-        toggle = switch(header, switch_images, variable=enabled)
+        topic_grid = ttk.Frame(body)
+        toggle = switch(header, switch_images, variable=enabled,
+                        text=SOURCE_NAMES[source], compound="image")
         toggle.pack(side="right")
 
-        def update(enabled=enabled, mode=mode, modes=mode_buttons, options=topic_buttons, toggle=toggle):
-            toggle.configure(text=strings["source_on" if enabled.get() else "source_off"])
+        def update(enabled=enabled, mode=mode, modes=mode_buttons, options=topic_buttons, topics=topic_grid):
             for button in modes:
                 button.state(["!disabled"] if enabled.get() else ["disabled"])
+            show_topics = enabled.get() and mode.get() == "topics"
             for button in options:
-                button.state(["!disabled"] if enabled.get() and mode.get() == "topics" else ["disabled"])
+                button.state(["!disabled"] if show_topics else ["disabled"])
+            if show_topics:
+                topics.grid()
+            else:
+                topics.grid_remove()
 
         toggle.configure(command=update)
         modes_row = ttk.Frame(body)
-        modes_row.pack(anchor="w", pady=(5, 3))
+        modes_row.grid(row=0, sticky="w", pady=(5, 3))
         for value, key in (("all", "entire_catalog"), ("topics", "selected_topics")):
             button = ttk.Radiobutton(modes_row, text=strings[key], variable=mode, value=value,
                                      command=update)
             button.pack(side="left", padx=(0, 14))
             mode_buttons.append(button)
-        topic_grid = ttk.Frame(body)
-        topic_grid.pack(fill="x")
+        topic_grid.grid(row=1, sticky="w")
         for index, (topic, checked) in enumerate(flags.items()):
             button = ttk.Checkbutton(topic_grid, text=strings[topic], variable=checked)
             button.grid(row=index // 2, column=index % 2, sticky="w", padx=(0, 14), pady=1)
             topic_buttons.append(button)
         if source == "apod":
-            ttk.Label(body, text=strings["nasa_hint"], style="Hint.TLabel").pack(anchor="w", pady=(5, 0))
+            ttk.Label(body, text=strings["nasa_hint"], style="Hint.TLabel").grid(row=2, sticky="w", pady=(5, 0))
         if source == "mnac":
-            ttk.Label(body, text=strings["mnac_hint"], style="Hint.TLabel").pack(anchor="w", pady=(5, 0))
+            ttk.Label(body, text=strings["mnac_hint"], style="Hint.TLabel").grid(row=2, sticky="w", pady=(5, 0))
         controls[source] = (enabled, mode, flags)
         update()
 

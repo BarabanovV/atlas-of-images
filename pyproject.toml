@@ -1,11 +1,14 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "wallpaper-atlas"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Explore painting and space through your desktop wallpaper."
+authors = [{name = "Vladimir Barabanov"}]
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = ["Pillow>=11", "pystray==0.19.5; sys_platform == 'win32'"]
 
@@ -14,6 +17,9 @@ wallpaper-atlas = "wallpaper_atlas.__main__:main"
 
 [tool.setuptools.packages.find]
 include = ["wallpaper_atlas", "wallpaper_atlas.*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "wallpaper_atlas.__version__"}
 
 [tool.setuptools.package-data]
 wallpaper_atlas = ["assets/*.png"]

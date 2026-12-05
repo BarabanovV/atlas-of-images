@@ -13,6 +13,7 @@ import webbrowser
 
 from PIL import Image, ImageOps, ImageTk
 
+from . import __version__
 from .atlas import prepare_discovery
 from .branding import icon_image
 from .catalog import active_selection, read_preferences
@@ -101,9 +102,10 @@ class Desktop:
         self.preload_stop = None
         self.busy = False
         self.auto = auto
+        self.interval = interval
         self.rotation_job = None
         self.tray = None
-        self.startup_control = None
+        self.settings = None
         self.wallpaper_info = None
 
         root.title("Wallpaper Atlas")
@@ -156,40 +158,20 @@ class Desktop:
         self.switch_images = switch_style(root, scale)
         self.article_fonts = (family, serif)
 
-        header = ttk.Frame(root, padding=(20, 12, 20, 10))
-        header.pack(fill="x")
-        self.brand_icon = ImageTk.PhotoImage(icon_image(round(36 * scale)), master=root)
-        ttk.Label(header, image=self.brand_icon).pack(side="left", padx=(0, 9))
-        ttk.Label(header, text="Wallpaper Atlas", style="Brand.TLabel").pack(side="left")
-        self.language_picker = ttk.Combobox(header, values=list(LANGUAGES.values()), state="readonly", width=10)
-        self.language_picker.pack(side="right")
-        self.language_label = ttk.Label(header, style="Hint.TLabel")
-        self.language_label.pack(side="right", padx=(0, 8))
-
-        ttk.Separator(root).pack(fill="x", padx=20)
-        controls = ttk.Frame(root, padding=(20, 11, 20, 6))
+        controls = ttk.Frame(root, padding=(20, 12, 20, 14))
         controls.pack(fill="x")
-        self.catalog_button = ttk.Button(controls, command=self.open_catalog)
-        self.catalog_button.pack(side="left", padx=(0, 8))
+        self.settings_button = ttk.Button(controls, command=self.open_settings, style="Quiet.TButton")
+        self.settings_button.pack(side="right")
+        navigation = ttk.Frame(controls)
+        navigation.pack(side="left", padx=(0, 12))
         self.buttons = {
-            "previous": ttk.Button(controls, command=lambda: self.navigate(-1)),
-            "next": ttk.Button(controls, command=lambda: self.navigate(1)),
+            "previous": ttk.Button(navigation, command=lambda: self.navigate(-1)),
+            "next": ttk.Button(navigation, command=lambda: self.navigate(1)),
             "apply": ttk.Button(controls, command=self.apply, style="Accent.TButton"),
-            "source": ttk.Button(controls, command=self.open_source, style="Quiet.TButton"),
         }
-        for button in self.buttons.values():
-            button.pack(side="left", padx=(0, 6))
-
-        rotation = ttk.Frame(root, padding=(20, 0, 20, 16))
-        rotation.pack(fill="x")
-        self.auto_button = ttk.Button(rotation, command=self.toggle_rotation, style="Quiet.TButton")
-        self.auto_button.pack(side="left", padx=(0, 8))
-        self.interval_label = ttk.Label(rotation, style="Hint.TLabel")
-        self.interval_label.pack(side="left", padx=(0, 6))
-        self.interval = ttk.Combobox(rotation, values=INTERVALS, state="readonly", width=4)
-        self.interval.set(interval)
-        self.interval.pack(side="left")
-        self.interval.bind("<<ComboboxSelected>>", self.change_interval)
+        self.buttons["previous"].pack(side="left", padx=(0, 3))
+        self.buttons["next"].pack(side="left")
+        self.buttons["apply"].pack(side="left")
 
         footer = ttk.Frame(root, padding=(20, 4, 20, 10))
         footer.pack(side="bottom", fill="x")
@@ -198,6 +180,10 @@ class Desktop:
         footer_row.pack(fill="x")
         self.status_label = ttk.Label(footer_row, style="Hint.TLabel")
         self.status_label.pack(side="left")
+        self.auto_button = ttk.Button(footer_row, command=self.toggle_rotation, style="Quiet.TButton")
+        self.auto_button.pack(side="right")
+        self.rotation_label = ttk.Label(footer_row, style="Hint.TLabel")
+        self.rotation_label.pack(side="right", padx=(0, 8))
         body = ttk.Frame(root, padding=(20, 0, 20, 0))
         body.pack(fill="both", expand=True)
         body.columnconfigure(0, weight=3, uniform="columns")
@@ -214,21 +200,12 @@ class Desktop:
         self.outline_label.grid(row=2, column=0, sticky="w", pady=(6, 0))
         card = ttk.Frame(body)
         card.grid(row=1, column=1, sticky="nsew", padx=(14, 0))
-        if os.name == "nt":
-            from .platforms.windows.startup import is_packaged, startup_enabled
+        self.source_button = ttk.Button(card, command=self.open_source, style="Quiet.TButton", takefocus=True)
+        self.source_button.pack(side="bottom", anchor="w", pady=(4, 0))
+        article_frame = ttk.Frame(card)
+        article_frame.pack(fill="both", expand=True)
+        self.article = self.make_article(article_frame)
 
-            self.packaged = is_packaged()
-            if self.packaged:
-                self.startup_control = ttk.Button(footer_row, style="Quiet.TButton",
-                                                  command=lambda: os.startfile("ms-settings:startupapps"))
-            else:
-                self.starts_with_windows = tk.BooleanVar(root, value=startup_enabled())
-                self.startup_control = switch(footer_row, self.switch_images,
-                                              variable=self.starts_with_windows, command=self.change_startup)
-            self.startup_control.pack(side="right")
-        self.article = self.make_article(card)
-
-        self.language_picker.bind("<<ComboboxSelected>>", self.choose_language)
         self.preview.bind("<Configure>", self.schedule_preview)
         root.bind("<Alt-Left>", lambda _: self.navigate(-1))
         root.bind("<Alt-Right>", lambda _: self.navigate(1))
@@ -264,10 +241,15 @@ class Desktop:
             library.close()
 
     def change_interval(self, _event):
+        chosen = self.interval_picker.get()
         try:
-            self.preference("rotation_interval", self.interval.get())
+            self.preference("rotation_interval", chosen)
         except sqlite3.Error:
-            self.show_status("preference_error")
+            self.interval_picker.set(self.interval)
+            self.settings_error.set(self.strings["preference_error"])
+            return
+        self.settings_error.set("")
+        self.interval = chosen
         self.schedule_rotation()
 
     def change_startup(self):
@@ -278,7 +260,93 @@ class Desktop:
             set_startup(self.directory, enabled)
         except OSError:
             self.starts_with_windows.set(not enabled)
-            self.show_status("preference_error")
+            self.settings_error.set(self.strings["preference_error"])
+        else:
+            self.settings_error.set("")
+
+    def open_settings(self):
+        if self.settings is not None and self.settings.winfo_exists():
+            return
+        dialog = self.settings = tk.Toplevel(self.root)
+        dialog.transient(self.root)
+        dialog.resizable(False, False)
+        sheet = ttk.Frame(dialog, padding=20)
+        sheet.pack(fill="both", expand=True)
+        self.language_label = ttk.Label(sheet)
+        self.language_label.grid(row=0, column=0, sticky="w", pady=6)
+        self.language_picker = ttk.Combobox(sheet, values=list(LANGUAGES.values()), state="readonly", width=14)
+        self.language_picker.grid(row=0, column=1, sticky="e", padx=(20, 0))
+        self.language_picker.bind("<<ComboboxSelected>>", self.choose_language)
+        self.interval_label = ttk.Label(sheet)
+        self.interval_label.grid(row=1, column=0, sticky="w", pady=6)
+        self.interval_picker = ttk.Combobox(sheet, values=INTERVALS, state="readonly", width=5)
+        self.interval_picker.set(self.interval)
+        self.interval_picker.grid(row=1, column=1, sticky="e")
+        self.interval_picker.bind("<<ComboboxSelected>>", self.change_interval)
+        self.startup_control = None
+        if os.name == "nt":
+            from .platforms.windows.startup import is_packaged, startup_enabled
+
+            self.packaged = is_packaged()
+            if self.packaged:
+                self.startup_control = ttk.Button(sheet, style="Quiet.TButton",
+                                                  command=lambda: os.startfile("ms-settings:startupapps"))
+            else:
+                self.starts_with_windows = tk.BooleanVar(dialog, value=startup_enabled())
+                self.startup_control = switch(sheet, self.switch_images,
+                                              variable=self.starts_with_windows, command=self.change_startup)
+            self.startup_control.grid(row=2, columnspan=2, sticky="w", pady=6)
+        self.catalog_button = ttk.Button(sheet, command=self.open_catalog)
+        self.catalog_button.grid(row=3, columnspan=2, sticky="ew", pady=(8, 0))
+        self.settings_error = tk.StringVar(dialog)
+        ttk.Label(sheet, textvariable=self.settings_error, style="Hint.TLabel").grid(
+            row=4, columnspan=2, sticky="w", pady=(4, 0))
+        self.about_button = ttk.Button(sheet, command=self.open_about, style="Quiet.TButton")
+        self.about_button.grid(row=5, column=0, sticky="w")
+        self.settings_close = ttk.Button(sheet, command=dialog.destroy)
+        self.settings_close.grid(row=5, column=1, sticky="e")
+        self.translate()
+        self.update_controls()
+        self.wait_dialog(dialog, self.root, self.settings_close)
+        self.settings = None
+        self.settings_button.focus_set()
+
+    def wait_dialog(self, dialog, parent, focus):
+        dialog.bind("<Escape>", lambda _: dialog.destroy())
+        dialog.update_idletasks()
+        x = parent.winfo_rootx() + (parent.winfo_width() - dialog.winfo_reqwidth()) // 2
+        y = parent.winfo_rooty() + (parent.winfo_height() - dialog.winfo_reqheight()) // 2
+        dialog.geometry(f"+{max(0, x)}+{max(0, y)}")
+        dialog.wait_visibility()
+        dialog.grab_set()
+        focus.focus_set()
+        parent.wait_window(dialog)
+
+    def open_about(self):
+        strings = self.strings
+        dialog = tk.Toplevel(self.settings)
+        dialog.title(strings["about_app"])
+        dialog.transient(self.settings)
+        dialog.resizable(False, False)
+        sheet = ttk.Frame(dialog, padding=20)
+        sheet.pack(fill="both", expand=True)
+        emblem = ImageTk.PhotoImage(icon_image(round(36 * self.ui_scale)), master=dialog)
+        ttk.Label(sheet, text="Wallpaper Atlas", image=emblem, compound="left",
+                  style="Brand.TLabel").pack(anchor="w")
+        byline = strings["about_details"].format(version=__version__, author="Vladimir Barabanov")
+        ttk.Label(sheet, text=byline, style="Hint.TLabel").pack(anchor="w", pady=(4, 14))
+        ttk.Label(sheet, text=strings["about_description"], justify="left",
+                  wraplength=round(415 * self.ui_scale)).pack(anchor="w")
+        actions = ttk.Frame(sheet)
+        actions.pack(fill="x", pady=(16, 0))
+        repository = "https://github.com/BarabanovV/wallpaper-atlas"
+        ttk.Button(actions, text="GitHub", command=lambda: webbrowser.open(repository),
+                   style="Quiet.TButton").pack(side="left")
+        close = ttk.Button(actions, text=strings["close"], command=dialog.destroy)
+        close.pack(side="right")
+        self.wait_dialog(dialog, self.settings, close)
+        self.settings.grab_set()
+        self.about_button.focus_set()
 
     def show_window(self):
         self.root.deiconify()
@@ -298,15 +366,24 @@ class Desktop:
 
     def translate(self):
         strings = self.strings
-        self.language_label.configure(text=strings["language"])
-        self.language_picker.set(LANGUAGES[self.language])
-        self.catalog_button.configure(text=strings["sources"] + "…")
-        self.interval_label.configure(text=strings["interval"])
-        self.auto_button.configure(text=strings["auto_stop" if self.auto else "auto_start"])
-        if self.startup_control is not None:
-            self.startup_control.configure(text=strings["startup_settings" if self.packaged else "startup"])
-        for key, button in self.buttons.items():
-            button.configure(text=strings[key])
+        self.settings_button.configure(text=strings["settings"] + "…")
+        self.auto_button.configure(text=strings["pause" if self.auto else "resume"])
+        self.rotation_label.configure(text=strings["rotation_on" if self.auto else "rotation_off"])
+        self.source_button.configure(text=strings["source"])
+        if self.settings is not None and self.settings.winfo_exists():
+            self.settings.title(strings["settings"])
+            self.language_label.configure(text=strings["language"])
+            self.language_picker.set(LANGUAGES[self.language])
+            self.language_picker.selection_clear()
+            self.interval_label.configure(text=strings["interval"])
+            self.catalog_button.configure(text=strings["sources"] + "…")
+            self.about_button.configure(text=strings["about_app"] + "…")
+            self.settings_close.configure(text=strings["close"])
+            if self.startup_control is not None:
+                self.startup_control.configure(text=strings["startup_settings" if self.packaged else "startup"])
+        self.buttons["previous"].configure(text=f"← {strings['previous']}")
+        self.buttons["next"].configure(text=f"{strings['next']} →")
+        self.buttons["apply"].configure(text=strings["apply"])
         self.preview_label.configure(text=strings["preview"])
         self.info_label.configure(text=strings["information"])
         self.outline_label.configure(text=strings["outline"])
@@ -324,22 +401,27 @@ class Desktop:
             save_language(self.directory, new_language)
         except sqlite3.Error:
             self.language_picker.set(LANGUAGES[self.language])
-            self.show_status("language_error")
+            self.settings_error.set(self.strings["language_error"])
             return
         self.language = new_language
+        self.settings_error.set("")
         self.translate()
 
     def update_controls(self):
-        self.catalog_button.state(["disabled"] if self.busy else ["!disabled"])
+        if self.settings is not None and self.settings.winfo_exists():
+            self.catalog_button.state(["disabled"] if self.busy else ["!disabled"])
         enabled = {"previous": self.cursor > 0, "next": True,
-                   "apply": self.current is not None, "source": self.current is not None}
+                   "apply": self.current is not None}
+        self.source_button.state(["!disabled"] if self.current is not None else ["disabled"])
         for key, button in self.buttons.items():
             button.state(["!disabled"] if enabled[key] and not self.busy else ["disabled"])
 
     def open_catalog(self):
         self.cancel_rotation()
-        dialog = choose_catalog(self.root, self.strings, self.preferences, self.save_selection, self.switch_images)
-        self.root.wait_window(dialog)
+        dialog = choose_catalog(self.settings, self.strings, self.preferences, self.save_selection, self.switch_images)
+        self.settings.wait_window(dialog)
+        self.settings.grab_set()
+        self.catalog_button.focus_set()
         self.schedule_rotation()
 
     def save_selection(self, chosen):
@@ -437,7 +519,7 @@ class Desktop:
     def schedule_rotation(self):
         self.cancel_rotation()
         if self.auto and not self.busy:
-            self.rotation_job = self.root.after(int(self.interval.get()) * 60_000, self.rotate)
+            self.rotation_job = self.root.after(int(self.interval) * 60_000, self.rotate)
 
     def rotate(self):
         if self.auto:
