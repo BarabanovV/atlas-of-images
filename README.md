@@ -2,6 +2,12 @@
 
 Wallpaper Atlas is a desktop wallpaper app that brings paintings and images from space to your desktop. Browse a randomized selection, read the image card, or let the app rotate wallpapers on a timer. The Windows preview has a tray menu and optional sign-in launch. Ubuntu GNOME support is experimental.
 
+## Install Wallpaper Atlas
+
+The public Windows installer is pending. [GitHub Releases](https://github.com/BarabanovV/wallpaper-atlas/releases) is where downloadable releases will appear. The GitHub **Download ZIP** option gives you the source code.
+
+To try Atlas today with Python installed, use the [Windows source preview](#windows-source-preview) or the [Ubuntu GNOME instructions](#run-on-ubuntu-gnome). Once Atlas opens, choose **Settings → Language → Català** to switch the interface to Catalan.
+
 ## What’s on my desktop?
 
 The card shows the title, creator, date, and explanation where the source provides them. It links back to the source and shows available credits and usage terms. Descriptions appear in the source language. The development CLI can exclude catalog images from future rotations.
@@ -30,13 +36,16 @@ Atlas currently supports the Cleveland Museum of Art, a curated Museu Nacional d
 
 To add another platform, implement a wallpaper backend and register it in `wallpaper_atlas/platforms/__init__.py`. Keep system APIs inside that backend. Add packaging and tray or startup integration in platform-specific modules.
 
-## Run the Windows prototype
+## Windows source preview
 
-From the repository folder, use Python 3.12 or later with Tk installed:
+1. Install [Python 3.12 or later](https://www.python.org/downloads/windows/) with Tk support.
+2. Select **Code → Download ZIP** on GitHub and extract the ZIP.
+3. Open the extracted folder containing `pyproject.toml`, choose **Open in Terminal**, and run:
 
 ```powershell
-python -m pip install -e .
-python -m wallpaper_atlas gui
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install .
+.\.venv\Scripts\python.exe -m wallpaper_atlas gui
 ```
 
 Use **Settings → Sources** to enable the Cleveland Museum of Art, the Museu Nacional d’Art de Catalunya selection, and NASA Astronomy Picture of the Day. Each source can contribute its entire supported catalog or only selected topics. Cleveland themes use catalog searches, MNAC themes are curated, and APOD groups are derived from image titles. The app shuffles matching images across enabled sources, prioritizes unseen items, and fetches more Cleveland and NASA catalog pages as the selection runs low. Overlapping topics do not give an image extra chances. **Previous** and **Next** also let you revisit images in the current browsing session.
