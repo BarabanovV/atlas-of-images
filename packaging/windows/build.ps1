@@ -15,6 +15,14 @@ if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notm
 }
 Push-Location $project
 try {
+    $appVersion = & $Python -c 'from wallpaper_atlas import __version__; print(__version__)' | Out-String
+    if ($LASTEXITCODE -ne 0) { throw 'Could not read the Wallpaper Atlas version.' }
+    $appVersion = $appVersion.Trim()
+    if ($appVersion -cnotmatch '^(0|[1-9][0-9]{0,4})\.(0|[1-9][0-9]{0,4})\.(0|[1-9][0-9]{0,4})$' -or
+        ($appVersion.Split('.') | Where-Object { [int] $_ -gt 65535 })) {
+        throw 'Wallpaper Atlas must use an X.Y.Z version with numeric components from 0 to 65535.'
+    }
+
     $build = New-Item -ItemType Directory -Force -Path 'build\windows'
     $dist = New-Item -ItemType Directory -Force -Path 'dist'
     $env:ATLAS_BUILD_ICON = Join-Path $build.FullName 'WallpaperAtlas.ico'
@@ -39,6 +47,7 @@ icon_image(256).save(os.environ["ATLAS_BUILD_ICON"], sizes=[(16, 16), (32, 32), 
     Copy-Item -LiteralPath (Join-Path $layout 'WallpaperAtlas.exe') -Destination (Join-Path $layout 'WallpaperAtlasStartup.exe')
     Copy-Item -LiteralPath 'LICENSE' -Destination (Join-Path $layout 'LICENSE')
     [xml] $manifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'AppxManifest.xml') -Raw
+    $manifest.Package.Identity.SetAttribute('Version', "$appVersion.0")
     if ($IdentityName) { $manifest.Package.Identity.Name = $IdentityName }
     if ($Publisher) { $manifest.Package.Identity.Publisher = $Publisher }
     $manifest.Save((Join-Path $layout 'AppxManifest.xml'))

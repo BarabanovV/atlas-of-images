@@ -103,6 +103,8 @@ python -m pip install . "PyInstaller>=6,<7"
 
 The script builds a self-contained layout and writes `dist/WallpaperAtlas-preview-x64.msix`. The output is unsigned and intended for packaging validation. For a Store submission, pass the Partner Center identity and publisher via `-IdentityName` and `-Publisher`. Test signed installation, startup after sign-in, and uninstallation before releasing it.
 
+For a release, update `__version__` in [wallpaper_atlas/__init__.py](wallpaper_atlas/__init__.py). The About dialog and the Python package use this `X.Y.Z` version. The Windows build writes `X.Y.Z.0` into the MSIX manifest and rejects versions that cannot be represented in that format. For example, app version `1.0.1` becomes package version `1.0.1.0`.
+
 ## License
 
 The application code is available under the [MIT License](LICENSE). Images retrieved through Atlas carry their own rights and credits. See [Image sources](SOURCES.md).
