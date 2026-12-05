@@ -3,7 +3,8 @@ param(
     [string] $MakeAppx,
     [string] $Python = 'python',
     [string] $IdentityName,
-    [string] $Publisher
+    [string] $Publisher,
+    [string] $PublisherDisplayName
 )
 
 $ErrorActionPreference = 'Stop'
@@ -50,6 +51,7 @@ icon_image(256).save(os.environ["ATLAS_BUILD_ICON"], sizes=[(16, 16), (32, 32), 
     $manifest.Package.Identity.SetAttribute('Version', "$appVersion.0")
     if ($IdentityName) { $manifest.Package.Identity.Name = $IdentityName }
     if ($Publisher) { $manifest.Package.Identity.Publisher = $Publisher }
+    if ($PublisherDisplayName) { $manifest.Package.Properties.PublisherDisplayName = $PublisherDisplayName }
     $manifest.Save((Join-Path $layout 'AppxManifest.xml'))
     $env:ATLAS_BUILD_ASSETS = (New-Item -ItemType Directory -Path (Join-Path $layout 'Assets')).FullName
     @'
@@ -62,7 +64,8 @@ for size, name in [(50, "StoreLogo"), (150, "Square150x150Logo"), (44, "Square44
 '@ | & $Python -
     if ($LASTEXITCODE -ne 0) { throw 'Could not create MSIX assets.' }
 
-    $output = Join-Path $dist.FullName 'AtlasOfImages-preview-x64.msix'
+    $buildType = if ($IdentityName -and $Publisher) { 'store' } else { 'preview' }
+    $output = Join-Path $dist.FullName "AtlasOfImages-$buildType-x64.msix"
     & $makeAppxPath pack /d $layout /p $output /o | Select-Object -Last 8
     if ($LASTEXITCODE -ne 0) { throw 'MSIX packaging failed.' }
     Get-Item -LiteralPath $output

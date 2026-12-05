@@ -54,7 +54,9 @@ Click **Set wallpaper** to apply the preview, or **Start** in the footer to fetc
 
 On Windows, closing the window hides it in the notification area while rotation continues. Click the tray icon to reopen the window. **Next wallpaper** applies a new image from your enabled sources, including when rotation is paused. **About this image** opens the card for the wallpaper last applied by Atlas. The menu also lets you pause rotation or quit. The **Start at Windows sign-in** switch in Settings enables background launch for the source build. In the packaged version, use **Windows startup settings…** after opening the application once.
 
-Atlas works with Windows' native virtual desktop controls and needs no hotkey remapper. On Windows 11 build 26300 with one active display, Atlas also synchronizes the wallpaper across virtual desktops. On other builds and with multiple displays, it applies wallpapers to the active desktop.
+On Windows, choose and save a combination under **Settings → Shortcut for About this image** to open that card from any window while Atlas is running. The shortcut is off by default.
+
+Atlas works with Windows' native virtual desktop controls and needs no hotkey remapper. The Store build applies wallpapers to the active desktop. On Windows 11 build 26300 with one active display, the source build can also synchronize the wallpaper across virtual desktops.
 
 The interface defaults to English. Choose English, Russian, Spanish, or Catalan in Settings. The choice is saved locally. You can also pass `gui --language en|ru|es|ca` with a single language code. Museum and NASA descriptions stay in the source language. **Settings → About Atlas of Images** shows the app version, author, and license.
 
@@ -101,7 +103,7 @@ python -m pip install . "PyInstaller>=6,<7"
 ./packaging/windows/build.ps1 -MakeAppx "C:\path\to\x64\makeappx.exe"
 ```
 
-The script builds a self-contained layout and writes `dist/AtlasOfImages-preview-x64.msix`. The output is unsigned and intended for packaging validation. For a Store submission, pass the Partner Center identity and publisher via `-IdentityName` and `-Publisher`. Test signed installation, startup after sign-in, and uninstallation before releasing it.
+The script builds a self-contained layout and writes `dist/AtlasOfImages-preview-x64.msix`. For a Store submission, pass the values from Partner Center via `-IdentityName`, `-Publisher`, and `-PublisherDisplayName`. The Store build writes `dist/AtlasOfImages-store-x64.msix` for upload. Microsoft signs the package during the Store publishing process. Test signed installation, startup after sign-in, and uninstallation before releasing it.
 
 For a release, update `__version__` in [wallpaper_atlas/__init__.py](wallpaper_atlas/__init__.py). The About dialog and the Python package use this `X.Y.Z` version. The Windows build writes `X.Y.Z.0` into the MSIX manifest and rejects versions that cannot be represented in that format. For example, app version `1.0.1` becomes package version `1.0.1.0`.
 
