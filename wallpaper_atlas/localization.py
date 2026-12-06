@@ -4,22 +4,22 @@ from . import APP_NAME
 LANGUAGES = {"en": "English", "ru": "Русский", "es": "Español", "ca": "Català"}
 
 CATALOG_TEXT = {
-    "en": ("Sources", "Choose the catalogs and topics to include.",
+    "en": ("Sources", "Saving switches from curated collections to live sources.",
            "Save selection", "Cancel", "Choose at least one source and topic.",
            "Could not save your source selection.", "All APOD images", "Galaxies and nebulae",
            "Solar System", "APOD themes match words in the image title.",
            "Selected paintings via Wikimedia Commons."),
-    "ru": ("Источники", "Выбери каталоги и темы для подборки.",
+    "ru": ("Источники", "Сохранение переключит показ с подборок на источники.",
            "Сохранить выбор", "Отмена", "Выбери хотя бы один источник и тему.",
            "Не удалось сохранить выбор источников.", "Весь архив APOD", "Галактики и туманности",
            "Солнечная система", "Темы NASA определяются по словам в названиях снимков.",
            "Подборка живописи через Wikimedia Commons."),
-    "es": ("Fuentes", "Elige los catálogos y los temas que quieras incluir.",
+    "es": ("Fuentes", "Al guardar se activarán las fuentes en lugar de las colecciones.",
            "Guardar selección", "Cancelar", "Elige al menos una fuente y un tema.",
            "No se pudo guardar la selección.", "Todo el archivo APOD", "Galaxias y nebulosas",
            "Sistema solar", "Los temas de APOD se basan en palabras del título.",
            "Selección de pinturas vía Wikimedia Commons."),
-    "ca": ("Fonts", "Tria els catàlegs i els temes que vols incloure.",
+    "ca": ("Fonts", "En desar, s’activaran les fonts en lloc de les col·leccions.",
            "Desa la selecció", "Cancel·la", "Tria com a mínim una font i un tema.",
            "No s’ha pogut desar la selecció.", "Tot l’arxiu APOD", "Galàxies i nebuloses",
            "Sistema solar", "Els temes d’APOD es basen en paraules del títol.",
@@ -100,25 +100,25 @@ for code, labels in {
            "Auto rotation is on", "Auto rotation is paused",
            "Version {version}\nAuthor: {author}\nLicense: MIT",
            f"{APP_NAME} changes your wallpaper and tells you what you’re looking at. "
-           "Choose sources and an interval in Settings, or browse with Previous and Next. "
+           "Choose a collection in the main window and set the interval in Settings. "
            "On Windows, use the tray to change the wallpaper, see its details, or pause rotation."),
     "ru": ("Настройки", "О программе", "Закрыть", "Пауза", "Включить",
            "Автосмена включена", "Автосмена на паузе",
            "Версия {version}\nАвтор: {author}\nЛицензия: MIT",
            f"{APP_NAME} меняет обои и рассказывает, что на них изображено. "
-           "Выберите источники и интервал в настройках или листайте изображения кнопками «Назад» и «Вперёд». "
+           "Выберите подборку в главном окне и задайте интервал в настройках. "
            "В Windows из трея можно сменить обои, открыть их описание или поставить автосмену на паузу."),
     "es": ("Ajustes", f"Acerca de {APP_NAME}", "Cerrar", "Pausar", "Activar",
            "Cambio automático activo", "Cambio automático en pausa",
            "Versión {version}\nAutor: {author}\nLicencia: MIT",
            f"{APP_NAME} cambia el fondo de escritorio y te cuenta qué aparece en él. "
-           "Elige las fuentes y el intervalo en Ajustes o explora las imágenes con Anterior y Siguiente. "
+           "Elige una colección en la ventana principal y el intervalo en Ajustes. "
            "En Windows puedes cambiar el fondo, ver su descripción o pausar el cambio automático desde la bandeja del sistema."),
     "ca": ("Configuració", f"Quant a {APP_NAME}", "Tanca", "Pausa", "Activa",
            "Canvi automàtic actiu", "Canvi automàtic en pausa",
            "Versió {version}\nAutor: {author}\nLlicència: MIT",
            f"{APP_NAME} canvia el fons d’escriptori i t’explica què hi veus. "
-           "Tria les fonts i l’interval a Configuració o explora les imatges amb Anterior i Següent. "
+           "Tria una col·lecció a la finestra principal i l’interval a Configuració. "
            "Al Windows pots canviar el fons, veure’n la descripció o posar en pausa el canvi automàtic des de l’àrea de notificació."),
 }.items():
     STRINGS[code].update(zip(("settings", "about_app", "close", "pause", "resume",
@@ -166,3 +166,11 @@ for code, labels in {
 }.items():
     STRINGS[code].update(zip(("entire_catalog", "selected_topics", "portrait", "impressionism",
                               "milky_way"), labels, strict=True))
+
+for code, labels in {
+    "en": ("All paintings", "All space images", "Collection unavailable"),
+    "ru": ("Вся живопись", "Весь космос", "Подборка недоступна"),
+    "es": ("Toda la pintura", "Todo el espacio", "Colección no disponible"),
+    "ca": ("Tota la pintura", "Tot l’espai", "Col·lecció no disponible"),
+}.items():
+    STRINGS[code]["all_paintings"], STRINGS[code]["all_space"], STRINGS[code]["unavailable_collection"] = labels

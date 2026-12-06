@@ -1,0 +1,212 @@
+"""Reviewed selections. Legacy provider preferences remain independent."""
+from dataclasses import dataclass
+from datetime import date
+from hashlib import sha256
+import json
+import logging
+import re
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from urllib.parse import urlsplit
+
+from .sources import ImageRecord, https_url, open_url
+
+
+BUNDLED = Path(__file__).with_name("assets") / "collection.json"
+LEGACY = "legacy"
+NASA_TERMS = "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+CATALOG_URL = "https://barabanovv.github.io/atlas-of-images/catalog/v1/"
+
+
+def eligible(row):
+    image = row["image"]
+    rights = image["rights"]
+    if not all(https_url(url) for url in (image["url"], row["record_url"],
+                                         rights.get("terms_url"), rights.get("evidence_url"))):
+        return False
+    if not rights.get("checked_on"):
+        return False
+    date.fromisoformat(rights["checked_on"])
+    host = urlsplit(image["url"]).hostname
+    page = urlsplit(row["record_url"]).hostname
+    if row["source"] == "mnac":
+        return (row["domain"] == "painting" and host in {"upload.wikimedia.org", "thumb.wikimedia.org"}
+                and page == "commons.wikimedia.org" and rights["status"] == "public-domain"
+                and rights.get("evidence_field") == "LicenseShortName"
+                and rights["evidence_url"] == row["record_url"]
+                and rights["terms_url"] == row["record_url"] + "#Licensing")
+    if row["source"] == "met":
+        return (row["domain"] == "painting" and host == "images.metmuseum.org"
+                and page == "www.metmuseum.org" and rights["status"] == "CC0-1.0"
+                and rights.get("evidence_field") == "isPublicDomain"
+                and rights["evidence_url"] == row["record_url"]
+                and rights["terms_url"] == "https://www.metmuseum.org/hubs/open-access")
+    if row["source"] == "cma":
+        return (row["domain"] == "painting" and rights["status"] == "CC0-1.0"
+                and host == "openaccess-cdn.clevelandart.org"
+                and page in {"clevelandart.org", "www.clevelandart.org"}
+                and rights["terms_url"] == "https://www.clevelandart.org/open-access"
+                and rights["evidence_url"] == row["record_url"]
+                and rights.get("evidence_field") == "share_license_status")
+    return (row["source"] == "nasa" and row["domain"] == "space" and "genre" not in row
+            and host == "assets.science.nasa.gov" and rights["status"] == "other"
+            and rights["terms_url"] == NASA_TERMS and rights["evidence_url"] == row["record_url"]
+            and urlsplit(row["record_url"]).hostname == "science.nasa.gov"
+            and rights.get("evidence_field") == "Credit" and bool(row.get("credit_line")))
+
+
+def localized(field, language):
+    if not field:
+        return None
+    original = field["original"]["text"]
+    translation = field.get("translations", {}).get(language)
+    if translation and translation.get("translation_source_hash") in (
+            None, sha256(original.encode()).hexdigest()):
+        return translation["text"]
+    return original
+
+
+def as_image(row, language):
+    rights = row["image"]["rights"]
+    credit = " · ".join(filter(None, (row.get("holding_institution"), row.get("credit_line"))))
+    terms = {"CC0-1.0":"CC0 1.0", "public-domain":"Public domain", "other":"NASA Media Guidelines"}[rights["status"]]
+    return ImageRecord(row["source"], row["record_id"], localized(row["title"], language),
+                       ", ".join(row.get("creators", [])), row.get("creation_date"),
+                       localized(row.get("description"), language), row["record_url"],
+                       row["image"]["url"], f"{credit}\n{terms} · {rights['terms_url']}")
+
+
+def space_topics(row):
+    if row["domain"] != "space":
+        return set()
+    return {tag["id"] for tag in row.get("themes", []) if tag["id"].startswith("space-")}
+
+
+def matches(row, key):
+    return key in ("all", row["domain"], row.get("genre", {}).get("id")) or key in space_topics(row)
+
+
+def validate(data):
+    if data["rules_version"] != 1 or not data["data_version"]:
+        raise ValueError("Unsupported selection rules or missing data version")
+    seen = set()
+    genres = set()
+    domains = set()
+    topics = set()
+    for row in data["records"]:
+        identity = row["source"], row["record_id"]
+        if identity in seen or row["schema_version"] != 1 or not eligible(row):
+            raise ValueError(f"Duplicate or ineligible record: {identity}")
+        seen.add(identity)
+        domains.add(row["domain"])
+        topics.update(space_topics(row))
+        if "genre" in row:
+            genres.add(row["genre"]["id"])
+        for lang in ("en", "ru", "es", "ca"):
+            card = as_image(row, lang)
+            if not card.title.strip() or (card.description is not None and not card.description.strip()):
+                raise ValueError("Empty catalog text")
+    if domains != {"painting", "space"} or len(genres) < 5 or genres & {"all", "legacy", *domains, *topics}:
+        raise ValueError("Incomplete collection or reserved genre ID")
+    for key in genres | domains | topics | {"all"}:
+        if not all(data["categories"][key][lang].strip() for lang in ("en", "ru", "es", "ca")):
+            raise ValueError(f"Missing label for {key}")
+
+
+def digest(data):
+    return sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def read(path):
+    return decode(path.read_bytes())
+
+
+def decode(content):
+    envelope = json.loads(content)
+    data = envelope["catalog"]
+    if digest(data) != envelope["sha256"]:
+        raise ValueError("Catalog checksum mismatch")
+    validate(data)
+    return data
+
+
+def version(value):
+    match = re.fullmatch(r"(\d{4}-\d{2}-\d{2})\.(\d{1,8})", value)
+    if not match:
+        raise ValueError("Invalid data version")
+    return date.fromisoformat(match[1]), int(match[2])
+
+
+def download(name, limit):
+    url = CATALOG_URL + name
+    with open_url(url, "application/json", timeout=12) as response:
+        if response.geturl() != url:
+            raise ValueError("Unexpected catalog redirect")
+        content = response.read(limit + 1)
+    if len(content) > limit:
+        raise ValueError("Catalog exceeds size limit")
+    return content
+
+
+def refresh(directory, current):
+    """Fetch data only. Keep the last working snapshot on any error."""
+    manifest = json.loads(download("manifest.json", 16384))
+    if manifest["schema_version"] != 1 or manifest["file"] != "collection.json":
+        raise ValueError("Unsupported manifest")
+    if version(manifest["data_version"]) <= version(current):
+        return False
+    content = download("collection.json", 16 * 1024 * 1024)
+    if sha256(content).hexdigest() != manifest["sha256"]:
+        raise ValueError("Unexpected catalog checksum")
+    data = decode(content)
+    if data["data_version"] != manifest["data_version"] or len(data["records"]) != manifest["records"]:
+        raise ValueError("Unexpected catalog version or count")
+    install(data, directory / "collection.json")
+    return True
+
+
+def install(data, path):
+    validate(data)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        tmp = Path(stream.name)
+    try:
+        tmp.write_text(json.dumps({"sha256": digest(data), "catalog": data},
+                                  indent=2, ensure_ascii=False) + "\n", encoding="utf8")
+        read(tmp)
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def load(directory):
+    path = directory / "collection.json"
+    if path.is_file():
+        try:
+            local = read(path)
+            if BUNDLED.is_file():
+                bundled = read(BUNDLED)
+                try:
+                    if version(bundled["data_version"]) > version(local["data_version"]):
+                        return bundled
+                except ValueError:
+                    pass  # Local development snapshots can have non-release IDs.
+            return local
+        except (OSError, ValueError, LookupError, TypeError, AttributeError):
+            logging.exception("Ignoring damaged local collection")
+    return read(BUNDLED) if BUNDLED.is_file() else {"categories": {}, "records": []}
+
+
+@dataclass(frozen=True)
+class Selection:
+    data: dict
+    key: str
+    language: str
+
+    def records(self):
+        return [as_image(row, self.language) for row in self.data["records"] if matches(row, self.key)]
+
+
+def initial_key(library):
+    # Old profiles keep their feeds until the user explicitly chooses a collection.
+    return library.preference("collection_key") or (LEGACY if library.preference("catalog_selection") else "all")
