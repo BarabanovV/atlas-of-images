@@ -7,6 +7,7 @@ from urllib.error import HTTPError
 from PIL import Image
 
 from .catalog import SOURCE_TOPICS
+from .collection import Selection
 from .library import Library
 from .mnac import PAINTINGS, mnac_page
 from .sources import museum_page, space_page
@@ -85,7 +86,33 @@ def refresh_topic(library: Library, source: str, topic: str, *, timeout: float =
     library.set_preference(key, str(-1 if exhausted else next_offset))
 
 
-def prepare_discovery(library: Library, selection: dict[str, tuple[str, ...]], exclude: int | None, *, stop=None):
+def prepare_collection(library, selection, exclude, stop):
+    records = selection.records()
+    if not records:
+        raise ValueError("Unavailable collection")
+    library.import_records(records)
+    pairs = ", ".join("(?, ?)" for _ in records)
+    params = [v for record in records for v in (record.source, record.source_id)]
+    rows = library.db.execute(f"""
+        SELECT images.* FROM images
+        WHERE blocked=0 AND (source, source_id) IN (VALUES {pairs})
+        ORDER BY id IS ?, coalesce((SELECT max(id) FROM history WHERE image_id=images.id), 0), random()
+    """, (*params, exclude)).fetchall()
+    for row in rows:
+        if stop is not None and stop.is_set():
+            raise CancelledError()
+        if row["id"] == exclude and len(rows) > 1:
+            continue
+        try:
+            return row, library.prepare(row, timeout=15, stop=stop)
+        except (OSError, ValueError, Image.DecompressionBombError):
+            continue
+    raise ValueError("No available images in this collection")
+
+
+def prepare_discovery(library: Library, selection: Selection | dict[str, tuple[str, ...]], exclude: int | None, *, stop=None):
+    if isinstance(selection, Selection):
+        return prepare_collection(library, selection, exclude, stop)
     routes = [(source, topic) for source, topics in selection.items() for topic in topics]
     random.shuffle(routes)
     attempted: set[int] = set()

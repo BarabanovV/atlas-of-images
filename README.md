@@ -10,7 +10,7 @@ To try Atlas today with Python installed, use the [Windows source preview](#wind
 
 ## What’s on my desktop?
 
-The card shows the title, creator, date, and explanation where the source provides them. It links back to the source and shows available credits and usage terms. Descriptions appear in the source language. The development CLI can exclude catalog images from future rotations.
+The card shows the title, creator, date, and explanation where the source provides them. It links back to the source and shows available credits and usage terms. Descriptions use the original language when no translation is available. The development CLI can exclude catalog images from future rotations.
 
 ## A bounded cache
 
@@ -26,7 +26,7 @@ The image cache caps the longest edge at 3840 pixels, without upscaling during c
 
 ## Image sources
 
-Atlas currently supports the Cleveland Museum of Art, a curated Museu Nacional d’Art de Catalunya selection via Wikimedia Commons, and NASA Astronomy Picture of the Day. See [supported sources and planned additions](SOURCES.md) for available themes, credits, and reuse information.
+Atlas currently supports the Cleveland Museum of Art, a curated Museu Nacional d’Art de Catalunya selection via Wikimedia Commons, reviewed NASA Science images, and NASA Astronomy Picture of the Day. See [supported sources and planned additions](SOURCES.md) for available themes, credits, and reuse information.
 
 ## Project structure
 
@@ -48,9 +48,21 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m wallpaper_atlas gui
 ```
 
-Use **Settings → Sources** to enable the Cleveland Museum of Art, the Museu Nacional d’Art de Catalunya selection, and NASA Astronomy Picture of the Day. Each source can contribute its entire supported catalog or only selected topics. Cleveland themes use catalog searches, MNAC themes are curated, and APOD groups are derived from image titles. The app shuffles matching images across enabled sources, prioritizes unseen items, and fetches more Cleveland and NASA catalog pages as the selection runs low. Overlapping topics do not give an image extra chances. **Previous** and **Next** also let you revisit images in the current browsing session.
+With a local collection installed, the development build opens **All** for new profiles. Choose **Painting** for all reviewed paintings or one of six genres, or **Space** for all reviewed NASA images or one of seven topics. Each space card has a short explanation in English, Russian, Spanish and Catalan. Existing source selections remain active until you choose a collection. Without a collection file, the app uses the existing source selection.
 
-Click **Set wallpaper** to apply the preview, or **Start** in the footer to fetch and apply a new image immediately and repeat at the interval chosen in Settings. Manual browsing and auto rotation both use the enabled sources and topics. Saving source changes leaves the preview in place and updates the next draw. Each source’s topic choices are saved even when it is off. Atlas of Images prepares one matching image in the background when the window is open or auto rotation is running. **Pause** cancels the timer. The interval and rotation state are remembered. Use **Open source** in the image card to visit the source record.
+To try the [reviewed catalog](https://barabanovv.github.io/atlas-of-images/) in an isolated profile, run the following PowerShell commands from the checkout after installing the source preview. The download is manual. The app checks the embedded checksum and validates the collection when it opens.
+
+```powershell
+New-Item -ItemType Directory -Force .\atlas-data | Out-Null
+Invoke-WebRequest https://barabanovv.github.io/atlas-of-images/catalog/v1/collection.json -OutFile .\atlas-data\collection.json
+.\.venv\Scripts\python.exe -m wallpaper_atlas --data-dir .\atlas-data gui
+```
+
+Run `python -m unittest discover -s tests` for offline collection checks. These use synthetic records and a temporary profile.
+
+Use **Settings → Sources** to switch to live feeds and enable the Cleveland Museum of Art, the Museu Nacional d’Art de Catalunya selection, and NASA Astronomy Picture of the Day. Each source can contribute its entire supported catalog or only selected topics. Cleveland themes use catalog searches, MNAC themes are curated, and APOD groups are derived from image titles. The app shuffles matching images across enabled sources, prioritizes unseen items, and fetches more Cleveland and NASA catalog pages as the selection runs low. Overlapping topics do not give an image extra chances. **Previous** and **Next** also let you revisit images in the current browsing session.
+
+Click **Set wallpaper** to apply the preview, or **Start** in the footer to fetch and apply a new image immediately and repeat at the interval chosen in Settings. Manual browsing and auto rotation both use the active collection or live feeds. Saving source changes leaves the preview in place and updates the next draw. Each source’s topic choices are saved even when it is off. Atlas of Images prepares one matching image in the background when the window is open or auto rotation is running. **Pause** cancels the timer. The interval and rotation state are remembered. Use **Open source** in the image card to visit the source record.
 
 On Windows, closing the window hides it in the notification area while rotation continues. Click the tray icon to reopen the window. **Next wallpaper** applies a new image from your enabled sources, including when rotation is paused. **About this image** opens the card for the wallpaper last applied by Atlas. The menu also lets you pause rotation or quit. The **Start at Windows sign-in** switch in Settings enables background launch for the source build. In the packaged version, use **Windows startup settings…** after opening the application once.
 
@@ -58,7 +70,7 @@ On Windows, choose and save a combination under **Settings → Shortcut for Abou
 
 Atlas works with Windows' native virtual desktop controls and needs no hotkey remapper. The Store build applies wallpapers to the active desktop. On Windows 11 build 26300 with one active display, the source build can also synchronize the wallpaper across virtual desktops.
 
-The interface defaults to English. Choose English, Russian, Spanish, or Catalan in Settings. The choice is saved locally. You can also pass `gui --language en|ru|es|ca` with a single language code. Museum and NASA descriptions stay in the source language. **Settings → About Atlas of Images** shows the app version, author, and license.
+The interface defaults to English. Choose English, Russian, Spanish, or Catalan in Settings. The choice is saved locally. You can also pass `gui --language en|ru|es|ca` with a single language code. Each field falls back to its original language if a translation is unavailable. **Settings → About Atlas of Images** shows the app version, author, and license.
 
 The installed `atlas-of-images` command accepts the same arguments as `python -m wallpaper_atlas`. Use the CLI to fetch metadata or download images without changing the desktop:
 
