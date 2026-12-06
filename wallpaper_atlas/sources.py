@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 from html.parser import HTMLParser
 import json
+import ssl
+import sys
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
@@ -56,7 +58,12 @@ def open_url(url: str, accept: str, *, timeout: float = 15):
         "Accept": accept,
         "User-Agent": f"AtlasOfImages/{__version__} ({REPOSITORY_URL})",
     })
-    response = urlopen(request, timeout=timeout)
+    if sys.platform == "win32":
+        from truststore import SSLContext
+
+        response = urlopen(request, timeout=timeout, context=SSLContext(ssl.PROTOCOL_TLS_CLIENT))
+    else:
+        response = urlopen(request, timeout=timeout)
     if not https_url(response.geturl()):
         response.close()
         raise ValueError("Source redirected outside HTTPS")
