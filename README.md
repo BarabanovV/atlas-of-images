@@ -96,7 +96,7 @@ Use `--data-dir PATH` before the command to select a separate profile. These sou
 
 ## Build a Windows preview package
 
-Use an x64 Python virtual environment with the project dependencies and PyInstaller installed. With the Microsoft Windows SDK's x64 MakeAppx available, run:
+Use an x64 virtual environment created with standard CPython from [python.org](https://www.python.org/downloads/windows/), with the project dependencies and PyInstaller installed. With the Microsoft Windows SDK's x64 MakeAppx available, run:
 
 ```powershell
 python -m pip install . "PyInstaller>=6,<7"

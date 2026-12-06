@@ -10,7 +10,11 @@ authors = [{name = "Vladimir Barabanov"}]
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
-dependencies = ["Pillow>=11", "pystray==0.19.5; sys_platform == 'win32'"]
+dependencies = [
+    "Pillow>=11",
+    "pystray==0.19.5; sys_platform == 'win32'",
+    "truststore>=0.10,<1; sys_platform == 'win32'",
+]
 
 [project.scripts]
 atlas-of-images = "wallpaper_atlas.__main__:main"
