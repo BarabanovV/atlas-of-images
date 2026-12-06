@@ -17,7 +17,7 @@ from . import APP_NAME, REPOSITORY_URL, __version__
 from .atlas import prepare_discovery
 from .branding import icon_image
 from .catalog import active_selection, read_preferences
-from .collection import LEGACY, Selection, as_image, initial_key, load, matches, space_topics
+from .collection import LEGACY, Selection, as_image, initial_key, load, matches, refresh, space_topics
 from .library import Library
 from .localization import LANGUAGES, STRINGS
 from .platforms import set_wallpaper
@@ -427,6 +427,26 @@ class Desktop:
             return self.strings["sources"]
         labels = self.collection["categories"].get(self.collection_key)
         return labels[self.language] if labels else self.strings["unavailable_collection"]
+
+    def check_updates(self):
+        self.root.after(86_400_000, self.check_updates)
+        if self.collection_key == LEGACY or not self.collection.get("data_version"):
+            return
+        future = self.updater.submit(refresh, self.directory, self.collection["data_version"])
+
+        def finish():
+            if not future.done() or self.busy:
+                self.root.after(1000, finish)
+                return
+            try:
+                updated = future.result()
+            except Exception:
+                logger.warning("Catalog update failed, keeping saved collection", exc_info=True)
+                return
+            if updated:
+                self.populate_menu()
+
+        self.root.after(1000, finish)
 
     def populate_menu(self):
         candidate = load(self.directory)
@@ -847,6 +867,8 @@ def run_window(directory: Path, language: str | None, image_id: int | None, *, s
         root.tk.call("tk", "scaling", dpi / 72)
     desktop = Desktop(root, directory, language or (saved if saved in LANGUAGES else "en"), image_id,
                       preferences, auto=auto, interval=interval if interval in INTERVALS else "10")
+    desktop.updater = ThreadPoolExecutor(max_workers=1)
+    root.after(12000, desktop.check_updates)
     root.protocol("WM_DELETE_WINDOW", desktop.close_window)
     if os.name == "nt":
         from .platforms.windows.hotkey import Shortcut, WallpaperHotkey
@@ -874,3 +896,4 @@ def run_window(directory: Path, language: str | None, image_id: int | None, *, s
         if desktop.tray is not None:
             desktop.tray.stop()
         desktop.executor.shutdown(wait=False, cancel_futures=True)
+        desktop.updater.shutdown(wait=False, cancel_futures=True)

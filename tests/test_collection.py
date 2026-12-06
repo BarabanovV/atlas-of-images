@@ -34,6 +34,24 @@ def sample():
 
 
 class CollectionTests(TestCase):
+    def test_update_keeps_last_good_snapshot(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "collection.json"
+            data = dict(sample(), data_version="2026-12-06.10")
+            c.install(data, root / "new.json")
+            payload = (root / "new.json").read_bytes()
+            manifest = dict(schema_version=1, data_version=data["data_version"], file=path.name,
+                            sha256=c.sha256(payload).hexdigest(), records=len(data["records"]))
+            with patch.object(c, "download", side_effect=[c.json.dumps(manifest), payload]):
+                self.assertTrue(c.refresh(root, "2026-12-06.9"))
+            manifest["data_version"] = "2026-12-06.11"
+            for bad in (b"truncated", payload):
+                with patch.object(c, "download", side_effect=[c.json.dumps(manifest), bad]):
+                    with self.assertRaises(ValueError):
+                        c.refresh(root, data["data_version"])
+                self.assertEqual(path.read_bytes(), payload)
+
     def test_install_and_invalid_replacement(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

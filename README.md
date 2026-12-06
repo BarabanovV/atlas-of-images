@@ -26,7 +26,7 @@ The image cache caps the longest edge at 3840 pixels, without upscaling during c
 
 ## Image sources
 
-Atlas currently supports the Cleveland Museum of Art, a curated Museu Nacional d’Art de Catalunya selection via Wikimedia Commons, reviewed NASA Science images, and NASA Astronomy Picture of the Day. See [supported sources and planned additions](SOURCES.md) for available themes, credits, and reuse information.
+Atlas currently supports the Cleveland Museum of Art, a curated Museu Nacional d’Art de Catalunya selection via Wikimedia Commons, The Metropolitan Museum of Art, reviewed NASA Science images, and NASA Astronomy Picture of the Day. See [supported sources and planned additions](SOURCES.md) for available themes, credits, and reuse information.
 
 ## Project structure
 
@@ -48,9 +48,9 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m wallpaper_atlas gui
 ```
 
-With a local collection installed, the development build opens **All** for new profiles. Choose **Painting** for all reviewed paintings or one of six genres, or **Space** for all reviewed NASA images or one of seven topics. Each space card has a short explanation in English, Russian, Spanish and Catalan. Existing source selections remain active until you choose a collection. Without a collection file, the app uses the existing source selection.
+The 0.2.0 Store package includes a snapshot of the reviewed catalog and opens **All** for new profiles. Choose **Painting** for all reviewed paintings or one of six genres, or **Space** for all reviewed NASA images or one of seven topics. All 300 cards have titles and descriptions in English, Russian, Spanish and Catalan. The catalog keeps full museum descriptions where supplied and uses short editorial captions otherwise. Translations include machine translations. Existing source selections remain active until you choose a collection. Without a collection file, the app uses the existing source selection.
 
-To try the [reviewed catalog](https://barabanovv.github.io/atlas-of-images/) in an isolated profile, run the following PowerShell commands from the checkout after installing the source preview. The download is manual. The app checks the embedded checksum and validates the collection when it opens.
+To try the [reviewed catalog](https://barabanovv.github.io/atlas-of-images/) in an isolated profile, run the following PowerShell commands from the checkout after installing the source preview. A source checkout needs an initial download. When a reviewed collection is active, Atlas checks GitHub Pages at startup and every 24 hours. It validates the manifest, checksums, source eligibility and categories before replacing the local snapshot. A failed download leaves the existing catalog in place. Images are downloaded on demand.
 
 ```powershell
 New-Item -ItemType Directory -Force .\atlas-data | Out-Null
