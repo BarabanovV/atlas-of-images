@@ -135,3 +135,40 @@ class CategoryTests(TestCase):
         options = {"preview_size": (24, 16)} if "preview_size" in inspect.signature(load_card).parameters else {}
         result = load_card(self.root / "one", selection, None, None, preload=future, **options)
         self.assertEqual(result[0]["id"], second["id"])
+
+    def test_extended_catalog_preserves_edits_and_does_not_broaden_a_removed_filter(self):
+        from copy import deepcopy
+        from wallpaper_atlas import collection
+
+        profile = self.root / "changes"
+        db = self.library("changes")
+        data = deepcopy(self.data)
+        data["data_version"] = "2030-01-01.1"
+        path = profile / "collection.json"
+        data["records"][0]["title"]["original"]["text"] = "Edited title"
+        collection.install(data, path)
+        keys = ("painting/still-life", "space/space-galaxies")
+        db.set_preference("collection_keys", json.dumps(keys))
+        selected = Selection(data, keys, "en")
+        db.import_records(selected.records())
+        item = db.list_images()[0]["id"]
+        db.block(item)
+        data["data_version"] = "2030-01-01.2"
+        data["categories"]["new-topic"] = dict.fromkeys(("en", "ru", "es", "ca"), "New topic")
+        extra = deepcopy(data["records"][0])
+        extra["record_id"] = "extra"
+        extra.pop("genre")
+        extra["themes"] = [{"id": "new-topic"}]
+        data["records"].append(extra)
+        collection.install(data, path)
+        updated = collection.load(profile)
+        self.assertEqual(Selection(updated, "painting/new-topic", "en").records()[0].source_id, "extra")
+        self.assertEqual(len(Selection(updated, "painting", "en").records()), 6)
+        self.assertEqual(Selection(updated, "portrait", "en").records()[0].title, "Edited title")
+        data["records"][-2]["themes"] = [{"id": "space-moon"}]
+        data["data_version"] = "2030-01-01.3"
+        collection.install(data, path)
+        reopened = self.library("changes")
+        self.assertEqual(saved_categories(reopened), keys)
+        self.assertFalse(Selection(collection.load(profile), keys, "en").records())
+        self.assertEqual([row["id"] for row in reopened.excluded()], [item])

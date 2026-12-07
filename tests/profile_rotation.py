@@ -51,6 +51,12 @@ def run(directory, baseline, native=False):
         return BytesIO(payload.getvalue())
 
     root = tk.Tk()
+    def fail_callback(exc, value, tb):
+        import traceback
+        traceback.print_exception(exc, value, tb)
+        root.quit()
+
+    root.report_callback_exception = fail_callback
     root.withdraw()
     proc = psutil.Process()
     samples = []

@@ -90,8 +90,14 @@ jobs:
           $env:PYTHONPATH = Join-Path $PWD 'reference'
           python tests/profile_rotation.py --baseline
 
-      - name: Check timed rotation with the Windows system menu open
+      - name: Exercise all four languages with the published catalog and generated pictures
         if: github.ref == 'refs/heads/atlas-14'
+        timeout-minutes: 4
+        run: |
+          $env:PYTHONPATH = $PWD.Path
+          python -u tests/catalog_acceptance.py
+      - name: Check timed rotation with the Windows system menu open
+        if: always() && github.ref == 'refs/heads/atlas-14'
         timeout-minutes: 2
         run: |
           $env:PYTHONPATH = $PWD.Path
