@@ -6,6 +6,7 @@ import time
 import tkinter as tk
 
 from PIL import Image
+import win32con
 import win32gui
 import win32ui
 
@@ -14,9 +15,11 @@ from wallpaper_atlas.library import Library
 
 
 def capture(root, name):
-    handle = int(root.frame(), 0)
-    left, top, right, bottom = win32gui.GetWindowRect(handle)
-    size = right - left, bottom - top
+    handle = root.winfo_id()
+    size = root.winfo_width(), root.winfo_height()
+    screen = root.winfo_screenwidth(), root.winfo_screenheight()
+    frame = int(root.frame(), 0)
+    print(screen, size)
     src = win32gui.GetWindowDC(handle)
     dc = win32ui.CreateDCFromHandle(src)
     target = dc.CreateCompatibleDC()
@@ -24,8 +27,17 @@ def capture(root, name):
     bitmap.CreateCompatibleBitmap(dc, *size)
     target.SelectObject(bitmap)
     try:
-        assert ctypes.windll.user32.PrintWindow(
-            ctypes.c_void_p(handle), ctypes.c_void_p(target.GetSafeHdc()), 2)
+        for y in (0, size[1] - min(screen[1] - 80, size[1])):
+            for x in (0, size[0] - min(screen[0] - 40, size[0])):
+                win32gui.SetWindowPos(frame, win32con.HWND_TOP, 5-x, 5-y, 0, 0, win32con.SWP_NOSIZE)
+                for _ in range(10):
+                    root.update()
+                    time.sleep(0.025)
+                win32gui.RedrawWindow(handle, None, None, win32con.RDW_UPDATENOW |
+                                      win32con.RDW_INVALIDATE | win32con.RDW_ALLCHILDREN)
+                root.update()
+                target.BitBlt((x, y), (min(size[0]-x, screen[0]-40), min(size[1]-y, screen[1]-80)),
+                              dc, (x, y), win32con.SRCCOPY)
         image = Image.frombuffer("RGB", size, bitmap.GetBitmapBits(True), "raw", "BGRX", 0, 1)
         print(name, size)
         image.save(f"screenshots/{name}.png")
@@ -73,14 +85,14 @@ with TemporaryDirectory() as directory:
             db.import_records(collection.Selection(data, "all", language).records())
             if not chosen:
                 rows = {str(r["source_id"]): r for r in db.list_images() if r["source"] == "cma"}
-                for key in ("104168", "135185", "119703", "101471", "127224"):
+                for key in ("119703", "135185", "104168", "101471", "127224"):
                     try:
-                        db.prepare(rows[key], timeout=12)
+                        db.prepare(rows[key], timeout=20)
                     except (OSError, ValueError, KeyError) as exc:
                         print(key, type(exc).__name__)
                         continue
                     chosen.append(rows[key]["id"])
-                    if len(chosen) == 2:
+                    if len(chosen) == 1:
                         break
         assert chosen
         for item in chosen:
