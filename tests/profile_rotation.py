@@ -1,5 +1,7 @@
 """Offline hidden-window benchmark. Run with the checkout on PYTHONPATH."""
 import argparse
+import ctypes
+import os
 import gc
 from io import BytesIO
 from pathlib import Path
@@ -16,7 +18,26 @@ from wallpaper_atlas import collection, desktop
 from wallpaper_atlas.library import Library
 
 
-def run(directory, baseline):
+def apply_windows(path, original):
+    from wallpaper_atlas.platforms.windows.wallpaper import desktop_wallpaper, monitors
+    original(path)
+    with desktop_wallpaper() as call:
+        targets = list(monitors(call))
+        assert targets
+        for device, size in targets:
+            value = ctypes.c_void_p()
+            call(4, ctypes.HRESULT, (ctypes.c_wchar_p, ctypes.POINTER(ctypes.c_void_p)),
+                 device, ctypes.byref(value))
+            try:
+                actual = Path(ctypes.wstring_at(value))
+                assert actual.parent == path.parent.parent / "desktop"
+                with Image.open(actual) as rendered:
+                    assert rendered.size == size
+            finally:
+                ctypes.windll.ole32.CoTaskMemFree(value)
+
+
+def run(directory, baseline, native=False):
     data = sample()
     collection.install(data, directory / "collection.json")
     payload = BytesIO()
@@ -45,10 +66,19 @@ def run(directory, baseline):
         return after(delay, callback, *args)
 
     def poll():
-        if monotonic() - start > 90:
+        if monotonic() - start > (240 if native else 90):
+            root.quit()
+            return
+        if not app.busy and app.status == "auto_error":
             root.quit()
             return
         if not app.busy and len(applied) > len(samples):
+            if native:
+                db = Library(directory)
+                try:
+                    assert db.applied()["id"] == app.current[0]["id"] == db.current()["id"]
+                finally:
+                    db.close()
             samples.append(proc.memory_info().rss / 2**20)
             if len(samples) == 100:
                 app.cancel_rotation()
@@ -56,8 +86,15 @@ def run(directory, baseline):
                 return
         after(5, poll)
 
+    original = desktop.set_wallpaper
+
+    def apply(path):
+        if native:
+            apply_windows(path, original)
+        applied.append(path)
+
     with patch("wallpaper_atlas.library.open_url", download), patch.object(
-            desktop, "set_wallpaper", applied.append):
+            desktop, "set_wallpaper", apply):
         app = desktop.Desktop(root, directory, "en", None, auto=True)
         root.after = accelerate
         after(5, poll)
@@ -96,6 +133,9 @@ def run(directory, baseline):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--baseline", action="store_true")
+    parser.add_argument("--windows-runner", action="store_true")
     args = parser.parse_args()
+    if args.windows_runner and (os.name != "nt" or os.getenv("RUNNER_ENVIRONMENT") != "github-hosted"):
+        raise SystemExit("Requires a disposable Windows runner")
     with TemporaryDirectory() as tmp:
-        run(Path(tmp), args.baseline)
+        run(Path(tmp), args.baseline, args.windows_runner)
