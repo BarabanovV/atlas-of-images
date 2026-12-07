@@ -73,13 +73,20 @@ def probe(directory):
         app.rotation_seconds = lambda: 0.3
         root.after = schedule
         original(3100, lambda: Thread(target=check, daemon=True).start())
-        original(8400, root.quit)
+        minimized = []
+        def minimize():
+            root.iconify()
+            minimized.append(len(ticks))
+
+        original(8100, minimize)
+        original(11700, root.quit)
         try:
             root.mainloop()
             app.cancel_rotation()
             with closing(Library(directory)) as db:
                 assert db.applied()["id"] == db.current()["id"] == app.applied_id == app.current[0]["id"]
                 assert len(ticks) == db.db.execute("SELECT count(*) FROM history").fetchone()[0]
+            assert root.state() == "iconic" and len(ticks) > minimized[0], "No minimized rotation"
             assert result, "Menu probe did not finish"
             before, after, count = result[0]
             print("Menu flags", before, after, "rotation callbacks during menu", count,

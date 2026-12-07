@@ -42,6 +42,17 @@ def state(db):
     return row["id"] if row else None
 
 
+def next_change(db, previous, number):
+    deadline = monotonic() + 85
+    while state(db) == previous:
+        assert monotonic() < deadline, "Timed out waiting for rotation"
+        sleep(.25)
+    current = state(db)
+    assert db.current()["id"] == current
+    assert db.db.execute("SELECT COUNT(*) FROM history").fetchone()[0] == number
+    verify_windows(db.cache / f"{current}.jpg")
+
+
 def check(exe, folder, startup):
     data = sample()
     data["data_version"] = "2099-01-01.1"
@@ -73,6 +84,9 @@ def check(exe, folder, startup):
             hwnd = window(user, process.pid)
             if startup:
                 assert not hwnd, "Startup unexpectedly opened a visible window"
+                next_change(db, previous, 2)
+                assert not window(user, process.pid)
+                print("Verified one-minute startup rotation with no visible window")
                 return
             assert hwnd
             thread = user.GetWindowThreadProcessId(hwnd, None)
@@ -100,6 +114,11 @@ def check(exe, folder, startup):
             sleep(1)
             assert state(db) == previous
             assert not user.IsHungAppWindow(hwnd)
+            user.ShowWindow(hwnd, 6)
+            assert user.IsIconic(hwnd)
+            next_change(db, previous, 4)
+            assert user.IsIconic(hwnd)
+            print("Verified one-minute rotation while minimized")
         finally:
             if process.poll() is None:
                 process.terminate()

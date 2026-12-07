@@ -82,9 +82,9 @@ jobs:
           python -m pip install psutil
           $env:PYTHONPATH = $PWD.Path
           python tests/profile_rotation.py
-      - name: Verify background launch and two one-minute changes inside the packaged system menu
-        if: github.event_name == 'push' && github.ref == 'refs/heads/atlas-14'
-        timeout-minutes: 5
+      - name: Verify one-minute rotation at startup, inside the packaged system menu and minimized
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/atlas-14') || (github.event_name == 'workflow_dispatch' && !inputs.store)
+        timeout-minutes: 7
         run: |
           $env:PYTHONPATH = $PWD.Path
           python -u tests/windows_package_probe.py "$env:RUNNER_TEMP\preview"
@@ -111,7 +111,7 @@ jobs:
           retention-days: 1
 
   acceptance:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/atlas-14'
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/atlas-14') || (github.event_name == 'workflow_dispatch' && !inputs.store)
     runs-on: windows-2025
     timeout-minutes: 15
     steps:
@@ -128,19 +128,18 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install . psutil
       - name: Exercise all four languages with the published catalog and generated pictures
-        if: github.ref == 'refs/heads/atlas-14'
         timeout-minutes: 4
         run: |
           $env:PYTHONPATH = $PWD.Path
           python -u tests/catalog_acceptance.py
       - name: Check timed rotation with the Windows system menu open
-        if: always() && github.ref == 'refs/heads/atlas-14'
+        if: always()
         timeout-minutes: 2
         run: |
           $env:PYTHONPATH = $PWD.Path
           python -u tests/windows_menu_probe.py
       - name: Check 100 native Windows wallpaper changes on the disposable runner
-        if: always() && github.ref == 'refs/heads/atlas-14'
+        if: always()
         timeout-minutes: 5
         run: |
           $env:PYTHONPATH = $PWD.Path
