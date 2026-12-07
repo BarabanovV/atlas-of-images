@@ -73,9 +73,23 @@ def finish():
         observed.append(window.info_item == 2 and window.current[0]["id"] == 1
                         and root.state() == "withdrawn")
         first = window.wallpaper_info
+        first.update_idletasks()
+        width = first.winfo_width()
         window.portal_shortcut.activate()
         observed.append(not first.winfo_exists() and root.state() == "withdrawn")
+        def write_tall_article(article, record):
+            article.configure(state="normal")
+            article.insert("end", "Title\n", "title")
+            article.insert("end", "\n".join(["Description"] * 24))
+            article.configure(state="disabled")
+            window.test_article = article
+
+        window.write_article = write_tall_article
+        window.window_monitor = lambda: (0, 0, root.winfo_screenwidth(), 1800)
         window.portal_shortcut.activate()
+        window.wallpaper_info.update_idletasks()
+        observed.append(window.wallpaper_info.winfo_width() == width
+                        and window.test_article.yview() == (0.0, 1.0))
         observed.append(window.wallpaper_info.winfo_exists() and window.info_item == 2
                         and root.state() == "withdrawn")
     finally:
@@ -86,5 +100,5 @@ root.mainloop()
 window.executor.shutdown(wait=True)
 instance.lock.close()
 window.preview_worker.shutdown(wait=True)
-assert observed == [True] * 8 and window.photo is None
+assert observed == [True] * 9 and window.photo is None
 print("Tk preview, GTK, TLS roots, GSettings schema, profile lock, login entry, localized shortcuts and hidden wallpaper card passed.")

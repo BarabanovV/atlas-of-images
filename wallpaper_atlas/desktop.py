@@ -1106,11 +1106,10 @@ class Desktop:
         if monitor is not None:
             x, y, w, h = monitor
             width, height = min(width, round(.85 * w)), min(height, round(.8 * h))
-            dialog.geometry(f"{width}x{height}+{x + (w - width) // 2}+{y + (h - height) // 2}")
+            dialog.withdraw()
         else:
             dialog.geometry(f"{width}x{height}")
         frame = ttk.Frame(dialog, padding=16)
-        frame.pack(fill="both", expand=True)
         if record is None:
             ttk.Label(frame, text=strings["no_applied_wallpaper"], wraplength=round(430 * self.ui_scale)).pack(
                 anchor="w", pady=8)
@@ -1127,7 +1126,21 @@ class Desktop:
                 side="bottom", anchor="e", pady=(8, 0))
             card = ttk.Frame(frame)
             card.pack(fill="both", expand=True)
-            self.write_article(self.make_article(card), record)
+            article = self.make_article(card)
+            self.write_article(article, record)
+            if monitor is not None:
+                # Lay out the wrapped text at its final width before showing the window.
+                frame.place(width=width, height=height)
+                frame.update_idletasks()
+                pixels = int(article.tk.call(article, "count", "-update", "-ypixels", "1.0", "end"))
+                inset = sum(article.winfo_pixels(article[key]) for key in ("pady", "bd", "highlightthickness"))
+                needed = height - article.winfo_height() + pixels + 2 * inset
+                height = min(round(.8 * h), max(height, needed))
+                frame.place_forget()
+        frame.pack(fill="both", expand=True)
+        if monitor is not None:
+            dialog.geometry(f"{width}x{height}+{x + (w - width) // 2}+{y + (h - height) // 2}")
+            dialog.deiconify()
         dialog.bind("<Escape>", lambda _: dialog.destroy())
         dialog.lift()
         dialog.focus_force()
