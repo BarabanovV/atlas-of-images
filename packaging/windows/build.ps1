@@ -24,6 +24,12 @@ try {
         throw 'Atlas of Images must use an X.Y.Z version with numeric components from 0 to 65535.'
     }
 
+    if ($IdentityName -or $Publisher -or $PublisherDisplayName) {
+        if (!$IdentityName -or !$Publisher -or !$PublisherDisplayName) { throw 'Incomplete Store identity.' }
+        & $Python -c "from wallpaper_atlas import collection as c; c.refresh(c.BUNDLED.parent, None); print('Verified catalog records:', len(c.read(c.BUNDLED)['records']))"
+        if ($LASTEXITCODE) { throw 'Could not verify the public catalog.' }
+    }
+
     $build = New-Item -ItemType Directory -Force -Path 'build\windows'
     $dist = New-Item -ItemType Directory -Force -Path 'dist'
     $env:ATLAS_BUILD_ICON = Join-Path $build.FullName 'AtlasOfImages.ico'
@@ -45,6 +51,9 @@ icon_image(256).save(os.environ["ATLAS_BUILD_ICON"], sizes=[(16, 16), (32, 32), 
     if ($LASTEXITCODE -ne 0) { throw 'PyInstaller failed.' }
 
     $layout = Join-Path $stage.FullName 'AtlasOfImages'
+    if ($IdentityName -and !(Test-Path (Join-Path $layout '_internal/wallpaper_atlas/assets/collection.json'))) {
+        throw 'The Store layout is missing its catalog.'
+    }
     Copy-Item -LiteralPath (Join-Path $layout 'AtlasOfImages.exe') -Destination (Join-Path $layout 'AtlasOfImagesStartup.exe')
     Copy-Item -LiteralPath 'LICENSE' -Destination (Join-Path $layout 'LICENSE')
     [xml] $manifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'AppxManifest.xml') -Raw

@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      store:
+        description: Build a Microsoft Store upload from main
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -26,15 +31,27 @@ jobs:
         run: python -m pip install . "PyInstaller>=6,<7"
       - name: Run offline tests
         run: python -m unittest discover -s tests -v
-      - name: Build and unpack unsigned preview MSIX
+      - name: Build and unpack unsigned MSIX
+        env:
+          STORE_BUILD: ${{ inputs.store && github.ref == 'refs/heads/main' }}
+          PACKAGE_NAME: ${{ vars.ATLAS_PACKAGE_NAME }}
+          PACKAGE_PUBLISHER: ${{ vars.ATLAS_PACKAGE_PUBLISHER }}
+          DISPLAY_NAME: ${{ vars.ATLAS_PUBLISHER_DISPLAY_NAME }}
         run: |
           $sdk = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'
           $makeAppx = Get-Item "$sdk\10.*\x64\makeappx.exe" |
             Sort-Object { [version]$_.Directory.Parent.Name } -Descending |
             Select-Object -First 1
           if (!$makeAppx) { throw 'Windows SDK x64 MakeAppx is missing.' }
-          ./packaging/windows/build.ps1 -MakeAppx $makeAppx.FullName
-          & $makeAppx.FullName unpack /p dist\AtlasOfImages-preview-x64.msix /d "$env:RUNNER_TEMP\preview" /o
+          $kind = 'preview'
+          $identity = @{}
+          if ($env:STORE_BUILD -eq 'true') {
+            $kind = 'store'
+            $identity = @{IdentityName=$env:PACKAGE_NAME; Publisher=$env:PACKAGE_PUBLISHER; PublisherDisplayName=$env:DISPLAY_NAME}
+            if (!$env:PACKAGE_NAME -or !$env:PACKAGE_PUBLISHER -or !$env:DISPLAY_NAME) { throw 'Missing Partner Center identity.' }
+          }
+          ./packaging/windows/build.ps1 -MakeAppx $makeAppx.FullName @identity
+          & $makeAppx.FullName unpack /p "dist\AtlasOfImages-$kind-x64.msix" /d "$env:RUNNER_TEMP\preview" /o
           if ($LASTEXITCODE) { throw 'Could not unpack preview MSIX.' }
       - name: Check the packaged application opens a responsive window
         working-directory: ${{ runner.temp }}\preview
@@ -72,3 +89,12 @@ jobs:
         run: |
           $env:PYTHONPATH = Join-Path $PWD 'reference'
           python tests/profile_rotation.py --baseline
+
+      - name: Save the tested Store upload for one day
+        if: inputs.store && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: atlas-store-x64
+          path: dist/AtlasOfImages-store-x64.msix
+          if-no-files-found: error
+          retention-days: 1

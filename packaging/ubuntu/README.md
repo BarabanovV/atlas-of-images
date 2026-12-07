@@ -2,7 +2,7 @@
 
 ## About
 
-The Ubuntu App Center preview targets Ubuntu GNOME on amd64 and uses a strict, development-grade Snap based on core26. Its provisional name is `atlas-of-images`. The Snap runs the shared Python app with the GNOME platform runtime, Ubuntu Tcl/Tk and Pillow. The source installation and Snap use separate profiles. Run only one wallpaper manager at a time.
+The Ubuntu App Center preview targets Ubuntu GNOME on amd64 and uses a strict Snap based on core26. Its provisional name is `atlas-of-images`. The Snap runs the shared Python app with the GNOME platform runtime, Ubuntu Tcl/Tk and Pillow. The source installation and Snap use separate profiles. Run only one wallpaper manager at a time.
 
 The [Snap metadata](snap.yaml.in) contains the proposed English store summary and description. The [launcher](atlas-of-images.desktop) has localized comments. The app uses the public reviewed catalog, downloads images on demand and stores the profile under `$SNAP_USER_COMMON/data/wallpaper-atlas`. See [privacy](../../PRIVACY.md) and [image sources](../../SOURCES.md). The package includes metadata and the Atlas icon. It contains no collection artwork.
 
@@ -50,7 +50,7 @@ snap run atlas-of-images
 1. Confirm the runtime, network, display, GSettings and desktop connections. Check a fresh profile and online downloads. Compare light and dark wallpaper URIs and inspect the actual desktop on every screen and workspace.
 2. Close the window. Verify one full five-minute rotation, panel actions, reopening, pause and quit. Relaunch while hidden and verify there is one instance. Check sign-in launch after a new login.
 3. Check all four languages, offline behavior, an update with history preserved and removal. Record any missing interface or AppArmor denial before changing permissions.
-4. Run the current Canonical review tools on the exact file. Confirm the intended publisher and name before registration. Prepare screenshots using cleared images and a clean profile, check credits and privacy links, and verify the release tag and source revision. Registration, upload and channel release are separate decisions. This build has `grade: devel`.
+4. Run the current Canonical review tools on the exact file. Confirm the intended publisher and name before registration. Prepare screenshots using cleared images and a clean profile, check credits and privacy links, and verify the release tag and source revision. Registration, upload and channel release are separate decisions. The package uses `grade: stable`. Uploading it for review does not release it to a channel.
 
 ## Uninstall
 

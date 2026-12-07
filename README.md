@@ -123,7 +123,7 @@ Use `--data-dir PATH` before the command to select a separate profile. These sou
 
 ## Build an Ubuntu preview package
 
-See the [Ubuntu Snap build and validation guide](packaging/ubuntu/README.md) for the development package, its separate profile and the remaining GNOME checks.
+See the [Ubuntu Snap build and validation guide](packaging/ubuntu/README.md) for the strict package, its separate profile and the remaining GNOME checks.
 
 ## Build a Windows preview package
 
@@ -135,6 +135,8 @@ python -m pip install . "PyInstaller>=6,<7"
 ```
 
 The script builds a self-contained layout and writes `dist/AtlasOfImages-preview-x64.msix`. For a Store submission, pass the values from Partner Center via `-IdentityName`, `-Publisher`, and `-PublisherDisplayName`. The Store build writes `dist/AtlasOfImages-store-x64.msix` for upload. Microsoft signs the package during the Store publishing process. Test signed installation, startup after sign-in, and uninstallation before releasing it.
+
+For a Store upload, run **Windows preview** manually on `main` with `store` enabled. Set the repository variables `ATLAS_PACKAGE_NAME`, `ATLAS_PACKAGE_PUBLISHER` and `ATLAS_PUBLISHER_DISPLAY_NAME` to the product identity from Partner Center. The build validates the public catalog, bundles it and keeps the tested unsigned package as a workflow artifact for one day. Submission to Microsoft is a separate step.
 
 For a release, update `__version__` in [wallpaper_atlas/__init__.py](wallpaper_atlas/__init__.py). The About dialog and the Python package use this `X.Y.Z` version. The Windows build writes `X.Y.Z.0` into the MSIX manifest and rejects versions that cannot be represented in that format. For example, app version `1.0.1` becomes package version `1.0.1.0`.
 
