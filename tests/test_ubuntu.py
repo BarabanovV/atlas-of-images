@@ -6,15 +6,43 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from unittest import TestCase, skipUnless
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from PIL import Image
 
 from wallpaper_atlas.platforms.ubuntu import startup, wallpaper
-from wallpaper_atlas.platforms.ubuntu.monitors import displays, primary_monitor, render, window_geometry
+from wallpaper_atlas.platforms.ubuntu.monitors import displays, primary_monitor, render, window_geometry, window_monitor
 
 
 class CompositionTests(TestCase):
+    @patch.dict(os.environ, {"XDG_SESSION_TYPE": "wayland", "XDG_CURRENT_DESKTOP": "ubuntu:GNOME"})
+    @patch("wallpaper_atlas.platforms.ubuntu.monitors.randr_monitors")
+    @patch("wallpaper_atlas.platforms.ubuntu.monitors.compositor_position")
+    def test_fresh_monitor_per_open_despite_stale_xwayland_pointer(self, position, screens):
+        primary = (0, 0, 5120, 2880)
+        secondary = (5120, 342, 3840, 2160)
+        screens.return_value = [(*primary, True), (*secondary, False)]
+        root = Mock()
+        root.winfo_pointerxy.return_value = (7638, 1121)
+        position.side_effect = [(2560, 1440), (7040, 1422), None]
+        self.assertEqual(window_monitor(root, False), primary)
+        position.assert_not_called()
+        self.assertEqual(window_monitor(root, True), primary)
+        self.assertEqual(window_monitor(root, True), secondary)
+        root.winfo_pointerxy.assert_not_called()
+        self.assertEqual(window_monitor(root, True), secondary)
+        root.winfo_pointerxy.assert_called_once()
+
+    @patch.dict(os.environ, {"XDG_SESSION_TYPE": "x11"})
+    @patch("wallpaper_atlas.platforms.ubuntu.monitors.randr_monitors")
+    @patch("wallpaper_atlas.platforms.ubuntu.monitors.compositor_position")
+    def test_native_x11_uses_pointer_directly(self, position, screens):
+        screens.return_value = [(0, 0, 1920, 1080, True), (1920, 0, 1920, 1080, False)]
+        root = Mock()
+        root.winfo_pointerxy.return_value = (2500, 760)
+        self.assertEqual(window_monitor(root, True), (1920, 0, 1920, 1080))
+        position.assert_not_called()
+
     @patch("wallpaper_atlas.platforms.ubuntu.monitors.subprocess.run")
     def test_center_uses_offset_primary_instead_of_combined_desktop(self, run):
         run.return_value.stdout = ("Monitors: 2\n"

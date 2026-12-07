@@ -41,7 +41,7 @@ desktop.set_window_icon(root)
 window = desktop.Desktop(root, profile, "en", 1)
 window.warm_next = lambda: None
 window.ubuntu_session = instance
-window.portal_shortcut = ShortcutSettings(window, window.show_wallpaper_info)
+window.portal_shortcut = ShortcutSettings(window, window.toggle_wallpaper_info)
 observed = []
 
 
@@ -72,6 +72,12 @@ def finish():
         window.portal_shortcut.activate()
         observed.append(window.info_item == 2 and window.current[0]["id"] == 1
                         and root.state() == "withdrawn")
+        first = window.wallpaper_info
+        window.portal_shortcut.activate()
+        observed.append(not first.winfo_exists() and root.state() == "withdrawn")
+        window.portal_shortcut.activate()
+        observed.append(window.wallpaper_info.winfo_exists() and window.info_item == 2
+                        and root.state() == "withdrawn")
     finally:
         window.quit()
 
@@ -80,5 +86,5 @@ root.mainloop()
 window.executor.shutdown(wait=True)
 instance.lock.close()
 window.preview_worker.shutdown(wait=True)
-assert observed == [True] * 6 and window.photo is None
+assert observed == [True] * 8 and window.photo is None
 print("Tk preview, GTK, TLS roots, GSettings schema, profile lock, login entry, localized shortcuts and hidden wallpaper card passed.")

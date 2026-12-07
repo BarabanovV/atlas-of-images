@@ -475,10 +475,9 @@ class Desktop:
         self.about_button.focus_set()
 
     def window_monitor(self):
-        from .platforms.ubuntu.monitors import primary_monitor
+        from .platforms.ubuntu.monitors import window_monitor
 
-        pointer = self.root.winfo_pointerxy() if self.follow_pointer else None
-        return primary_monitor(self.root.winfo_screenwidth(), self.root.winfo_screenheight(), pointer)
+        return window_monitor(self.root, self.follow_pointer)
 
     def place_main_window(self):
         from .platforms.ubuntu.monitors import window_geometry
@@ -1078,6 +1077,14 @@ class Desktop:
         article.configure(state="disabled")
         article.yview_moveto(0)
 
+    def toggle_wallpaper_info(self):
+        dialog = self.wallpaper_info
+        if dialog is not None and dialog.winfo_exists() and dialog.state() not in ("withdrawn", "iconic"):
+            dialog.destroy()
+            self.wallpaper_info = None
+            return
+        self.show_wallpaper_info()
+
     def show_wallpaper_info(self):
         strings = self.strings
         library = Library(self.directory)
@@ -1087,6 +1094,7 @@ class Desktop:
             library.close()
         if self.wallpaper_info is not None and self.wallpaper_info.winfo_exists():
             self.wallpaper_info.destroy()
+        monitor = self.window_monitor() if sys.platform == "linux" else None
         dialog = self.wallpaper_info = tk.Toplevel(self.root)
         dialog.title(strings["tray_about"])
         width, height = round(540 * self.ui_scale), round(390 * self.ui_scale)
@@ -1095,8 +1103,8 @@ class Desktop:
             body = font.Font(root=dialog, font=(self.article_fonts[0], 11))
             width = min(max(680, 72 * body.measure("0")), round(dialog.winfo_screenwidth() * 0.85))
             height = min(max(460, 17 * body.metrics("linespace")), round(dialog.winfo_screenheight() * 0.8))
-        if sys.platform == "linux":
-            x, y, w, h = self.window_monitor()
+        if monitor is not None:
+            x, y, w, h = monitor
             width, height = min(width, round(.85 * w)), min(height, round(.8 * h))
             dialog.geometry(f"{width}x{height}+{x + (w - width) // 2}+{y + (h - height) // 2}")
         else:

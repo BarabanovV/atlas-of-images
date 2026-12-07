@@ -59,7 +59,7 @@ snap run atlas-of-images
 
 1. Confirm the runtime, network, display, GSettings and desktop connections. Check a fresh profile and online downloads. Compare light and dark wallpaper URIs and inspect the actual desktop on every screen and workspace.
 2. Close the window. Verify one full five-minute rotation, panel actions, reopening, pause and quit. Relaunch while hidden and verify there is one instance. Check sign-in launch after a new login.
-3. Confirm the shortcut in GNOME. Check the current wallpaper card when hidden and after restarting Atlas. Disable the shortcut and verify it stops opening the card.
+3. Confirm the shortcut in GNOME. With Atlas hidden, check that the shortcut opens the applied wallpaper card, closes it on the next press and reopens it on the display under the pointer when that option is enabled. Repeat after restarting Atlas. Disable the shortcut and verify it stops opening the card.
 4. Check all four languages, offline behavior, an update with history preserved and removal. Record any missing interface or AppArmor denial before changing permissions.
 5. Run the current Canonical review tools on the exact file. Confirm the intended publisher and name before registration. Prepare screenshots using cleared images and a clean profile, check credits and privacy links, and verify the release tag and source revision. Registration, upload and channel release are separate decisions. The package uses `grade: stable`. Uploading it for review does not release it to a channel.
 

@@ -66,11 +66,11 @@ def attach(app, desktop, startup):
 
         check_activation()
         from .portal import ShortcutSettings
-        desktop.portal_shortcut = ShortcutSettings(desktop, lambda: invoke(desktop.show_wallpaper_info))
+        desktop.portal_shortcut = ShortcutSettings(desktop, lambda: invoke(desktop.toggle_wallpaper_info))
     else:
         app.connect("activate", lambda *_: invoke(desktop.show_window))
         action = Gio.SimpleAction.new("about-image", None)
-        action.connect("activate", lambda *_: invoke(desktop.show_wallpaper_info))
+        action.connect("activate", lambda *_: invoke(desktop.toggle_wallpaper_info))
         app.add_action(action)
         try:
             from .hotkey import WallpaperHotkey
