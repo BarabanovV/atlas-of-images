@@ -11,7 +11,7 @@ from unittest.mock import patch
 from PIL import Image
 
 from wallpaper_atlas.platforms.ubuntu import startup, wallpaper
-from wallpaper_atlas.platforms.ubuntu.monitors import primary_monitor, render, window_geometry
+from wallpaper_atlas.platforms.ubuntu.monitors import displays, primary_monitor, render, window_geometry
 
 
 class CompositionTests(TestCase):
@@ -24,6 +24,22 @@ class CompositionTests(TestCase):
         self.assertEqual(window_geometry(monitor), (1920, 1080, 2240, 260))
         self.assertEqual(primary_monitor(4480, 1520, (1800, 80)), (0, 0, 1920, 1080))
         self.assertEqual(primary_monitor(4480, 1520, (10, 1400)), monitor)
+
+    @patch.dict(os.environ, {"ATLAS_SNAP": "1", "SNAP_NAME": "atlas-of-images"})
+    @patch("wallpaper_atlas.platforms.ubuntu.monitors.subprocess.run")
+    def test_snap_uses_active_outputs_and_limits_fractional_scaling(self, run):
+        run.return_value.stdout = ("Monitors: 2\n"
+                                   " 0: +*DP-2 5120/600x2880/340+0+0 DP-2\n"
+                                   " 1: +HDMI-1 3840/350x2160/200+5120+342 HDMI-1\n")
+        screens = displays()
+        self.assertEqual(screens, [(0, 0, 5120, 2880, 5120, 2880),
+                                   (5120, 342, 3840, 2160, 3840, 2160)])
+        with patch("wallpaper_atlas.platforms.ubuntu.monitors.compose_wallpaper") as compose:
+            image = Image.new("RGB", (20, 40))
+            self.assertEqual(render(image, screens)[1], "scaled")
+            compose.assert_called_once_with(image, (3840, 2160))
+        run.side_effect = subprocess.TimeoutExpired("xrandr", 2)
+        self.assertEqual(displays(), [])
 
     def test_same_aspect_uses_largest_physical_mode(self):
         portrait = Image.new("RGB", (20, 40), "red")

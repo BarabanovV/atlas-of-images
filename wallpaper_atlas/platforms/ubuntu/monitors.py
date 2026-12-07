@@ -7,9 +7,14 @@ import subprocess
 from PIL import Image
 
 from ...composition import compose_wallpaper
+from .startup import is_snap
 
 
 def displays():
+    if is_snap():
+        # The desktop plug permits RandR but not Mutter's DisplayConfig API.
+        return [(x, y, w, h, w, h) for x, y, w, h, _ in randr_monitors()]
+
     from gi.repository import Gio
 
     bus = Gio.bus_get_sync(Gio.BusType.SESSION)
@@ -29,14 +34,12 @@ def displays():
     return result
 
 
-def primary_monitor(screen_width, screen_height, pointer=None):
-    """Tk on XWayland uses RandR pixels, not Mutter's logical dimensions."""
+def randr_monitors():
     try:
         result = subprocess.run(["xrandr", "--listactivemonitors"], capture_output=True,
                                 text=True, check=True, timeout=2)
     except (OSError, subprocess.SubprocessError):
-        return 0, 0, screen_width, screen_height
-    first = primary = None
+        return
     for line in result.stdout.splitlines():
         fields = line.split()
         if len(fields) < 3:
@@ -47,9 +50,16 @@ def primary_monitor(screen_width, screen_height, pointer=None):
         width, height, x, y = map(int, match.groups())
         if width <= 0 or height <= 0:
             continue
+        yield x, y, width, height, "*" in fields[1]
+
+
+def primary_monitor(screen_width, screen_height, pointer=None):
+    """Tk on XWayland uses RandR pixels, not Mutter's logical dimensions."""
+    first = primary = None
+    for x, y, width, height, is_primary in randr_monitors():
         if pointer and x <= pointer[0] < x + width and y <= pointer[1] < y + height:
             return x, y, width, height
-        if "*" in fields[1]:
+        if is_primary:
             primary = x, y, width, height
         if first is None:
             first = x, y, width, height
@@ -67,7 +77,12 @@ def render(image, screens):
         raise ValueError("No active screens")
     largest = max(screens, key=lambda s: s[4] * s[5])
     if all(s[4] * largest[5] == s[5] * largest[4] for s in screens):
-        return compose_wallpaper(image, largest[4:]), "scaled"
+        width, height = largest[4:]
+        if is_snap():
+            # Fractional scaling can inflate XWayland pixels beyond the physical panel.
+            scale = min(1, sqrt(3840 * 2160 / (width * height)))
+            width, height = max(1, round(width * scale)), max(1, round(height * scale))
+        return compose_wallpaper(image, (width, height)), "scaled"
 
     left = min(s[0] for s in screens)
     top = min(s[1] for s in screens)

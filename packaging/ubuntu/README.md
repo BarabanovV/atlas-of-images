@@ -2,13 +2,23 @@
 
 ## About
 
-The Ubuntu App Center preview targets Ubuntu GNOME on amd64 and uses a strict Snap based on core26. Its provisional name is `atlas-of-images`. The Snap runs the shared Python app with the GNOME platform runtime, Ubuntu Tcl/Tk and Pillow. The source installation and Snap use separate profiles. Run only one wallpaper manager at a time.
+The Ubuntu App Center preview targets Ubuntu GNOME on amd64 and uses a strict Snap based on core26. Its registered name is [atlas-of-images](https://snapcraft.io/atlas-of-images). The Snap runs the shared Python app with the GNOME platform runtime, Ubuntu Tcl/Tk and Pillow. The source installation and Snap use separate profiles. Run only one wallpaper manager at a time.
 
-The [Snap metadata](snap.yaml.in) contains the proposed English store summary and description. The [launcher](atlas-of-images.desktop) has localized comments. The app uses the public reviewed catalog, downloads images on demand and stores the profile under `$SNAP_USER_COMMON/data/wallpaper-atlas`. See [privacy](../../PRIVACY.md) and [image sources](../../SOURCES.md). The package includes metadata and the Atlas icon. It contains no collection artwork.
+The [Snap metadata](snap.yaml.in) provides default English text. The live listing is maintained separately in the publisher dashboard. The [launcher](atlas-of-images.desktop) has localized comments. The app uses the public reviewed catalog, downloads images on demand and stores the profile under `$SNAP_USER_COMMON/data/wallpaper-atlas`. See [privacy](../../PRIVACY.md) and [image sources](../../SOURCES.md). The package includes metadata and the Atlas icon. It contains no collection artwork.
 
-The Snap requests network access for catalog and image downloads, display and desktop interfaces for Tk, the panel and links, and GSettings access for changing the background. Its single-instance lock is private to the Snap. The source build's global keyboard shortcut is unavailable in this preview. Use the panel menu for the current wallpaper card. If Mutter denies access to display geometry, GNOME scales the image without the gradient.
+The Snap requests network access for catalog and image downloads, display and desktop interfaces for Tk, the panel and links, and GSettings access for changing the background. Its single-instance lock is private to the Snap. The source build's global keyboard shortcut is unavailable in this preview. Use the panel menu for the current wallpaper card. The Snap reads the active monitor layout through its bundled RandR tool. If the layout is unavailable, GNOME scales the original image without the gradient.
 
 ## Install
+
+For the Store candidate, quit any running source copy and disable its sign-in launch before switching. Install the candidate on Ubuntu GNOME with:
+
+```bash
+sudo snap install atlas-of-images --candidate
+```
+
+For an existing installation, quit Atlas from the panel and run `sudo snap refresh atlas-of-images --candidate`. Use `snap list atlas-of-images` to check the revision and tracked channel. Start Atlas from the applications menu or run `snap run atlas-of-images`.
+
+### Build locally
 
 Build in a clean Ubuntu 26.04 amd64 environment. Use the Python environment from the [source instructions](../../README.md#run-on-ubuntu-gnome). Install missing build and smoke-test tools on the test machine as needed.
 
