@@ -5,7 +5,7 @@ from .widgets import switch, switch_style
 
 from PIL import Image, ImageDraw, ImageTk
 
-from .collection import category_groups, matches
+from .collection import category_groups, selected
 
 
 def section_icon(domain, size):
@@ -79,7 +79,7 @@ def choose_catalog(parent, strings, data, language, keys, on_save):
     for domain, terms in groups.items():
         for term in terms:
             key = f"{domain}/{term}"
-            valid.add(key)
+            valid.update((key, "!" + key))
             if term in keys:
                 chosen.discard(term)
                 chosen.add(key)
@@ -108,14 +108,38 @@ def choose_catalog(parent, strings, data, language, keys, on_save):
             section.grid(row=i // columns, column=i % columns, sticky="new", pady=(0, 3),
                          padx=(gap if i % columns else 0, 0 if i % columns else gap))
 
+    if "all" in chosen:
+        chosen = set(groups)
+
+    def children(domain):
+        return {f"{domain}/{term}" for term in groups[domain]}
+
+    def enabled(key):
+        domain = key.partition("/")[0]
+        return key in chosen or (domain in chosen and "!" + key not in chosen)
+
+    def heading(domain):
+        panel, header = panels[domain]
+        arrow = "▾" if panel.winfo_manager() else "▸"
+        terms = children(domain)
+        count = sum(map(enabled, terms))
+        suffix = f"  ·  {count}/{len(terms)}" if 0 < count < len(terms) else ""
+        header.configure(text=f"{arrow}   {labels[domain][language]}{suffix}")
+
     def paint():
-        everything.set("all" in chosen)
-        for key, flag in flags.items():
-            domain = key.split("/")[0]
-            flag.set(key in chosen or domain in chosen)
-        total = sum(any(matches(row, key) for key in chosen) for row in data["records"])
+        for domain in groups:
+            terms = children(domain)
+            if terms and all(map(enabled, terms)):
+                chosen.difference_update(terms)
+                chosen.add(domain)
+            flags[domain].set(domain in chosen or bool(terms & chosen))
+            for key in terms:
+                flags[key].set(enabled(key))
+            heading(domain)
+        everything.set(bool(groups) and chosen == set(groups))
+        total = sum(selected(row, chosen) for row in data["records"])
         summary.configure(text=f'{strings["selected"]}   {total} / {len(data["records"])}')
-        accept.state(["!disabled"] if chosen else ["disabled"])
+        accept.state(["!disabled"] if total else ["disabled"])
 
     def select(key):
         note.pack_forget()
@@ -123,29 +147,35 @@ def choose_catalog(parent, strings, data, language, keys, on_save):
         if key == "all":
             chosen.clear()
             if everything.get():
-                chosen.add("all")
-        else:
-            chosen.discard("all")
-            if not term:
-                chosen.difference_update([k for k in chosen if k.startswith(domain + "/")])
-            elif domain in chosen:
-                chosen.remove(domain)
-                chosen.update(f"{domain}/{t}" for t in groups[domain])
+                chosen.update(groups)
+        elif not term:
+            chosen.difference_update(children(domain))
+            chosen.difference_update("!" + k for k in children(domain))
             if flags[key].get():
-                chosen.add(key)
+                chosen.add(domain)
             else:
-                chosen.discard(key)
+                chosen.discard(domain)
+        elif domain in chosen:
+            if flags[key].get():
+                chosen.discard("!" + key)
+            else:
+                chosen.add("!" + key)
+                if not any(map(enabled, children(domain))):
+                    chosen.remove(domain)
+                    chosen.difference_update("!" + k for k in children(domain))
+        elif flags[key].get():
+            chosen.add(key)
+        else:
+            chosen.discard(key)
         paint()
 
     def toggle(domain):
         panel, header = panels[domain]
         if panel.winfo_manager():
             panel.pack_forget()
-            arrow = "▸"
         else:
             panel.pack(fill="x")
-            arrow = "▾"
-        header.configure(text=f"{arrow}   {labels[domain][language]}")
+        heading(domain)
 
     all_button.configure(command=lambda: select("all"))
     style.configure("Row.Switch.TCheckbutton", background=surface, padding=(0, 0))
@@ -181,7 +211,9 @@ def choose_catalog(parent, strings, data, language, keys, on_save):
             toggle(domain)
 
     def save():
-        if chosen and on_save(("all",) if "all" in chosen else tuple(k for k in flags if k in chosen)):
+        keys = ("all",) if everything.get() else tuple(
+            k for key in flags for k in (key, "!" + key) if k in chosen)
+        if keys and on_save(keys):
             dialog.destroy()
         else:
             note.configure(text=strings["preference_error"])

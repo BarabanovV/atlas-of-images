@@ -29,14 +29,14 @@ def displays():
     return result
 
 
-def primary_monitor(screen_width, screen_height):
+def primary_monitor(screen_width, screen_height, pointer=None):
     """Tk on XWayland uses RandR pixels, not Mutter's logical dimensions."""
     try:
         result = subprocess.run(["xrandr", "--listactivemonitors"], capture_output=True,
                                 text=True, check=True, timeout=2)
     except (OSError, subprocess.SubprocessError):
         return 0, 0, screen_width, screen_height
-    first = None
+    first = primary = None
     for line in result.stdout.splitlines():
         fields = line.split()
         if len(fields) < 3:
@@ -47,11 +47,13 @@ def primary_monitor(screen_width, screen_height):
         width, height, x, y = map(int, match.groups())
         if width <= 0 or height <= 0:
             continue
-        if "*" in fields[1]:
+        if pointer and x <= pointer[0] < x + width and y <= pointer[1] < y + height:
             return x, y, width, height
+        if "*" in fields[1]:
+            primary = x, y, width, height
         if first is None:
             first = x, y, width, height
-    return first or (0, 0, screen_width, screen_height)
+    return primary or first or (0, 0, screen_width, screen_height)
 
 
 def window_geometry(monitor):

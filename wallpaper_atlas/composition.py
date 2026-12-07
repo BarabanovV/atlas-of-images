@@ -3,7 +3,7 @@ from PIL import Image, ImageOps
 
 def compose_wallpaper(image: Image.Image, size: tuple[int, int]) -> Image.Image:
     """Fit the entire image over a smooth field sampled from its colors."""
-    original = image.convert("RGB")
+    original = image if image.mode == "RGB" else image.convert("RGB")
     fitted = ImageOps.contain(original, size, Image.Resampling.LANCZOS)
     if fitted.size == size:
         return fitted

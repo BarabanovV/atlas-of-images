@@ -1,7 +1,9 @@
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import CancelledError, ThreadPoolExecutor
 from contextlib import closing
 import json
 import logging
+from math import ceil
+from time import monotonic
 import os
 from pathlib import Path
 import sqlite3
@@ -18,6 +20,7 @@ from .atlas import AllExcluded, prepare_discovery
 from .branding import icon_image
 from .collection import Selection, as_image, load, refresh, saved_categories
 from .library import Library
+from .rotation import Rotation
 from .localization import LANGUAGES, STRINGS
 from .platforms import set_wallpaper
 from .source_dialog import choose_catalog, image_list
@@ -44,7 +47,11 @@ def set_window_icon(root: tk.Tk):
     root.iconphoto(True, *icons)
 
 
-def preload_next(directory: Path, selection, exclude: int, stop: Event):
+def preload_next(directory: Path, selection, exclude, stop: Event, previous=None):
+    if previous is not None:
+        exclude = (*exclude, previous.result())
+    if stop.is_set():
+        raise CancelledError()
     library = Library(directory)
     try:
         row, _ = prepare_discovery(library, selection, exclude, stop=stop)
@@ -54,28 +61,30 @@ def preload_next(directory: Path, selection, exclude: int, stop: Event):
 
 
 def load_card(directory: Path, selection, selected_id: int | None, exclude: int | None,
-              preload=None):
+              preload=None, *, stop=None, preview=None):
     library = Library(directory)
     try:
         new_image = selected_id is None
         if preload is not None:
             try:
                 selected_id = preload.result()
-            except (OSError, ValueError):
+                if selected_id == exclude:
+                    selected_id = None
+            except (OSError, ValueError, CancelledError):
                 logger.debug("Background image loading failed; retrying discovery", exc_info=True)
         if selected_id is None:
-            row, path = prepare_discovery(library, selection, exclude)
+            row, path = prepare_discovery(library, selection, exclude, stop=stop)
         else:
             row = library.image(selected_id)
             if row is None:
                 raise ValueError("This image is missing from the catalog.")
             if row["blocked"]:
-                row, path = prepare_discovery(library, selection, exclude)
+                row, path = prepare_discovery(library, selection, exclude, stop=stop)
             else:
                 path = library.prepare(row)
-        if new_image:
+        if new_image and stop is None:
             library.select(row["id"])
-        library.trim_cache(protected=path)
+        library.trim_cache(protected=path, preview=preview)
         return dict(row), path
     finally:
         library.close()
@@ -97,6 +106,7 @@ class Desktop:
         self.collection = load(directory)
         with closing(Library(directory)) as library:
             self.keys = saved_categories(library)
+            self.follow_pointer = library.preference("follow_pointer") == "1"
             self.favorite_ids = {row["id"] for row in library.favorites()}
             applied = library.applied()
             self.applied_id = applied["id"] if applied and not applied["blocked"] else None
@@ -111,12 +121,15 @@ class Desktop:
         self.preview_future = None
         self.preview_worker = ThreadPoolExecutor(max_workers=1)
         self.preload_job = None
-        self.preload = None
-        self.preload_stop = None
+        self.prefetch = ThreadPoolExecutor(max_workers=1)
+        self.upcoming = []
         self.busy = False
         self.auto = auto
         self.interval = interval
         self.rotation_job = None
+        self.rotation = None
+        self.browsing = False
+        self.countdown_job = None
         self.tray = None
         self.ubuntu_session = None
         self.wallpaper_hotkey = None
@@ -190,7 +203,7 @@ class Desktop:
         self.buttons = {
             "previous": ttk.Button(navigation, command=lambda: self.navigate(-1)),
             "next": ttk.Button(navigation, command=lambda: self.navigate(1)),
-            "apply": ttk.Button(controls, command=self.apply, style="Accent.TButton"),
+            "apply": ttk.Button(controls, command=self.apply_current, style="Accent.TButton"),
         }
         self.buttons["previous"].pack(side="left", padx=(0, 3))
         self.buttons["next"].pack(side="left")
@@ -220,8 +233,13 @@ class Desktop:
         body.columnconfigure(0, weight=3, uniform="columns")
         body.columnconfigure(1, weight=2, uniform="columns")
         body.rowconfigure(1, weight=1)
-        self.preview_label = ttk.Label(body, style="Section.TLabel")
-        self.preview_label.grid(row=0, column=0, sticky="w", pady=(0, 6))
+        heading = ttk.Frame(body)
+        heading.grid(row=0, column=0, sticky="ew", pady=(0, 6))
+        self.preview_label = ttk.Label(heading, style="Section.TLabel")
+        self.preview_label.pack(side="left")
+        self.on_desktop = ttk.Label(heading, style="Hint.TLabel")
+        self.return_button = ttk.Button(heading, style="Quiet.TButton", command=self.show_applied)
+        self.loading_bar = ttk.Progressbar(heading, mode="indeterminate", length=round(90 * scale))
         self.info_label = ttk.Label(body, style="Section.TLabel")
         self.info_label.grid(row=0, column=1, sticky="w", padx=(14, 0), pady=(0, 6))
         self.preview = tk.Canvas(body, width=1, height=1, background=MAT,
@@ -243,7 +261,10 @@ class Desktop:
 
         self.preview.bind("<Configure>", self.schedule_preview)
         self.preview.bind("<Unmap>", self.release_preview)
+        self.preview.bind("<Unmap>", self.update_indicator, add="+")
+        self.preview.bind("<Map>", self.update_indicator, add="+")
         self.preview.bind("<Map>", self.schedule_preview)
+        self.preview.bind("<Map>", self.update_countdown, add="+")
         root.bind("<Alt-Left>", lambda _: self.navigate(-1))
         root.bind("<Alt-Right>", lambda _: self.navigate(1))
         self.translate()
@@ -287,7 +308,7 @@ class Desktop:
             return
         self.settings_error.set("")
         self.interval = chosen
-        self.schedule_rotation()
+        self.schedule_rotation(reset=True)
 
     def change_startup(self):
         if os.name == "nt":
@@ -323,6 +344,17 @@ class Desktop:
             self.settings_error.set(strings["preference_error"])
         else:
             self.hotkey_unavailable = False
+            self.settings_error.set("")
+
+    def change_monitor(self):
+        value = self.pointer_option.get()
+        try:
+            self.preference("follow_pointer", "1" if value else "0")
+        except sqlite3.Error:
+            self.pointer_option.set(self.follow_pointer)
+            self.settings_error.set(self.strings["preference_error"])
+        else:
+            self.follow_pointer = value
             self.settings_error.set("")
 
     def open_settings(self):
@@ -377,21 +409,26 @@ class Desktop:
             self.hotkey_key.grid(row=1, column=1, padx=6)
             self.hotkey_save = ttk.Button(hotkey_controls, command=self.save_wallpaper_hotkey)
             self.hotkey_save.grid(row=1, column=2, sticky="w")
+        if sys.platform == "linux":
+            self.pointer_option = tk.BooleanVar(dialog, value=self.follow_pointer)
+            self.pointer_control = switch(sheet, self.switch_images, variable=self.pointer_option,
+                                          command=self.change_monitor)
+            self.pointer_control.grid(row=4, columnspan=2, sticky="w", pady=5)
         self.catalog_button = ttk.Button(sheet, command=self.open_catalog)
-        self.catalog_button.grid(row=4, columnspan=2, sticky="ew", pady=(8, 0))
+        self.catalog_button.grid(row=5, columnspan=2, sticky="ew", pady=(8, 0))
         self.favorites_button = ttk.Button(sheet, command=self.open_favorites)
-        self.favorites_button.grid(row=5, columnspan=2, sticky="ew", pady=(4, 0))
+        self.favorites_button.grid(row=6, columnspan=2, sticky="ew", pady=(4, 0))
         self.exclusions_button = ttk.Button(sheet, command=self.open_exclusions)
-        self.exclusions_button.grid(row=6, columnspan=2, sticky="ew", pady=(4, 0))
+        self.exclusions_button.grid(row=7, columnspan=2, sticky="ew", pady=(4, 0))
         self.settings_error = tk.StringVar(dialog)
         if self.hotkey_unavailable:
             self.settings_error.set(self.strings["hotkey_conflict"])
         ttk.Label(sheet, textvariable=self.settings_error, style="Hint.TLabel", wraplength=360).grid(
-            row=7, columnspan=2, sticky="w", pady=(4, 0))
+            row=8, columnspan=2, sticky="w", pady=(4, 0))
         self.about_button = ttk.Button(sheet, command=self.open_about, style="Quiet.TButton")
-        self.about_button.grid(row=8, column=0, sticky="w")
+        self.about_button.grid(row=9, column=0, sticky="w")
         self.settings_close = ttk.Button(sheet, command=dialog.destroy)
-        self.settings_close.grid(row=8, column=1, sticky="e")
+        self.settings_close.grid(row=9, column=1, sticky="e")
         self.translate()
         self.update_controls()
         self.wait_dialog(dialog, self.root, self.settings_close)
@@ -434,10 +471,16 @@ class Desktop:
         self.settings.grab_set()
         self.about_button.focus_set()
 
-    def place_main_window(self):
-        from .platforms.ubuntu.monitors import primary_monitor, window_geometry
+    def window_monitor(self):
+        from .platforms.ubuntu.monitors import primary_monitor
 
-        monitor = primary_monitor(self.root.winfo_screenwidth(), self.root.winfo_screenheight())
+        pointer = self.root.winfo_pointerxy() if self.follow_pointer else None
+        return primary_monitor(self.root.winfo_screenwidth(), self.root.winfo_screenheight(), pointer)
+
+    def place_main_window(self):
+        from .platforms.ubuntu.monitors import window_geometry
+
+        monitor = self.window_monitor()
         self.preview_ratio = monitor[2] / monitor[3]
         width, height, x, y = window_geometry(monitor)
         self.root.minsize(min(width, 720), min(height, 420))
@@ -457,12 +500,17 @@ class Desktop:
             self.root.attributes("-zoomed", False)
             self.place_main_window()
         self.root.deiconify()
+        self.queue_preload()
         self.root.lift()
         self.root.focus_set()
 
     def close_window(self):
         if self.tray is not None and self.tray.ready.is_set():
             self.release_preview()
+            while len(self.upcoming) > int(self.auto):
+                future, stop = self.upcoming.pop()
+                stop.set()
+                future.cancel()
             self.root.withdraw()
         else:
             self.quit()
@@ -470,6 +518,7 @@ class Desktop:
     def quit(self):
         self.cancel_rotation()
         self.discard_preload()
+        self.prefetch.shutdown(wait=False, cancel_futures=True)
         if self.wallpaper_hotkey is not None:
             self.wallpaper_hotkey.close()
         self.release_preview()
@@ -486,7 +535,13 @@ class Desktop:
         if not self.selection.available():
             return self.strings["unavailable_collection"]
         labels = self.collection["categories"]
-        return " · ".join(labels[key.split("/")[-1]][self.language] for key in self.keys)
+        if self.keys == ("all",):
+            return self.strings["whole_collection"]
+        def label(key):
+            return labels[key.split("/")[-1]][self.language]
+        included = " · ".join(label(k) for k in self.keys if not k.startswith("!"))
+        excluded = ", ".join(label(k) for k in self.keys if k.startswith("!"))
+        return included + ("  ·  " + self.strings["except"].format(excluded) if excluded else "")
 
     def check_updates(self):
         if self.refreshing:
@@ -510,6 +565,8 @@ class Desktop:
                 self.collection = load(self.directory)
                 self.selection = self.current_selection()
                 self.discard_preload()
+                self.schedule_rotation()
+                self.queue_preload()
                 self.browse.configure(text=self.strings["categories"] + "…")
                 self.selection_label.configure(text=self.collection_label())
                 if not self.current:
@@ -532,7 +589,9 @@ class Desktop:
         strings = self.strings
         self.settings_button.configure(text=strings["settings"] + "…")
         self.auto_button.configure(text=strings["pause" if self.auto else "resume"])
-        self.rotation_label.configure(text=strings["rotation_on" if self.auto else "rotation_off"])
+        self.update_countdown()
+        self.on_desktop.configure(text=strings["on_desktop"])
+        self.return_button.configure(text=strings["show_current"])
         self.source_button.configure(text=strings["source"])
         if self.settings is not None and self.settings.winfo_exists():
             self.settings.title(strings["settings"])
@@ -541,6 +600,8 @@ class Desktop:
             self.language_picker.selection_clear()
             self.interval_label.configure(text=strings["interval"])
             self.catalog_button.configure(text=strings["categories"] + "…")
+            if sys.platform == "linux":
+                self.pointer_control.configure(text=strings["follow_pointer"])
             self.update_excluded_count()
             self.about_button.configure(text=strings["about_app"] + "…")
             self.settings_close.configure(text=strings["close"])
@@ -586,12 +647,48 @@ class Desktop:
         self.language = new_language
         self.discard_preload()
         self.selection = self.current_selection()
+        self.schedule_rotation()
+        self.queue_preload()
         if self.current:
             self.write_article(self.article, self.current[0])
         self.settings_error.set("")
         self.translate()
 
+    def update_countdown(self, _event=None):
+        if self.countdown_job is not None:
+            self.root.after_cancel(self.countdown_job)
+            self.countdown_job = None
+        text = self.strings["rotation_on" if self.auto else "rotation_off"]
+        if self.auto and self.rotation and self.preview.winfo_viewable():
+            remaining = max(0, ceil(self.rotation.deadline - monotonic()))
+            minutes, seconds = divmod(remaining, 60)
+            text = (self.strings["next_change"].format(f"{minutes:02}:{seconds:02}")
+                    if remaining else self.strings["changing"])
+            self.countdown_job = self.root.after(1000, self.update_countdown)
+        self.rotation_label.configure(text=text)
+
+    def show_applied(self):
+        if not self.busy and self.applied_id is not None:
+            self.navigate(0, show_id=self.applied_id)
+
+    def update_indicator(self, _event=None):
+        self.return_button.pack_forget()
+        self.on_desktop.pack_forget()
+        if self.busy and self.preview.winfo_viewable():
+            if not self.loading_bar.winfo_manager():
+                self.loading_bar.pack(side="right")
+                self.loading_bar.start(60)
+        else:
+            self.loading_bar.stop()
+            self.loading_bar.pack_forget()
+            if self.applied_id is not None:
+                if self.current and self.current[0]["id"] == self.applied_id:
+                    self.on_desktop.pack(side="right")
+                else:
+                    self.return_button.pack(side="right")
+
     def update_controls(self):
+        self.update_indicator()
         self.update_favorite_controls()
         if self.ubuntu_session is not None and self.tray is not None:
             self.tray.update()
@@ -599,7 +696,7 @@ class Desktop:
         if self.settings is not None and self.settings.winfo_exists():
             self.catalog_button.state(["disabled"] if self.busy else ["!disabled"])
         enabled = {"previous": self.cursor > 0, "next": True,
-                   "apply": self.current is not None}
+                   "apply": self.current is not None and self.photo is not None}
         self.exclude_button.state(["!disabled"] if self.current and not self.busy else ["disabled"])
         self.source_button.state(["!disabled"] if self.current is not None else ["disabled"])
         for key, button in self.buttons.items():
@@ -610,7 +707,6 @@ class Desktop:
             self.check_updates()
             self.show_status("loading")
             return
-        self.cancel_rotation()
         parent = self.settings or self.root
         try:
             dialog = choose_catalog(parent, self.strings, self.collection, self.language, self.keys, self.save_selection)
@@ -618,7 +714,6 @@ class Desktop:
         finally:
             if self.settings is not None:
                 self.settings.grab_set()
-            self.schedule_rotation()
 
     def save_selection(self, chosen):
         if not chosen or not Selection(self.collection, chosen, self.language).available():
@@ -631,8 +726,10 @@ class Desktop:
         self.selection = self.current_selection()
         self.selection_label.configure(text=self.collection_label())
         self.discard_preload()
+        self.schedule_rotation()
         self.clear_card()
         self.navigate(1)
+        self.browsing = True
         return True
 
     def clear_card(self):
@@ -676,6 +773,8 @@ class Desktop:
             applied = db.applied()
             self.applied_id = applied["id"] if applied and not applied["blocked"] else None
         self.discard_preload()
+        self.queue_preload()
+        self.update_indicator()
         self.update_favorite_controls()
         if self.tray:
             self.tray.update()
@@ -698,6 +797,7 @@ class Desktop:
     def set_weight(self, weight):
         self.preference("favorite_weight", str(weight))
         self.discard_preload()
+        self.queue_preload()
 
     def open_favorites(self):
         self.open_image_list(True)
@@ -707,7 +807,6 @@ class Desktop:
 
     def open_image_list(self, favorites):
         parent = self.settings or self.root
-        self.cancel_rotation()
         try:
             with closing(Library(self.directory)) as db:
                 if favorites:
@@ -720,7 +819,6 @@ class Desktop:
             if self.settings is not None:
                 self.settings.grab_set()
                 self.update_excluded_count()
-            self.schedule_rotation()
 
     def exclude_current(self):
         if self.current:
@@ -742,7 +840,7 @@ class Desktop:
                 self.open_exclusions()
                 return
         self.discard_preload()
-        self.cancel_rotation()
+        self.schedule_rotation(reload_selection=True)
         notice = tk.Toplevel(self.root)
         notice.title(APP_NAME)
         frame = ttk.Frame(notice, padding=16)
@@ -770,30 +868,53 @@ class Desktop:
                 self.cursor -= self.ids[:self.cursor + 1].count(item)
                 self.ids = [value for value in self.ids if value != item]
                 self.update_controls()
-        self.schedule_rotation()
+        self.queue_preload()
 
     def discard_preload(self):
+        if self.rotation is not None:
+            self.rotation.offer(None, self.current[1] if self.current and self.browsing else None)
         if self.preload_job is not None:
             self.root.after_cancel(self.preload_job)
             self.preload_job = None
-        if self.preload is not None:
-            self.preload_stop.set()
-            self.preload.cancel()
-            self.preload = None
-            self.preload_stop = None
+        for future, stop in self.upcoming:
+            stop.set()
+            future.cancel()
+        self.upcoming.clear()
+
+    def queue_preload(self):
+        if self.preload_job is None and self.current and (self.auto or self.preview.winfo_viewable()):
+            self.preload_job = self.root.after(150, self.warm_next)
 
     def warm_next(self):
         self.preload_job = None
-        self.preload_stop = Event()
-        self.preload = self.executor.submit(preload_next, self.directory, self.selection,
-                                           self.current[0]["id"], self.preload_stop)
+        if self.busy or not self.current:
+            return
+        count = 2 if self.preview.winfo_viewable() else int(self.auto)
+        while len(self.upcoming) < count:
+            stop = Event()
+            previous = self.upcoming[-1][0] if self.upcoming else None
+            exclude = (self.applied_id, self.current[0]["id"])
+            worker = self.prefetch if count > 1 else self.executor
+            future = worker.submit(preload_next, self.directory, self.selection, exclude, stop, previous)
+            self.upcoming.append((future, stop))
+        self.offer_preload()
+
+    def offer_preload(self):
+        if self.rotation is not None:
+            self.rotation.offer(self.upcoming[0][0] if self.upcoming else None,
+                                self.current[1] if self.current and self.browsing else None)
 
     def next_wallpaper(self):
         self.navigate(1, apply_now=True)
 
-    def navigate(self, direction: int, *, automatic: bool = False, apply_now: bool = False):
-        target = len(self.ids) if automatic or apply_now else self.cursor + direction
-        if self.busy or target < 0:
+    def navigate(self, direction: int, *, automatic: bool = False, apply_now: bool = False, show_id=None):
+        if self.busy:
+            return
+        if automatic or apply_now:
+            self.cancel_rotation()
+        target = len(self.ids) if automatic or apply_now or show_id is not None else self.cursor + direction
+        if target < 0:
+            self.schedule_rotation()
             return
         if not self.collection["records"]:
             self.show_status("no_catalog")
@@ -802,16 +923,16 @@ class Desktop:
             self.show_status("choose_categories" if not self.keys else "unavailable_collection")
             return
         selected_id = self.ids[target] if target < len(self.ids) else None
+        if show_id is not None:
+            selected_id = show_id
         exclude = self.current[0]["id"] if self.current else None
-        preload = self.preload if selected_id is None else None
-        if preload is not None and preload.done() and preload.exception() is not None:
-            preload = None
+        preload = self.upcoming.pop(0)[0] if selected_id is None and self.upcoming else None
         if preload is None:
             self.discard_preload()
-        else:
-            self.preload = None
-            self.preload_stop = None
-        self.cancel_rotation()
+        self.browsing = not (automatic or apply_now or show_id is not None
+                              or (self.current is None and selected_id == self.applied_id))
+        if self.rotation is not None:
+            self.rotation.offer(None, self.current[1] if self.current else None)
         self.busy = True
         self.update_controls()
         self.show_status("loading")
@@ -825,18 +946,21 @@ class Desktop:
                 self.current = future.result()
                 self.release_preview()
                 record, _ = self.current
-                if selected_id is None:
+                if selected_id is None or show_id is not None:
                     self.ids.append(record["id"])
+                    self.cursor = len(self.ids) - 1
                 else:
                     self.ids[target] = record["id"]
-                self.cursor = target
+                    self.cursor = target
                 self.write_article(self.article, record)
                 self.schedule_preview()
                 self.show_status("ready")
+                if show_id is not None:
+                    self.browsing = record["id"] != self.applied_id
                 if apply_now or (automatic and self.auto):
                     self.apply()
-                if self.auto or self.root.state() != "withdrawn":
-                    self.preload_job = self.root.after(500, self.warm_next)
+                self.offer_preload()
+                self.queue_preload()
             except AllExcluded:
                 self.show_status("all_excluded")
             except Exception:
@@ -849,15 +973,67 @@ class Desktop:
 
         self.root.after(100, finish)
 
-    def cancel_rotation(self):
+    def cancel_rotation(self, *, keep_preview=False):
         if self.rotation_job is not None:
             self.root.after_cancel(self.rotation_job)
             self.rotation_job = None
+        if self.rotation is not None:
+            results = self.rotation.drain(cancel=True)
+            self.rotation = None
+            self.sync_rotation(results, keep_preview=keep_preview)
 
-    def schedule_rotation(self):
+    def sync_rotation(self, results, *, keep_preview=False):
+        if not results:
+            return
+        keep_preview = keep_preview or self.browsing or self.busy
+        self.discard_preload()
+        for card, _ in results:
+            if card:
+                if not self.browsing and not self.busy:
+                    self.ids.append(card[0]["id"])
+                self.applied_id = card[0]["id"]
+                if not keep_preview:
+                    self.current = card
+                    self.cursor = len(self.ids) - 1
+        if self.current and not keep_preview:
+            self.release_preview()
+            self.write_article(self.article, self.current[0])
+            self.schedule_preview()
+        status = results[-1][1]
+        if status == "auto_error":
+            self.pause_after_error()
+        if not self.busy:
+            self.show_status("ready" if keep_preview and status == "applied" else status)
+        self.update_controls()
+        if self.tray:
+            self.tray.update()
+
+    def poll_rotation(self):
+        self.rotation_job = None
+        results = self.rotation.drain()
+        self.sync_rotation(results)
+        if self.rotation is not None:
+            if results and self.current and not self.busy:
+                self.update_countdown()
+                self.queue_preload()
+            self.rotation_job = self.root.after(self.rotation.poll_delay(), self.poll_rotation)
+
+    def rotation_seconds(self):
+        return int(self.interval) * 60
+
+    def schedule_rotation(self, *, reset=False, reload_selection=False):
+        deadline = None
+        if self.rotation is not None and self.auto and not reset:
+            if self.rotation.selection is self.selection and not reload_selection:
+                return
+            deadline = self.rotation.deadline
         self.cancel_rotation()
-        if self.auto and not self.busy:
-            self.rotation_job = self.root.after(int(self.interval) * 60_000, self.rotate)
+        if self.auto and self.selection.available():
+            self.rotation = Rotation(self.executor, self.directory, self.selection, self.applied_id,
+                                     self.rotation_seconds(), load_card, set_wallpaper, deadline=deadline)
+            self.offer_preload()
+            self.rotation_job = self.root.after(self.rotation.poll_delay(), self.poll_rotation)
+        self.update_countdown()
 
     def rotate(self):
         if self.auto:
@@ -914,7 +1090,12 @@ class Desktop:
             body = font.Font(root=dialog, font=(self.article_fonts[0], 11))
             width = min(max(680, 72 * body.measure("0")), round(dialog.winfo_screenwidth() * 0.85))
             height = min(max(460, 17 * body.metrics("linespace")), round(dialog.winfo_screenheight() * 0.8))
-        dialog.geometry(f"{width}x{height}")
+        if sys.platform == "linux":
+            x, y, w, h = self.window_monitor()
+            width, height = min(width, round(.85 * w)), min(height, round(.8 * h))
+            dialog.geometry(f"{width}x{height}+{x + (w - width) // 2}+{y + (h - height) // 2}")
+        else:
+            dialog.geometry(f"{width}x{height}")
         frame = ttk.Frame(dialog, padding=16)
         frame.pack(fill="both", expand=True)
         if record is None:
@@ -950,6 +1131,7 @@ class Desktop:
         self.cancel_preview()
         self.preview.delete("all")
         self.photo = None
+        self.buttons["apply"].state(["disabled"])
 
     def schedule_preview(self, _event=None):
         self.cancel_preview()
@@ -994,6 +1176,25 @@ class Desktop:
         left, top = (width - frame_width) // 2, (height - frame_height) // 2
         self.preview.create_rectangle(left - 1, top - 1, left + frame_width, top + frame_height,
                                       outline=OUTLINE, dash=(3, 3))
+        if not self.busy:
+            self.buttons["apply"].state(["!disabled"])
+
+    def apply_current(self):
+        if self.busy or not self.current or self.photo is None:
+            return
+        self.cancel_rotation(keep_preview=True)
+        self.browsing = False
+        self.apply()
+        self.schedule_rotation()
+
+    def pause_after_error(self):
+        self.auto = False
+        self.cancel_rotation()
+        try:
+            self.preference("rotation_enabled", "0")
+        except sqlite3.Error:
+            logger.exception("Could not save paused rotation state")
+        self.translate()
 
     def apply(self):
         record, path = self.current
@@ -1007,18 +1208,13 @@ class Desktop:
         except (OSError, NotImplementedError, sqlite3.Error):
             logger.exception("Could not set the wallpaper")
             if self.auto:
-                self.auto = False
-                self.cancel_rotation()
-                try:
-                    self.preference("rotation_enabled", "0")
-                except sqlite3.Error:
-                    logger.exception("Could not save paused rotation state")
-                self.translate()
+                self.pause_after_error()
                 self.show_status("auto_error")
             else:
                 self.show_status("apply_error")
         else:
             self.applied_id = record["id"]
+            self.update_indicator()
             if self.tray:
                 self.tray.update()
             self.show_status("applied")
@@ -1063,10 +1259,9 @@ def run(directory: Path, language: str | None = None, image_id: int | None = Non
 
 def run_window(directory: Path, language: str | None, image_id: int | None, *, startup: bool, ubuntu_session=None):
     if sys.platform == "linux":
-        try:
-            Path("/proc/self/comm").write_bytes(b"atlas-of-images")
-        except OSError:
-            logger.debug("Cannot set Linux process name", exc_info=True)
+        from .platforms.ubuntu.identity import set_process_name
+
+        set_process_name()
     directory.mkdir(parents=True, exist_ok=True)
     if sys.stderr is None:
         logging.basicConfig(filename=directory / "atlas.log", encoding="utf-8", level=logging.WARNING)
@@ -1126,6 +1321,9 @@ def run_window(directory: Path, language: str | None, image_id: int | None, *, s
             desktop.wallpaper_hotkey.close()
         if desktop.tray is not None:
             desktop.tray.stop()
+        if desktop.rotation is not None:
+            desktop.rotation.drain(cancel=True)
+        desktop.prefetch.shutdown(wait=False, cancel_futures=True)
         desktop.preview_worker.shutdown(wait=False, cancel_futures=True)
         desktop.executor.shutdown(wait=False, cancel_futures=True)
         desktop.updater.shutdown(wait=False, cancel_futures=True)

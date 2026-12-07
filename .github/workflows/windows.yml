@@ -56,6 +56,11 @@ jobs:
       - name: Check the packaged application opens a responsive window
         working-directory: ${{ runner.temp }}\preview
         run: |
+          foreach ($exe in 'AtlasOfImages.exe', 'AtlasOfImagesStartup.exe') {
+            if ((Get-Item $exe).VersionInfo.FileDescription -ne 'Atlas of Images') {
+              throw "Unexpected process description for $exe"
+            }
+          }
           $app = Start-Process .\AtlasOfImages.exe -ArgumentList '--data-dir profile gui' -PassThru
           try {
             $deadline = (Get-Date).AddSeconds(45)
@@ -77,6 +82,12 @@ jobs:
           python -m pip install psutil
           $env:PYTHONPATH = $PWD.Path
           python tests/profile_rotation.py
+      - name: Verify one-minute rotation at startup, inside the packaged system menu and minimized
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/atlas-14') || (github.event_name == 'workflow_dispatch' && !inputs.store)
+        timeout-minutes: 7
+        run: |
+          $env:PYTHONPATH = $PWD.Path
+          python -u tests/windows_package_probe.py "$env:RUNNER_TEMP\preview"
       - name: Check out the reference version for the same benchmark
         if: github.ref == 'refs/heads/atlas-17'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -98,3 +109,51 @@ jobs:
           path: dist/AtlasOfImages-store-x64.msix
           if-no-files-found: error
           retention-days: 1
+
+  acceptance:
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/atlas-14') || (github.event_name == 'workflow_dispatch' && !inputs.store)
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 295f86fd4628d12b18ddff739cfb3ccf17d90e2f
+          path: published
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install . psutil
+      - name: Exercise all four languages with the published catalog and generated pictures
+        timeout-minutes: 4
+        run: |
+          $env:PYTHONPATH = $PWD.Path
+          python -u tests/catalog_acceptance.py
+      - name: Check timed rotation with the Windows system menu open
+        if: always()
+        timeout-minutes: 2
+        run: |
+          $env:PYTHONPATH = $PWD.Path
+          python -u tests/windows_menu_probe.py
+      - name: Check 100 native Windows wallpaper changes on the disposable runner
+        if: always()
+        timeout-minutes: 5
+        run: |
+          $env:PYTHONPATH = $PWD.Path
+          python -u tests/profile_rotation.py --windows-runner
+      - name: Check out the 0.2.0 reference for native rotation
+        if: always()
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 7fdb3f6954e973f85c1483a6319d5c14362c47f1
+          path: reference
+          persist-credentials: false
+      - name: Compare 100 native changes against 0.2.0
+        if: always()
+        timeout-minutes: 5
+        run: |
+          $env:PYTHONPATH = Join-Path $PWD 'reference'
+          python -u tests/profile_rotation.py --windows-runner --baseline

@@ -87,4 +87,5 @@ class CollectionTests(TestCase):
         Desktop.open_catalog(app)
         self.assertIs(choose.call_args.args[0], app.root)
         app.wait_dialog.assert_called_once_with(choose.return_value, app.root, choose.return_value)
-        app.schedule_rotation.assert_called_once()
+        app.cancel_rotation.assert_not_called()
+        app.schedule_rotation.assert_not_called()

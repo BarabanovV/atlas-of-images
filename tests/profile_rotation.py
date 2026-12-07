@@ -1,6 +1,9 @@
 """Offline hidden-window benchmark. Run with the checkout on PYTHONPATH."""
 import argparse
+import ctypes
 import gc
+from hashlib import sha256
+import os
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -16,7 +19,33 @@ from wallpaper_atlas import collection, desktop
 from wallpaper_atlas.library import Library
 
 
-def run(directory, baseline):
+def apply_windows(path, original):
+    original(path)
+    verify_windows(path)
+
+
+def verify_windows(path):
+    from wallpaper_atlas.platforms.windows.wallpaper import desktop_wallpaper, monitors
+    with desktop_wallpaper() as call:
+        targets = list(monitors(call))
+        assert targets
+        for device, size in targets:
+            value = ctypes.c_void_p()
+            call(4, ctypes.HRESULT, (ctypes.c_wchar_p, ctypes.POINTER(ctypes.c_void_p)),
+                 device, ctypes.byref(value))
+            try:
+                actual = Path(ctypes.wstring_at(value))
+                assert actual.is_file(), ("Windows wallpaper file missing", actual.name)
+                with Image.open(actual) as rendered, Image.open(path) as source:
+                    assert rendered.size == size, (rendered.size, size)
+                    pixel = rendered.convert("RGB").getpixel((size[0] // 2, size[1] // 2))
+                    expected = source.getpixel((0, 0))
+                    assert max(abs(a-b) for a, b in zip(pixel, expected)) < 10, (actual.name, pixel, expected)
+            finally:
+                ctypes.windll.ole32.CoTaskMemFree(value)
+
+
+def run(directory, baseline, native=False):
     data = sample()
     collection.install(data, directory / "collection.json")
     payload = BytesIO()
@@ -27,9 +56,22 @@ def run(directory, baseline):
     def download(*args, **kwargs):
         nonlocal downloads
         downloads += 1
+        if native:
+            stream = BytesIO()
+            color = tuple(sha256(args[0].encode()).digest()[:3])
+            with Image.new("RGB", (3840, 2160), color) as img:
+                img.save(stream, "JPEG")
+            stream.seek(0)
+            return stream
         return BytesIO(payload.getvalue())
 
     root = tk.Tk()
+    def fail_callback(exc, value, tb):
+        import traceback
+        traceback.print_exception(exc, value, tb)
+        root.quit()
+
+    root.report_callback_exception = fail_callback
     root.withdraw()
     proc = psutil.Process()
     samples = []
@@ -45,10 +87,19 @@ def run(directory, baseline):
         return after(delay, callback, *args)
 
     def poll():
-        if monotonic() - start > 90:
+        if monotonic() - start > (240 if native else 90):
             root.quit()
             return
-        if not app.busy and len(applied) > len(samples):
+        if not app.busy and app.status in ("auto_error", "load_error", "apply_error"):
+            root.quit()
+            return
+        if not app.busy and len(applied) > len(samples) and app.current and app.current[1] == applied[-1]:
+            if native:
+                db = Library(directory)
+                try:
+                    assert db.applied()["id"] == app.current[0]["id"] == db.current()["id"]
+                finally:
+                    db.close()
             samples.append(proc.memory_info().rss / 2**20)
             if len(samples) == 100:
                 app.cancel_rotation()
@@ -56,9 +107,17 @@ def run(directory, baseline):
                 return
         after(5, poll)
 
+    original = desktop.set_wallpaper
+
+    def apply(path):
+        if native:
+            apply_windows(path, original)
+        applied.append(path)
+
     with patch("wallpaper_atlas.library.open_url", download), patch.object(
-            desktop, "set_wallpaper", applied.append):
+            desktop, "set_wallpaper", apply):
         app = desktop.Desktop(root, directory, "en", None, auto=True)
+        app.rotation_seconds = lambda: 0.1
         root.after = accelerate
         after(5, poll)
         cpu = process_time()
@@ -86,6 +145,7 @@ def run(directory, baseline):
             print("RSS MiB every 10 changes:", [round(v, 1) for v in samples[9::10]])
             print(f"Highest sampled RSS {max(samples):.1f} MiB, screen {root.winfo_screenwidth()}x{root.winfo_screenheight()}")
         finally:
+            app.cancel_rotation()
             app.discard_preload()
             app.executor.shutdown(cancel_futures=True)
             if hasattr(app, "preview_worker"):
@@ -96,6 +156,9 @@ def run(directory, baseline):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--baseline", action="store_true")
+    parser.add_argument("--windows-runner", action="store_true")
     args = parser.parse_args()
+    if args.windows_runner and (os.name != "nt" or os.getenv("RUNNER_ENVIRONMENT") != "github-hosted"):
+        raise SystemExit("Requires a disposable Windows runner")
     with TemporaryDirectory() as tmp:
-        run(Path(tmp), args.baseline)
+        run(Path(tmp), args.baseline, args.windows_runner)

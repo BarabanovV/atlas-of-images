@@ -56,6 +56,8 @@ jobs:
             trap "kill $app 2>/dev/null || true" EXIT
             timeout 60 xdotool search --sync --onlyvisible --name "^Atlas of Images$"
             kill -0 "$app"
+            ps -p "$app" -o pid,comm,rss
+            grep -qx atlas-of-images "/proc/$app/comm"
             echo "The installed Atlas Snap opened its main window."
           '
       - name: Remove preview from the disposable runner

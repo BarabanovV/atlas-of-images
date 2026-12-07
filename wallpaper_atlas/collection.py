@@ -235,13 +235,21 @@ class Selection:
         for domain, terms in available.items():
             allowed.update(terms)
             allowed.update(f"{domain}/{term}" for term in terms)
-        return bool(self.data["records"] and self.keys and allowed.issuperset(self.keys))
+        return bool(self.data["records"] and self.keys and all(
+            key in allowed or (key.startswith("!") and "/" in key and key[1:] in allowed
+                               and key[1:].split("/")[0] in self.keys)
+            for key in self.keys))
 
     def records(self):
         if not self.available():
             return []
         return [as_image(row, self.language) for row in self.data["records"]
-                if any(matches(row, key) for key in self.keys)]
+                if selected(row, self.keys)]
+
+
+def selected(row, keys):
+    return (any(matches(row, key) for key in keys if not key.startswith("!"))
+            and not any(matches(row, key[1:]) for key in keys if key.startswith("!")))
 
 
 def category_groups(data):

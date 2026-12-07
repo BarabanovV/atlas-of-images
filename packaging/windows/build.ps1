@@ -41,10 +41,26 @@ icon_image(256).save(os.environ["ATLAS_BUILD_ICON"], sizes=[(16, 16), (32, 32), 
     if ($LASTEXITCODE -ne 0) { throw 'Could not generate the application icon.' }
 
     $stage = New-Item -ItemType Directory -Path (Join-Path $build.FullName ([guid]::NewGuid().ToString('N')))
+    $versionFile = Join-Path $stage.FullName 'version.txt'
+    $numbers = $appVersion.Replace('.', ', ') + ', 0'
+    @"
+VSVersionInfo(
+    ffi=FixedFileInfo(filevers=($numbers), prodvers=($numbers), fileType=1),
+    kids=[
+        StringFileInfo([StringTable('040904B0', [
+            StringStruct('FileDescription', 'Atlas of Images'),
+            StringStruct('ProductName', 'Atlas of Images'),
+            StringStruct('FileVersion', '$appVersion.0'),
+            StringStruct('ProductVersion', '$appVersion')
+        ])]),
+        VarFileInfo([VarStruct('Translation', [1033, 1200])])
+    ]
+)
+"@ | Set-Content -LiteralPath $versionFile -Encoding ASCII
     $arguments = @(
         '--noconfirm', '--onedir', '--windowed', '--log-level', 'WARN', '--name', 'AtlasOfImages',
         '--workpath', $build.FullName, '--distpath', $stage.FullName, '--specpath', $build.FullName,
-        '--icon', $env:ATLAS_BUILD_ICON, '--hidden-import', 'pystray._win32',
+        '--version-file', $versionFile, '--icon', $env:ATLAS_BUILD_ICON, '--hidden-import', 'pystray._win32',
         '--collect-data', 'wallpaper_atlas', 'windows_entry.py'
     )
     & $Python -m PyInstaller @arguments

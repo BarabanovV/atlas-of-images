@@ -11,6 +11,8 @@ from wallpaper_atlas.desktop import Desktop, fit_preview
 class PreviewTests(TestCase):
     def test_background_and_reopen(self):
         app = Desktop.__new__(Desktop)
+        app.buttons = {"apply": Mock()}
+        app.busy = False
         app.root, app.preview, app.preview_worker = Mock(), Mock(), Mock()
         app.current = ({"id": 3}, Path("3.jpg"))
         app.preview_future, app.preview_job, app.photo = Mock(), "job", object()
@@ -23,6 +25,7 @@ class PreviewTests(TestCase):
         app.root.after.assert_not_called()
         app.preview_worker.submit.assert_not_called()
         self.assertIsNone(app.photo)
+        app.buttons["apply"].state.assert_called_with(["disabled"])
         app.preview.winfo_viewable.return_value = True
         app.schedule_preview()
         app.root.after.assert_called_once_with(75, app.draw_preview)
@@ -31,6 +34,8 @@ class PreviewTests(TestCase):
     @patch("wallpaper_atlas.desktop.ImageTk.PhotoImage")
     def test_late_completion_after_hide(self, photo):
         app = Desktop.__new__(Desktop)
+        app.buttons = {"apply": Mock()}
+        app.busy = False
         app.preview, app.preview_future = Mock(), Mock()
         app.preview.winfo_viewable.return_value = False
         app.finish_preview(400, 300, (320, 180))
@@ -56,6 +61,8 @@ class PreviewTests(TestCase):
             self.skipTest(str(error))
         self.addCleanup(root.destroy)
         app = Desktop.__new__(Desktop)
+        app.buttons = {"apply": Mock()}
+        app.busy = False
         app.root = root
         app.ui_scale = 1
         app.preview_ratio = None
@@ -78,6 +85,7 @@ class PreviewTests(TestCase):
                     root.update()
                     sleep(.01)
                 self.assertIsNotNone(app.photo)
+                app.buttons["apply"].state.assert_called_with(["!disabled"])
                 root.withdraw()
                 root.update()
                 self.assertIsNone(app.photo)
@@ -85,3 +93,36 @@ class PreviewTests(TestCase):
                 self.assertEqual(app.current[0]["id"], 7)
         app.navigate.assert_not_called()
         app.apply.assert_not_called()
+
+    def test_manual_apply_uses_visible_card_when_windows_rotation_finished_before_poll(self):
+        app = Desktop.__new__(Desktop)
+        visible = ({"id": 3}, Path("3.jpg"))
+        pending = ({"id": 4}, Path("4.jpg"))
+        app.current, app.photo, app.busy = visible, object(), False
+        app.ids, app.cursor = [3], 0
+        app.rotation_job, app.tray = None, None
+        app.browsing, app.busy = False, False
+        app.update_indicator = Mock()
+        app.rotation = Mock()
+        app.rotation.drain.return_value = [(pending, "applied")]
+        app.discard_preload, app.update_controls, app.show_status = Mock(), Mock(), Mock()
+        app.release_preview, app.write_article, app.schedule_preview = Mock(), Mock(), Mock()
+        app.article, app.directory = Mock(), Path("profile")
+        app.schedule_rotation = Mock()
+        with patch("wallpaper_atlas.desktop.set_wallpaper") as wallpaper, patch(
+                "wallpaper_atlas.desktop.Library") as library:
+            app.apply_current()
+            wallpaper.assert_called_once_with(visible[1])
+            library.return_value.mark_applied.assert_called_once_with(3)
+        self.assertEqual((app.current, app.applied_id, app.ids[app.cursor]), (visible, 3, 3))
+        self.assertEqual(app.ids, [3, 4])
+        app.schedule_rotation.assert_called_once()
+
+    def test_manual_apply_ignores_incomplete_preview(self):
+        app = Desktop.__new__(Desktop)
+        app.current, app.photo = ({"id": 3}, Path("3.jpg")), None
+        app.apply, app.cancel_rotation, app.schedule_rotation = Mock(), Mock(), Mock()
+        for app.busy, app.photo in [(False, None), (True, object())]:
+            app.apply_current()
+        app.apply.assert_not_called()
+        app.cancel_rotation.assert_not_called()
