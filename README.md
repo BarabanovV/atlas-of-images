@@ -1,6 +1,6 @@
 # Atlas of Images
 
-Atlas of Images is a desktop wallpaper app that brings paintings and images from space to your desktop. Browse a randomized selection, read the image card, or let the app rotate wallpapers on a timer. The Windows preview has a tray menu and optional sign-in launch. Ubuntu GNOME support is experimental.
+Atlas of Images is a desktop wallpaper app that brings paintings and images from space to your desktop. Browse a randomized selection, read the image card, or let the app rotate wallpapers on a timer. Windows and the experimental Ubuntu GNOME preview have a tray menu and optional sign-in launch.
 
 ## Install Atlas of Images
 
@@ -20,7 +20,7 @@ On Windows, paintings and space images are displayed in full with their original
 
 ### Display resolution
 
-Windows reports the active resolution of each monitor when Atlas applies a wallpaper. Atlas renders a canvas at each reported size, so 1080p, 1440p, 4K, ultrawide, and portrait displays use their own dimensions. Ubuntu delegates proportional placement to GNOME.
+Windows reports the active resolution of each monitor when Atlas applies a wallpaper. Atlas renders a canvas at each reported size, so 1080p, 1440p, 4K, ultrawide, and portrait displays use their own dimensions. Ubuntu reads active modes from Mutter and uses the same gradient composition. Screens with the same aspect ratio share the highest-resolution canvas. For mixed aspect ratios, Atlas builds a spanned canvas with a separate composition at each screen’s logical position. If Mutter is unavailable, GNOME scales the original proportionally.
 
 The image cache caps the longest edge at 3840 pixels, without upscaling during caching. That cap is independent of the display resolution. The final canvas can be larger than the cached image, with fine detail limited by the source.
 
@@ -31,7 +31,7 @@ Atlas currently supports the Cleveland Museum of Art, a curated Museu Nacional d
 ## Project structure
 
 - `wallpaper_atlas/` contains the shared catalog, network sources, SQLite library, image composition, CLI, and Tk interface.
-- `wallpaper_atlas/platforms/` selects the wallpaper backend. `windows/` contains Windows wallpaper, tray, and sign-in integration. `ubuntu.py` applies wallpaper through the GNOME session.
+- `wallpaper_atlas/platforms/` selects the wallpaper backend. `windows/` contains Windows wallpaper, tray, and sign-in integration. `ubuntu/` contains the GNOME equivalents.
 - `packaging/windows/` contains Windows packaging. [BRAND.md](BRAND.md) documents the visual style.
 
 To add another platform, implement a wallpaper backend and register it in `wallpaper_atlas/platforms/__init__.py`. Keep system APIs inside that backend. Add packaging and tray or startup integration in platform-specific modules.
@@ -48,9 +48,9 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m wallpaper_atlas gui
 ```
 
-The 0.2.0 Store package includes a snapshot of the reviewed catalog and opens **All** for new profiles. Choose **Painting** for all reviewed paintings or one of six genres, or **Space** for all reviewed NASA images or one of seven topics. All 300 cards have titles and descriptions in English, Russian, Spanish and Catalan. The catalog keeps full museum descriptions where supplied and uses short editorial captions otherwise. Translations include machine translations. Existing source selections remain active until you choose a collection. Without a collection file, the app uses the existing source selection.
+Choose **Categories** in the main window or in Settings. Expand a section and select any combination of genres and topics. The total counts each matching work once. **All** resets the selection. Cancel leaves the current selection unchanged. Atlas preserves earlier single-category choices and asks users of legacy feeds to choose categories explicitly. Missing categories never switch the app to a broader selection.
 
-To try the [reviewed catalog](https://barabanovv.github.io/atlas-of-images/) in an isolated profile, run the following PowerShell commands from the checkout after installing the source preview. A source checkout needs an initial download. When a reviewed collection is active, Atlas checks GitHub Pages at startup and every 24 hours. It validates the manifest, checksums, source eligibility and categories before replacing the local snapshot. A failed download leaves the existing catalog in place. Images are downloaded on demand.
+To try the [reviewed catalog](https://barabanovv.github.io/atlas-of-images/) in an isolated profile, run the following PowerShell commands from the checkout after installing the source preview. A source checkout downloads its first snapshot automatically. Atlas checks GitHub Pages at startup and every 24 hours. It validates the manifest, checksums, source eligibility and categories before replacing the local snapshot. A failed download leaves the existing catalog in place. Images are downloaded on demand.
 
 ```powershell
 New-Item -ItemType Directory -Force .\atlas-data | Out-Null
@@ -60,11 +60,13 @@ Invoke-WebRequest https://barabanovv.github.io/atlas-of-images/catalog/v1/collec
 
 Run `python -m unittest discover -s tests` for offline collection checks. These use synthetic records and a temporary profile.
 
-Use **Settings → Sources** to switch to live feeds and enable the Cleveland Museum of Art, the Museu Nacional d’Art de Catalunya selection, and NASA Astronomy Picture of the Day. Each source can contribute its entire supported catalog or only selected topics. Cleveland themes use catalog searches, MNAC themes are curated, and APOD groups are derived from image titles. The app shuffles matching images across enabled sources, prioritizes unseen items, and fetches more Cleveland and NASA catalog pages as the selection runs low. Overlapping topics do not give an image extra chances. **Previous** and **Next** also let you revisit images in the current browsing session.
+Use **Add to favorites** on the card for the preview or in the tray for the applied wallpaper. In **Settings → Favorites**, remove saved works or choose a relative rotation weight (1×, 2×, 3× or 5×). The default is 2×. Categories and exclusions still apply. The app avoids immediate repeats when other works are available. Favorites stay in the local profile.
 
-Click **Set wallpaper** to apply the preview, or **Start** in the footer to fetch and apply a new image immediately and repeat at the interval chosen in Settings. Manual browsing and auto rotation both use the active collection or live feeds. Saving source changes leaves the preview in place and updates the next draw. Each source’s topic choices are saved even when it is off. Atlas of Images prepares one matching image in the background when the window is open or auto rotation is running. **Pause** cancels the timer. The interval and rotation state are remembered. Use **Open source** in the image card to visit the source record.
+Use **Don’t show again** on the card to exclude the preview, or in the tray to exclude the applied wallpaper. You can undo immediately or restore individual works in **Settings → Excluded images**. Exclusions are personal to the local profile and survive cache cleanup and catalog refreshes.
 
-On Windows, closing the window hides it in the notification area while rotation continues. Click the tray icon to reopen the window. **Next wallpaper** applies a new image from your enabled sources, including when rotation is paused. **About this image** opens the card for the wallpaper last applied by Atlas. The menu also lets you pause rotation or quit. The **Start at Windows sign-in** switch in Settings enables background launch for the source build. In the packaged version, use **Windows startup settings…** after opening the application once.
+Click **Set wallpaper** to apply the preview, or **Start** in the footer to fetch and apply a new image immediately and repeat at the interval chosen in Settings. Manual browsing and auto rotation both use the same saved categories. Atlas of Images prepares one matching image in the background when the window is open or auto rotation is running. **Pause** cancels the timer. The interval and rotation state are remembered. Use **Open source** in the image card to visit the source record.
+
+On Windows, closing the window hides it in the notification area while rotation continues. Click the tray icon to reopen the window. **Next wallpaper** applies a new image from your selected categories, including when rotation is paused. **About this image** opens the card for the wallpaper last applied by Atlas. The menu also lets you pause rotation or quit. The **Start at Windows sign-in** switch in Settings enables background launch for the source build. In the packaged version, use **Windows startup settings…** after opening the application once.
 
 On Windows, choose and save a combination under **Settings → Shortcut for About this image** to open that card from any window while Atlas is running. The shortcut is off by default.
 
@@ -85,17 +87,30 @@ python -m wallpaper_atlas block IMAGE_ID
 
 ## Run on Ubuntu GNOME
 
-Use Ubuntu's regular GNOME session and Python 3.12 or later. These steps install Tk and run the shared interface inside a virtual environment:
+Use the Ubuntu GNOME session with AppIndicators enabled and distribution Python 3.12 or later. Install the system bindings once:
 
 ```bash
-sudo apt install python3-tk python3-venv
-python3 -m venv .venv
+sudo apt install python3-tk python3-venv python3-gi gir1.2-gtk-3.0 gir1.2-ayatanaappindicator3-0.1 libglib2.0-bin x11-xserver-utils
+```
+
+From the checkout, create an environment with access to PyGObject. Install Pillow inside it so ImageTk is included. To start with the reviewed collection, fetch the verified public snapshot once in a new checkout:
+
+```bash
+python3 -m venv --system-site-packages .venv
 . .venv/bin/activate
+python -m pip install --ignore-installed 'Pillow>=11'
 python -m pip install -e .
+python -c 'from wallpaper_atlas import collection as c; c.BUNDLED.exists() or c.refresh(c.BUNDLED.parent, "2000-01-01.0")'
 python -m wallpaper_atlas gui
 ```
 
-The experimental adapter sets the same picture for light and dark mode and uses GNOME's proportional `scaled` placement. Live GNOME Wayland behavior still needs verification on Ubuntu. Tray controls and sign-in launch are currently Windows features. Ordered exhibitions are planned.
+The snapshot is ignored by Git. Existing profiles keep their selections. Use `python -m wallpaper_atlas --data-dir /path/to/profile gui` to try a separate profile. On subsequent launches use the same virtual environment. A second launch with the same profile reopens its window. Opening Atlas from the indicator centers the main window on the primary display at 75% of its width and height.
+
+**Check.** Choose **Set wallpaper** and check light and dark appearance. Start one-minute rotation, close the window and check the next change. Use the panel menu to reopen Atlas, apply the next wallpaper, see the last applied card, pause or quit. Closing quits if no indicator connects. If the indicator disconnects, Atlas restores the hidden window.
+
+**Settings.** Sign-in launch creates a per-profile XDG autostart entry. Saving a shortcut adds a GNOME custom keybinding that invokes the running app. GNOME reserves it even while Atlas is closed. Choose an unused combination and check GNOME Keyboard settings for conflicts with system shortcuts. Both options are off by default.
+
+**Remove the preview.** Turn off sign-in launch, set the shortcut to **Off** and save, then quit via the panel. Choose another wallpaper in GNOME before removing rendered files. Removing the virtual environment leaves the profile intact.
 
 ## Local data
 
@@ -105,6 +120,10 @@ Atlas keeps settings, history, image metadata, exclusions, cached images, and re
 - Ubuntu uses `${XDG_DATA_HOME:-~/.local/share}/wallpaper-atlas`.
 
 Use `--data-dir PATH` before the command to select a separate profile. These source integrations need no API keys. The repository excludes local databases, cache directories, logs, build output, and common credential files. If you choose a custom profile, keep it outside the checkout.
+
+## Build an Ubuntu preview package
+
+See the [Ubuntu Snap build and validation guide](packaging/ubuntu/README.md) for the strict package, its separate profile and the remaining GNOME checks.
 
 ## Build a Windows preview package
 
@@ -116,6 +135,8 @@ python -m pip install . "PyInstaller>=6,<7"
 ```
 
 The script builds a self-contained layout and writes `dist/AtlasOfImages-preview-x64.msix`. For a Store submission, pass the values from Partner Center via `-IdentityName`, `-Publisher`, and `-PublisherDisplayName`. The Store build writes `dist/AtlasOfImages-store-x64.msix` for upload. Microsoft signs the package during the Store publishing process. Test signed installation, startup after sign-in, and uninstallation before releasing it.
+
+For a Store upload, run **Windows preview** manually on `main` with `store` enabled. Set the repository variables `ATLAS_PACKAGE_NAME`, `ATLAS_PACKAGE_PUBLISHER` and `ATLAS_PUBLISHER_DISPLAY_NAME` to the product identity from Partner Center. The build validates the public catalog, bundles it and keeps the tested unsigned package as a workflow artifact for one day. Submission to Microsoft is a separate step.
 
 For a release, update `__version__` in [wallpaper_atlas/__init__.py](wallpaper_atlas/__init__.py). The About dialog and the Python package use this `X.Y.Z` version. The Windows build writes `X.Y.Z.0` into the MSIX manifest and rejects versions that cannot be represented in that format. For example, app version `1.0.1` becomes package version `1.0.1.0`.
 

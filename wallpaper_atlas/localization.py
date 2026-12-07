@@ -174,3 +174,46 @@ for code, labels in {
     "ca": ("Tota la pintura", "Tot l’espai", "Col·lecció no disponible"),
 }.items():
     STRINGS[code]["all_paintings"], STRINGS[code]["all_space"], STRINGS[code]["unavailable_collection"] = labels
+
+for code, labels in {
+    "en": ("Categories", "Choose categories to replace your previous source settings.",
+           "The catalog is unavailable. Try again later.", "Choose at least one category.",
+           "Don’t show again", "Excluded images", "Restore", "Undo", "Image excluded.",
+           "All matching images are excluded.", "Selected", "Retry"),
+    "ru": ("Категории", "Выберите категории вместо прежних источников.",
+           "Каталог недоступен. Попробуйте позже.", "Выберите хотя бы одну категорию.",
+           "Больше не показывать", "Исключённые изображения", "Вернуть", "Отменить", "Изображение исключено.",
+           "Все подходящие изображения исключены.", "Выбрано", "Повторить"),
+    "es": ("Categorías", "Elige categorías para sustituir las fuentes anteriores.",
+           "Catálogo no disponible. Inténtalo más tarde.", "Elige al menos una categoría.",
+           "No volver a mostrar", "Imágenes excluidas", "Restaurar", "Deshacer", "Imagen excluida.",
+           "Todas las imágenes coincidentes están excluidas.", "Selección", "Reintentar"),
+    "ca": ("Categories", "Tria categories per substituir les fonts anteriors.",
+           "Catàleg no disponible. Torna-ho a provar més tard.", "Tria almenys una categoria.",
+           "No ho tornis a mostrar", "Imatges excloses", "Restaura", "Desfés", "Imatge exclosa.",
+           "Totes les imatges coincidents estan excloses.", "Selecció", "Torna-ho a provar"),
+}.items():
+    STRINGS[code].update(zip(("categories", "choose_categories", "no_catalog", "empty_categories",
+                              "exclude", "excluded", "restore", "undo", "excluded_notice",
+                              "all_excluded", "selected", "retry"), labels, strict=True))
+
+for code, labels in {
+    "en": ("Start at Ubuntu sign-in", "GNOME could not save the shortcut. Check Keyboard settings."),
+    "ru": ("Запускать при входе в Ubuntu", "GNOME не смог сохранить сочетание. Проверьте настройки клавиатуры."),
+    "es": ("Iniciar al entrar en Ubuntu", "GNOME no pudo guardar el atajo. Revisa los ajustes del teclado."),
+    "ca": ("Inicia en entrar a Ubuntu", "El GNOME no ha pogut desar la drecera. Revisa els paràmetres del teclat."),
+}.items():
+    STRINGS[code].update(zip(("ubuntu_startup", "ubuntu_hotkey_error"), labels, strict=True))
+
+for code, labels in {
+    "en": ("Entire collection", "Save", "Favorites", "Add to favorites", "Remove from favorites",
+           "Show favorites more often", "Remove", "No favorites yet"),
+    "ru": ("Вся коллекция", "Сохранить", "Избранное", "В избранное", "Убрать из избранного",
+           "Чаще показывать избранное", "Убрать", "В избранном пока пусто"),
+    "es": ("Toda la colección", "Guardar", "Favoritos", "Añadir a favoritos", "Quitar de favoritos",
+           "Mostrar favoritos más a menudo", "Quitar", "Aún no hay favoritos"),
+    "ca": ("Tota la col·lecció", "Desa", "Preferits", "Afegeix als preferits", "Treu dels preferits",
+           "Mostra els preferits més sovint", "Treu", "Encara no hi ha preferits"),
+}.items():
+    STRINGS[code].update(zip(("whole_collection", "save_categories", "favorites", "favorite_add",
+                              "favorite_remove", "favorite_weight", "remove", "no_favorites"), labels, strict=True))

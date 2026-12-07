@@ -1,23 +1,25 @@
 # Image sources
 
-The development build offers reviewed collections alongside the live feeds available in **Settings → Sources**. Both browsing and automatic rotation use the selected mode. The image card displays available metadata and links to the source record. Image rights vary by file.
+Atlas 0.3.0 uses a [reviewed catalog](https://barabanovv.github.io/atlas-of-images/) for browsing and rotation. A live query can discover new work immediately, but upstream filters, availability and labels vary. The normalized snapshot lets Atlas offer consistent categories and translations offline. Images stay with their hosts. Download links can change or fail, so Atlas identifies a work by source and record ID and keeps the original page separate from the file URL.
 
-## Supported
+## Collection and update policy
 
-| Source | What Atlas shows | Access and rights |
-|---|---|---|
-| Reviewed collections | The 0.2.0 snapshot includes 260 Cleveland paintings, 11 MNAC paintings, 3 Met paintings and 26 NASA images. | See [Earthrise](https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/), [The Blue Marble](https://science.nasa.gov/resource/the-blue-marble/) and [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). |
-| Cleveland Museum of Art | CC0 paintings from the full painting feed or selected themes including landscapes, seascapes, still lifes, portraits, and Impressionism. | The [Cleveland Open Access API](https://www.clevelandart.org/open-access-api) supplies catalog metadata and image links. Atlas filters for CC0 records with images. |
-| Museu Nacional d’Art de Catalunya (MNAC) | A curated selection of high-resolution reproductions from the museum's collection, including landscapes, seascapes, and portraits. | Images come from [Wikimedia Commons records for the MNAC collection](https://commons.wikimedia.org/wiki/Paintings_in_the_Museu_Nacional_d%27Art_de_Catalunya). Atlas accepts files marked public domain or CC0 that meet its eligibility checks. **Open source** leads to the Commons file page. |
-| NASA Astronomy Picture of the Day (APOD) | Still images from the archive, with optional title-based filters for galaxies and nebulae, the Solar System, and the Milky Way. | The [NASA Science APOD feed](https://science.nasa.gov/wp-json/wp/v2/apod-basic?per_page=1) provides descriptions and high-resolution URLs when available. APOD includes third-party material. Check the original credit and usage terms before redistributing an image. [About APOD](https://science.nasa.gov/apod/apod-about/) |
+The initial 0.3.0 snapshot contains 300 records. Atlas checks the public manifest at startup and daily. New editions follow review, independently of application releases. A failed validation leaves the last usable catalog in place. The table describes Atlas intake, not a guaranteed schedule from each provider.
 
-The reviewed painting collection includes works from [The Met Open Access](https://www.metmuseum.org/hubs/open-access) with public-domain status and a verified museum image. MNAC files retain their Commons public-domain designation.
+| Source | Coverage and key | Intake and image links | Rights checks |
+|---|---|---|---|
+| [Cleveland Museum of Art](https://www.clevelandart.org/open-access) | 260 paintings, museum object ID | Pinned [Open Access CSV](https://github.com/ClevelandMuseumArt/openaccess) revisions, museum-hosted images | Require an explicit CC0 image statement even for open data. |
+| [The Met](https://www.metmuseum.org/hubs/open-access) | 3 paintings, object ID | Reviewed additions from museum records, direct museum files | Check Open Access eligibility and the specific public-domain work. |
+| [MNAC via Wikimedia Commons](https://commons.wikimedia.org/wiki/Paintings_in_the_Museu_Nacional_d%27Art_de_Catalunya) | 11 paintings, Commons page ID | Weekly candidate checks, reviewed Commons file links | Retain the individual file’s public-domain designation and attribution. |
+| [NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/) | 26 space images, asset ID | Individually selected files and credits, reviewed on addition or revision | Check agency and third-party credits per file. APOD is outside the reviewed set. |
+
+Metadata and file rights are independent. Follow the linked provider terms for descriptive text. The snapshot makes no blanket grant for metadata where a record omits those terms. A genre can be unknown, and themes can overlap. The public export contains the selected tags. Review evidence and translation provenance stay in the editorial registry.
 
 ## Space collection
 
-Select **Space → All space images** or choose Earth from space, the Moon, the Sun and eclipses, planets, Martian landscapes, nebulae or galaxies. A photograph may illustrate several topics and appears only once in the full collection. Examples include [Martian dunes](https://science.nasa.gov/photojournal/ingenuity-spots-dune-fields-during-ninth-flight/), [the Tarantula Nebula](https://science.nasa.gov/photojournal/tarantula-nebula-spitzer-3-color-image/) and [Andromeda](https://science.nasa.gov/photojournal/amazing-andromeda-galaxy/).
+Select **Space** or choose Earth from space, the Moon, the Sun and eclipses, planets, Martian landscapes, nebulae or galaxies. A photograph may illustrate several topics and appears only once in the full collection. Examples include [Martian dunes](https://science.nasa.gov/photojournal/ingenuity-spots-dune-fields-during-ninth-flight/), [the Tarantula Nebula](https://science.nasa.gov/photojournal/tarantula-nebula-spitzer-3-color-image/) and [Andromeda](https://science.nasa.gov/photojournal/amazing-andromeda-galaxy/).
 
-The editorial registry records the selected asset, its credit, original page and SHA-256 digest. Review the [NASA guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/) and [JPL image policy](https://www.jpl.nasa.gov/jpl-image-use-policy/) for usage and attribution. The reviewed set is independent of the optional APOD feed. Dates refer to observations when known. Captions are concise Atlas summaries, and translations are machine-generated.
+The editorial registry records the selected asset, its credit, original page and SHA-256 digest. Review the [NASA guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/) and [JPL image policy](https://www.jpl.nasa.gov/jpl-image-use-policy/) for usage and attribution. The reviewed set is independent of the APOD feed. Dates refer to observations when known. Captions are concise Atlas summaries, and translations are machine-generated.
 
 ## Planned additions
 

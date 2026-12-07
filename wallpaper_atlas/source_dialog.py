@@ -1,106 +1,255 @@
 import tkinter as tk
-from tkinter import ttk
+from tkinter import font as tkfont, ttk
 
-from .catalog import SOURCE_NAMES, SOURCE_TOPICS, SourcePreference
-from .widgets import switch
+from .widgets import switch, switch_style
+
+from PIL import Image, ImageDraw, ImageTk
+
+from .collection import category_groups, matches
 
 
-def choose_catalog(parent, strings, preferences, on_save, switch_images):
+def section_icon(domain, size):
+    image = Image.new("RGBA", (96, 64), "#622D3B")
+    draw = ImageDraw.Draw(image)
+    if domain == "painting":
+        draw.ellipse((62, 8, 80, 26), fill="#F2CA85")
+        draw.polygon([(0, 56), (32, 16), (76, 64), (0, 64)], fill="#C3846F")
+        draw.polygon([(16, 64), (66, 30), (96, 50), (96, 64)], fill="#F5DABE")
+    elif domain == "space":
+        draw.ellipse((29, 13, 67, 51), fill="#F2CA85")
+        draw.arc((6, 21, 90, 43), 340, 200, fill="white", width=4)
+        for x, y in ((12, 10), (82, 51), (72, 7)):
+            draw.ellipse((x, y, x + 4, y + 4), fill="white")
+    else:
+        for x in (12, 39, 66):
+            draw.rectangle((x, 14, x + 17, 50), fill="#F5DABE")
+    return ImageTk.PhotoImage(image.resize((size * 3 // 2, size), Image.Resampling.LANCZOS))
+
+
+def scroll_area(dialog, parent, width, height):
+    frame = ttk.Frame(parent)
+    frame.pack(fill="both", expand=True)
+    canvas = tk.Canvas(frame, width=width, height=height, highlightthickness=0,
+                       background=ttk.Style(parent).lookup(".", "background"))
+    bar = ttk.Scrollbar(frame, command=canvas.yview)
+    def scroll(first, last):
+        bar.set(first, last)
+        if float(first) <= 0 and float(last) >= 1:
+            bar.pack_forget()
+        elif not bar.winfo_manager():
+            bar.pack(side="right", fill="y", before=canvas)
+
+    canvas.configure(yscrollcommand=scroll)
+    canvas.pack(fill="both", expand=True)
+    body = ttk.Frame(canvas)
+    item = canvas.create_window(0, 0, window=body, anchor="nw")
+    body.bind("<Configure>", lambda _: canvas.configure(scrollregion=canvas.bbox("all")))
+    canvas.bind("<Configure>", lambda e: canvas.itemconfigure(item, width=e.width))
+    for event, delta in (("<Button-4>", -1), ("<Button-5>", 1), ("<MouseWheel>", 0)):
+        dialog.bind(event, lambda e, d=delta: canvas.yview_scroll(d or (-1 if e.delta > 0 else 1), "units"))
+    return body
+
+
+def choose_catalog(parent, strings, data, language, keys, on_save):
     dialog = tk.Toplevel(parent)
-    dialog.title(strings["sources"])
+    dialog.title(strings["categories"])
     dialog.transient(parent)
-    dialog.resizable(False, False)
+    labels = data["categories"]
+    groups = category_groups(data)
     style = ttk.Style(dialog)
-    sheet = ttk.Frame(dialog, padding=18)
+    face = style.lookup(".", "font") or "TkDefaultFont"
+    font = tkfont.Font(root=dialog, font=face)
+    scale = max(1, font.metrics("linespace") / 17)
+    pad = round(12 * scale)
+    accent, ink, surface = "#622D3B", "#272320", "#FFFCF6"
+    bold = font.copy()
+    bold.configure(weight="bold")
+    dialog.fonts = (font, bold)
+    switches = switch_style(dialog, scale * .86)
+    dialog.switches = switches
+    sheet = ttk.Frame(dialog, padding=pad)
     sheet.pack(fill="both", expand=True)
-    ttk.Label(sheet, text=strings["catalog_hint"], style="Hint.TLabel").pack(anchor="w", pady=(0, 12))
-
-    catalogs = ttk.Frame(sheet)
-    catalogs.pack(fill="x")
-    catalogs.columnconfigure((0, 1), weight=1)
-    controls = {}
-    for index, (source, topics) in enumerate(SOURCE_TOPICS.items()):
-        section = tk.Frame(catalogs, background=style.lookup(".", "background"), highlightthickness=1,
-                           highlightbackground=style.lookup(".", "bordercolor"), takefocus=False)
-        section.grid(row=index // 2, column=index % 2,
-                     columnspan=2 if index == len(SOURCE_TOPICS) - 1 and index % 2 == 0 else 1,
-                     sticky="new", padx=(0, 9) if index == 0 else (0, 0), pady=(0, 9))
-        header = ttk.Frame(section, padding=(12, 8, 8, 0))
-        header.pack(fill="x")
-        ttk.Label(header, text=SOURCE_NAMES[source], style="Section.TLabel").pack(side="left", padx=(0, 10))
-        body = ttk.Frame(section, padding=(12, 0, 12, 8))
-        body.pack(fill="x")
-        preference = preferences[source]
-        enabled = tk.BooleanVar(dialog, value=preference.enabled)
-        mode = tk.StringVar(dialog, value="all" if preference.entire_catalog else "topics")
-        flags = {topic: tk.BooleanVar(dialog, value=topic in preference.topics) for topic in topics[1:]}
-        mode_buttons = []
-        topic_buttons = []
-        topic_grid = ttk.Frame(body)
-        toggle = switch(header, switch_images, variable=enabled,
-                        text=SOURCE_NAMES[source], compound="image")
-        toggle.pack(side="right")
-
-        def update(enabled=enabled, mode=mode, modes=mode_buttons, options=topic_buttons, topics=topic_grid):
-            for button in modes:
-                button.state(["!disabled"] if enabled.get() else ["disabled"])
-            show_topics = enabled.get() and mode.get() == "topics"
-            for button in options:
-                button.state(["!disabled"] if show_topics else ["disabled"])
-            if show_topics:
-                topics.grid()
-            else:
-                topics.grid_remove()
-
-        toggle.configure(command=update)
-        modes_row = ttk.Frame(body)
-        modes_row.grid(row=0, sticky="w", pady=(5, 3))
-        for value, key in (("all", "entire_catalog"), ("topics", "selected_topics")):
-            button = ttk.Radiobutton(modes_row, text=strings[key], variable=mode, value=value,
-                                     command=update)
-            button.pack(side="left", padx=(0, 14))
-            mode_buttons.append(button)
-        topic_grid.grid(row=1, sticky="w")
-        for index, (topic, checked) in enumerate(flags.items()):
-            button = ttk.Checkbutton(topic_grid, text=strings[topic], variable=checked)
-            button.grid(row=index // 2, column=index % 2, sticky="w", padx=(0, 14), pady=1)
-            topic_buttons.append(button)
-        if source == "apod":
-            ttk.Label(body, text=strings["nasa_hint"], style="Hint.TLabel").grid(row=2, sticky="w", pady=(5, 0))
-        if source == "mnac":
-            ttk.Label(body, text=strings["mnac_hint"], style="Hint.TLabel").grid(row=2, sticky="w", pady=(5, 0))
-        controls[source] = (enabled, mode, flags)
-        update()
-
-    status = tk.StringVar(dialog, value="")
-    ttk.Label(sheet, textvariable=status, style="Hint.TLabel").pack(anchor="w", pady=(5, 2))
     actions = ttk.Frame(sheet)
-    actions.pack(fill="x")
+    actions.pack(side="bottom", fill="x", pady=(pad, 0))
+    summary = ttk.Label(actions, style="Hint.TLabel")
+    summary.pack(side="left")
+    note = ttk.Label(sheet, style="Hint.TLabel")
+    chosen = set(keys)
+    valid = {"all", *groups}
+    for domain, terms in groups.items():
+        for term in terms:
+            key = f"{domain}/{term}"
+            valid.add(key)
+            if term in keys:
+                chosen.discard(term)
+                chosen.add(key)
+    if not chosen <= valid or not keys:
+        note.configure(text=strings["unavailable_collection" if keys else "choose_categories"])
+        note.pack(anchor="w", pady=(0, pad))
+        chosen.intersection_update(valid)
+
+    toolbar = ttk.Frame(sheet)
+    toolbar.pack(fill="x", pady=(0, pad))
+    everything = tk.BooleanVar(dialog)
+    all_button = switch(toolbar, switches, variable=everything, text=strings["whole_collection"])
+    all_button.pack(side="left")
+    width = min(round(600 * scale), int(dialog.winfo_screenwidth() * .85))
+    limit = int(dialog.winfo_screenheight() * .65)
+    body = scroll_area(dialog, sheet, width, limit)
+    flags, panels = {}, {}
+    slots = []
+
+    def layout(event=None):
+        columns = 2 if (event.width if event else width) >= round(490 * scale) else 1
+        for col in range(2):
+            body.columnconfigure(col, weight=int(col < columns), uniform="group" if col < columns else "")
+        for i, section in enumerate(slots):
+            gap = pad // 2 if columns == 2 else 0
+            section.grid(row=i // columns, column=i % columns, sticky="new", pady=(0, 3),
+                         padx=(gap if i % columns else 0, 0 if i % columns else gap))
+
+    def paint():
+        everything.set("all" in chosen)
+        for key, flag in flags.items():
+            domain = key.split("/")[0]
+            flag.set(key in chosen or domain in chosen)
+        total = sum(any(matches(row, key) for key in chosen) for row in data["records"])
+        summary.configure(text=f'{strings["selected"]}   {total} / {len(data["records"])}')
+        accept.state(["!disabled"] if chosen else ["disabled"])
+
+    def select(key):
+        note.pack_forget()
+        domain, _, term = key.partition("/")
+        if key == "all":
+            chosen.clear()
+            if everything.get():
+                chosen.add("all")
+        else:
+            chosen.discard("all")
+            if not term:
+                chosen.difference_update([k for k in chosen if k.startswith(domain + "/")])
+            elif domain in chosen:
+                chosen.remove(domain)
+                chosen.update(f"{domain}/{t}" for t in groups[domain])
+            if flags[key].get():
+                chosen.add(key)
+            else:
+                chosen.discard(key)
+        paint()
+
+    def toggle(domain):
+        panel, header = panels[domain]
+        if panel.winfo_manager():
+            panel.pack_forget()
+            arrow = "▸"
+        else:
+            panel.pack(fill="x")
+            arrow = "▾"
+        header.configure(text=f"{arrow}   {labels[domain][language]}")
+
+    all_button.configure(command=lambda: select("all"))
+    style.configure("Row.Switch.TCheckbutton", background=surface, padding=(0, 0))
+    style.map("Row.Switch.TCheckbutton", background=[("active", surface)])
+    for domain, terms in groups.items():
+        section = tk.Frame(body, bg=surface)
+        slots.append(section)
+        panel = tk.Frame(section, bg=surface)
+        for term in (None, *terms):
+            key = domain if term is None else f"{domain}/{term}"
+            row = tk.Frame(section if not term else panel, background=surface)
+            row.pack(fill="x", padx=pad, pady=round((8 if not term else 5) * scale))
+            flags[key] = tk.BooleanVar(dialog)
+            control = switch(row, switches, variable=flags[key], command=lambda k=key: select(k))
+            control.configure(style="Row.Switch.TCheckbutton", cursor="hand2")
+            control.pack(side="right", padx=(6, 0))
+            button = tk.Button(row, font=font if term else bold, bg=surface, fg=ink if term else accent,
+                               borderwidth=0, relief="flat", highlightthickness=0, cursor="hand2",
+                               activebackground=surface, activeforeground=accent, padx=0, pady=1,
+                               anchor="w", justify="left", text=labels[term or domain][language])
+            button.pack(side="left", fill="x", expand=True)
+            if term:
+                button.configure(command=control.invoke)
+                button.bind("<Configure>", lambda e: e.widget.configure(wraplength=max(50, e.width - 4)))
+            else:
+                icon = section_icon(domain, round(16 * scale))
+                button.icon = icon
+                button.configure(image=icon, compound="left", padx=5, command=lambda d=domain: toggle(d))
+                panels[domain] = panel, button
+                tk.Frame(section, height=1, bg="#EDE6DC").pack(fill="x", padx=pad)
+                toggle(domain)
+        if len(groups) > 2 and not any(k.partition("/")[0] == domain for k in chosen):
+            toggle(domain)
 
     def save():
-        chosen = {}
-        for source, (enabled, mode, flags) in controls.items():
-            preference = SourcePreference(enabled.get(), mode.get() == "all",
-                                          tuple(topic for topic, checked in flags.items() if checked.get()))
-            if preference.enabled and not (preference.entire_catalog or preference.topics):
-                status.set(strings["empty_selection"])
-                return
-            chosen[source] = preference
-        if not any(preference.enabled for preference in chosen.values()):
-            status.set(strings["empty_selection"])
-        elif on_save(chosen):
+        if chosen and on_save(("all",) if "all" in chosen else tuple(k for k in flags if k in chosen)):
             dialog.destroy()
         else:
-            status.set(strings["selection_error"])
+            note.configure(text=strings["preference_error"])
+            note.pack(anchor="w")
 
-    ttk.Button(actions, text=strings["save_selection"], style="Accent.TButton",
-               command=save).pack(side="right")
-    ttk.Button(actions, text=strings["cancel"], command=dialog.destroy).pack(side="right", padx=(0, 6))
-    dialog.bind("<Escape>", lambda _: dialog.destroy())
+    accept = ttk.Button(actions, text=strings["save_categories"], style="Accent.TButton", command=save)
+    accept.pack(side="right")
+    ttk.Button(actions, text=strings["cancel"], style="Quiet.TButton", command=dialog.destroy).pack(side="right", padx=6)
+    layout()
+    body.bind("<Configure>", layout, add="+")
+    paint()
     dialog.update_idletasks()
-    x = parent.winfo_rootx() + (parent.winfo_width() - dialog.winfo_reqwidth()) // 2
-    y = parent.winfo_rooty() + (parent.winfo_height() - dialog.winfo_reqheight()) // 2
-    dialog.geometry(f"+{max(0, x)}+{max(0, y)}")
-    dialog.grab_set()
-    dialog.focus_set()
+    body.master.configure(height=min(limit, body.winfo_reqheight()))
+    return dialog
+
+
+def image_list(parent, strings, records, cache, restore, *, weight=None, change_weight=None):
+    group = "favorites" if weight is not None else "excluded"
+    dialog = tk.Toplevel(parent)
+    dialog.transient(parent)
+    dialog.title(strings[group])
+    sheet = ttk.Frame(dialog, padding=16)
+    sheet.pack(fill="both", expand=True)
+    count = ttk.Label(sheet, style="Section.TLabel")
+    count.pack(anchor="w", pady=(0, 8))
+    ttk.Button(sheet, text=strings["close"], command=dialog.destroy).pack(side="bottom", anchor="e", pady=(8, 0))
+    if weight is not None:
+        frequency = ttk.Frame(sheet)
+        frequency.pack(fill="x", pady=(0, 12))
+        ttk.Label(frequency, text=strings["favorite_weight"]).pack(side="left")
+        picker = ttk.Combobox(frequency, values=("1×", "2×", "3×", "5×"), width=4, state="readonly")
+        picker.set(f"{weight}×")
+        picker.pack(side="right", padx=(12, 0))
+        picker.bind("<<ComboboxSelected>>", lambda _: change_weight(int(picker.get()[:-1])))
+    face = ttk.Style(dialog).lookup(".", "font") or "TkDefaultFont"
+    scale = max(1, tkfont.Font(root=dialog, font=face).metrics("linespace") / 17)
+    width = min(round(520 * scale), int(dialog.winfo_screenwidth() * .8))
+    limit = min(round(380 * scale), int(dialog.winfo_screenheight() * .55))
+    body = scroll_area(dialog, sheet, width, limit)
+
+    def update():
+        total = len(body.winfo_children())
+        count.configure(text=strings["no_favorites"] if not total and weight is not None
+                        else f"{strings[group]}  ·  {total}")
+
+    def recover(frame, item):
+        if restore(item):
+            frame.destroy()
+            update()
+
+    for record in records:
+        row = ttk.Frame(body, padding=(0, 5))
+        row.pack(fill="x")
+        item = record["id"]
+        try:
+            with Image.open(cache / f"{item}.jpg") as image:
+                image.draft("RGB", (72, 54))
+                image.thumbnail((72, 54))
+                row.photo = ImageTk.PhotoImage(image)
+                ttk.Label(row, image=row.photo).pack(side="left", padx=(0, 10))
+        except (OSError, ValueError, Image.DecompressionBombError):
+            pass
+        ttk.Button(row, text=strings["restore" if weight is None else "remove"], command=lambda r=row, i=item: recover(r, i)).pack(side="right")
+        title = record["title"] + "\n" + (record["creator"] or record["source"])
+        label = ttk.Label(row, text=title, wraplength=max(110, width - 90 - round(130 * scale)))
+        label.pack(side="left", fill="x", expand=True)
+        label.bind("<Configure>", lambda e: e.widget.configure(wraplength=max(70, e.width - 6)))
+    update()
+    dialog.update_idletasks()
+    body.master.configure(height=min(limit, max(4, body.winfo_reqheight())))
     return dialog

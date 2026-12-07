@@ -1,10 +1,11 @@
 from concurrent.futures import Future
 import ctypes
 from ctypes import wintypes
-from dataclasses import dataclass
 from queue import Empty, Queue, SimpleQueue
 from string import ascii_uppercase, digits
 from threading import Thread
+
+from ..shortcut import Shortcut
 
 
 MODIFIERS = {"Ctrl+Alt": 0x0003, "Ctrl+Shift": 0x0006,
@@ -14,20 +15,6 @@ KEYS.update({f"F{number}": 0x6F + number for number in range(1, 12)})
 WM_HOTKEY = 0x0312
 MOD_NOREPEAT = 0x4000
 PM_REMOVE = 0x0001
-
-
-@dataclass(frozen=True)
-class Shortcut:
-    modifier: str
-    key: str
-
-    @classmethod
-    def parse(cls, value: str | None):
-        modifier, _, key = (value or "").rpartition("+")
-        return cls(modifier, key) if modifier in MODIFIERS and key in KEYS else None
-
-    def __str__(self):
-        return f"{self.modifier}+{self.key}"
 
 
 class WallpaperHotkey:

@@ -35,7 +35,7 @@ def main(argv: list[str] | None = None) -> int:
     gui = commands.add_parser("gui", help="Open the desktop preview and controls")
     gui.add_argument("--language", choices=LANGUAGES)
     gui.add_argument("--image-id", type=int, help="Open an existing catalog image")
-    gui.add_argument("--startup", action="store_true", help="Start hidden in the Windows tray")
+    gui.add_argument("--startup", action="store_true", help="Start hidden when a system tray is available")
     block = commands.add_parser("block", help="Exclude an image by its local ID")
     block.add_argument("image_id", type=int)
     args = parser.parse_args(argv)

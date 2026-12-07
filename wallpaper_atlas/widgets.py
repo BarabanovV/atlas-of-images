@@ -13,9 +13,14 @@ def switch_style(parent, scale):
             ]}),
         ]}),
     ])
-    off = style.lookup(".", "bordercolor")
-    on = style.lookup("Accent.TButton", "background")
-    knob = style.lookup("Accent.TButton", "foreground")
+
+    def rgb(widget, option, fallback):
+        color = style.lookup(widget, option) or fallback
+        return tuple(channel // 257 for channel in parent.winfo_rgb(color))
+
+    off = rgb(".", "bordercolor", "#CDB99D")
+    on = rgb("Accent.TButton", "background", "#622D3B")
+    knob = rgb("Accent.TButton", "foreground", "#FFFCF6")
     images = []
     for left, color in ((12, off), (76, on)):
         track = Image.new("RGBA", (144, 80))

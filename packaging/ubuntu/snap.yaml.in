@@ -1,0 +1,29 @@
+name: atlas-of-images
+version: '@VERSION@'
+title: Atlas of Images
+summary: Discover paintings and space images on your GNOME desktop
+description: |
+  Browse a reviewed collection of paintings and space images. Read about
+  each work, follow its source, or let Atlas change your wallpaper at a
+  chosen interval. Keep the full picture in view with a color-matched
+  background. English, Russian, Spanish and Catalan are available.
+  Designed for Ubuntu GNOME. Images are downloaded on demand.
+license: MIT
+base: core26
+architectures: [amd64]
+grade: stable
+confinement: strict
+environment:
+  SNAP_DESKTOP_RUNTIME: $SNAP/gnome-platform
+  GTK_USE_PORTAL: '1'
+  LD_LIBRARY_PATH: $SNAP/usr/lib/x86_64-linux-gnu
+plugs:
+  gnome-core26:
+    interface: content
+    target: $SNAP/gnome-platform
+    default-provider: gnome-core26
+apps:
+  atlas-of-images:
+    command: bin/atlas
+    autostart: atlas-of-images.desktop
+    plugs: [desktop, desktop-legacy, x11, wayland, network, gsettings, unity7, gnome-core26]

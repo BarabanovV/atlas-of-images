@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+export PATH="$SNAP/bin:$PATH"
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$SNAP/app:$SNAP/usr/lib/python3.14:$SNAP/usr/lib/python3.14/lib-dynload:$SNAP/usr/lib/python3/dist-packages:$SNAP_DESKTOP_RUNTIME/usr/lib/python3/dist-packages"
+export TCL_LIBRARY="$SNAP/usr/share/tcltk/tcl8.6" TK_LIBRARY="$SNAP/usr/share/tcltk/tk8.6"
+export XDG_DATA_HOME="$SNAP_USER_COMMON/data"
+export ATLAS_SNAP=1
+exec "$SNAP_DESKTOP_RUNTIME/usr/bin/python3" -P -m wallpaper_atlas gui "$@"

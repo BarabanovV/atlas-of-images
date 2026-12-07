@@ -34,6 +34,9 @@ class Library:
                 blocked INTEGER NOT NULL DEFAULT 0,
                 UNIQUE(source, source_id)
             );
+            CREATE TABLE IF NOT EXISTS favorites (
+                image_id INTEGER PRIMARY KEY REFERENCES images(id) ON DELETE CASCADE
+            );
             CREATE TABLE IF NOT EXISTS history (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 image_id INTEGER NOT NULL REFERENCES images(id),
@@ -95,9 +98,36 @@ class Library:
             ORDER BY history.id DESC LIMIT 1
         """).fetchone()
 
+    def favorites(self):
+        return self.db.execute("""
+            SELECT images.* FROM images JOIN favorites ON image_id=images.id
+            WHERE blocked=0 ORDER BY title, images.id
+        """).fetchall()
+
+    def set_favorite(self, image_id, enabled):
+        with self.db:
+            if enabled:
+                self.db.execute("""
+                    INSERT OR IGNORE INTO favorites SELECT id FROM images WHERE id=? AND blocked=0
+                """, (image_id,))
+            else:
+                self.db.execute("DELETE FROM favorites WHERE image_id=?", (image_id,))
+
+    def favorite_weight(self):
+        value = self.preference("favorite_weight")
+        return int(value) if value in ("1", "2", "3", "5") else 2
+
+    def excluded(self):
+        return self.db.execute("SELECT * FROM images WHERE blocked=1 ORDER BY title, id").fetchall()
+
+    def restore(self, image_id: int) -> bool:
+        with self.db:
+            return bool(self.db.execute(
+                "UPDATE images SET blocked=0 WHERE id=? AND blocked=1", (image_id,)).rowcount)
+
     def block(self, image_id: int) -> bool:
         with self.db:
-            return bool(self.db.execute("UPDATE images SET blocked=1 WHERE id=?", (image_id,)).rowcount)
+            return bool(self.db.execute("UPDATE images SET blocked=1 WHERE id=? AND blocked=0", (image_id,)).rowcount)
 
     def candidates(self, source: str | None):
         return self.db.execute("""

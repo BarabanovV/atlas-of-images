@@ -82,8 +82,21 @@ def space_topics(row):
     return {tag["id"] for tag in row.get("themes", []) if tag["id"].startswith("space-")}
 
 
+def classifications(row):
+    if "genre" in row:
+        yield row["genre"]["id"]
+    for tag in row.get("themes", []):
+        yield tag["id"]
+    for values in row.get("facets", {}).values():
+        for tag in values:
+            yield tag["id"]
+
+
 def matches(row, key):
-    return key in ("all", row["domain"], row.get("genre", {}).get("id")) or key in space_topics(row)
+    domain, sep, term = key.partition("/")
+    if sep:
+        return row["domain"] == domain and term in classifications(row)
+    return key in ("all", row["domain"]) or key in classifications(row)
 
 
 def validate(data):
@@ -99,6 +112,11 @@ def validate(data):
             raise ValueError(f"Duplicate or ineligible record: {identity}")
         seen.add(identity)
         domains.add(row["domain"])
+        facets = row.get("facets", {})
+        if not isinstance(facets, dict) or not all(isinstance(values, list) for values in facets.values()):
+            raise ValueError("Invalid catalog facets")
+        if not all(isinstance(key, str) and key and "/" not in key for key in classifications(row)):
+            raise ValueError("Invalid category ID")
         topics.update(space_topics(row))
         if "genre" in row:
             genres.add(row["genre"]["id"])
@@ -108,6 +126,9 @@ def validate(data):
                 raise ValueError("Empty catalog text")
     if domains != {"painting", "space"} or len(genres) < 5 or genres & {"all", "legacy", *domains, *topics}:
         raise ValueError("Incomplete collection or reserved genre ID")
+    for key, labels in data["categories"].items():
+        if not isinstance(labels, dict) or not all(isinstance(label, str) for label in labels.values()):
+            raise ValueError(f"Invalid category labels for {key}")
     for key in genres | domains | topics | {"all"}:
         if not all(data["categories"][key][lang].strip() for lang in ("en", "ru", "es", "ca")):
             raise ValueError(f"Missing label for {key}")
@@ -153,7 +174,8 @@ def refresh(directory, current):
     manifest = json.loads(download("manifest.json", 16384))
     if manifest["schema_version"] != 1 or manifest["file"] != "collection.json":
         raise ValueError("Unsupported manifest")
-    if version(manifest["data_version"]) <= version(current):
+    remote_version = version(manifest["data_version"])
+    if current and remote_version <= version(current):
         return False
     content = download("collection.json", 16 * 1024 * 1024)
     if sha256(content).hexdigest() != manifest["sha256"]:
@@ -200,13 +222,51 @@ def load(directory):
 @dataclass(frozen=True)
 class Selection:
     data: dict
-    key: str
+    key: str | tuple[str, ...]
     language: str
 
+    @property
+    def keys(self):
+        return (self.key,) if isinstance(self.key, str) else self.key
+
+    def available(self):
+        available = category_groups(self.data)
+        allowed = {"all", *available}
+        for domain, terms in available.items():
+            allowed.update(terms)
+            allowed.update(f"{domain}/{term}" for term in terms)
+        return bool(self.data["records"] and self.keys and allowed.issuperset(self.keys))
+
     def records(self):
-        return [as_image(row, self.language) for row in self.data["records"] if matches(row, self.key)]
+        if not self.available():
+            return []
+        return [as_image(row, self.language) for row in self.data["records"]
+                if any(matches(row, key) for key in self.keys)]
+
+
+def category_groups(data):
+    groups = {}
+    for row in data["records"]:
+        groups.setdefault(row["domain"], set()).update(classifications(row))
+    labels = data["categories"]
+    return {domain: tuple(key for key in labels if key in groups[domain] and
+                          all(labels[key].get(lang) for lang in ("en", "ru", "es", "ca")))
+            for domain in labels if domain in groups}
+
+
+def saved_categories(library):
+    saved = library.preference("collection_keys")
+    if saved is None:
+        key = initial_key(library)
+        return () if key == LEGACY else (key,)
+    try:
+        keys = json.loads(saved)
+    except ValueError:
+        return ()
+    if not isinstance(keys, list) or not all(isinstance(k, str) and k for k in keys):
+        return ()
+    return tuple(dict.fromkeys(keys))
 
 
 def initial_key(library):
-    # Old profiles keep their feeds until the user explicitly chooses a collection.
     return library.preference("collection_key") or (LEGACY if library.preference("catalog_selection") else "all")

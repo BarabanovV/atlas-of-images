@@ -82,9 +82,9 @@ class CollectionTests(TestCase):
                 library.close()
 
     @patch("wallpaper_atlas.desktop.choose_catalog")
-    def test_sources_can_open_from_main_window(self, choose):
-        app = Mock(settings=None)
+    def test_categories_can_open_from_main_window(self, choose):
+        app = Mock(settings=None, collection=sample())
         Desktop.open_catalog(app)
         self.assertIs(choose.call_args.args[0], app.root)
-        app.root.wait_window.assert_called_once_with(choose.return_value)
+        app.wait_dialog.assert_called_once_with(choose.return_value, app.root, choose.return_value)
         app.schedule_rotation.assert_called_once()
