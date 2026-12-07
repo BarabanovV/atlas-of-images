@@ -602,7 +602,7 @@ class Desktop:
         if self.settings is not None and self.settings.winfo_exists():
             self.catalog_button.state(["disabled"] if self.busy else ["!disabled"])
         enabled = {"previous": self.cursor > 0, "next": True,
-                   "apply": self.current is not None}
+                   "apply": self.current is not None and self.photo is not None}
         self.exclude_button.state(["!disabled"] if self.current and not self.busy else ["disabled"])
         self.source_button.state(["!disabled"] if self.current is not None else ["disabled"])
         for key, button in self.buttons.items():
@@ -862,26 +862,27 @@ class Desktop:
 
         self.root.after(100, finish)
 
-    def cancel_rotation(self):
+    def cancel_rotation(self, *, keep_preview=False):
         if self.rotation_job is not None:
             self.root.after_cancel(self.rotation_job)
             self.rotation_job = None
         if self.rotation is not None:
             results = self.rotation.drain(cancel=True)
             self.rotation = None
-            self.sync_rotation(results)
+            self.sync_rotation(results, keep_preview=keep_preview)
 
-    def sync_rotation(self, results):
+    def sync_rotation(self, results, *, keep_preview=False):
         if not results:
             return
         self.discard_preload()
         for card, _ in results:
             if card:
-                self.current = card
                 self.ids.append(card[0]["id"])
-                self.cursor = len(self.ids) - 1
                 self.applied_id = card[0]["id"]
-        if self.current:
+                if not keep_preview:
+                    self.current = card
+                    self.cursor = len(self.ids) - 1
+        if self.current and not keep_preview:
             self.release_preview()
             self.write_article(self.article, self.current[0])
             self.schedule_preview()
@@ -1011,6 +1012,7 @@ class Desktop:
         self.cancel_preview()
         self.preview.delete("all")
         self.photo = None
+        self.buttons["apply"].state(["disabled"])
 
     def schedule_preview(self, _event=None):
         self.cancel_preview()
@@ -1055,9 +1057,13 @@ class Desktop:
         left, top = (width - frame_width) // 2, (height - frame_height) // 2
         self.preview.create_rectangle(left - 1, top - 1, left + frame_width, top + frame_height,
                                       outline=OUTLINE, dash=(3, 3))
+        if not self.busy:
+            self.buttons["apply"].state(["!disabled"])
 
     def apply_current(self):
-        self.cancel_rotation()
+        if self.busy or not self.current or self.photo is None:
+            return
+        self.cancel_rotation(keep_preview=True)
         self.apply()
         self.schedule_rotation()
 
