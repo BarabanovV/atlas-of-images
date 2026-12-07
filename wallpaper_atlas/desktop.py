@@ -21,6 +21,7 @@ from .library import Library
 from .localization import LANGUAGES, STRINGS
 from .platforms import set_wallpaper
 from .source_dialog import choose_catalog, exclusion_list
+from .platforms.shortcut import KEYS, MODIFIERS, Shortcut
 from .widgets import switch, switch_style
 
 
@@ -114,6 +115,7 @@ class Desktop:
         self.interval = interval
         self.rotation_job = None
         self.tray = None
+        self.ubuntu_session = None
         self.wallpaper_hotkey = None
         self.hotkey_unavailable = False
         self.settings = None
@@ -123,10 +125,14 @@ class Desktop:
         root.configure(background=PAPER)
         scale = max(1.0, float(root.tk.call("tk", "scaling")) * 72 / 96)
         self.ui_scale = scale
-        width = min(round(1060 * scale), round(root.winfo_screenwidth() * 0.9))
-        height = min(round(660 * scale), round(root.winfo_screenheight() * 0.85))
-        root.geometry(f"{width}x{height}")
-        root.minsize(min(width, 720), min(height, 420))
+        self.preview_ratio = None
+        if sys.platform == "linux":
+            self.place_main_window()
+        else:
+            width = min(round(1060 * scale), round(root.winfo_screenwidth() * 0.9))
+            height = min(round(660 * scale), round(root.winfo_screenheight() * 0.85))
+            root.geometry(f"{width}x{height}")
+            root.minsize(min(width, 720), min(height, 420))
 
         self.style = ttk.Style(root)
         self.style.theme_use("clam")
@@ -277,20 +283,21 @@ class Desktop:
         self.schedule_rotation()
 
     def change_startup(self):
-        from .platforms.windows.startup import set_startup
+        if os.name == "nt":
+            from .platforms.windows.startup import set_startup
+        else:
+            from .platforms.ubuntu.startup import set_startup
 
-        enabled = self.starts_with_windows.get()
+        enabled = self.start_at_login.get()
         try:
             set_startup(self.directory, enabled)
         except OSError:
-            self.starts_with_windows.set(not enabled)
+            self.start_at_login.set(not enabled)
             self.settings_error.set(self.strings["preference_error"])
         else:
             self.settings_error.set("")
 
     def save_wallpaper_hotkey(self):
-        from .platforms.windows.hotkey import Shortcut
-
         strings = self.strings
         modifier = self.hotkey_modifier.get()
         shortcut = (None if self.hotkey_modifier.current() == 0 else
@@ -299,9 +306,12 @@ class Desktop:
             self.settings_error.set(strings["hotkey_choose_key"])
             return
         try:
-            self.wallpaper_hotkey.change(shortcut, lambda value: self.preference("wallpaper_hotkey", value))
+            if os.name == "nt":
+                self.wallpaper_hotkey.change(shortcut, lambda value: self.preference("wallpaper_hotkey", value))
+            else:
+                self.wallpaper_hotkey.change(shortcut)
         except OSError:
-            self.settings_error.set(strings["hotkey_conflict"])
+            self.settings_error.set(strings["hotkey_conflict" if os.name == "nt" else "ubuntu_hotkey_error"])
         except sqlite3.Error:
             self.settings_error.set(strings["preference_error"])
         else:
@@ -336,13 +346,18 @@ class Desktop:
                 self.startup_control = ttk.Button(sheet, style="Quiet.TButton",
                                                   command=lambda: os.startfile("ms-settings:startupapps"))
             else:
-                self.starts_with_windows = tk.BooleanVar(dialog, value=startup_enabled())
+                self.start_at_login = tk.BooleanVar(dialog, value=startup_enabled())
                 self.startup_control = switch(sheet, self.switch_images,
-                                              variable=self.starts_with_windows, command=self.change_startup)
+                                              variable=self.start_at_login, command=self.change_startup)
+        elif self.ubuntu_session is not None:
+            from .platforms.ubuntu.startup import startup_enabled
+
+            self.start_at_login = tk.BooleanVar(dialog, value=startup_enabled(self.directory))
+            self.startup_control = switch(sheet, self.switch_images, variable=self.start_at_login,
+                                          command=self.change_startup)
+        if self.startup_control is not None:
             self.startup_control.grid(row=2, columnspan=2, sticky="w", pady=6)
         if self.wallpaper_hotkey is not None:
-            from .platforms.windows.hotkey import KEYS
-
             shortcut = self.wallpaper_hotkey.shortcut
             hotkey_controls = ttk.Frame(sheet)
             hotkey_controls.grid(row=3, columnspan=2, sticky="ew", pady=(8, 0))
@@ -410,7 +425,28 @@ class Desktop:
         self.settings.grab_set()
         self.about_button.focus_set()
 
+    def place_main_window(self):
+        from .platforms.ubuntu.monitors import primary_monitor, window_geometry
+
+        monitor = primary_monitor(self.root.winfo_screenwidth(), self.root.winfo_screenheight())
+        self.preview_ratio = monitor[2] / monitor[3]
+        width, height, x, y = window_geometry(monitor)
+        self.root.minsize(min(width, 720), min(height, 420))
+        target = f"{width}x{height}+{x}+{y}"
+        self.root.geometry(target)
+
+        def account_for_title_bar():
+            if self.root.winfo_ismapped() and self.root.geometry() == target:
+                top = self.root.winfo_rooty() - y
+                if 0 < top < height // 4:
+                    self.root.geometry(f"{width}x{height - top}+{x}+{y}")
+
+        self.root.after(120, account_for_title_bar)
+
     def show_window(self):
+        if sys.platform == "linux":
+            self.root.attributes("-zoomed", False)
+            self.place_main_window()
         self.root.deiconify()
         self.root.lift()
         self.root.focus_set()
@@ -499,10 +535,10 @@ class Desktop:
             self.about_button.configure(text=strings["about_app"] + "…")
             self.settings_close.configure(text=strings["close"])
             if self.startup_control is not None:
-                self.startup_control.configure(text=strings["startup_settings" if self.packaged else "startup"])
+                label = "ubuntu_startup" if self.ubuntu_session is not None else (
+                    "startup_settings" if self.packaged else "startup")
+                self.startup_control.configure(text=strings[label])
             if self.wallpaper_hotkey is not None:
-                from .platforms.windows.hotkey import MODIFIERS
-
                 choice = self.hotkey_modifier.current()
                 self.hotkey_label.configure(text=strings["hotkey_label"])
                 self.hotkey_modifier.configure(values=(strings["hotkey_off"], *MODIFIERS))
@@ -546,6 +582,8 @@ class Desktop:
         self.translate()
 
     def update_controls(self):
+        if self.ubuntu_session is not None and self.tray is not None:
+            self.tray.update()
         self.browse.state(["disabled"] if self.busy else ["!disabled"])
         if self.settings is not None and self.settings.winfo_exists():
             self.catalog_button.state(["disabled"] if self.busy else ["!disabled"])
@@ -590,8 +628,7 @@ class Desktop:
         self.ids.clear()
         self.cursor = -1
         self.current = None
-        self.preview.delete("all")
-        self.photo = None
+        self.release_preview()
         self.article.configure(state="normal")
         self.article.delete("1.0", "end")
         self.article.configure(state="disabled")
@@ -806,7 +843,13 @@ class Desktop:
             self.wallpaper_info.destroy()
         dialog = self.wallpaper_info = tk.Toplevel(self.root)
         dialog.title(strings["tray_about"])
-        dialog.geometry(f"{round(540 * self.ui_scale)}x{round(390 * self.ui_scale)}")
+        width, height = round(540 * self.ui_scale), round(390 * self.ui_scale)
+        if sys.platform == "linux" and record is not None:
+            # XWayland can scale the text independently of Tk's reported screen DPI.
+            body = font.Font(root=dialog, font=(self.article_fonts[0], 11))
+            width = min(max(680, 72 * body.measure("0")), round(dialog.winfo_screenwidth() * 0.85))
+            height = min(max(460, 17 * body.metrics("linespace")), round(dialog.winfo_screenheight() * 0.8))
+        dialog.geometry(f"{width}x{height}")
         frame = ttk.Frame(dialog, padding=16)
         frame.pack(fill="both", expand=True)
         if record is None:
@@ -853,7 +896,7 @@ class Desktop:
         bounds = (width - 2 * margin, height - 2 * margin)
         if min(bounds) < 2:
             return
-        ratio = self.root.winfo_screenwidth() / self.root.winfo_screenheight()
+        ratio = self.preview_ratio or self.root.winfo_screenwidth() / self.root.winfo_screenheight()
         frame_width = min(bounds[0], max(1, round(bounds[1] * ratio)))
         frame_height = max(1, round(frame_width / ratio))
         frame = (frame_width, frame_height)
@@ -923,7 +966,18 @@ def save_language(directory: Path, language: str):
 def run(directory: Path, language: str | None = None, image_id: int | None = None,
         *, startup: bool = False):
     if os.name != "nt":
-        run_window(directory, language, image_id, startup=startup)
+        from .platforms.ubuntu import is_gnome
+
+        app = None
+        if sys.platform == "linux" and is_gnome():
+            try:
+                from .platforms.ubuntu.session import register
+                app = register(directory, startup)
+                if app is None:
+                    return
+            except (ImportError, OSError):
+                logger.warning("Ubuntu session integration unavailable", exc_info=True)
+        run_window(directory, language, image_id, startup=startup, ubuntu_session=app)
         return
 
     from .platforms.windows.session import single_instance
@@ -935,7 +989,7 @@ def run(directory: Path, language: str | None = None, image_id: int | None = Non
             messagebox.showinfo(APP_NAME, f"{APP_NAME} is already running. Open it from the tray.")
 
 
-def run_window(directory: Path, language: str | None, image_id: int | None, *, startup: bool):
+def run_window(directory: Path, language: str | None, image_id: int | None, *, startup: bool, ubuntu_session=None):
     if sys.platform == "linux":
         try:
             Path("/proc/self/comm").write_bytes(b"atlas-of-images")
@@ -962,7 +1016,7 @@ def run_window(directory: Path, language: str | None, image_id: int | None, *, s
         library.close()
     root = tk.Tk()
     set_window_icon(root)
-    if startup and os.name == "nt":
+    if startup and (os.name == "nt" or ubuntu_session is not None):
         root.withdraw()
     if dpi:
         root.tk.call("tk", "scaling", dpi / 72)
@@ -972,7 +1026,7 @@ def run_window(directory: Path, language: str | None, image_id: int | None, *, s
     root.after(12000 if desktop.collection["records"] else 0, desktop.daily_update)
     root.protocol("WM_DELETE_WINDOW", desktop.close_window)
     if os.name == "nt":
-        from .platforms.windows.hotkey import Shortcut, WallpaperHotkey
+        from .platforms.windows.hotkey import WallpaperHotkey
 
         try:
             desktop.wallpaper_hotkey = WallpaperHotkey(root, desktop.show_wallpaper_info)
@@ -989,6 +1043,10 @@ def run_window(directory: Path, language: str | None, image_id: int | None, *, s
             logger.exception("Could not start the Windows tray icon")
             if startup:
                 desktop.show_window()
+    elif ubuntu_session is not None:
+        from .platforms.ubuntu.session import attach
+
+        attach(ubuntu_session, desktop, startup)
     try:
         root.mainloop()
     finally:

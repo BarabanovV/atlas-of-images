@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Atlas of Images
+Comment=Browse paintings and space images and rotate your wallpaper
+Comment[ru]=Просматривайте картины и космические снимки и меняйте обои
+Comment[es]=Explora pinturas e imágenes del espacio y cambia el fondo de escritorio
+Comment[ca]=Explora pintures i imatges de l’espai i canvia el fons d’escriptori
+Exec=atlas-of-images
+Icon=${SNAP}/meta/gui/icon.png
+Terminal=false
+Categories=Utility;

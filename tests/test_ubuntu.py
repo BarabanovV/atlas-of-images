@@ -1,0 +1,141 @@
+"""Ubuntu adapter checks. Never write to the user's GNOME settings."""
+
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from unittest import TestCase, skipUnless
+from unittest.mock import patch
+
+from PIL import Image
+
+from wallpaper_atlas.platforms.ubuntu import startup, wallpaper
+from wallpaper_atlas.platforms.ubuntu.monitors import primary_monitor, render, window_geometry
+
+
+class CompositionTests(TestCase):
+    @patch("wallpaper_atlas.platforms.ubuntu.monitors.subprocess.run")
+    def test_center_uses_offset_primary_instead_of_combined_desktop(self, run):
+        run.return_value.stdout = ("Monitors: 2\n"
+                                   " 0: +HDMI-1 1920/350x1080/200+0+0 HDMI-1\n"
+                                   " 1: +*DP-2 2560/600x1440/340+1920+80 DP-2\n")
+        monitor = primary_monitor(4480, 1520)
+        self.assertEqual(window_geometry(monitor), (1920, 1080, 2240, 260))
+
+    def test_same_aspect_uses_largest_physical_mode(self):
+        portrait = Image.new("RGB", (20, 40), "red")
+        screens = [(0, 0, 256, 144, 384, 216), (256, 17, 192, 108, 192, 108)]
+        canvas, mode = render(portrait, screens)
+        self.assertEqual((canvas.size, mode), ((384, 216), "scaled"))
+
+    def test_spanned_preserves_each_visible_region_and_offset(self):
+        image = Image.new("RGB", (100, 100), "white")
+        image.paste("red", (0, 0, 100, 10))
+        image.paste("blue", (0, 90, 100, 100))
+        canvas, mode = render(image, [(-200, 50, 200, 100, 200, 100), (0, 0, 100, 200, 100, 200)])
+        self.assertEqual((canvas.size, mode), ((300, 200), "spanned"))
+        self.assertEqual(canvas.getpixel((10, 10)), (0, 0, 0))
+        for x in (100, 250):
+            self.assertEqual(canvas.getpixel((x, 52)), (255, 0, 0))
+            self.assertEqual(canvas.getpixel((x, 147)), (0, 0, 255))
+
+
+@skipUnless(sys.platform == "linux", "Ubuntu GNOME")
+class UbuntuTests(TestCase):
+    def test_snap_autostart_reuses_wrapper_and_does_not_open_hidden_instance(self):
+        try:
+            from wallpaper_atlas.platforms.ubuntu.session import register
+        except ImportError:
+            self.skipTest("PyGObject unavailable")
+        with TemporaryDirectory() as tmp, patch.dict(os.environ, {
+            "ATLAS_SNAP": "1", "SNAP_NAME": "atlas-of-images", "SNAP_USER_DATA": tmp,
+        }):
+            profile = Path(tmp) / "common"
+            startup.set_startup(profile, True)
+            entry = Path(tmp) / ".config/autostart/atlas-of-images.desktop"
+            self.assertIn("Exec=atlas-of-images --startup\n", entry.read_text())
+            first = register(profile, True)
+            with first.lock:
+                self.assertIsNone(register(profile, True))
+                self.assertFalse(first.take_activation())
+                self.assertIsNone(register(profile, False))
+                self.assertTrue(first.take_activation())
+                self.assertFalse(first.take_activation())
+            with register(profile, False).lock:
+                pass
+            startup.set_startup(profile, False)
+            self.assertFalse(entry.exists())
+
+    def test_login_entry_scoped_to_profile(self):
+        with TemporaryDirectory() as tmp, patch.dict(os.environ, {"XDG_CONFIG_HOME": tmp}):
+            directory = Path(tmp) / "Art 100% $HOME"
+            other = Path(tmp) / "other"
+            startup.set_startup(directory, True)
+            self.assertTrue(startup.startup_enabled(directory))
+            self.assertFalse(startup.startup_enabled(other))
+            content = startup.entry_path(directory).read_text()
+            self.assertIn("100%%", content)
+            self.assertIn('"--startup"', content)
+            startup.set_startup(directory, False)
+            self.assertFalse(startup.startup_enabled(directory))
+
+    def test_failed_write_keeps_previous_render_and_both_settings(self):
+        original = {"picture-options": "'zoom'", "picture-uri": "'file:///old'",
+                    "picture-uri-dark": "'file:///dark'"}
+        values = original.copy()
+
+        def settings(operation, schema, key, *args):
+            if operation == "get":
+                return values[key]
+            if operation == "writable":
+                return "true"
+            if key == "picture-uri-dark":
+                raise OSError("locked")
+            values[key] = args[0]
+
+        with TemporaryDirectory() as tmp, patch.dict(os.environ, {"XDG_CURRENT_DESKTOP": "ubuntu:GNOME"}):
+            image = Path(tmp) / "images" / "test.jpg"
+            image.parent.mkdir()
+            Image.new("RGB", (12, 6), "red").save(image)
+            active = Path(tmp) / "desktop" / "gnome-0.jpg"
+            active.parent.mkdir()
+            active.write_bytes(b"previous")
+            original["picture-uri"] = values["picture-uri"] = f"'{active.as_uri()}'"
+            with patch.object(wallpaper, "gsettings", settings), patch.object(
+                    wallpaper, "displays", return_value=[(0, 0, 40, 30, 40, 30)]):
+                with self.assertRaises(OSError):
+                    wallpaper.set_wallpaper(image)
+            self.assertEqual(values, original)
+            self.assertEqual(active.read_bytes(), b"previous")
+
+    def test_gnome_shortcut_round_trip_and_collision(self):
+        try:
+            import gi
+            gi.require_version("Gtk", "3.0")
+            from gi.repository import Gio
+            if not Gio.SettingsSchemaSource.get_default().lookup("org.gnome.settings-daemon.plugins.media-keys", True):
+                self.skipTest("GNOME media keys unavailable")
+        except (ImportError, ValueError):
+            self.skipTest("PyGObject unavailable")
+        # GSettings caches the backend for the lifetime of a process.
+        subprocess.run([sys.executable, "-c", """
+from pathlib import Path
+from wallpaper_atlas.platforms.ubuntu.hotkey import WallpaperHotkey, Shortcut, LIST
+from gi.repository import Gtk
+a = WallpaperHotkey(Path("a"), "io.example.Atlas.a")
+b = WallpaperHotkey(Path("b"), "io.example.Atlas.b")
+s = Shortcut("Ctrl+Alt", "F9")
+a.change(s)
+assert Gtk.accelerator_parse(a.entry.get_string("binding"))[0]
+assert WallpaperHotkey(Path("a"), "io.example.Atlas.a").shortcut == s
+try:
+    b.change(s)
+except OSError:
+    pass
+else:
+    raise AssertionError("overlapping shortcut accepted")
+b.change(Shortcut("Ctrl+Alt", "A"))
+a.change(None)
+assert a.settings.get_strv(LIST) == [b.path]
+"""], env=dict(os.environ, GSETTINGS_BACKEND="memory"), check=True)

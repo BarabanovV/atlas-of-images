@@ -196,3 +196,11 @@ for code, labels in {
     STRINGS[code].update(zip(("categories", "choose_categories", "no_catalog", "empty_categories",
                               "exclude", "excluded", "restore", "undo", "excluded_notice",
                               "all_excluded", "selected", "retry"), labels, strict=True))
+
+for code, labels in {
+    "en": ("Start at Ubuntu sign-in", "GNOME could not save the shortcut. Check Keyboard settings."),
+    "ru": ("Запускать при входе в Ubuntu", "GNOME не смог сохранить сочетание. Проверьте настройки клавиатуры."),
+    "es": ("Iniciar al entrar en Ubuntu", "GNOME no pudo guardar el atajo. Revisa los ajustes del teclado."),
+    "ca": ("Inicia en entrar a Ubuntu", "El GNOME no ha pogut desar la drecera. Revisa els paràmetres del teclat."),
+}.items():
+    STRINGS[code].update(zip(("ubuntu_startup", "ubuntu_hotkey_error"), labels, strict=True))

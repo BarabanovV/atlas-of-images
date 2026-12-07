@@ -1,6 +1,6 @@
 # Atlas of Images
 
-Atlas of Images is a desktop wallpaper app that brings paintings and images from space to your desktop. Browse a randomized selection, read the image card, or let the app rotate wallpapers on a timer. The Windows preview has a tray menu and optional sign-in launch. Ubuntu GNOME support is experimental.
+Atlas of Images is a desktop wallpaper app that brings paintings and images from space to your desktop. Browse a randomized selection, read the image card, or let the app rotate wallpapers on a timer. Windows and the experimental Ubuntu GNOME preview have a tray menu and optional sign-in launch.
 
 ## Install Atlas of Images
 
@@ -20,7 +20,7 @@ On Windows, paintings and space images are displayed in full with their original
 
 ### Display resolution
 
-Windows reports the active resolution of each monitor when Atlas applies a wallpaper. Atlas renders a canvas at each reported size, so 1080p, 1440p, 4K, ultrawide, and portrait displays use their own dimensions. Ubuntu delegates proportional placement to GNOME.
+Windows reports the active resolution of each monitor when Atlas applies a wallpaper. Atlas renders a canvas at each reported size, so 1080p, 1440p, 4K, ultrawide, and portrait displays use their own dimensions. Ubuntu reads active modes from Mutter and uses the same gradient composition. Screens with the same aspect ratio share the highest-resolution canvas. For mixed aspect ratios, Atlas builds a spanned canvas with a separate composition at each screen’s logical position. If Mutter is unavailable, GNOME scales the original proportionally.
 
 The image cache caps the longest edge at 3840 pixels, without upscaling during caching. That cap is independent of the display resolution. The final canvas can be larger than the cached image, with fine detail limited by the source.
 
@@ -31,7 +31,7 @@ Atlas currently supports the Cleveland Museum of Art, a curated Museu Nacional d
 ## Project structure
 
 - `wallpaper_atlas/` contains the shared catalog, network sources, SQLite library, image composition, CLI, and Tk interface.
-- `wallpaper_atlas/platforms/` selects the wallpaper backend. `windows/` contains Windows wallpaper, tray, and sign-in integration. `ubuntu.py` applies wallpaper through the GNOME session.
+- `wallpaper_atlas/platforms/` selects the wallpaper backend. `windows/` contains Windows wallpaper, tray, and sign-in integration. `ubuntu/` contains the GNOME equivalents.
 - `packaging/windows/` contains Windows packaging. [BRAND.md](BRAND.md) documents the visual style.
 
 To add another platform, implement a wallpaper backend and register it in `wallpaper_atlas/platforms/__init__.py`. Keep system APIs inside that backend. Add packaging and tray or startup integration in platform-specific modules.
@@ -85,17 +85,30 @@ python -m wallpaper_atlas block IMAGE_ID
 
 ## Run on Ubuntu GNOME
 
-Use Ubuntu's regular GNOME session and Python 3.12 or later. These steps install Tk and run the shared interface inside a virtual environment:
+Use the Ubuntu GNOME session with AppIndicators enabled and distribution Python 3.12 or later. Install the system bindings once:
 
 ```bash
-sudo apt install python3-tk python3-venv
-python3 -m venv .venv
+sudo apt install python3-tk python3-venv python3-gi gir1.2-gtk-3.0 gir1.2-ayatanaappindicator3-0.1 libglib2.0-bin x11-xserver-utils
+```
+
+From the checkout, create an environment with access to PyGObject. Install Pillow inside it so ImageTk is included. To start with the reviewed collection, fetch the verified public snapshot once in a new checkout:
+
+```bash
+python3 -m venv --system-site-packages .venv
 . .venv/bin/activate
+python -m pip install --ignore-installed 'Pillow>=11'
 python -m pip install -e .
+python -c 'from wallpaper_atlas import collection as c; c.BUNDLED.exists() or c.refresh(c.BUNDLED.parent, "2000-01-01.0")'
 python -m wallpaper_atlas gui
 ```
 
-The experimental adapter sets the same picture for light and dark mode and uses GNOME's proportional `scaled` placement. Live GNOME Wayland behavior still needs verification on Ubuntu. Tray controls and sign-in launch are currently Windows features. Ordered exhibitions are planned.
+The snapshot is ignored by Git. Existing profiles keep their selections. Use `python -m wallpaper_atlas --data-dir /path/to/profile gui` to try a separate profile. On subsequent launches use the same virtual environment. A second launch with the same profile reopens its window. Opening Atlas from the indicator centers the main window on the primary display at 75% of its width and height.
+
+**Check.** Choose **Set wallpaper** and check light and dark appearance. Start one-minute rotation, close the window and check the next change. Use the panel menu to reopen Atlas, apply the next wallpaper, see the last applied card, pause or quit. Closing quits if no indicator connects. If the indicator disconnects, Atlas restores the hidden window.
+
+**Settings.** Sign-in launch creates a per-profile XDG autostart entry. Saving a shortcut adds a GNOME custom keybinding that invokes the running app. GNOME reserves it even while Atlas is closed. Choose an unused combination and check GNOME Keyboard settings for conflicts with system shortcuts. Both options are off by default.
+
+**Remove the preview.** Turn off sign-in launch, set the shortcut to **Off** and save, then quit via the panel. Choose another wallpaper in GNOME before removing rendered files. Removing the virtual environment leaves the profile intact.
 
 ## Local data
 
@@ -105,6 +118,10 @@ Atlas keeps settings, history, image metadata, exclusions, cached images, and re
 - Ubuntu uses `${XDG_DATA_HOME:-~/.local/share}/wallpaper-atlas`.
 
 Use `--data-dir PATH` before the command to select a separate profile. These source integrations need no API keys. The repository excludes local databases, cache directories, logs, build output, and common credential files. If you choose a custom profile, keep it outside the checkout.
+
+## Build an Ubuntu preview package
+
+See the [Ubuntu Snap build and validation guide](packaging/ubuntu/README.md) for the development package, its separate profile and the remaining GNOME checks.
 
 ## Build a Windows preview package
 

@@ -58,6 +58,7 @@ class PreviewTests(TestCase):
         app = Desktop.__new__(Desktop)
         app.root = root
         app.ui_scale = 1
+        app.preview_ratio = None
         app.preview = tk.Canvas(root, width=320, height=240)
         app.preview.pack()
         app.preview.bind("<Map>", app.schedule_preview)

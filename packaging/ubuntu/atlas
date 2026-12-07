@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+if ! snapctl is-connected gsettings; then
+    echo 'Atlas needs the gsettings interface to change the GNOME wallpaper.' >&2
+    exit 1
+fi
+exec "$SNAP_DESKTOP_RUNTIME/command-chain/desktop-launch" "$SNAP/bin/start" "$@"
