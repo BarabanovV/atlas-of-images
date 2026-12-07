@@ -1,0 +1,57 @@
+name: Windows preview
+
+on:
+  push:
+    branches: [main, 'atlas-*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork || !startsWith(github.head_ref, 'atlas-')
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install build dependencies
+        run: python -m pip install . "PyInstaller>=6,<7"
+      - name: Run offline tests
+        run: python -m unittest discover -s tests -v
+      - name: Build and unpack unsigned preview MSIX
+        run: |
+          $sdk = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'
+          $makeAppx = Get-Item "$sdk\10.*\x64\makeappx.exe" |
+            Sort-Object { [version]$_.Directory.Parent.Name } -Descending |
+            Select-Object -First 1
+          if (!$makeAppx) { throw 'Windows SDK x64 MakeAppx is missing.' }
+          ./packaging/windows/build.ps1 -MakeAppx $makeAppx.FullName
+          & $makeAppx.FullName unpack /p dist\AtlasOfImages-preview-x64.msix /d "$env:RUNNER_TEMP\preview" /o
+          if ($LASTEXITCODE) { throw 'Could not unpack preview MSIX.' }
+      - name: Check the packaged application opens a responsive window
+        working-directory: ${{ runner.temp }}\preview
+        run: |
+          $app = Start-Process .\AtlasOfImages.exe -ArgumentList '--data-dir profile gui' -PassThru
+          try {
+            $deadline = (Get-Date).AddSeconds(45)
+            do {
+              Start-Sleep -Milliseconds 500
+              $app.Refresh()
+              if ($app.HasExited) { throw "Atlas exited with code $($app.ExitCode)." }
+              if ($app.MainWindowTitle -eq 'Atlas of Images' -and $app.Responding) {
+                Write-Host 'Atlas of Images opened successfully.'
+                return
+              }
+            } while ((Get-Date) -lt $deadline)
+            throw "Atlas did not open its main window. Observed title: $($app.MainWindowTitle)"
+          } finally {
+            if (!$app.HasExited) { $app.Kill($true) }
+          }
