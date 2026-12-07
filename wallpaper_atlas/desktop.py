@@ -1132,10 +1132,9 @@ def run(directory: Path, language: str | None = None, image_id: int | None = Non
 
 def run_window(directory: Path, language: str | None, image_id: int | None, *, startup: bool, ubuntu_session=None):
     if sys.platform == "linux":
-        try:
-            Path("/proc/self/comm").write_bytes(b"atlas-of-images")
-        except OSError:
-            logger.debug("Cannot set Linux process name", exc_info=True)
+        from .platforms.ubuntu.identity import set_process_name
+
+        set_process_name()
     directory.mkdir(parents=True, exist_ok=True)
     if sys.stderr is None:
         logging.basicConfig(filename=directory / "atlas.log", encoding="utf-8", level=logging.WARNING)
