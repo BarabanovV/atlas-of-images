@@ -102,7 +102,7 @@ jobs:
   acceptance:
     if: github.event_name == 'push' && github.ref == 'refs/heads/atlas-14'
     runs-on: windows-2025
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -134,3 +134,16 @@ jobs:
         run: |
           $env:PYTHONPATH = $PWD.Path
           python -u tests/profile_rotation.py --windows-runner
+      - name: Check out the 0.2.0 reference for native rotation
+        if: always()
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 7fdb3f6954e973f85c1483a6319d5c14362c47f1
+          path: reference
+          persist-credentials: false
+      - name: Compare 100 native changes against 0.2.0
+        if: always()
+        timeout-minutes: 5
+        run: |
+          $env:PYTHONPATH = Join-Path $PWD 'reference'
+          python -u tests/profile_rotation.py --windows-runner --baseline

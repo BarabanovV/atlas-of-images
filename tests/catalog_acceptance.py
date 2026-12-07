@@ -4,6 +4,8 @@ from io import BytesIO
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import subprocess
+import sys
 import time
 import tkinter as tk
 from unittest.mock import patch
@@ -51,9 +53,12 @@ def verify_card(app):
     return row["id"]
 
 
-def check(profile, data, lang):
+KEYS = ("painting/still-life", "space/space-galaxies")
+
+
+def choose(profile, data, lang):
     catalog.install(data, profile / "collection.json")
-    keys = ("painting/still-life", "space/space-galaxies")
+    keys = KEYS
     with window(profile, lang) as app:
         for key in ("all", "painting", "space"):
             assert app.save_selection((key,))
@@ -74,8 +79,12 @@ def check(profile, data, lang):
         assert all(data["categories"][k.split("/")[1]][lang] in label for k in keys)
         assert not app.save_selection(())
         assert app.keys == keys
+
+
+def restart(profile, data, lang):
     with window(profile, lang) as app:
-        assert app.keys == keys and app.collection_label() == label
+        assert app.keys == KEYS
+        assert all(data["categories"][k.split("/")[1]][lang] in app.collection_label() for k in KEYS)
         app.toggle_rotation()
         wait(app)
         applied = verify_card(app)
@@ -96,6 +105,11 @@ def check(profile, data, lang):
             app.exclude_current()
         with closing(Library(profile)) as db:
             assert [r["id"] for r in db.excluded()] == [applied]
+
+
+def restore(profile, data, lang):
+    with closing(Library(profile)) as db:
+        applied, = [r["id"] for r in db.excluded()]
     with window(profile, lang) as app:
         assert verify_card(app) != applied
         app.restore_image(applied)
@@ -107,14 +121,17 @@ def check(profile, data, lang):
 if __name__ == "__main__":
     buffer = BytesIO()
     Image.new("RGB", (1024, 768), "#456789").save(buffer, "JPEG")
-    with TemporaryDirectory() as tmp, patch("wallpaper_atlas.library.open_url", lambda *a, **kw: BytesIO(buffer.getvalue())):
-        folder = Path(tmp)
-        if os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted":
-            (folder / "collection.json").write_bytes(Path("published/catalog/v1/collection.json").read_bytes())
-        elif os.environ.get("ATLAS_ISOLATED_TEST") != "1":
-            raise SystemExit("Use only in an isolated desktop")
-        else:
-            (folder / "collection.json").write_bytes(Path(os.environ["ATLAS_TEST_CATALOG"]).read_bytes())
-        data = catalog.read(folder / "collection.json")
-        for language in ("en", "ru", "es", "ca"):
-            check(folder / language, data, language)
+    hosted = os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted"
+    if not hosted and os.environ.get("ATLAS_ISOLATED_TEST") != "1":
+        raise SystemExit("Use only in an isolated desktop")
+    if len(sys.argv) == 1:
+        with TemporaryDirectory() as tmp:
+            for language in ("en", "ru", "es", "ca"):
+                for phase in ("choose", "restart", "restore"):
+                    subprocess.run([sys.executable, "-u", __file__, tmp, language, phase], check=True)
+    else:
+        folder, language, phase = sys.argv[1:]
+        source = Path("published/catalog/v1/collection.json") if hosted else Path(os.environ["ATLAS_TEST_CATALOG"])
+        with patch("wallpaper_atlas.library.open_url", lambda *a, **kw: BytesIO(buffer.getvalue())):
+            steps = {"choose": choose, "restart": restart, "restore": restore}
+            steps[phase](Path(folder) / language, catalog.read(source), language)
