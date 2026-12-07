@@ -53,7 +53,7 @@ def preload_next(directory: Path, selection, exclude: int, stop: Event):
 
 
 def load_card(directory: Path, selection, selected_id: int | None, exclude: int | None,
-              preview_size: tuple[int, int], preload=None):
+              preload=None):
     library = Library(directory)
     try:
         new_image = selected_id is None
@@ -75,11 +75,15 @@ def load_card(directory: Path, selection, selected_id: int | None, exclude: int 
         if new_image:
             library.select(row["id"])
         library.trim_cache(protected=path)
-        with Image.open(path) as image:
-            image.draft("RGB", preview_size)
-            return dict(row), path, image.convert("RGB")
+        return dict(row), path
     finally:
         library.close()
+
+
+def fit_preview(path, frame):
+    with Image.open(path) as image:
+        image.draft("RGB", frame)
+        return ImageOps.contain(image, frame, Image.Resampling.LANCZOS)
 
 
 class Desktop:
@@ -100,6 +104,8 @@ class Desktop:
         self.current = None
         self.photo = None
         self.preview_job = None
+        self.preview_future = None
+        self.preview_worker = ThreadPoolExecutor(max_workers=1)
         self.preload_job = None
         self.preload = None
         self.preload_stop = None
@@ -223,6 +229,8 @@ class Desktop:
         self.article = self.make_article(article_frame)
 
         self.preview.bind("<Configure>", self.schedule_preview)
+        self.preview.bind("<Unmap>", self.release_preview)
+        self.preview.bind("<Map>", self.schedule_preview)
         root.bind("<Alt-Left>", lambda _: self.navigate(-1))
         root.bind("<Alt-Right>", lambda _: self.navigate(1))
         self.translate()
@@ -409,6 +417,7 @@ class Desktop:
 
     def close_window(self):
         if self.tray is not None and self.tray.ready.is_set():
+            self.release_preview()
             self.root.withdraw()
         else:
             self.quit()
@@ -418,6 +427,7 @@ class Desktop:
         self.discard_preload()
         if self.wallpaper_hotkey is not None:
             self.wallpaper_hotkey.close()
+        self.release_preview()
         self.root.destroy()
 
     def current_selection(self):
@@ -703,9 +713,7 @@ class Desktop:
         self.busy = True
         self.update_controls()
         self.show_status("loading")
-        preview_size = (self.root.winfo_screenwidth() * 3 // 5, self.root.winfo_screenheight())
-        future = self.executor.submit(load_card, self.directory, self.selection, selected_id, exclude,
-                                      preview_size, preload)
+        future = self.executor.submit(load_card, self.directory, self.selection, selected_id, exclude, preload)
 
         def finish():
             if not future.done():
@@ -713,7 +721,8 @@ class Desktop:
                 return
             try:
                 self.current = future.result()
-                record, _, _ = self.current
+                self.release_preview()
+                record, _ = self.current
                 if selected_id is None:
                     self.ids.append(record["id"])
                 else:
@@ -817,16 +826,28 @@ class Desktop:
         dialog.lift()
         dialog.focus_force()
 
-    def schedule_preview(self, _event=None):
+    def cancel_preview(self):
         if self.preview_job is not None:
             self.root.after_cancel(self.preview_job)
-        self.preview_job = self.root.after(50, self.draw_preview)
+            self.preview_job = None
+        if self.preview_future is not None:
+            self.preview_future.cancel()
+            self.preview_future = None
+
+    def release_preview(self, _event=None):
+        self.cancel_preview()
+        self.preview.delete("all")
+        self.photo = None
+
+    def schedule_preview(self, _event=None):
+        self.cancel_preview()
+        if self.current and self.preview.winfo_viewable():
+            self.preview_job = self.root.after(75, self.draw_preview)
 
     def draw_preview(self):
         self.preview_job = None
-        if self.current is None:
+        if not self.current or not self.preview.winfo_viewable():
             return
-        _, _, original = self.current
         width, height = self.preview.winfo_width(), self.preview.winfo_height()
         margin = round(15 * self.ui_scale)
         bounds = (width - 2 * margin, height - 2 * margin)
@@ -836,8 +857,26 @@ class Desktop:
         frame_width = min(bounds[0], max(1, round(bounds[1] * ratio)))
         frame_height = max(1, round(frame_width / ratio))
         frame = (frame_width, frame_height)
-        fitted = ImageOps.contain(original, frame, Image.Resampling.LANCZOS)
-        self.photo = ImageTk.PhotoImage(fitted)
+        self.preview_future = self.preview_worker.submit(fit_preview, self.current[1], frame)
+        self.preview_job = self.root.after(25, self.finish_preview, width, height, frame)
+
+    def finish_preview(self, width, height, frame):
+        self.preview_job = None
+        if not self.preview.winfo_viewable():
+            self.release_preview()
+            return
+        if not self.preview_future.done():
+            self.preview_job = self.root.after(25, self.finish_preview, width, height, frame)
+            return
+        future, self.preview_future = self.preview_future, None
+        frame_width, frame_height = frame
+        try:
+            self.photo = ImageTk.PhotoImage(future.result())
+        except (OSError, ValueError, Image.DecompressionBombError):
+            self.release_preview()
+            self.show_status("load_error")
+            logger.exception("Could not draw preview")
+            return
         self.preview.delete("all")
         self.preview.create_image(width // 2, height // 2, image=self.photo)
         left, top = (width - frame_width) // 2, (height - frame_height) // 2
@@ -845,7 +884,7 @@ class Desktop:
                                       outline=OUTLINE, dash=(3, 3))
 
     def apply(self):
-        record, path, _ = self.current
+        record, path = self.current
         try:
             set_wallpaper(path)
             library = Library(self.directory)
@@ -897,6 +936,11 @@ def run(directory: Path, language: str | None = None, image_id: int | None = Non
 
 
 def run_window(directory: Path, language: str | None, image_id: int | None, *, startup: bool):
+    if sys.platform == "linux":
+        try:
+            Path("/proc/self/comm").write_bytes(b"atlas-of-images")
+        except OSError:
+            logger.debug("Cannot set Linux process name", exc_info=True)
     directory.mkdir(parents=True, exist_ok=True)
     if sys.stderr is None:
         logging.basicConfig(filename=directory / "atlas.log", encoding="utf-8", level=logging.WARNING)
@@ -952,5 +996,6 @@ def run_window(directory: Path, language: str | None, image_id: int | None, *, s
             desktop.wallpaper_hotkey.close()
         if desktop.tray is not None:
             desktop.tray.stop()
+        desktop.preview_worker.shutdown(wait=False, cancel_futures=True)
         desktop.executor.shutdown(wait=False, cancel_futures=True)
         desktop.updater.shutdown(wait=False, cancel_futures=True)
