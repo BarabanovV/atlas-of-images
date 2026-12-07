@@ -1,0 +1,62 @@
+name: Ubuntu preview
+
+on:
+  push:
+    branches: [main, 'atlas-*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork || !startsWith(github.head_ref, 'atlas-')
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    env:
+      PYTHON: /usr/bin/python3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install build and desktop test dependencies
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends \
+            python3-tk python3-pil python3-pil.imagetk python3-psutil python3-gi \
+            gir1.2-gtk-3.0 gnome-settings-daemon-common fonts-dejavu-core \
+            snapd desktop-file-utils squashfs-tools bubblewrap xvfb xauth xdotool dbus-x11
+      - name: Run offline tests with a virtual display
+        run: xvfb-run -a "$PYTHON" -m unittest discover -s tests -v
+      - name: Measure 100 accelerated hidden rotations with a simulated desktop
+        run: PYTHONPATH="$PWD" xvfb-run -a "$PYTHON" tests/profile_rotation.py
+      - name: Build preview Snap from the public catalog
+        run: packaging/ubuntu/build.sh
+      - name: Install the Snap runtimes and check the unpacked app offline
+        run: |
+          sudo systemctl start snapd.socket
+          sudo snap wait system seed.loaded
+          sudo snap install core26
+          sudo snap install gnome-core26
+          packaging/ubuntu/check.sh dist/*.snap
+      - name: Install the local Snap and verify the desktop launcher
+        run: |
+          sudo snap install --dangerous dist/*.snap
+          snap connections atlas-of-images
+          test "$(snap debug confinement)" = strict
+          xvfb-run -a dbus-run-session -- bash -eu -c '
+            snap run atlas-of-images &
+            app=$!
+            trap "kill $app 2>/dev/null || true" EXIT
+            timeout 60 xdotool search --sync --onlyvisible --name "^Atlas of Images$"
+            kill -0 "$app"
+            echo "The installed Atlas Snap opened its main window."
+          '
+      - name: Remove preview from the disposable runner
+        if: always()
+        run: |
+          if snap list atlas-of-images >/dev/null 2>&1; then
+            sudo snap remove --purge atlas-of-images
+          fi
