@@ -44,3 +44,43 @@ class PreviewTests(TestCase):
             self.assertEqual(fit_preview(path, (600, 300)).size, (450, 300))
             with Image.open(path) as image:
                 self.assertEqual(image.size, (2400, 1600))
+
+    def test_reopen_keeps_card_and_does_not_select_or_apply(self):
+        import tkinter as tk
+        from concurrent.futures import ThreadPoolExecutor
+        from time import monotonic, sleep
+
+        try:
+            root = tk.Tk()
+        except tk.TclError as error:
+            self.skipTest(str(error))
+        self.addCleanup(root.destroy)
+        app = Desktop.__new__(Desktop)
+        app.root = root
+        app.ui_scale = 1
+        app.preview = tk.Canvas(root, width=320, height=240)
+        app.preview.pack()
+        app.preview.bind("<Map>", app.schedule_preview)
+        app.preview.bind("<Unmap>", app.release_preview)
+        app.preview_worker = ThreadPoolExecutor(max_workers=1)
+        self.addCleanup(app.preview_worker.shutdown)
+        app.photo = app.preview_future = app.preview_job = None
+        app.navigate, app.apply = Mock(), Mock()
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "cached.jpg"
+            Image.new("RGB", (480, 320)).save(path)
+            app.current = ({"id": 7}, path)
+            for _ in range(3):
+                root.deiconify()
+                deadline = monotonic() + 4
+                while not app.photo and monotonic() < deadline:
+                    root.update()
+                    sleep(.01)
+                self.assertIsNotNone(app.photo)
+                root.withdraw()
+                root.update()
+                self.assertIsNone(app.photo)
+                self.assertFalse(app.preview.find_all())
+                self.assertEqual(app.current[0]["id"], 7)
+        app.navigate.assert_not_called()
+        app.apply.assert_not_called()
