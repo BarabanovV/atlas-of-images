@@ -1,5 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict
+from contextlib import closing
 import json
 import logging
 import os
@@ -14,14 +14,13 @@ import webbrowser
 from PIL import Image, ImageOps, ImageTk
 
 from . import APP_NAME, REPOSITORY_URL, __version__
-from .atlas import prepare_discovery
+from .atlas import AllExcluded, prepare_discovery
 from .branding import icon_image
-from .catalog import active_selection, read_preferences
-from .collection import LEGACY, Selection, as_image, initial_key, load, matches, refresh, space_topics
+from .collection import Selection, as_image, load, refresh, saved_categories
 from .library import Library
 from .localization import LANGUAGES, STRINGS
 from .platforms import set_wallpaper
-from .source_dialog import choose_catalog
+from .source_dialog import choose_catalog, exclusion_list
 from .widgets import switch, switch_style
 
 
@@ -69,7 +68,7 @@ def load_card(directory: Path, selection, selected_id: int | None, exclude: int 
             row = library.image(selected_id)
             if row is None:
                 raise ValueError("This image is missing from the catalog.")
-            if preload is not None and row["blocked"]:
+            if row["blocked"]:
                 row, path = prepare_discovery(library, selection, exclude)
             else:
                 path = library.prepare(row)
@@ -85,18 +84,15 @@ def load_card(directory: Path, selection, selected_id: int | None, exclude: int 
 
 class Desktop:
     def __init__(self, root: tk.Tk, directory: Path, language: str,
-                 image_id: int | None, preferences=None, *, auto: bool = False, interval: str = "10"):
+                 image_id: int | None, *, auto: bool = False, interval: str = "10"):
         self.root = root
         self.directory = directory
         self.language = language
         self.executor = ThreadPoolExecutor(max_workers=1)
-        self.preferences = preferences or read_preferences(None)
         self.collection = load(directory)
-        library = Library(directory)
-        try:
-            self.collection_key = initial_key(library) if self.collection["records"] else LEGACY
-        finally:
-            library.close()
+        with closing(Library(directory)) as library:
+            self.keys = saved_categories(library)
+        self.refreshing = False
         self.selection = self.current_selection()
         self.status = "loading"
         self.ids = [] if image_id is None else [image_id]
@@ -183,10 +179,11 @@ class Desktop:
         self.buttons["next"].pack(side="left")
         self.buttons["apply"].pack(side="left")
 
-        self.browse = ttk.Menubutton(controls)
+        self.browse = ttk.Button(controls, command=self.open_catalog)
         self.browse.pack(side="left", padx=10)
-        self.menu = tk.Menu(self.browse, tearoff=False, postcommand=self.populate_menu)
-        self.browse.configure(menu=self.menu)
+        self.selection_label = ttk.Label(root, style="Hint.TLabel", padding=(20, 0, 20, 5))
+        self.selection_label.pack(fill="x")
+        self.selection_label.bind("<Configure>", lambda e: e.widget.configure(wraplength=max(60, e.width - 40)))
 
         footer = ttk.Frame(root, padding=(20, 4, 20, 10))
         footer.pack(side="bottom", fill="x")
@@ -194,7 +191,9 @@ class Desktop:
         footer_row = ttk.Frame(footer)
         footer_row.pack(fill="x")
         self.status_label = ttk.Label(footer_row, style="Hint.TLabel")
+        self.excluded_link = ttk.Button(footer_row, command=self.open_exclusions, style="Quiet.TButton")
         self.status_label.pack(side="left")
+        self.status_label.configure(wraplength=round(280 * scale))
         self.auto_button = ttk.Button(footer_row, command=self.toggle_rotation, style="Quiet.TButton")
         self.auto_button.pack(side="right")
         self.rotation_label = ttk.Label(footer_row, style="Hint.TLabel")
@@ -215,6 +214,8 @@ class Desktop:
         self.outline_label.grid(row=2, column=0, sticky="w", pady=(6, 0))
         card = ttk.Frame(body)
         card.grid(row=1, column=1, sticky="nsew", padx=(14, 0))
+        self.exclude_button = ttk.Button(card, command=self.exclude_current, style="Quiet.TButton")
+        self.exclude_button.pack(side="bottom", anchor="w")
         self.source_button = ttk.Button(card, command=self.open_source, style="Quiet.TButton", takefocus=True)
         self.source_button.pack(side="bottom", anchor="w", pady=(4, 0))
         article_frame = ttk.Frame(card)
@@ -348,15 +349,17 @@ class Desktop:
             self.hotkey_save.grid(row=1, column=2, sticky="w")
         self.catalog_button = ttk.Button(sheet, command=self.open_catalog)
         self.catalog_button.grid(row=4, columnspan=2, sticky="ew", pady=(8, 0))
+        self.exclusions_button = ttk.Button(sheet, command=self.open_exclusions)
+        self.exclusions_button.grid(row=5, columnspan=2, sticky="ew", pady=(4, 0))
         self.settings_error = tk.StringVar(dialog)
         if self.hotkey_unavailable:
             self.settings_error.set(self.strings["hotkey_conflict"])
         ttk.Label(sheet, textvariable=self.settings_error, style="Hint.TLabel", wraplength=360).grid(
-            row=5, columnspan=2, sticky="w", pady=(4, 0))
+            row=6, columnspan=2, sticky="w", pady=(4, 0))
         self.about_button = ttk.Button(sheet, command=self.open_about, style="Quiet.TButton")
-        self.about_button.grid(row=6, column=0, sticky="w")
+        self.about_button.grid(row=7, column=0, sticky="w")
         self.settings_close = ttk.Button(sheet, command=dialog.destroy)
-        self.settings_close.grid(row=6, column=1, sticky="e")
+        self.settings_close.grid(row=7, column=1, sticky="e")
         self.translate()
         self.update_controls()
         self.wait_dialog(dialog, self.root, self.settings_close)
@@ -418,94 +421,58 @@ class Desktop:
         self.root.destroy()
 
     def current_selection(self):
-        if self.collection_key == LEGACY:
-            return active_selection(self.preferences)
-        return Selection(self.collection, self.collection_key, self.language)
+        return Selection(self.collection, self.keys, self.language)
 
     def collection_label(self):
-        if self.collection_key == LEGACY:
-            return self.strings["sources"]
-        labels = self.collection["categories"].get(self.collection_key)
-        return labels[self.language] if labels else self.strings["unavailable_collection"]
+        if not self.collection["records"]:
+            return self.strings["no_catalog"]
+        if not self.keys:
+            return self.strings["choose_categories"]
+        if not self.selection.available():
+            return self.strings["unavailable_collection"]
+        labels = self.collection["categories"]
+        return " · ".join(labels[key.split("/")[-1]][self.language] for key in self.keys)
 
     def check_updates(self):
-        self.root.after(86_400_000, self.check_updates)
-        if self.collection_key == LEGACY or not self.collection.get("data_version"):
+        if self.refreshing:
             return
-        future = self.updater.submit(refresh, self.directory, self.collection["data_version"])
+        self.refreshing = True
+        future = self.updater.submit(refresh, self.directory, self.collection.get("data_version"))
 
         def finish():
-            if not future.done() or self.busy:
-                self.root.after(1000, finish)
+            if not future.done() or self.busy or self.root.grab_current() is not None:
+                self.root.after(500, finish)
                 return
+            self.refreshing = False
             try:
                 updated = future.result()
             except Exception:
                 logger.warning("Catalog update failed, keeping saved collection", exc_info=True)
+                if not self.collection["records"]:
+                    self.show_status("no_catalog")
                 return
             if updated:
-                self.populate_menu()
+                self.collection = load(self.directory)
+                self.selection = self.current_selection()
+                self.discard_preload()
+                self.browse.configure(text=self.strings["categories"] + "…")
+                self.selection_label.configure(text=self.collection_label())
+                if not self.current:
+                    self.navigate(1, automatic=self.auto)
+                elif not self.selection.available():
+                    self.show_status("unavailable_collection")
 
-        self.root.after(1000, finish)
+        self.root.after(500, finish)
 
-    def populate_menu(self):
-        candidate = load(self.directory)
-        if candidate != self.collection and (self.collection_key == LEGACY or any(
-                matches(r, self.collection_key) for r in candidate["records"])):
-            self.collection = candidate
-            self.selection = self.current_selection()
-            self.discard_preload()
-            self.browse.configure(text=self.collection_label())
-        self.menu.delete(0, "end")
-        labels = self.collection["categories"]
-
-        def add(menu, key, label=None):
-            menu.add_command(label=label or labels[key][self.language],
-                             command=lambda: self.choose_section(key))
-
-        def section(domain, keys, all_label):
-            if not keys:
-                add(self.menu, domain)
-                return None
-            submenu = tk.Menu(self.menu, tearoff=False)
-            self.menu.add_cascade(label=labels[domain][self.language], menu=submenu)
-            add(submenu, domain, all_label)
-            submenu.add_separator()
-            for key in labels:
-                if key in keys:
-                    add(submenu, key)
-            return submenu
-
-        for submenu in (getattr(self, "painting_menu", None), getattr(self, "space_menu", None)):
-            if submenu is not None and submenu.winfo_exists():
-                submenu.destroy()
-        rows = self.collection["records"]
-        if not rows:
-            self.menu.add_command(label=self.strings["sources"], command=self.open_catalog)
-            return
-        add(self.menu, "all")
-        genres = {row["genre"]["id"] for row in rows if "genre" in row}
-        self.painting_menu = section("painting", genres, self.strings["all_paintings"])
-        topics = {key for row in rows for key in space_topics(row)}
-        self.space_menu = section("space", topics, self.strings["all_space"])
-
-    def choose_section(self, key):
-        if self.busy:
-            return
-        try:
-            self.preference("collection_key", key)
-        except sqlite3.Error:
-            self.show_status("preference_error")
-            return
-        self.collection_key = key
-        self.selection = self.current_selection()
-        self.browse.configure(text=self.collection_label())
-        self.discard_preload()
-        del self.ids[self.cursor + 1:]
-        self.navigate(1)
+    def daily_update(self):
+        self.check_updates()
+        self.root.after(86_400_000, self.daily_update)
 
     def translate(self):
-        self.browse.configure(text=self.collection_label())
+        self.browse.configure(text=self.strings["categories" if self.collection["records"] else "retry"] + "…")
+        self.selection_label.configure(text=self.collection_label())
+        self.exclude_button.configure(text=self.strings["exclude"])
+        self.excluded_link.configure(text=self.strings["excluded"])
         strings = self.strings
         self.settings_button.configure(text=strings["settings"] + "…")
         self.auto_button.configure(text=strings["pause" if self.auto else "resume"])
@@ -517,7 +484,8 @@ class Desktop:
             self.language_picker.set(LANGUAGES[self.language])
             self.language_picker.selection_clear()
             self.interval_label.configure(text=strings["interval"])
-            self.catalog_button.configure(text=strings["sources"] + "…")
+            self.catalog_button.configure(text=strings["categories"] + "…")
+            self.update_excluded_count()
             self.about_button.configure(text=strings["about_app"] + "…")
             self.settings_close.configure(text=strings["close"])
             if self.startup_control is not None:
@@ -544,6 +512,10 @@ class Desktop:
             self.tray.update()
 
     def show_status(self, key: str):
+        if key == "all_excluded":
+            self.excluded_link.pack(side="left", padx=5)
+        else:
+            self.excluded_link.pack_forget()
         self.status = key
         self.status_label.configure(text=STRINGS[self.language][key])
 
@@ -569,51 +541,124 @@ class Desktop:
             self.catalog_button.state(["disabled"] if self.busy else ["!disabled"])
         enabled = {"previous": self.cursor > 0, "next": True,
                    "apply": self.current is not None}
+        self.exclude_button.state(["!disabled"] if self.current and not self.busy else ["disabled"])
         self.source_button.state(["!disabled"] if self.current is not None else ["disabled"])
         for key, button in self.buttons.items():
             button.state(["!disabled"] if enabled[key] and not self.busy else ["disabled"])
 
     def open_catalog(self):
+        if not self.collection["records"]:
+            self.check_updates()
+            self.show_status("loading")
+            return
         self.cancel_rotation()
-        parent = self.settings if self.settings is not None else self.root
+        parent = self.settings or self.root
         try:
-            dialog = choose_catalog(parent, self.strings, self.preferences, self.save_selection, self.switch_images)
-            parent.wait_window(dialog)
+            dialog = choose_catalog(parent, self.strings, self.collection, self.language, self.keys, self.save_selection)
+            self.wait_dialog(dialog, parent, dialog)
+        finally:
             if self.settings is not None:
                 self.settings.grab_set()
-                self.catalog_button.focus_set()
-            else:
-                self.browse.focus_set()
-        finally:
             self.schedule_rotation()
 
     def save_selection(self, chosen):
-        if self.preferences == chosen and self.collection_key == LEGACY:
-            return True
-        try:
-            library = Library(self.directory)
-            try:
-                saved = json.dumps({source: asdict(value) for source, value in chosen.items()})
-                with library.db:
-                    library.db.executemany("INSERT OR REPLACE INTO preferences VALUES (?, ?)",
-                                           [("catalog_selection", saved), ("collection_key", LEGACY)])
-            finally:
-                library.close()
-        except sqlite3.Error:
-            logger.exception("Could not save catalog selection")
+        if not chosen or not Selection(self.collection, chosen, self.language).available():
             return False
-        self.collection_key = LEGACY
-        self.browse.configure(text=self.collection_label())
-        self.preferences = chosen
-        selection = active_selection(chosen)
-        if self.selection != selection:
-            self.selection = selection
-            self.discard_preload()
-            self.ids = [self.current[0]["id"]] if self.current else []
-            self.cursor = len(self.ids) - 1
-            self.update_controls()
-        self.show_status("selection_saved")
+        try:
+            self.preference("collection_keys", json.dumps(chosen))
+        except sqlite3.Error:
+            return False
+        self.keys = chosen
+        self.selection = self.current_selection()
+        self.selection_label.configure(text=self.collection_label())
+        self.discard_preload()
+        self.clear_card()
+        self.navigate(1)
         return True
+
+    def clear_card(self):
+        self.ids.clear()
+        self.cursor = -1
+        self.current = None
+        self.preview.delete("all")
+        self.photo = None
+        self.article.configure(state="normal")
+        self.article.delete("1.0", "end")
+        self.article.configure(state="disabled")
+        self.update_controls()
+
+    def update_excluded_count(self):
+        with closing(Library(self.directory)) as db:
+            count = len(db.excluded())
+        self.exclusions_button.configure(text=f'{self.strings["excluded"]} ({count})')
+
+    def restore_image(self, item):
+        with closing(Library(self.directory)) as db:
+            db.restore(item)
+        self.discard_preload()
+        if self.current is None and not self.busy:
+            self.navigate(1)
+        return True
+
+    def open_exclusions(self):
+        parent = self.settings or self.root
+        self.cancel_rotation()
+        try:
+            with closing(Library(self.directory)) as db:
+                dialog = exclusion_list(parent, self.strings, db.excluded(), db.cache, self.restore_image)
+            self.wait_dialog(dialog, parent, dialog)
+        finally:
+            if self.settings is not None:
+                self.settings.grab_set()
+                self.update_excluded_count()
+            self.schedule_rotation()
+
+    def exclude_current(self):
+        if self.current:
+            self.exclude_image(self.current[0]["id"])
+
+    def exclude_wallpaper(self):
+        with closing(Library(self.directory)) as db:
+            record = db.applied()
+        if record:
+            self.exclude_image(record["id"])
+        else:
+            self.show_wallpaper_info()
+
+    def exclude_image(self, item):
+        if self.busy:
+            return
+        with closing(Library(self.directory)) as db:
+            if not db.block(item):
+                self.open_exclusions()
+                return
+        self.discard_preload()
+        self.cancel_rotation()
+        notice = tk.Toplevel(self.root)
+        notice.title(APP_NAME)
+        frame = ttk.Frame(notice, padding=16)
+        frame.pack(fill="both", expand=True)
+        ttk.Label(frame, text=self.strings["excluded_notice"]).pack(pady=(0, 10))
+        def restore():
+            self.restore_image(item)
+            notice.destroy()
+
+        undo = ttk.Button(frame, text=self.strings["undo"], command=restore)
+        undo.pack(side="left")
+        ttk.Button(frame, text=self.strings["close"], command=notice.destroy).pack(side="right")
+        notice.after(8000, notice.destroy)
+        self.wait_dialog(notice, self.root, undo)
+        with closing(Library(self.directory)) as db:
+            blocked = db.image(item)["blocked"]
+        if blocked:
+            if self.current and self.current[0]["id"] == item:
+                self.clear_card()
+                self.navigate(1)
+            else:
+                self.cursor -= self.ids[:self.cursor + 1].count(item)
+                self.ids = [value for value in self.ids if value != item]
+                self.update_controls()
+        self.schedule_rotation()
 
     def discard_preload(self):
         if self.preload_job is not None:
@@ -637,6 +682,12 @@ class Desktop:
     def navigate(self, direction: int, *, automatic: bool = False, apply_now: bool = False):
         target = len(self.ids) if automatic or apply_now else self.cursor + direction
         if self.busy or target < 0:
+            return
+        if not self.collection["records"]:
+            self.show_status("no_catalog")
+            return
+        if not self.keys or not self.selection.available():
+            self.show_status("choose_categories" if not self.keys else "unavailable_collection")
             return
         selected_id = self.ids[target] if target < len(self.ids) else None
         exclude = self.current[0]["id"] if self.current else None
@@ -665,6 +716,8 @@ class Desktop:
                 record, _, _ = self.current
                 if selected_id is None:
                     self.ids.append(record["id"])
+                else:
+                    self.ids[target] = record["id"]
                 self.cursor = target
                 self.write_article(self.article, record)
                 self.schedule_preview()
@@ -673,6 +726,8 @@ class Desktop:
                     self.apply()
                 if self.auto or self.root.state() != "withdrawn":
                     self.preload_job = self.root.after(500, self.warm_next)
+            except AllExcluded:
+                self.show_status("all_excluded")
             except Exception:
                 logger.exception("Could not load the image")
                 self.show_status("load_error")
@@ -749,6 +804,9 @@ class Desktop:
             ttk.Label(frame, text=strings["no_applied_wallpaper"], wraplength=round(430 * self.ui_scale)).pack(
                 anchor="w", pady=8)
         else:
+            if not record["blocked"]:
+                ttk.Button(frame, text=strings["exclude"], style="Quiet.TButton",
+                           command=lambda: self.exclude_image(record["id"])).pack(side="bottom", anchor="w")
             ttk.Button(frame, text=strings["source"], style="Quiet.TButton",
                        command=lambda: webbrowser.open(record["page_url"])).pack(
                 side="bottom", anchor="e", pady=(8, 0))
@@ -851,7 +909,6 @@ def run_window(directory: Path, language: str | None, image_id: int | None, *, s
     library = Library(directory)
     try:
         saved = library.preference("language")
-        preferences = read_preferences(library.preference("catalog_selection"))
         auto = library.preference("rotation_enabled") == "1"
         interval = library.preference("rotation_interval")
         hotkey = library.preference("wallpaper_hotkey")
@@ -866,9 +923,9 @@ def run_window(directory: Path, language: str | None, image_id: int | None, *, s
     if dpi:
         root.tk.call("tk", "scaling", dpi / 72)
     desktop = Desktop(root, directory, language or (saved if saved in LANGUAGES else "en"), image_id,
-                      preferences, auto=auto, interval=interval if interval in INTERVALS else "10")
+                      auto=auto, interval=interval if interval in INTERVALS else "10")
     desktop.updater = ThreadPoolExecutor(max_workers=1)
-    root.after(12000, desktop.check_updates)
+    root.after(12000 if desktop.collection["records"] else 0, desktop.daily_update)
     root.protocol("WM_DELETE_WINDOW", desktop.close_window)
     if os.name == "nt":
         from .platforms.windows.hotkey import Shortcut, WallpaperHotkey

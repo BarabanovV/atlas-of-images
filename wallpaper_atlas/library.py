@@ -95,9 +95,17 @@ class Library:
             ORDER BY history.id DESC LIMIT 1
         """).fetchone()
 
+    def excluded(self):
+        return self.db.execute("SELECT * FROM images WHERE blocked=1 ORDER BY title, id").fetchall()
+
+    def restore(self, image_id: int) -> bool:
+        with self.db:
+            return bool(self.db.execute(
+                "UPDATE images SET blocked=0 WHERE id=? AND blocked=1", (image_id,)).rowcount)
+
     def block(self, image_id: int) -> bool:
         with self.db:
-            return bool(self.db.execute("UPDATE images SET blocked=1 WHERE id=?", (image_id,)).rowcount)
+            return bool(self.db.execute("UPDATE images SET blocked=1 WHERE id=? AND blocked=0", (image_id,)).rowcount)
 
     def candidates(self, source: str | None):
         return self.db.execute("""

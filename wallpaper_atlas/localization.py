@@ -174,3 +174,25 @@ for code, labels in {
     "ca": ("Tota la pintura", "Tot l’espai", "Col·lecció no disponible"),
 }.items():
     STRINGS[code]["all_paintings"], STRINGS[code]["all_space"], STRINGS[code]["unavailable_collection"] = labels
+
+for code, labels in {
+    "en": ("Categories", "Choose categories to replace your previous source settings.",
+           "The catalog is unavailable. Try again later.", "Choose at least one category.",
+           "Don’t show again", "Excluded images", "Restore", "Undo", "Image excluded.",
+           "All matching images are excluded.", "Selected", "Retry"),
+    "ru": ("Категории", "Выберите категории вместо прежних источников.",
+           "Каталог недоступен. Попробуйте позже.", "Выберите хотя бы одну категорию.",
+           "Больше не показывать", "Исключённые изображения", "Вернуть", "Отменить", "Изображение исключено.",
+           "Все подходящие изображения исключены.", "Выбрано", "Повторить"),
+    "es": ("Categorías", "Elige categorías para sustituir las fuentes anteriores.",
+           "Catálogo no disponible. Inténtalo más tarde.", "Elige al menos una categoría.",
+           "No volver a mostrar", "Imágenes excluidas", "Restaurar", "Deshacer", "Imagen excluida.",
+           "Todas las imágenes coincidentes están excluidas.", "Selección", "Reintentar"),
+    "ca": ("Categories", "Tria categories per substituir les fonts anteriors.",
+           "Catàleg no disponible. Torna-ho a provar més tard.", "Tria almenys una categoria.",
+           "No ho tornis a mostrar", "Imatges excloses", "Restaura", "Desfés", "Imatge exclosa.",
+           "Totes les imatges coincidents estan excloses.", "Selecció", "Torna-ho a provar"),
+}.items():
+    STRINGS[code].update(zip(("categories", "choose_categories", "no_catalog", "empty_categories",
+                              "exclude", "excluded", "restore", "undo", "excluded_notice",
+                              "all_excluded", "selected", "retry"), labels, strict=True))

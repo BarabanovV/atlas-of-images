@@ -29,6 +29,8 @@ class WindowsTray:
             self.item(strings["tray_open"], lambda: self.commands.put("open"), default=True),
             self.item(strings["tray_next"], lambda: self.commands.put("next"),
                       enabled=lambda _: not self.desktop.busy),
+            self.item(strings["exclude"], lambda: self.commands.put("exclude"),
+                      enabled=lambda _: not self.desktop.busy),
             self.item(strings["tray_about"], lambda: self.commands.put("about")),
             self.menu.SEPARATOR,
             self.item(strings["auto_stop" if self.desktop.auto else "auto_start"],
@@ -55,6 +57,8 @@ class WindowsTray:
                 self.desktop.show_window()
             elif action == "next":
                 self.desktop.next_wallpaper()
+            elif action == "exclude":
+                self.desktop.exclude_wallpaper()
             elif action == "about":
                 self.desktop.show_wallpaper_info()
             elif action == "toggle":

@@ -86,6 +86,10 @@ def refresh_topic(library: Library, source: str, topic: str, *, timeout: float =
     library.set_preference(key, str(-1 if exhausted else next_offset))
 
 
+class AllExcluded(ValueError):
+    pass
+
+
 def prepare_collection(library, selection, exclude, stop):
     records = selection.records()
     if not records:
@@ -98,6 +102,8 @@ def prepare_collection(library, selection, exclude, stop):
         WHERE blocked=0 AND (source, source_id) IN (VALUES {pairs})
         ORDER BY id IS ?, coalesce((SELECT max(id) FROM history WHERE image_id=images.id), 0), random()
     """, (*params, exclude)).fetchall()
+    if not rows:
+        raise AllExcluded("All matching images are excluded")
     for row in rows:
         if stop is not None and stop.is_set():
             raise CancelledError()
