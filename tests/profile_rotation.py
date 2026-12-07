@@ -20,8 +20,12 @@ from wallpaper_atlas.library import Library
 
 
 def apply_windows(path, original):
-    from wallpaper_atlas.platforms.windows.wallpaper import desktop_wallpaper, monitors
     original(path)
+    verify_windows(path)
+
+
+def verify_windows(path):
+    from wallpaper_atlas.platforms.windows.wallpaper import desktop_wallpaper, monitors
     with desktop_wallpaper() as call:
         targets = list(monitors(call))
         assert targets

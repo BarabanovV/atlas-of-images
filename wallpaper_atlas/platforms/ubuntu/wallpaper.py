@@ -3,6 +3,7 @@
 import logging
 import os
 from pathlib import Path
+from shutil import copyfile
 import subprocess
 from tempfile import NamedTemporaryFile
 
@@ -55,11 +56,15 @@ def set_wallpaper(path: Path):
         output = next(item for item in slots
                       if all(item.resolve().as_uri() not in value for value in previous.values()))
         with Image.open(path) as image:
-            canvas, placement = render(image, screens)
             with NamedTemporaryFile(dir=folder, delete=False) as temp:
                 staging = Path(temp.name)
             try:
-                canvas.save(staging, format="JPEG", quality=94)
+                if image.format == "JPEG" and all(image.width * h == image.height * w
+                                                  for *_, w, h in screens):
+                    copyfile(path, staging)
+                else:
+                    canvas, placement = render(image, screens)
+                    canvas.save(staging, format="JPEG", quality=94)
                 staging.replace(output)
             finally:
                 staging.unlink(missing_ok=True)

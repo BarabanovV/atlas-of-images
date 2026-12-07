@@ -77,6 +77,12 @@ jobs:
           python -m pip install psutil
           $env:PYTHONPATH = $PWD.Path
           python tests/profile_rotation.py
+      - name: Verify background launch and two one-minute changes inside the packaged system menu
+        if: github.event_name == 'push' && github.ref == 'refs/heads/atlas-14'
+        timeout-minutes: 5
+        run: |
+          $env:PYTHONPATH = $PWD.Path
+          python -u tests/windows_package_probe.py "$env:RUNNER_TEMP\preview"
       - name: Check out the reference version for the same benchmark
         if: github.ref == 'refs/heads/atlas-17'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

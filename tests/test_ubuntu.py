@@ -80,6 +80,35 @@ class UbuntuTests(TestCase):
             startup.set_startup(directory, False)
             self.assertFalse(startup.startup_enabled(directory))
 
+    def test_matching_monitors_reuse_full_jpeg_without_decoding(self):
+        values = {"picture-options": "zoom", "picture-uri": "", "picture-uri-dark": ""}
+
+        def settings(operation, schema, key, *args):
+            if operation == "writable":
+                return "true"
+            if operation == "set":
+                values[key] = args[0]
+            return values[key]
+
+        screens = [(0, 0, 128, 72, 256, 144), (128, 0, 192, 108, 192, 108)]
+        with TemporaryDirectory() as tmp, patch.dict(os.environ, {"XDG_CURRENT_DESKTOP": "GNOME"}):
+            image = Path(tmp) / "images" / "test.jpg"
+            image.parent.mkdir()
+            Image.new("RGB", (384, 216), "blue").save(image, quality=88)
+            with patch.object(wallpaper, "gsettings", settings), patch.object(
+                    wallpaper, "displays", return_value=screens), patch.object(
+                    wallpaper, "render", side_effect=AssertionError("unexpected render")):
+                wallpaper.set_wallpaper(image)
+                first = Path(tmp) / "desktop" / "gnome-0.jpg"
+                self.assertEqual(values["picture-uri"], first.as_uri())
+                self.assertEqual(first.read_bytes(), image.read_bytes())
+                wallpaper.set_wallpaper(image)
+                self.assertNotEqual(values["picture-uri"], first.as_uri())
+                self.assertEqual(values["picture-uri"], values["picture-uri-dark"])
+                self.assertEqual(values["picture-options"], "scaled")
+                image.unlink()
+                self.assertTrue(first.exists())
+
     def test_failed_write_keeps_previous_render_and_both_settings(self):
         original = {"picture-options": "'zoom'", "picture-uri": "'file:///old'",
                     "picture-uri-dark": "'file:///dark'"}
