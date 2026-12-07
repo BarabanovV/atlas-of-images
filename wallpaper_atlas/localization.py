@@ -228,7 +228,7 @@ for code, labels in {
 
 for code, label in {
     "en": "Open on the display under the pointer",
-    "ru": "Открывать на экране с курсором",
+    "ru": "Открывать окна на мониторе с указателем мыши",
     "es": "Abrir en la pantalla del puntero",
     "ca": "Obre a la pantalla del punter",
 }.items():

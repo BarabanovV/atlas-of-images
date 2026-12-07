@@ -1,6 +1,7 @@
 """Read physical modes and logical placement from Mutter, including fractional scaling."""
 
 from math import sqrt
+import os
 import re
 import subprocess
 
@@ -53,10 +54,56 @@ def randr_monitors():
         yield x, y, width, height, "*" in fields[1]
 
 
-def primary_monitor(screen_width, screen_height, pointer=None):
+def window_monitor(root, follow_pointer):
+    screens = list(randr_monitors())
+    point = None
+    if follow_pointer and len(screens) > 1:
+        if (os.environ.get("XDG_SESSION_TYPE") == "wayland"
+                and "GNOME" in os.environ.get("XDG_CURRENT_DESKTOP", "").split(":")):
+            point = compositor_position(root)
+        if point is None:
+            point = root.winfo_pointerxy()
+    return primary_monitor(root.winfo_screenwidth(), root.winfo_screenheight(), point, screens)
+
+
+def compositor_position(root):
+    """Ask Mutter to place a transparent splash on the current output.
+
+    XWayland's pointer can be stale over native Wayland surfaces. The first
+    Map event still has Tk's origin, so wait for the compositor's Configure.
+    """
+    import tkinter as tk
+
+    probe = tk.Toplevel(root)
+    probe.withdraw()
+    ready = tk.BooleanVar(root)
+    position = None
+
+    def placed(event):
+        nonlocal position
+        if event.widget == probe and (event.x or event.y):
+            position = event.x + event.width // 2, event.y + event.height // 2
+            ready.set(True)
+
+    timeout = root.after(200, ready.set, True)
+    try:
+        probe.attributes("-type", "splash", "-alpha", 0.0)
+        probe.focusmodel("active")
+        probe.geometry("16x16")
+        probe.bind("<Configure>", placed)
+        probe.deiconify()
+        if not ready.get():
+            root.wait_variable(ready)
+        return position
+    finally:
+        root.after_cancel(timeout)
+        probe.destroy()
+
+
+def primary_monitor(screen_width, screen_height, pointer=None, screens=None):
     """Tk on XWayland uses RandR pixels, not Mutter's logical dimensions."""
     first = primary = None
-    for x, y, width, height, is_primary in randr_monitors():
+    for x, y, width, height, is_primary in (randr_monitors() if screens is None else screens):
         if pointer and x <= pointer[0] < x + width and y <= pointer[1] < y + height:
             return x, y, width, height
         if is_primary:
