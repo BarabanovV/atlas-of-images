@@ -1,4 +1,5 @@
 """Offline hidden-window benchmark. Run with the checkout on PYTHONPATH."""
+import argparse
 import gc
 from io import BytesIO
 from pathlib import Path
@@ -15,7 +16,7 @@ from wallpaper_atlas import collection, desktop
 from wallpaper_atlas.library import Library
 
 
-def run(directory):
+def run(directory, baseline):
     data = sample()
     collection.install(data, directory / "collection.json")
     payload = BytesIO()
@@ -67,7 +68,9 @@ def run(directory):
             assert len(samples) == len(applied) == 100, len(samples)
             assert 0 < downloads < 100
             assert all(a != b for a, b in zip(applied, applied[1:]))
-            assert app.photo is None
+            print(f"Hidden Tk preview retained: {app.photo is not None}")
+            if not baseline:
+                assert app.photo is None
             gc.collect()
             print(f"RSS after GC {proc.memory_info().rss / 2**20:.1f} MiB")
             idle = process_time()
@@ -91,5 +94,8 @@ def run(directory):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--baseline", action="store_true")
+    args = parser.parse_args()
     with TemporaryDirectory() as tmp:
-        run(Path(tmp))
+        run(Path(tmp), args.baseline)

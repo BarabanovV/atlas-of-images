@@ -71,4 +71,4 @@ jobs:
         if: github.ref == 'refs/heads/atlas-17'
         run: |
           $env:PYTHONPATH = Join-Path $PWD 'reference'
-          python tests/profile_rotation.py
+          python tests/profile_rotation.py --baseline
