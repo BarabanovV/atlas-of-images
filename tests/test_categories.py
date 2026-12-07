@@ -115,7 +115,7 @@ class CategoryTests(TestCase):
                 self.assertFalse(button("still-life").winfo_ismapped())
                 header.invoke()
                 button("space-galaxies").invoke()
-                button(strings["save_selection" if commit else "cancel"]).invoke()
+                button(strings["save_categories" if commit else "cancel"]).invoke()
                 self.assertEqual(saved, [("painting/still-life", "space/space-galaxies")] if commit else [])
 
     def test_excluded_preload_is_rechecked(self):

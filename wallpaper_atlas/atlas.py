@@ -90,6 +90,21 @@ class AllExcluded(ValueError):
     pass
 
 
+def rotation_order(rows, exclude, weight):
+    if len(rows) > 1:
+        rows = [row for row in rows if row["id"] != exclude]
+    if weight == 1:
+        return rows
+    favorites = [row for row in rows if row["favorite"]]
+    if not favorites or len(favorites) == len(rows):
+        return rows
+    others = [row for row in rows if not row["favorite"]]
+    # Choose a pool by total weight, then keep the least-recently-seen order within it.
+    if random.randrange(weight * len(favorites) + len(others)) < weight * len(favorites):
+        return favorites + others
+    return others + favorites
+
+
 def prepare_collection(library, selection, exclude, stop):
     records = selection.records()
     if not records:
@@ -98,17 +113,16 @@ def prepare_collection(library, selection, exclude, stop):
     pairs = ", ".join("(?, ?)" for _ in records)
     params = [v for record in records for v in (record.source, record.source_id)]
     rows = library.db.execute(f"""
-        SELECT images.* FROM images
+        SELECT images.*, favorites.image_id IS NOT NULL AS favorite
+        FROM images LEFT JOIN favorites ON favorites.image_id=images.id
         WHERE blocked=0 AND (source, source_id) IN (VALUES {pairs})
-        ORDER BY id IS ?, coalesce((SELECT max(id) FROM history WHERE image_id=images.id), 0), random()
-    """, (*params, exclude)).fetchall()
+        ORDER BY coalesce((SELECT max(id) FROM history WHERE image_id=images.id), 0), random()
+    """, params).fetchall()
     if not rows:
         raise AllExcluded("All matching images are excluded")
-    for row in rows:
+    for row in rotation_order(rows, exclude, library.favorite_weight()):
         if stop is not None and stop.is_set():
             raise CancelledError()
-        if row["id"] == exclude and len(rows) > 1:
-            continue
         try:
             return row, library.prepare(row, timeout=15, stop=stop)
         except (OSError, ValueError, Image.DecompressionBombError):

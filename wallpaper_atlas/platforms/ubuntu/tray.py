@@ -28,7 +28,8 @@ class UbuntuTray:
         self.menu = Gtk.Menu()
         self.items = {}
         for key, command in (("tray_open", desktop.show_window), ("tray_next", desktop.next_wallpaper),
-                             ("tray_about", desktop.show_wallpaper_info), ("exclude", desktop.exclude_wallpaper),
+                             ("tray_about", desktop.show_wallpaper_info), ("favorite", desktop.favorite_wallpaper),
+                             ("exclude", desktop.exclude_wallpaper),
                              ("auto_start", desktop.toggle_rotation),
                              ("tray_quit", desktop.quit)):
             if key in ("auto_start", "tray_quit"):
@@ -57,7 +58,9 @@ class UbuntuTray:
     def update(self):
         for key, item in self.items.items():
             label = "auto_stop" if key == "auto_start" and self.desktop.auto else key
-            item.set_label(self.desktop.strings[label])
+            item.set_label(self.desktop.favorite_label(self.desktop.applied_id) if key == "favorite"
+                           else self.desktop.strings[label])
+        self.items["favorite"].set_sensitive(self.desktop.applied_id is not None and not self.desktop.busy)
         self.items["tray_next"].set_sensitive(not self.desktop.busy)
         self.items["exclude"].set_sensitive(not self.desktop.busy)
 

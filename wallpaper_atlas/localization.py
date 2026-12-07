@@ -204,3 +204,16 @@ for code, labels in {
     "ca": ("Inicia en entrar a Ubuntu", "El GNOME no ha pogut desar la drecera. Revisa els paràmetres del teclat."),
 }.items():
     STRINGS[code].update(zip(("ubuntu_startup", "ubuntu_hotkey_error"), labels, strict=True))
+
+for code, labels in {
+    "en": ("Entire collection", "Save", "Favorites", "Add to favorites", "Remove from favorites",
+           "Show favorites more often", "Remove", "No favorites yet"),
+    "ru": ("Вся коллекция", "Сохранить", "Избранное", "В избранное", "Убрать из избранного",
+           "Чаще показывать избранное", "Убрать", "В избранном пока пусто"),
+    "es": ("Toda la colección", "Guardar", "Favoritos", "Añadir a favoritos", "Quitar de favoritos",
+           "Mostrar favoritos más a menudo", "Quitar", "Aún no hay favoritos"),
+    "ca": ("Tota la col·lecció", "Desa", "Preferits", "Afegeix als preferits", "Treu dels preferits",
+           "Mostra els preferits més sovint", "Treu", "Encara no hi ha preferits"),
+}.items():
+    STRINGS[code].update(zip(("whole_collection", "save_categories", "favorites", "favorite_add",
+                              "favorite_remove", "favorite_weight", "remove", "no_favorites"), labels, strict=True))

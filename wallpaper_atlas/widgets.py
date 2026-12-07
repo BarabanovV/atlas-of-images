@@ -13,9 +13,9 @@ def switch_style(parent, scale):
             ]}),
         ]}),
     ])
-    off = style.lookup(".", "bordercolor")
-    on = style.lookup("Accent.TButton", "background")
-    knob = style.lookup("Accent.TButton", "foreground")
+    off = style.lookup(".", "bordercolor") or "#CDB99D"
+    on = style.lookup("Accent.TButton", "background") or "#622D3B"
+    knob = style.lookup("Accent.TButton", "foreground") or "#FFFCF6"
     images = []
     for left, color in ((12, off), (76, on)):
         track = Image.new("RGBA", (144, 80))

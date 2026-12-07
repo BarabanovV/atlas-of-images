@@ -20,7 +20,7 @@ from .collection import Selection, as_image, load, refresh, saved_categories
 from .library import Library
 from .localization import LANGUAGES, STRINGS
 from .platforms import set_wallpaper
-from .source_dialog import choose_catalog, exclusion_list
+from .source_dialog import choose_catalog, image_list
 from .platforms.shortcut import KEYS, MODIFIERS, Shortcut
 from .widgets import switch, switch_style
 
@@ -97,6 +97,9 @@ class Desktop:
         self.collection = load(directory)
         with closing(Library(directory)) as library:
             self.keys = saved_categories(library)
+            self.favorite_ids = {row["id"] for row in library.favorites()}
+            applied = library.applied()
+            self.applied_id = applied["id"] if applied and not applied["blocked"] else None
         self.refreshing = False
         self.selection = self.current_selection()
         self.status = "loading"
@@ -120,6 +123,8 @@ class Desktop:
         self.hotkey_unavailable = False
         self.settings = None
         self.wallpaper_info = None
+        self.info_favorite = None
+        self.info_item = None
 
         root.title(APP_NAME)
         root.configure(background=PAPER)
@@ -228,6 +233,8 @@ class Desktop:
         card.grid(row=1, column=1, sticky="nsew", padx=(14, 0))
         self.exclude_button = ttk.Button(card, command=self.exclude_current, style="Quiet.TButton")
         self.exclude_button.pack(side="bottom", anchor="w")
+        self.favorite_button = ttk.Button(card, command=self.favorite_current, style="Quiet.TButton")
+        self.favorite_button.pack(side="bottom", anchor="w")
         self.source_button = ttk.Button(card, command=self.open_source, style="Quiet.TButton", takefocus=True)
         self.source_button.pack(side="bottom", anchor="w", pady=(4, 0))
         article_frame = ttk.Frame(card)
@@ -372,17 +379,19 @@ class Desktop:
             self.hotkey_save.grid(row=1, column=2, sticky="w")
         self.catalog_button = ttk.Button(sheet, command=self.open_catalog)
         self.catalog_button.grid(row=4, columnspan=2, sticky="ew", pady=(8, 0))
+        self.favorites_button = ttk.Button(sheet, command=self.open_favorites)
+        self.favorites_button.grid(row=5, columnspan=2, sticky="ew", pady=(4, 0))
         self.exclusions_button = ttk.Button(sheet, command=self.open_exclusions)
-        self.exclusions_button.grid(row=5, columnspan=2, sticky="ew", pady=(4, 0))
+        self.exclusions_button.grid(row=6, columnspan=2, sticky="ew", pady=(4, 0))
         self.settings_error = tk.StringVar(dialog)
         if self.hotkey_unavailable:
             self.settings_error.set(self.strings["hotkey_conflict"])
         ttk.Label(sheet, textvariable=self.settings_error, style="Hint.TLabel", wraplength=360).grid(
-            row=6, columnspan=2, sticky="w", pady=(4, 0))
+            row=7, columnspan=2, sticky="w", pady=(4, 0))
         self.about_button = ttk.Button(sheet, command=self.open_about, style="Quiet.TButton")
-        self.about_button.grid(row=7, column=0, sticky="w")
+        self.about_button.grid(row=8, column=0, sticky="w")
         self.settings_close = ttk.Button(sheet, command=dialog.destroy)
-        self.settings_close.grid(row=7, column=1, sticky="e")
+        self.settings_close.grid(row=8, column=1, sticky="e")
         self.translate()
         self.update_controls()
         self.wait_dialog(dialog, self.root, self.settings_close)
@@ -518,6 +527,7 @@ class Desktop:
         self.browse.configure(text=self.strings["categories" if self.collection["records"] else "retry"] + "…")
         self.selection_label.configure(text=self.collection_label())
         self.exclude_button.configure(text=self.strings["exclude"])
+        self.update_favorite_controls()
         self.excluded_link.configure(text=self.strings["excluded"])
         strings = self.strings
         self.settings_button.configure(text=strings["settings"] + "…")
@@ -582,6 +592,7 @@ class Desktop:
         self.translate()
 
     def update_controls(self):
+        self.update_favorite_controls()
         if self.ubuntu_session is not None and self.tray is not None:
             self.tray.update()
         self.browse.state(["disabled"] if self.busy else ["!disabled"])
@@ -637,22 +648,73 @@ class Desktop:
     def update_excluded_count(self):
         with closing(Library(self.directory)) as db:
             count = len(db.excluded())
+        self.favorites_button.configure(text=f'{self.strings["favorites"]} ({len(self.favorite_ids)})')
         self.exclusions_button.configure(text=f'{self.strings["excluded"]} ({count})')
 
     def restore_image(self, item):
         with closing(Library(self.directory)) as db:
             db.restore(item)
+        self.refresh_favorites()
         self.discard_preload()
         if self.current is None and not self.busy:
             self.navigate(1)
         return True
 
+    def favorite_label(self, item):
+        return self.strings["favorite_remove" if item in self.favorite_ids else "favorite_add"]
+
+    def update_favorite_controls(self):
+        item = self.current[0]["id"] if self.current else None
+        self.favorite_button.configure(text=("♥  " if item in self.favorite_ids else "♡  ") + self.favorite_label(item))
+        self.favorite_button.state(["!disabled"] if item is not None and not self.busy else ["disabled"])
+        if self.info_favorite and self.info_favorite.winfo_exists():
+            self.info_favorite.configure(text=self.favorite_label(self.info_item))
+
+    def refresh_favorites(self):
+        with closing(Library(self.directory)) as db:
+            self.favorite_ids = {r["id"] for r in db.favorites()}
+            applied = db.applied()
+            self.applied_id = applied["id"] if applied and not applied["blocked"] else None
+        self.discard_preload()
+        self.update_favorite_controls()
+        if self.tray:
+            self.tray.update()
+
+    def toggle_favorite(self, item):
+        if item is None:
+            return False
+        with closing(Library(self.directory)) as db:
+            db.set_favorite(item, item not in self.favorite_ids)
+        self.refresh_favorites()
+        return True
+
+    def favorite_current(self):
+        if self.current:
+            self.toggle_favorite(self.current[0]["id"])
+
+    def favorite_wallpaper(self):
+        self.toggle_favorite(self.applied_id)
+
+    def set_weight(self, weight):
+        self.preference("favorite_weight", str(weight))
+        self.discard_preload()
+
+    def open_favorites(self):
+        self.open_image_list(True)
+
     def open_exclusions(self):
+        self.open_image_list(False)
+
+    def open_image_list(self, favorites):
         parent = self.settings or self.root
         self.cancel_rotation()
         try:
             with closing(Library(self.directory)) as db:
-                dialog = exclusion_list(parent, self.strings, db.excluded(), db.cache, self.restore_image)
+                if favorites:
+                    dialog = image_list(parent, self.strings, db.favorites(), db.cache, self.toggle_favorite,
+                                        weight=db.favorite_weight(), change_weight=self.set_weight)
+                else:
+                    dialog = image_list(parent, self.strings, db.excluded(), db.cache, self.restore_image)
             self.wait_dialog(dialog, parent, dialog)
         finally:
             if self.settings is not None:
@@ -697,7 +759,10 @@ class Desktop:
         self.wait_dialog(notice, self.root, undo)
         with closing(Library(self.directory)) as db:
             blocked = db.image(item)["blocked"]
+        self.refresh_favorites()
         if blocked:
+            if self.info_item == item and self.wallpaper_info and self.wallpaper_info.winfo_exists():
+                self.wallpaper_info.destroy()
             if self.current and self.current[0]["id"] == item:
                 self.clear_card()
                 self.navigate(1)
@@ -857,6 +922,10 @@ class Desktop:
                 anchor="w", pady=8)
         else:
             if not record["blocked"]:
+                self.info_item = record["id"]
+                self.info_favorite = ttk.Button(frame, text=self.favorite_label(record["id"]),
+                                                style="Quiet.TButton", command=lambda: self.toggle_favorite(record["id"]))
+                self.info_favorite.pack(side="bottom", anchor="w")
                 ttk.Button(frame, text=strings["exclude"], style="Quiet.TButton",
                            command=lambda: self.exclude_image(record["id"])).pack(side="bottom", anchor="w")
             ttk.Button(frame, text=strings["source"], style="Quiet.TButton",
@@ -949,6 +1018,9 @@ class Desktop:
             else:
                 self.show_status("apply_error")
         else:
+            self.applied_id = record["id"]
+            if self.tray:
+                self.tray.update()
             self.show_status("applied")
 
     def open_source(self):

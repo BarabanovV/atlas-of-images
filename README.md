@@ -60,6 +60,8 @@ Invoke-WebRequest https://barabanovv.github.io/atlas-of-images/catalog/v1/collec
 
 Run `python -m unittest discover -s tests` for offline collection checks. These use synthetic records and a temporary profile.
 
+Use **Add to favorites** on the card for the preview or in the tray for the applied wallpaper. In **Settings → Favorites**, remove saved works or choose a relative rotation weight (1×, 2×, 3× or 5×). The default is 2×. Categories and exclusions still apply. The app avoids immediate repeats when other works are available. Favorites stay in the local profile.
+
 Use **Don’t show again** on the card to exclude the preview, or in the tray to exclude the applied wallpaper. You can undo immediately or restore individual works in **Settings → Excluded images**. Exclusions are personal to the local profile and survive cache cleanup and catalog refreshes.
 
 Click **Set wallpaper** to apply the preview, or **Start** in the footer to fetch and apply a new image immediately and repeat at the interval chosen in Settings. Manual browsing and auto rotation both use the same saved categories. Atlas of Images prepares one matching image in the background when the window is open or auto rotation is running. **Pause** cancels the timer. The interval and rotation state are remembered. Use **Open source** in the image card to visit the source record.

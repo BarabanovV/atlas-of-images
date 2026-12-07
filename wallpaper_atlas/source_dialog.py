@@ -1,5 +1,7 @@
 import tkinter as tk
-from tkinter import ttk
+from tkinter import font as tkfont, ttk
+
+from .widgets import switch, switch_style
 
 from PIL import Image, ImageDraw, ImageTk
 
@@ -30,8 +32,14 @@ def scroll_area(dialog, parent, width, height):
     canvas = tk.Canvas(frame, width=width, height=height, highlightthickness=0,
                        background=ttk.Style(parent).lookup(".", "background"))
     bar = ttk.Scrollbar(frame, command=canvas.yview)
-    canvas.configure(yscrollcommand=bar.set)
-    bar.pack(side="right", fill="y")
+    def scroll(first, last):
+        bar.set(first, last)
+        if float(first) <= 0 and float(last) >= 1:
+            bar.pack_forget()
+        elif not bar.winfo_manager():
+            bar.pack(side="right", fill="y", before=canvas)
+
+    canvas.configure(yscrollcommand=scroll)
     canvas.pack(fill="both", expand=True)
     body = ttk.Frame(canvas)
     item = canvas.create_window(0, 0, window=body, anchor="nw")
@@ -48,132 +56,176 @@ def choose_catalog(parent, strings, data, language, keys, on_save):
     dialog.transient(parent)
     labels = data["categories"]
     groups = category_groups(data)
-    scale = max(1, dialog.winfo_fpixels("1i") / 96)
-    sheet = ttk.Frame(dialog, padding=16)
+    style = ttk.Style(dialog)
+    face = style.lookup(".", "font") or "TkDefaultFont"
+    font = tkfont.Font(root=dialog, font=face)
+    scale = max(1, font.metrics("linespace") / 17)
+    pad = round(12 * scale)
+    accent, ink, surface = "#622D3B", "#272320", "#FFFCF6"
+    bold = font.copy()
+    bold.configure(weight="bold")
+    dialog.fonts = (font, bold)
+    switches = switch_style(dialog, scale * .86)
+    dialog.switches = switches
+    sheet = ttk.Frame(dialog, padding=pad)
     sheet.pack(fill="both", expand=True)
     actions = ttk.Frame(sheet)
-    actions.pack(side="bottom", fill="x", pady=(12, 0))
-    note = ttk.Label(actions, style="Hint.TLabel", wraplength=round(280 * scale))
-    note.pack(side="left")
-    summary = ttk.Label(sheet, style="Section.TLabel")
-    summary.pack(anchor="w", padx=3, pady=(0, 8))
-    body = scroll_area(dialog, sheet, min(round(640 * scale), int(dialog.winfo_screenwidth() * .8)),
-                       min(round(620 * scale), int(dialog.winfo_screenheight() * .68)))
+    actions.pack(side="bottom", fill="x", pady=(pad, 0))
+    summary = ttk.Label(actions, style="Hint.TLabel")
+    summary.pack(side="left")
+    note = ttk.Label(sheet, style="Hint.TLabel")
     chosen = set(keys)
-    tiles = {}
-    sections = {}
+    valid = {"all", *groups}
     for domain, terms in groups.items():
         for term in terms:
+            key = f"{domain}/{term}"
+            valid.add(key)
             if term in keys:
                 chosen.discard(term)
-                chosen.add(f"{domain}/{term}")
-    valid = {"all", *groups, *(f"{d}/{t}" for d in groups for t in groups[d])}
-    if not chosen <= valid:
-        note.configure(text=strings["unavailable_collection"])
+                chosen.add(key)
+    if not chosen <= valid or not keys:
+        note.configure(text=strings["unavailable_collection" if keys else "choose_categories"])
+        note.pack(anchor="w", pady=(0, pad))
         chosen.intersection_update(valid)
-    elif not keys:
-        note.configure(text=strings["choose_categories"])
+
+    toolbar = ttk.Frame(sheet)
+    toolbar.pack(fill="x", pady=(0, pad))
+    everything = tk.BooleanVar(dialog)
+    all_button = switch(toolbar, switches, variable=everything, text=strings["whole_collection"])
+    all_button.pack(side="left")
+    width = min(round(600 * scale), int(dialog.winfo_screenwidth() * .85))
+    limit = int(dialog.winfo_screenheight() * .65)
+    body = scroll_area(dialog, sheet, width, limit)
+    flags, panels = {}, {}
+    slots = []
+
+    def layout(event=None):
+        columns = 2 if (event.width if event else width) >= round(490 * scale) else 1
+        for col in range(2):
+            body.columnconfigure(col, weight=int(col < columns), uniform="group" if col < columns else "")
+        for i, section in enumerate(slots):
+            gap = pad // 2 if columns == 2 else 0
+            section.grid(row=i // columns, column=i % columns, sticky="new", pady=(0, 3),
+                         padx=(gap if i % columns else 0, 0 if i % columns else gap))
 
     def paint():
-        total = sum(any(matches(row, k) for k in chosen) for row in data["records"])
+        everything.set("all" in chosen)
+        for key, flag in flags.items():
+            domain = key.split("/")[0]
+            flag.set(key in chosen or domain in chosen)
+        total = sum(any(matches(row, key) for key in chosen) for row in data["records"])
         summary.configure(text=f'{strings["selected"]}   {total} / {len(data["records"])}')
-        for key, (button, label) in tiles.items():
-            active = key in chosen
-            button.configure(text=("✓  " if active else "") + label,
-                             bg="#622D3B" if active else "#FFFCF6",
-                             fg="white" if active else "#272320")
-        for domain, (header, panel) in sections.items():
-            count = sum(k.startswith(domain + "/") for k in chosen)
-            arrow = "▾" if panel.winfo_manager() else "▸"
-            title = labels[domain][language]
-            header.configure(text=f"   {arrow}   {title}" + (f"   ·   {count}" if count else ""))
+        accept.state(["!disabled"] if chosen else ["disabled"])
 
     def select(key):
-        note.configure(text="")
-        if key in chosen:
-            chosen.remove(key)
-        elif key == "all":
+        note.pack_forget()
+        domain, _, term = key.partition("/")
+        if key == "all":
             chosen.clear()
-            chosen.add(key)
+            if everything.get():
+                chosen.add("all")
         else:
             chosen.discard("all")
-            if key in groups:
-                chosen.difference_update([k for k in chosen if k.startswith(key + "/")])
+            if not term:
+                chosen.difference_update([k for k in chosen if k.startswith(domain + "/")])
+            elif domain in chosen:
+                chosen.remove(domain)
+                chosen.update(f"{domain}/{t}" for t in groups[domain])
+            if flags[key].get():
+                chosen.add(key)
             else:
-                chosen.discard(key.split("/")[0])
-            chosen.add(key)
+                chosen.discard(key)
         paint()
-
-    def tile(frame, key, label):
-        count = sum(matches(record, key) for record in data["records"])
-        button = tk.Button(frame, anchor="w", relief="flat", borderwidth=0, padx=12, pady=10,
-                           highlightthickness=1, highlightbackground="#D8CBB8", highlightcolor="#622D3B",
-                           activebackground="#E8D8CB", activeforeground="#272320",
-                           command=lambda: select(key))
-        tiles[key] = button, f"{label}   ·   {count}"
-        return button
 
     def toggle(domain):
-        panel = sections[domain][1]
+        panel, header = panels[domain]
         if panel.winfo_manager():
             panel.pack_forget()
+            arrow = "▸"
         else:
-            panel.pack(fill="x", padx=(12, 0))
-        paint()
+            panel.pack(fill="x")
+            arrow = "▾"
+        header.configure(text=f"{arrow}   {labels[domain][language]}")
 
-    tile(body, "all", labels["all"][language]).pack(fill="x", padx=3, pady=3)
+    all_button.configure(command=lambda: select("all"))
+    style.configure("Row.Switch.TCheckbutton", background=surface, padding=(0, 0))
+    style.map("Row.Switch.TCheckbutton", background=[("active", surface)])
     for domain, terms in groups.items():
-        section = ttk.Frame(body)
-        section.pack(fill="x", pady=(8, 0))
-        icon = section_icon(domain, round(24 * scale))
-        header = ttk.Button(section, image=icon, compound="left", command=lambda d=domain: toggle(d))
-        header.icon = icon
-        header.pack(fill="x", padx=3, pady=3)
-        panel = ttk.Frame(section)
-        sections[domain] = header, panel
-        panel.columnconfigure((0, 1), weight=1, uniform="tiles")
-        for index, term in enumerate((domain, *terms)):
-            key = domain if term == domain else f"{domain}/{term}"
-            title = labels[term][language]
-            if term == domain:
-                title = {"painting": strings["all_paintings"], "space": strings["all_space"]}.get(
-                    domain, f'{labels["all"][language]} · {title}')
-            button = tile(panel, key, title)
-            button.grid(row=(index + 1) // 2, column=0 if not index else (index - 1) % 2,
-                        columnspan=1 if index else 2, sticky="nsew", padx=3, pady=3)
-            button.bind("<Configure>", lambda e: e.widget.configure(wraplength=max(60, e.width - 32)))
-        if len(groups) <= 2 or any(k.partition("/")[0] == domain for k in chosen):
-            panel.pack(fill="x", padx=(12, 0))
+        section = tk.Frame(body, bg=surface)
+        slots.append(section)
+        panel = tk.Frame(section, bg=surface)
+        for term in (None, *terms):
+            key = domain if term is None else f"{domain}/{term}"
+            row = tk.Frame(section if not term else panel, background=surface)
+            row.pack(fill="x", padx=pad, pady=round((8 if not term else 5) * scale))
+            flags[key] = tk.BooleanVar(dialog)
+            control = switch(row, switches, variable=flags[key], command=lambda k=key: select(k))
+            control.configure(style="Row.Switch.TCheckbutton", cursor="hand2")
+            control.pack(side="right", padx=(6, 0))
+            button = tk.Button(row, font=font if term else bold, bg=surface, fg=ink if term else accent,
+                               borderwidth=0, relief="flat", highlightthickness=0, cursor="hand2",
+                               activebackground=surface, activeforeground=accent, padx=0, pady=1,
+                               anchor="w", justify="left", text=labels[term or domain][language])
+            button.pack(side="left", fill="x", expand=True)
+            if term:
+                button.configure(command=control.invoke)
+                button.bind("<Configure>", lambda e: e.widget.configure(wraplength=max(50, e.width - 4)))
+            else:
+                icon = section_icon(domain, round(16 * scale))
+                button.icon = icon
+                button.configure(image=icon, compound="left", padx=5, command=lambda d=domain: toggle(d))
+                panels[domain] = panel, button
+                tk.Frame(section, height=1, bg="#EDE6DC").pack(fill="x", padx=pad)
+                toggle(domain)
+        if len(groups) > 2 and not any(k.partition("/")[0] == domain for k in chosen):
+            toggle(domain)
 
     def save():
-        if not chosen:
-            note.configure(text=strings["empty_categories"])
-        elif on_save(tuple(k for k in tiles if k in chosen)):
+        if chosen and on_save(("all",) if "all" in chosen else tuple(k for k in flags if k in chosen)):
             dialog.destroy()
         else:
             note.configure(text=strings["preference_error"])
+            note.pack(anchor="w")
 
-    paint()
-    accept = ttk.Button(actions, text=strings["save_selection"], style="Accent.TButton", command=save)
+    accept = ttk.Button(actions, text=strings["save_categories"], style="Accent.TButton", command=save)
     accept.pack(side="right")
-    ttk.Button(actions, text=strings["cancel"], command=dialog.destroy).pack(side="right", padx=6)
+    ttk.Button(actions, text=strings["cancel"], style="Quiet.TButton", command=dialog.destroy).pack(side="right", padx=6)
+    layout()
+    body.bind("<Configure>", layout, add="+")
+    paint()
+    dialog.update_idletasks()
+    body.master.configure(height=min(limit, body.winfo_reqheight()))
     return dialog
 
 
-def exclusion_list(parent, strings, records, cache, restore):
+def image_list(parent, strings, records, cache, restore, *, weight=None, change_weight=None):
+    group = "favorites" if weight is not None else "excluded"
     dialog = tk.Toplevel(parent)
     dialog.transient(parent)
-    dialog.title(strings["excluded"])
+    dialog.title(strings[group])
     sheet = ttk.Frame(dialog, padding=16)
     sheet.pack(fill="both", expand=True)
     count = ttk.Label(sheet, style="Section.TLabel")
     count.pack(anchor="w", pady=(0, 8))
     ttk.Button(sheet, text=strings["close"], command=dialog.destroy).pack(side="bottom", anchor="e", pady=(8, 0))
-    body = scroll_area(dialog, sheet, min(620, int(dialog.winfo_screenwidth() * .8)),
-                       min(420, int(dialog.winfo_screenheight() * .6)))
+    if weight is not None:
+        frequency = ttk.Frame(sheet)
+        frequency.pack(fill="x", pady=(0, 12))
+        ttk.Label(frequency, text=strings["favorite_weight"]).pack(side="left")
+        picker = ttk.Combobox(frequency, values=("1×", "2×", "3×", "5×"), width=4, state="readonly")
+        picker.set(f"{weight}×")
+        picker.pack(side="right", padx=(12, 0))
+        picker.bind("<<ComboboxSelected>>", lambda _: change_weight(int(picker.get()[:-1])))
+    face = ttk.Style(dialog).lookup(".", "font") or "TkDefaultFont"
+    scale = max(1, tkfont.Font(root=dialog, font=face).metrics("linespace") / 17)
+    width = min(round(520 * scale), int(dialog.winfo_screenwidth() * .8))
+    limit = min(round(380 * scale), int(dialog.winfo_screenheight() * .55))
+    body = scroll_area(dialog, sheet, width, limit)
 
     def update():
-        count.configure(text=f'{strings["excluded"]}  ·  {len(body.winfo_children())}')
+        total = len(body.winfo_children())
+        count.configure(text=strings["no_favorites"] if not total and weight is not None
+                        else f"{strings[group]}  ·  {total}")
 
     def recover(frame, item):
         if restore(item):
@@ -192,8 +244,12 @@ def exclusion_list(parent, strings, records, cache, restore):
                 ttk.Label(row, image=row.photo).pack(side="left", padx=(0, 10))
         except (OSError, ValueError, Image.DecompressionBombError):
             pass
-        ttk.Button(row, text=strings["restore"], command=lambda r=row, i=item: recover(r, i)).pack(side="right")
+        ttk.Button(row, text=strings["restore" if weight is None else "remove"], command=lambda r=row, i=item: recover(r, i)).pack(side="right")
         title = record["title"] + "\n" + (record["creator"] or record["source"])
-        ttk.Label(row, text=title, wraplength=330).pack(side="left", fill="x", expand=True)
+        label = ttk.Label(row, text=title, wraplength=max(110, width - 90 - round(130 * scale)))
+        label.pack(side="left", fill="x", expand=True)
+        label.bind("<Configure>", lambda e: e.widget.configure(wraplength=max(70, e.width - 6)))
     update()
+    dialog.update_idletasks()
+    body.master.configure(height=min(limit, max(4, body.winfo_reqheight())))
     return dialog
