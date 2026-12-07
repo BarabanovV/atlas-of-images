@@ -27,7 +27,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             python3-tk python3-pil python3-pil.imagetk python3-psutil python3-gi \
             gir1.2-gtk-3.0 gnome-settings-daemon-common fonts-dejavu-core \
-            snapd desktop-file-utils squashfs-tools bubblewrap xvfb xauth xdotool dbus-x11
+            snapd desktop-file-utils squashfs-tools bubblewrap xvfb xauth xdotool dbus-x11 dbus-user-session
       - name: Run offline tests with a virtual display
         run: xvfb-run -a "$PYTHON" -m unittest discover -s tests -v
       - name: Measure 100 accelerated hidden rotations with a simulated desktop
@@ -46,7 +46,11 @@ jobs:
           sudo snap install --dangerous dist/*.snap
           snap connections atlas-of-images
           test "$(snap debug confinement)" = strict
-          xvfb-run -a dbus-run-session -- bash -eu -c '
+          sudo loginctl enable-linger "$USER"
+          export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+          export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+          systemctl --user start dbus.socket
+          systemd-run --user --scope xvfb-run -a bash -eu -c '
             snap run atlas-of-images &
             app=$!
             trap "kill $app 2>/dev/null || true" EXIT
