@@ -72,6 +72,14 @@ class BrowsingTests(TestCase):
                 app.buttons["apply"].invoke()
                 self.assertIsNot(app.rotation, clock)
                 self.assertGreater(app.rotation.deadline - time.monotonic(), 298)
+                app.discard_preload()
+                root.withdraw()
+                root.update()
+                with patch.object(app.prefetch, "submit") as extra_worker:
+                    app.warm_next()
+                    self.assertEqual(len(app.upcoming), 1)
+                    app.upcoming[0][0].result(timeout=5)
+                    extra_worker.assert_not_called()
                 app.toggle_rotation()
                 self.assertIsNone(app.rotation)
             finally:

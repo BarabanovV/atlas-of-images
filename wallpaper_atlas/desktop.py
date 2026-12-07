@@ -894,7 +894,8 @@ class Desktop:
             stop = Event()
             previous = self.upcoming[-1][0] if self.upcoming else None
             exclude = (self.applied_id, self.current[0]["id"])
-            future = self.prefetch.submit(preload_next, self.directory, self.selection, exclude, stop, previous)
+            worker = self.prefetch if count > 1 else self.executor
+            future = worker.submit(preload_next, self.directory, self.selection, exclude, stop, previous)
             self.upcoming.append((future, stop))
         self.offer_preload()
 
