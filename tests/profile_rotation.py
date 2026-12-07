@@ -1,8 +1,9 @@
 """Offline hidden-window benchmark. Run with the checkout on PYTHONPATH."""
 import argparse
 import ctypes
-import os
 import gc
+from hashlib import sha256
+import os
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -30,9 +31,12 @@ def apply_windows(path, original):
                  device, ctypes.byref(value))
             try:
                 actual = Path(ctypes.wstring_at(value))
-                assert actual.parent == path.parent.parent / "desktop"
-                with Image.open(actual) as rendered:
-                    assert rendered.size == size
+                assert actual.is_file(), ("Windows wallpaper file missing", actual.name)
+                with Image.open(actual) as rendered, Image.open(path) as source:
+                    assert rendered.size == size, (rendered.size, size)
+                    pixel = rendered.convert("RGB").getpixel((size[0] // 2, size[1] // 2))
+                    expected = source.getpixel((0, 0))
+                    assert max(abs(a-b) for a, b in zip(pixel, expected)) < 10, (actual.name, pixel, expected)
             finally:
                 ctypes.windll.ole32.CoTaskMemFree(value)
 
@@ -48,6 +52,13 @@ def run(directory, baseline, native=False):
     def download(*args, **kwargs):
         nonlocal downloads
         downloads += 1
+        if native:
+            stream = BytesIO()
+            color = tuple(sha256(args[0].encode()).digest()[:3])
+            with Image.new("RGB", (3840, 2160), color) as img:
+                img.save(stream, "JPEG")
+            stream.seek(0)
+            return stream
         return BytesIO(payload.getvalue())
 
     root = tk.Tk()
@@ -75,7 +86,7 @@ def run(directory, baseline, native=False):
         if monotonic() - start > (240 if native else 90):
             root.quit()
             return
-        if not app.busy and app.status == "auto_error":
+        if not app.busy and app.status in ("auto_error", "load_error", "apply_error"):
             root.quit()
             return
         if not app.busy and len(applied) > len(samples):
