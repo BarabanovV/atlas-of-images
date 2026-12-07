@@ -233,3 +233,11 @@ for code, label in {
     "ca": "Obre a la pantalla del punter",
 }.items():
     STRINGS[code]["follow_pointer"] = label
+
+for code, text in {
+    "en": "Confirm the shortcut in GNOME.",
+    "ru": "Подтвердите сочетание клавиш в GNOME.",
+    "es": "Confirma el atajo en GNOME.",
+    "ca": "Confirma la drecera al GNOME.",
+}.items():
+    STRINGS[code]["portal_wait"] = text

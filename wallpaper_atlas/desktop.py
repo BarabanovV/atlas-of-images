@@ -133,6 +133,7 @@ class Desktop:
         self.tray = None
         self.ubuntu_session = None
         self.wallpaper_hotkey = None
+        self.portal_shortcut = None
         self.hotkey_unavailable = False
         self.settings = None
         self.wallpaper_info = None
@@ -396,7 +397,9 @@ class Desktop:
                                           command=self.change_startup)
         if self.startup_control is not None:
             self.startup_control.grid(row=2, columnspan=2, sticky="w", pady=6)
-        if self.wallpaper_hotkey is not None:
+        if self.portal_shortcut is not None:
+            self.portal_shortcut.add_controls(sheet)
+        elif self.wallpaper_hotkey is not None:
             shortcut = self.wallpaper_hotkey.shortcut
             hotkey_controls = ttk.Frame(sheet)
             hotkey_controls.grid(row=3, columnspan=2, sticky="ew", pady=(8, 0))
@@ -609,7 +612,9 @@ class Desktop:
                 label = "ubuntu_startup" if self.ubuntu_session is not None else (
                     "startup_settings" if self.packaged else "startup")
                 self.startup_control.configure(text=strings[label])
-            if self.wallpaper_hotkey is not None:
+            if self.portal_shortcut is not None:
+                self.portal_shortcut.refresh()
+            elif self.wallpaper_hotkey is not None:
                 choice = self.hotkey_modifier.current()
                 self.hotkey_label.configure(text=strings["hotkey_label"])
                 self.hotkey_modifier.configure(values=(strings["hotkey_off"], *MODIFIERS))
@@ -1317,6 +1322,8 @@ def run_window(directory: Path, language: str | None, image_id: int | None, *, s
     try:
         root.mainloop()
     finally:
+        if desktop.portal_shortcut is not None:
+            desktop.portal_shortcut.close()
         if desktop.wallpaper_hotkey is not None:
             desktop.wallpaper_hotkey.close()
         if desktop.tray is not None:

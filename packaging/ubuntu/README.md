@@ -6,17 +6,17 @@ The Ubuntu App Center preview targets Ubuntu GNOME on amd64 and uses a strict Sn
 
 The [Snap metadata](snap.yaml.in) provides default English text. The live listing is maintained separately in the publisher dashboard. The [launcher](atlas-of-images.desktop) has localized comments. The app uses the public reviewed catalog, downloads images on demand and stores the profile under `$SNAP_USER_COMMON/data/wallpaper-atlas`. See [privacy](../../PRIVACY.md) and [image sources](../../SOURCES.md). The package includes metadata and the Atlas icon. It contains no collection artwork.
 
-The Snap requests network access for catalog and image downloads, display and desktop interfaces for Tk, the panel and links, and GSettings access for changing the background. Its single-instance lock is private to the Snap. The source build's global keyboard shortcut is unavailable in this preview. Use the panel menu for the current wallpaper card. The Snap reads the active monitor layout through its bundled RandR tool. If the layout is unavailable, GNOME scales the original image without the gradient.
+The Snap requests network access for catalog and image downloads, display and desktop interfaces for Tk, the panel and links, and GSettings access for changing the background. Its single-instance lock is private to the Snap. Enable **Shortcut for About this image** in Settings and confirm the shortcut in GNOME. Atlas suggests Ctrl+Shift+I and displays the binding reported by the GlobalShortcuts portal. GNOME manages the actual combination. Turn off the switch to release the shortcut while Atlas runs. If the portal is unavailable, use the panel menu for the current wallpaper card. The Snap reads the active monitor layout through its bundled RandR tool. If the layout is unavailable, GNOME scales the original image without the gradient.
 
 ## Install
 
-For the Store candidate, quit any running source copy and disable its sign-in launch before switching. Install the candidate on Ubuntu GNOME with:
+Quit any running source copy and disable its sign-in launch before switching. Install the stable version on Ubuntu GNOME with:
 
 ```bash
-sudo snap install atlas-of-images --candidate
+sudo snap install atlas-of-images
 ```
 
-For an existing installation, quit Atlas from the panel and run `sudo snap refresh atlas-of-images --candidate`. Use `snap list atlas-of-images` to check the revision and tracked channel. Start Atlas from the applications menu or run `snap run atlas-of-images`.
+To test the candidate, quit Atlas from the panel and run `sudo snap refresh atlas-of-images --candidate`. Switch back with `sudo snap refresh atlas-of-images --stable`. Use `snap list atlas-of-images` to check the revision and tracked channel. Start Atlas from the applications menu or run `snap run atlas-of-images`.
 
 ### Build locally
 
@@ -59,8 +59,9 @@ snap run atlas-of-images
 
 1. Confirm the runtime, network, display, GSettings and desktop connections. Check a fresh profile and online downloads. Compare light and dark wallpaper URIs and inspect the actual desktop on every screen and workspace.
 2. Close the window. Verify one full five-minute rotation, panel actions, reopening, pause and quit. Relaunch while hidden and verify there is one instance. Check sign-in launch after a new login.
-3. Check all four languages, offline behavior, an update with history preserved and removal. Record any missing interface or AppArmor denial before changing permissions.
-4. Run the current Canonical review tools on the exact file. Confirm the intended publisher and name before registration. Prepare screenshots using cleared images and a clean profile, check credits and privacy links, and verify the release tag and source revision. Registration, upload and channel release are separate decisions. The package uses `grade: stable`. Uploading it for review does not release it to a channel.
+3. Confirm the shortcut in GNOME. Check the current wallpaper card when hidden and after restarting Atlas. Disable the shortcut and verify it stops opening the card.
+4. Check all four languages, offline behavior, an update with history preserved and removal. Record any missing interface or AppArmor denial before changing permissions.
+5. Run the current Canonical review tools on the exact file. Confirm the intended publisher and name before registration. Prepare screenshots using cleared images and a clean profile, check credits and privacy links, and verify the release tag and source revision. Registration, upload and channel release are separate decisions. The package uses `grade: stable`. Uploading it for review does not release it to a channel.
 
 ## Uninstall
 

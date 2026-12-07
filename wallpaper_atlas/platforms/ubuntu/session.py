@@ -65,6 +65,8 @@ def attach(app, desktop, startup):
                 invoke(desktop.show_window)
 
         check_activation()
+        from .portal import ShortcutSettings
+        desktop.portal_shortcut = ShortcutSettings(desktop, lambda: invoke(desktop.show_wallpaper_info))
     else:
         app.connect("activate", lambda *_: invoke(desktop.show_window))
         action = Gio.SimpleAction.new("about-image", None)

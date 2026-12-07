@@ -7,6 +7,7 @@ from PIL import Image
 
 from wallpaper_atlas import collection, desktop
 from wallpaper_atlas.library import Library, data_directory
+from wallpaper_atlas.platforms.ubuntu.portal import ShortcutSettings
 from wallpaper_atlas.platforms.ubuntu.session import register
 from wallpaper_atlas.platforms.ubuntu.startup import entry_path, set_startup
 from wallpaper_atlas.platforms.ubuntu.tray import Gtk, Indicator
@@ -30,6 +31,7 @@ assert register(profile, False) is None and instance.take_activation()
 library = Library(profile)
 try:
     library.import_records(collection.Selection(data, "all", "en").records())
+    library.mark_applied(2)
     Image.new("RGB", (120, 80), "green").save(library.cache / "1.jpg")
 finally:
     library.close()
@@ -38,16 +40,45 @@ root = tk.Tk()
 desktop.set_window_icon(root)
 window = desktop.Desktop(root, profile, "en", 1)
 window.warm_next = lambda: None
+window.ubuntu_session = instance
+window.portal_shortcut = ShortcutSettings(window, window.show_wallpaper_info)
 observed = []
+
+
+def verify_settings():
+    controls = window.portal_shortcut
+    try:
+        for lang in ("en", "ru", "es", "ca"):
+            window.language = lang
+            window.translate()
+            observed.append(controls.control.cget("text") == window.strings["hotkey_label"]
+                            and controls.status.cget("text") == window.strings["hotkey_off"])
+    finally:
+        window.settings.destroy()
+
+
+def open_settings():
+    root.after(250, verify_settings)
+    window.open_settings()
+
+
+root.after(700, open_settings)
+
 
 def finish():
     observed.append(bool(window.current and window.photo and window.status == "ready"))
-    window.quit()
+    try:
+        root.withdraw()
+        window.portal_shortcut.activate()
+        observed.append(window.info_item == 2 and window.current[0]["id"] == 1
+                        and root.state() == "withdrawn")
+    finally:
+        window.quit()
 
 root.after(2500, finish)
 root.mainloop()
 window.executor.shutdown(wait=True)
 instance.lock.close()
 window.preview_worker.shutdown(wait=True)
-assert observed == [True] and window.photo is None
-print("Tk preview, GTK, TLS roots, GSettings schema, profile lock and login entry passed.")
+assert observed == [True] * 6 and window.photo is None
+print("Tk preview, GTK, TLS roots, GSettings schema, profile lock, login entry, localized shortcuts and hidden wallpaper card passed.")
