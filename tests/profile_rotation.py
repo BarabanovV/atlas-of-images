@@ -89,7 +89,7 @@ def run(directory, baseline, native=False):
         if not app.busy and app.status in ("auto_error", "load_error", "apply_error"):
             root.quit()
             return
-        if not app.busy and len(applied) > len(samples):
+        if not app.busy and len(applied) > len(samples) and app.current and app.current[1] == applied[-1]:
             if native:
                 db = Library(directory)
                 try:
@@ -113,6 +113,7 @@ def run(directory, baseline, native=False):
     with patch("wallpaper_atlas.library.open_url", download), patch.object(
             desktop, "set_wallpaper", apply):
         app = desktop.Desktop(root, directory, "en", None, auto=True)
+        app.rotation_seconds = lambda: 0.1
         root.after = accelerate
         after(5, poll)
         cpu = process_time()
@@ -140,6 +141,7 @@ def run(directory, baseline, native=False):
             print("RSS MiB every 10 changes:", [round(v, 1) for v in samples[9::10]])
             print(f"Highest sampled RSS {max(samples):.1f} MiB, screen {root.winfo_screenwidth()}x{root.winfo_screenheight()}")
         finally:
+            app.cancel_rotation()
             app.discard_preload()
             app.executor.shutdown(cancel_futures=True)
             if hasattr(app, "preview_worker"):

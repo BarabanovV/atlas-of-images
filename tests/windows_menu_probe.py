@@ -1,6 +1,8 @@
 """Run only on an ephemeral Windows runner. No access to a user's profile."""
 import ctypes as c
 from ctypes import wintypes as w
+from contextlib import closing
+from hashlib import sha256
 from io import BytesIO
 import os
 from pathlib import Path
@@ -12,7 +14,9 @@ from unittest.mock import patch
 
 from PIL import Image
 
+from profile_rotation import apply_windows
 from test_collection import sample
+from wallpaper_atlas.library import Library
 from wallpaper_atlas import collection, desktop
 
 
@@ -24,8 +28,17 @@ def probe(directory):
     user = c.WinDLL("user32", use_last_error=True)
     root = tk.Tk()
     collection.install(sample(), directory / "collection.json")
-    data = BytesIO()
-    Image.new("RGB", (640, 480), "blue").save(data, "JPEG")
+    original_apply = desktop.set_wallpaper
+
+    def download(url, *args, **kwargs):
+        data = BytesIO()
+        Image.new("RGB", (640, 480), tuple(sha256(url.encode()).digest()[:3])).save(data, "JPEG")
+        return BytesIO(data.getvalue())
+
+    def apply(path):
+        apply_windows(path, original_apply)
+        ticks.append(time.monotonic())
+
     ticks = []
     result = []
     original = root.after
@@ -42,7 +55,7 @@ def probe(directory):
             assert user.GetGUIThreadInfo(thread, c.byref(info))
             flags = info.flags
             start = len(ticks)
-            time.sleep(2.1)
+            time.sleep(3.5)
             assert user.GetGUIThreadInfo(thread, c.byref(info))
             result.append((flags, info.flags, len(ticks) - start))
         finally:
@@ -54,14 +67,19 @@ def probe(directory):
             delay = 300
         return original(delay, callback, *args)
 
-    with patch("wallpaper_atlas.library.open_url", lambda *a, **kw: BytesIO(data.getvalue())), \
-            patch.object(desktop, "set_wallpaper", lambda path: ticks.append(time.monotonic())):
+    with patch("wallpaper_atlas.library.open_url", download), \
+            patch.object(desktop, "set_wallpaper", apply):
         app = desktop.Desktop(root, directory, "en", None, auto=True)
+        app.rotation_seconds = lambda: 0.3
         root.after = schedule
-        original(1900, lambda: Thread(target=check, daemon=True).start())
-        original(6100, root.quit)
+        original(3100, lambda: Thread(target=check, daemon=True).start())
+        original(8400, root.quit)
         try:
             root.mainloop()
+            app.cancel_rotation()
+            with closing(Library(directory)) as db:
+                assert db.applied()["id"] == db.current()["id"] == app.applied_id == app.current[0]["id"]
+                assert len(ticks) == db.db.execute("SELECT count(*) FROM history").fetchone()[0]
             assert result, "Menu probe did not finish"
             before, after, count = result[0]
             print("Menu flags", before, after, "rotation callbacks during menu", count,
@@ -69,6 +87,7 @@ def probe(directory):
             assert before & 8 and after & 8, "Windows did not keep its system menu open"
             assert count >= 2, "Fewer than two callbacks while the Windows system menu was open"
         finally:
+            app.cancel_rotation()
             app.discard_preload()
             app.executor.shutdown(cancel_futures=True)
             app.preview_worker.shutdown(cancel_futures=True)
