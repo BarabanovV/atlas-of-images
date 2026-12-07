@@ -55,3 +55,8 @@ jobs:
           } finally {
             if (!$app.HasExited) { $app.Kill($true) }
           }
+      - name: Measure 100 accelerated hidden rotations with a simulated desktop
+        run: |
+          python -m pip install psutil
+          $env:PYTHONPATH = $PWD.Path
+          python tests/profile_rotation.py
