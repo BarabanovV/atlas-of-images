@@ -228,13 +228,13 @@ class Library:
         return destination
 
     def trim_cache(self, limit_bytes: int = 250 * 1024 * 1024, limit_files: int = 8,
-                   *, protected: Path | None = None):
+                   *, protected: Path | None = None, preview: Path | None = None):
         current = self.current()
         keep = self.cache / f"{current['id']}.jpg" if current else None
         files = sorted(self.cache.glob("*.jpg"), key=lambda path: path.stat().st_mtime, reverse=True)
         applied = self.db.execute("SELECT image_id FROM desktop WHERE slot=1").fetchone()
         applied_path = self.cache / f"{applied['image_id']}.jpg" if applied else None
-        protected_paths = {keep, protected, applied_path}
+        protected_paths = {keep, protected, applied_path, preview}
         files.sort(key=lambda path: path not in protected_paths)
         total_bytes = 0
         total_files = 0

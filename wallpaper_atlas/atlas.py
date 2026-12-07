@@ -92,7 +92,9 @@ class AllExcluded(ValueError):
 
 def rotation_order(rows, exclude, weight):
     if len(rows) > 1:
-        rows = [row for row in rows if row["id"] != exclude]
+        excluded = exclude if isinstance(exclude, tuple) else (exclude,)
+        rows = [row for row in rows if row["id"] not in excluded] or [
+            row for row in rows if row["id"] != excluded[-1]]
     if weight == 1:
         return rows
     favorites = [row for row in rows if row["favorite"]]
@@ -120,11 +122,15 @@ def prepare_collection(library, selection, exclude, stop):
     """, params).fetchall()
     if not rows:
         raise AllExcluded("All matching images are excluded")
+    deadline = monotonic() + 16
     for row in rotation_order(rows, exclude, library.favorite_weight()):
         if stop is not None and stop.is_set():
             raise CancelledError()
         try:
-            return row, library.prepare(row, timeout=15, stop=stop)
+            remaining = deadline - monotonic()
+            if remaining <= 0 and not (library.cache / f"{row['id']}.jpg").is_file():
+                continue
+            return row, library.prepare(row, timeout=min(8, max(.1, remaining)), stop=stop)
         except (OSError, ValueError, Image.DecompressionBombError):
             continue
     raise ValueError("No available images in this collection")

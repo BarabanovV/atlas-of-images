@@ -9,7 +9,7 @@ from unittest.mock import Mock, patch
 from test_collection import sample
 from wallpaper_atlas.collection import Selection
 from wallpaper_atlas.library import Library
-from wallpaper_atlas.platforms.windows.rotation import Rotation
+from wallpaper_atlas.rotation import Rotation
 
 
 class RotationTests(TestCase):
@@ -25,7 +25,7 @@ class RotationTests(TestCase):
             self.card = dict(db.list_images()[0]), self.path / "image.jpg"
 
     def start(self, load, apply):
-        with patch("wallpaper_atlas.platforms.windows.rotation.Timer") as timer:
+        with patch("wallpaper_atlas.rotation.Timer") as timer:
             clock = Rotation(self.executor, self.path, self.selection, None, 300, load, apply)
             self.addCleanup(clock.drain, True)
             return clock, timer
@@ -54,7 +54,7 @@ class RotationTests(TestCase):
         apply = Mock()
         clock, timer = self.start(Mock(return_value=self.card), apply)
         clock.deadline -= 3600
-        with patch("wallpaper_atlas.platforms.windows.rotation.Timer", timer):
+        with patch("wallpaper_atlas.rotation.Timer", timer):
             clock._rotate()
         self.assertEqual(timer.call_count, 2)
         self.assertEqual(timer.call_args.args[0], 300)

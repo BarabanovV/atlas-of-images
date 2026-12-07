@@ -22,6 +22,8 @@ class CompositionTests(TestCase):
                                    " 1: +*DP-2 2560/600x1440/340+1920+80 DP-2\n")
         monitor = primary_monitor(4480, 1520)
         self.assertEqual(window_geometry(monitor), (1920, 1080, 2240, 260))
+        self.assertEqual(primary_monitor(4480, 1520, (1800, 80)), (0, 0, 1920, 1080))
+        self.assertEqual(primary_monitor(4480, 1520, (10, 1400)), monitor)
 
     def test_same_aspect_uses_largest_physical_mode(self):
         portrait = Image.new("RGB", (20, 40), "red")

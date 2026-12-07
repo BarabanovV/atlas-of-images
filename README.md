@@ -12,9 +12,15 @@ To try Atlas today with Python installed, use the [Windows source preview](#wind
 
 The card shows the title, creator, date, and explanation where the source provides them. It links back to the source and shows available credits and usage terms. Descriptions use the original language when no translation is available. The development CLI can exclude catalog images from future rotations.
 
+Browsing leaves the timer running. The countdown shows when the next change is due. While you browse, automatic changes leave your preview in place. Choose **Show current wallpaper** to return to the desktop image. **Set wallpaper** applies the visible preview and starts a full interval.
+
+In **Categories**, the entire collection turns on all sections and topics. A partially selected section stays on and shows how many topics are enabled. Turning off a topic within a whole section also excludes images tagged with that topic and others.
+
+On Ubuntu, the window opens centered on the primary display at 75% of its width and height. In Settings you can choose the display under the pointer instead.
+
 ## A bounded cache
 
-The app caches a few recent images and prepares one upcoming image when the window is open or rotation is running. It retains up to 100 browsing history entries separately from image files. If the connection drops, matching cached images can still be selected.
+Atlas prepares up to two upcoming images while browsing and one during background rotation. The disk cache is limited to eight images and 250 MiB, with active files protected. It retains up to 100 browsing history entries separately from image files. If the connection drops, matching cached images can still be selected.
 
 On Windows, paintings and space images are displayed in full with their original proportions. A gradient sampled from the image fills the rest of each monitor. The app preview shows the original image against a neutral surface and uses a thin outline to indicate the screen proportions.
 

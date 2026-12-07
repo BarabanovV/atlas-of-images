@@ -217,3 +217,19 @@ for code, labels in {
 }.items():
     STRINGS[code].update(zip(("whole_collection", "save_categories", "favorites", "favorite_add",
                               "favorite_remove", "favorite_weight", "remove", "no_favorites"), labels, strict=True))
+
+for code, labels in {
+    "en": ("Next change in {}", "On your desktop", "Show current wallpaper", "Except {}", "Changing wallpaper…"),
+    "ru": ("Смена через {}", "Сейчас на рабочем столе", "Показать текущие обои", "Исключено — {}", "Меняем обои…"),
+    "es": ("Próximo cambio en {}", "En el escritorio", "Ver fondo actual", "Excepto {}", "Cambiando el fondo…"),
+    "ca": ("Canvi d’aquí a {}", "A l’escriptori", "Mostra el fons actual", "Excepte {}", "Canviant el fons…"),
+}.items():
+    STRINGS[code].update(zip(("next_change", "on_desktop", "show_current", "except", "changing"), labels, strict=True))
+
+for code, label in {
+    "en": "Open on the display under the pointer",
+    "ru": "Открывать на экране с курсором",
+    "es": "Abrir en la pantalla del puntero",
+    "ca": "Obre a la pantalla del punter",
+}.items():
+    STRINGS[code]["follow_pointer"] = label
