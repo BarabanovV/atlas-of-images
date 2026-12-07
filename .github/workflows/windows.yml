@@ -56,6 +56,11 @@ jobs:
       - name: Check the packaged application opens a responsive window
         working-directory: ${{ runner.temp }}\preview
         run: |
+          foreach ($exe in 'AtlasOfImages.exe', 'AtlasOfImagesStartup.exe') {
+            if ((Get-Item $exe).VersionInfo.FileDescription -ne 'Atlas of Images') {
+              throw "Unexpected process description for $exe"
+            }
+          }
           $app = Start-Process .\AtlasOfImages.exe -ArgumentList '--data-dir profile gui' -PassThru
           try {
             $deadline = (Get-Date).AddSeconds(45)

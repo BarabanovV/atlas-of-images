@@ -220,9 +220,10 @@ class Library:
             with Image.open(original) as image:
                 if image.width * image.height > 64_000_000:
                     raise ValueError("Source image exceeds the pixel limit")
-                corrected = ImageOps.exif_transpose(image)
-                corrected.thumbnail((3840, 3840), Image.Resampling.LANCZOS)
-                corrected.convert("RGB").save(rendered, quality=92)
+                ImageOps.exif_transpose(image, in_place=True)
+                image.thumbnail((3840, 3840), Image.Resampling.LANCZOS)
+                rgb = image if image.mode == "RGB" else image.convert("RGB")
+                rgb.save(rendered, quality=92)
             rendered.replace(destination)
         return destination
 
