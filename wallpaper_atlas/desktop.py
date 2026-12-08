@@ -412,7 +412,7 @@ class Desktop:
             self.hotkey_key.grid(row=1, column=1, padx=6)
             self.hotkey_save = ttk.Button(hotkey_controls, command=self.save_wallpaper_hotkey)
             self.hotkey_save.grid(row=1, column=2, sticky="w")
-        if sys.platform == "linux":
+        if sys.platform in ("linux", "win32"):
             self.pointer_option = tk.BooleanVar(dialog, value=self.follow_pointer)
             self.pointer_control = switch(sheet, self.switch_images, variable=self.pointer_option,
                                           command=self.change_monitor)
@@ -602,8 +602,9 @@ class Desktop:
             self.language_picker.selection_clear()
             self.interval_label.configure(text=strings["interval"])
             self.catalog_button.configure(text=strings["categories"] + "…")
-            if sys.platform == "linux":
-                self.pointer_control.configure(text=strings["follow_pointer"])
+            if sys.platform in ("linux", "win32"):
+                label = "card_pointer" if sys.platform == "win32" else "follow_pointer"
+                self.pointer_control.configure(text=strings[label])
             self.update_excluded_count()
             self.about_button.configure(text=strings["about_app"] + "…")
             self.settings_close.configure(text=strings["close"])
@@ -657,6 +658,7 @@ class Desktop:
             self.write_article(self.article, self.current[0])
         self.settings_error.set("")
         self.translate()
+        self.refresh_wallpaper_info()
 
     def update_countdown(self, _event=None):
         if self.countdown_job is not None:
@@ -1003,6 +1005,8 @@ class Desktop:
             self.release_preview()
             self.write_article(self.article, self.current[0])
             self.schedule_preview()
+        if any(card for card, _ in results):
+            self.refresh_wallpaper_info()
         status = results[-1][1]
         if status == "auto_error":
             self.pause_after_error()
@@ -1077,6 +1081,12 @@ class Desktop:
         article.configure(state="disabled")
         article.yview_moveto(0)
 
+    def bind_windows_hotkey(self, value):
+        from .platforms.windows.hotkey import WallpaperHotkey
+
+        self.wallpaper_hotkey = WallpaperHotkey(self.root, self.toggle_wallpaper_info)
+        self.wallpaper_hotkey.change(Shortcut.parse(value))
+
     def toggle_wallpaper_info(self):
         dialog = self.wallpaper_info
         if dialog is not None and dialog.winfo_exists() and dialog.state() not in ("withdrawn", "iconic"):
@@ -1087,6 +1097,13 @@ class Desktop:
 
     def show_wallpaper_info(self):
         strings = self.strings
+        # Capture focus before destroying an old card or mapping a new window.
+        if sys.platform == "win32":
+            from .platforms.windows.monitors import foreground_work_area
+
+            monitor = foreground_work_area(self.follow_pointer)
+        else:
+            monitor = self.window_monitor() if sys.platform == "linux" else None
         library = Library(self.directory)
         try:
             record = library.applied()
@@ -1094,7 +1111,6 @@ class Desktop:
             library.close()
         if self.wallpaper_info is not None and self.wallpaper_info.winfo_exists():
             self.wallpaper_info.destroy()
-        monitor = self.window_monitor() if sys.platform == "linux" else None
         dialog = self.wallpaper_info = tk.Toplevel(self.root)
         dialog.title(strings["tray_about"])
         width, height = round(540 * self.ui_scale), round(390 * self.ui_scale)
@@ -1110,33 +1126,25 @@ class Desktop:
         else:
             dialog.geometry(f"{width}x{height}")
         frame = ttk.Frame(dialog, padding=16)
-        if record is None:
-            ttk.Label(frame, text=strings["no_applied_wallpaper"], wraplength=round(430 * self.ui_scale)).pack(
-                anchor="w", pady=8)
-        else:
-            if not record["blocked"]:
-                self.info_item = record["id"]
-                self.info_favorite = ttk.Button(frame, text=self.favorite_label(record["id"]),
-                                                style="Quiet.TButton", command=lambda: self.toggle_favorite(record["id"]))
-                self.info_favorite.pack(side="bottom", anchor="w")
-                ttk.Button(frame, text=strings["exclude"], style="Quiet.TButton",
-                           command=lambda: self.exclude_image(record["id"])).pack(side="bottom", anchor="w")
-            ttk.Button(frame, text=strings["source"], style="Quiet.TButton",
-                       command=lambda: webbrowser.open(record["page_url"])).pack(
-                side="bottom", anchor="e", pady=(8, 0))
-            card = ttk.Frame(frame)
-            card.pack(fill="both", expand=True)
-            article = self.make_article(card)
-            self.write_article(article, record)
-            if monitor is not None:
-                # Lay out the wrapped text at its final width before showing the window.
-                frame.place(width=width, height=height)
-                frame.update_idletasks()
-                pixels = int(article.tk.call(article, "count", "-update", "-ypixels", "1.0", "end"))
-                inset = sum(article.winfo_pixels(article[key]) for key in ("pady", "bd", "highlightthickness"))
-                needed = height - article.winfo_height() + pixels + 2 * inset
-                height = min(round(.8 * h), max(height, needed))
-                frame.place_forget()
+        self.info_favorite = ttk.Button(frame, style="Quiet.TButton",
+                                        command=lambda: self.toggle_favorite(self.info_item))
+        self.info_exclude = ttk.Button(frame, style="Quiet.TButton",
+                                       command=lambda: self.exclude_image(self.info_item))
+        self.info_source = ttk.Button(frame, style="Quiet.TButton",
+                                      command=lambda: webbrowser.open(self.info_url))
+        self.info_body = ttk.Frame(frame)
+        self.info_body.pack(fill="both", expand=True)
+        article = self.info_article = self.make_article(self.info_body)
+        self.render_wallpaper_info(record)
+        if sys.platform == "linux" and record is not None and monitor is not None:
+            # Lay out the wrapped text at its final width before showing the window.
+            frame.place(width=width, height=height)
+            frame.update_idletasks()
+            pixels = int(article.tk.call(article, "count", "-update", "-ypixels", "1.0", "end"))
+            inset = sum(article.winfo_pixels(article[key]) for key in ("pady", "bd", "highlightthickness"))
+            needed = height - article.winfo_height() + pixels + 2 * inset
+            height = min(round(.8 * h), max(height, needed))
+            frame.place_forget()
         frame.pack(fill="both", expand=True)
         if monitor is not None:
             dialog.geometry(f"{width}x{height}+{x + (w - width) // 2}+{y + (h - height) // 2}")
@@ -1144,6 +1152,36 @@ class Desktop:
         dialog.bind("<Escape>", lambda _: dialog.destroy())
         dialog.lift()
         dialog.focus_force()
+
+    def refresh_wallpaper_info(self):
+        if self.wallpaper_info is None or not self.wallpaper_info.winfo_exists():
+            return
+        # The preview may be several steps ahead of the actual desktop.
+        with closing(Library(self.directory)) as db:
+            self.render_wallpaper_info(db.applied())
+
+    def render_wallpaper_info(self, record):
+        strings = self.strings
+        self.wallpaper_info.title(strings["tray_about"])
+        self.info_item = record["id"] if record is not None else None
+        self.info_url = record["page_url"] if record is not None else None
+        for button in (self.info_favorite, self.info_exclude, self.info_source):
+            button.pack_forget()
+        if record is None:
+            self.info_article.configure(state="normal")
+            self.info_article.delete("1.0", "end")
+            self.info_article.insert("end", strings["no_applied_wallpaper"])
+            self.info_article.configure(state="disabled")
+            return
+        if not record["blocked"]:
+            self.info_favorite.configure(text=self.favorite_label(self.info_item))
+            self.info_exclude.configure(text=strings["exclude"])
+            for button in (self.info_favorite, self.info_exclude):
+                button.pack(before=self.info_body, side="bottom", anchor="w")
+        if self.info_url:
+            self.info_source.configure(text=strings["source"])
+            self.info_source.pack(before=self.info_body, side="bottom", anchor="e", pady=(8, 0))
+        self.write_article(self.info_article, record)
 
     def cancel_preview(self):
         if self.preview_job is not None:
@@ -1240,6 +1278,7 @@ class Desktop:
                 self.show_status("apply_error")
         else:
             self.applied_id = record["id"]
+            self.refresh_wallpaper_info()
             self.update_indicator()
             if self.tray:
                 self.tray.update()
@@ -1319,11 +1358,8 @@ def run_window(directory: Path, language: str | None, image_id: int | None, *, s
     root.after(12000 if desktop.collection["records"] else 0, desktop.daily_update)
     root.protocol("WM_DELETE_WINDOW", desktop.close_window)
     if os.name == "nt":
-        from .platforms.windows.hotkey import WallpaperHotkey
-
         try:
-            desktop.wallpaper_hotkey = WallpaperHotkey(root, desktop.show_wallpaper_info)
-            desktop.wallpaper_hotkey.change(Shortcut.parse(hotkey))
+            desktop.bind_windows_hotkey(hotkey)
         except OSError:
             desktop.hotkey_unavailable = True
             logger.exception("Could not register the wallpaper shortcut")

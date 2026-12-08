@@ -100,26 +100,30 @@ for code, labels in {
            "Auto rotation is on", "Auto rotation is paused",
            "Version {version}\nAuthor: {author}\nLicense: MIT",
            f"{APP_NAME} changes your wallpaper and tells you what you’re looking at. "
-           "Choose a collection in the main window and set the interval in Settings. "
-           "On Windows, use the tray to change the wallpaper, see its details, or pause rotation."),
+           "Choose categories and a rotation interval in Settings. "
+           "Open the image card from the tray or assign a shortcut in Settings. "
+           "The card follows wallpaper changes. Press the shortcut again to close it."),
     "ru": ("Настройки", "О программе", "Закрыть", "Пауза", "Включить",
            "Автосмена включена", "Автосмена на паузе",
            "Версия {version}\nАвтор: {author}\nЛицензия: MIT",
            f"{APP_NAME} меняет обои и рассказывает, что на них изображено. "
-           "Выберите подборку в главном окне и задайте интервал в настройках. "
-           "В Windows из трея можно сменить обои, открыть их описание или поставить автосмену на паузу."),
+           "Выберите категории и интервал автосмены в настройках. "
+           "Откройте карточку из трея или назначьте сочетание клавиш в настройках. "
+           "Карточка обновляется вместе с обоями. Повторное нажатие закрывает её."),
     "es": ("Ajustes", f"Acerca de {APP_NAME}", "Cerrar", "Pausar", "Activar",
            "Cambio automático activo", "Cambio automático en pausa",
            "Versión {version}\nAutor: {author}\nLicencia: MIT",
            f"{APP_NAME} cambia el fondo de escritorio y te cuenta qué aparece en él. "
-           "Elige una colección en la ventana principal y el intervalo en Ajustes. "
-           "En Windows puedes cambiar el fondo, ver su descripción o pausar el cambio automático desde la bandeja del sistema."),
+           "Elige las categorías y el intervalo de cambio en Ajustes. "
+           "Abre la ficha desde la bandeja del sistema o asigna un atajo en Ajustes. "
+           "La ficha se actualiza al cambiar el fondo. Usa de nuevo el atajo para cerrarla."),
     "ca": ("Configuració", f"Quant a {APP_NAME}", "Tanca", "Pausa", "Activa",
            "Canvi automàtic actiu", "Canvi automàtic en pausa",
            "Versió {version}\nAutor: {author}\nLlicència: MIT",
            f"{APP_NAME} canvia el fons d’escriptori i t’explica què hi veus. "
-           "Tria una col·lecció a la finestra principal i l’interval a Configuració. "
-           "Al Windows pots canviar el fons, veure’n la descripció o posar en pausa el canvi automàtic des de l’àrea de notificació."),
+           "Tria les categories i l’interval de canvi a Configuració. "
+           "Obre la fitxa des de l’àrea de notificació o assigna una drecera a Configuració. "
+           "La fitxa s’actualitza quan canvia el fons. Torna a prémer la drecera per tancar-la."),
 }.items():
     STRINGS[code].update(zip(("settings", "about_app", "close", "pause", "resume",
                               "rotation_on", "rotation_off", "about_details", "about_description"), labels, strict=True))
@@ -233,6 +237,14 @@ for code, label in {
     "ca": "Obre a la pantalla del punter",
 }.items():
     STRINGS[code]["follow_pointer"] = label
+
+for code, label in {
+    "en": "Open the image card on the display under the pointer",
+    "ru": "Открывать карточку на мониторе под курсором",
+    "es": "Abrir la ficha en la pantalla donde está el cursor",
+    "ca": "Obre la fitxa a la pantalla on hi ha el cursor",
+}.items():
+    STRINGS[code]["card_pointer"] = label
 
 for code, text in {
     "en": "Confirm the shortcut in GNOME.",
