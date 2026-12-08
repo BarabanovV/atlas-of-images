@@ -21,7 +21,7 @@
   <Applications>
     <Application Id="Atlas" Executable="AtlasOfImages.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements DisplayName="Atlas of Images"
-                          Description="Explore painting and space through your desktop wallpaper."
+                          Description="Explore a growing collection of paintings from around the world and images of space."
                           BackgroundColor="transparent"
                           Square150x150Logo="Assets\Square150x150Logo.png"
                           Square44x44Logo="Assets\Square44x44Logo.png" />

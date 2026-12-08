@@ -1,6 +1,6 @@
 # Atlas of Images
 
-Explore paintings and space images on your desktop. Choose a theme, browse the catalog or let Atlas change the wallpaper on a timer. Open the image card to learn about the work and visit its source.
+Explore a growing collection of paintings from around the world and images of space on your desktop. Choose a theme, browse the catalog or let Atlas change the wallpaper on a timer. Open the image card to learn about the work and visit its source.
 
 ## Install Atlas of Images
 
@@ -71,13 +71,13 @@ Use **Add to favorites** on the card for the preview or in the tray for the appl
 
 Use **Don’t show again** on the card to exclude the preview, or in the tray to exclude the applied wallpaper. You can undo immediately or restore individual works in **Settings → Excluded images**. Exclusions are personal to the local profile and survive cache cleanup and catalog refreshes.
 
-Click **Set wallpaper** to apply the preview, or **Start** in the footer to fetch and apply a new image immediately and repeat at the interval chosen in Settings. Manual browsing and auto rotation both use the same saved categories. Atlas of Images prepares one matching image in the background when the window is open or auto rotation is running. **Pause** cancels the timer. The interval and rotation state are remembered. Use **Open source** in the image card to visit the source record.
+Click **Set wallpaper** to apply the preview, or **Start** in the footer to fetch and apply a new image immediately and repeat at the interval chosen in Settings. Manual browsing and auto rotation both use the same saved categories. Atlas prepares up to two images while browsing and one while rotating in the background. **Pause** cancels the timer. The interval and rotation state are remembered. Use **Open source** in the image card to visit the source record.
 
 On Windows, closing the window hides it in the notification area while rotation continues. Click the tray icon to reopen the window. **Next wallpaper** applies a new image from your selected categories, including when rotation is paused. **About this image** opens the card for the wallpaper last applied by Atlas. The menu also lets you pause rotation or quit. The **Start at Windows sign-in** switch in Settings enables background launch for the source build. In the packaged version, use **Windows startup settings…** after opening the application once.
 
 On Windows, choose and save a combination under **Settings → Shortcut for About this image**. The shortcut is off by default. Windows Store 0.3.0 opens the card with this shortcut.
 
-**Next release:** Press the shortcut again to close the card. The open card follows successful wallpaper changes without moving or stealing focus. On Windows, enable **Open the image card on the display under the pointer** in Settings to use the mouse location even when another display has focus. With the switch off, Atlas prefers the active window. Move the pointer and reopen the card to move it to another monitor.
+**In 0.3.3:** Press the shortcut again to close the card. The open card follows successful wallpaper changes without moving or stealing focus. On Windows, enable **Open the image card on the display under the pointer** in Settings to use the mouse location even when another display has focus. With the switch off, Atlas prefers the active window. Move the pointer and reopen the card to move it to another monitor.
 
 Atlas works with Windows' native virtual desktop controls and needs no hotkey remapper. During automatic rotation, Atlas restores the last rendered wallpaper when Explorer reports a virtual desktop switch. This keeps the timer and history intact. If Explorer does not expose the active desktop or the screen sizes have changed, the next rotation applies the artwork normally. On Windows 11 build 26300, the source build can also share the largest canvas across virtual desktops when all displays have the same aspect ratio.
 

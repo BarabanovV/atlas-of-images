@@ -1,3 +1,3 @@
 APP_NAME = "Atlas of Images"
 REPOSITORY_URL = "https://github.com/BarabanovV/atlas-of-images"
-__version__ = "0.3.2"
+__version__ = "0.3.3"

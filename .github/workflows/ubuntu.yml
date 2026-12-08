@@ -60,6 +60,16 @@ jobs:
             grep -qx atlas-of-images "/proc/$app/comm"
             echo "The installed Atlas Snap opened its main window."
           '
+      - name: Save the tested Snap and dependency checksums
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: atlas-snap-amd64
+          path: |
+            dist/*.snap
+            dist/*.snap.dependencies.sha256
+          if-no-files-found: error
+          retention-days: 7
       - name: Remove preview from the disposable runner
         if: always()
         run: |
