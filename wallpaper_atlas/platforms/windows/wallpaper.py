@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import time
 from uuid import UUID
 
 from PIL import Image
@@ -42,22 +43,46 @@ def desktop_wallpaper():
         ole32.CoUninitialize()
 
 
-def monitors(call):
+def _monitor_size(call, device_id):
     from ctypes.wintypes import RECT
 
+    rect = RECT()
+    result = call(7, ctypes.HRESULT, (ctypes.c_wchar_p, ctypes.POINTER(RECT)), device_id, ctypes.byref(rect))
+    if result == 1:  # S_FALSE: a remembered, detached display.
+        return None
+    return rect.right - rect.left, rect.bottom - rect.top
+
+
+def _active_monitor_count():
+    return ctypes.windll.user32.GetSystemMetrics(80)  # SM_CMONITORS
+
+
+def monitors(call):
     count = ctypes.c_uint()
     call(6, ctypes.HRESULT, (ctypes.POINTER(ctypes.c_uint),), ctypes.byref(count))
+    found = 0
+    failure = None
     for index in range(count.value):
         device = ctypes.c_void_p()
         call(5, ctypes.HRESULT, (ctypes.c_uint, ctypes.POINTER(ctypes.c_void_p)),
              index, ctypes.byref(device))
         try:
             device_id = ctypes.wstring_at(device)
-            rect = RECT()
-            call(7, ctypes.HRESULT, (ctypes.c_wchar_p, ctypes.POINTER(RECT)), device_id, ctypes.byref(rect))
-            yield device_id, (rect.right - rect.left, rect.bottom - rect.top)
+            try:
+                size = _monitor_size(call, device_id)
+            except OSError as error:
+                # Windows 11 can return E_FAIL instead of S_FALSE for a disabled output.
+                if getattr(error, "winerror", None) != -2147467259:
+                    raise
+                failure = error
+                continue
+            if size and min(size) > 0:
+                found += 1
+                yield device_id, size
         finally:
             ctypes.windll.ole32.CoTaskMemFree(device)
+    if failure and (not found or found != _active_monitor_count()):
+        raise failure
 
 
 def display_sizes() -> list[tuple[int, int]]:
@@ -107,11 +132,34 @@ def _sync_virtual_desktops(path: str):
         return
 
 
+class _LayoutChanged(OSError):
+    pass
+
+
+def _targets(call):
+    targets = dict(monitors(call))
+    if not targets or len(targets) != _active_monitor_count():
+        raise _LayoutChanged("Windows is reconfiguring active monitors.")
+    return targets
+
+
 def set_wallpaper(path: Path):
+    # Reopen COM on each attempt. Keep the same artwork and history entry.
+    for delay in (0.25, 0.75, 1.5, None):
+        try:
+            return _apply_once(path)
+        except OSError as error:
+            if delay is None or not (
+                isinstance(error, _LayoutChanged)
+                or getattr(error, "winerror", None) == -2147467259  # E_FAIL
+            ):
+                raise
+            time.sleep(delay)
+
+
+def _apply_once(path: Path):
     with desktop_wallpaper() as call:
-        targets = [(device, size) for device, size in monitors(call) if min(size) > 0]
-        if not targets:
-            raise OSError("Windows reported no active monitors.")
+        targets = _targets(call)
         rendered_dir = path.parent.parent / "desktop"
         rendered_dir.mkdir(exist_ok=True)
         # Alternate slots so Explorer receives a new path and keeps the previous
@@ -120,7 +168,7 @@ def set_wallpaper(path: Path):
         slot = 1 if marker.exists() and marker.read_text(encoding="ascii") == "0" else 0
         rendered = {}
         with Image.open(path) as image:
-            for size in dict.fromkeys(size for _, size in targets):
+            for size in dict.fromkeys(targets.values()):
                 name = f"wallpaper-{slot}-{size[0]}x{size[1]}.jpg"
                 output = rendered_dir / name
                 with tempfile.NamedTemporaryFile(dir=rendered_dir, delete=False) as file:
@@ -132,12 +180,14 @@ def set_wallpaper(path: Path):
                     staging.unlink(missing_ok=True)
                 rendered[size] = output
 
+        if _targets(call) != targets:
+            raise _LayoutChanged("Monitor layout changed during rendering.")
         call(10, ctypes.HRESULT, (ctypes.c_int,), 4)  # The canvas already matches each monitor.
-        for device, size in targets:
+        for device, size in targets.items():
             call(3, ctypes.HRESULT, (ctypes.c_wchar_p, ctypes.c_wchar_p),
                  device, str(rendered[size].resolve()))
         if len(targets) == 1 and not is_packaged():
-            _sync_virtual_desktops(str(rendered[targets[0][1]].resolve()))
+            _sync_virtual_desktops(str(next(iter(rendered.values())).resolve()))
         marker.write_text(str(slot), encoding="ascii")
         for old in rendered_dir.glob(f"wallpaper-{slot}-*.jpg"):
             if old not in rendered.values():
