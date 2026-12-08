@@ -1372,6 +1372,9 @@ def run_window(directory: Path, language: str | None, image_id: int | None, *, s
             logger.exception("Could not start the Windows tray icon")
             if startup:
                 desktop.show_window()
+        from .platforms.windows.workspaces import WorkspaceWatcher
+
+        WorkspaceWatcher(desktop)
     elif ubuntu_session is not None:
         from .platforms.ubuntu.session import attach
 

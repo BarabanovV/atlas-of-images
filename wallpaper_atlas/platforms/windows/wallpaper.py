@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import tempfile
 import time
+from threading import Lock
 from uuid import UUID
 
 from PIL import Image
@@ -143,7 +144,15 @@ def _targets(call):
     return targets
 
 
+_assignment = Lock()
+
+
 def set_wallpaper(path: Path):
+    with _assignment:
+        _set_wallpaper(path)
+
+
+def _set_wallpaper(path: Path):
     # Reopen COM on each attempt. Keep the same artwork and history entry.
     for delay in (0.25, 0.75, 1.5, None):
         try:
@@ -186,9 +195,35 @@ def _apply_once(path: Path):
         for device, size in targets.items():
             call(3, ctypes.HRESULT, (ctypes.c_wchar_p, ctypes.c_wchar_p),
                  device, str(rendered[size].resolve()))
-        if len(targets) == 1 and not is_packaged():
-            _sync_virtual_desktops(str(next(iter(rendered.values())).resolve()))
+        # Explorer accepts one shared path. Only share a canvas when it fits
+        # every monitor without cropping. Store builds never use this private API.
+        width, height = max(rendered)
+        if not is_packaged() and all(w * height == h * width for w, h in rendered):
+            _sync_virtual_desktops(str(rendered[width, height].resolve()))
         marker.write_text(str(slot), encoding="ascii")
         for old in rendered_dir.glob(f"wallpaper-{slot}-*.jpg"):
             if old not in rendered.values():
                 old.unlink(missing_ok=True)
+
+
+def restore_rendered(directory: Path):
+    """Reapply the last completed slot without advancing rotation or history."""
+    if not _assignment.acquire(blocking=False):
+        return False
+    try:
+        folder = directory / "desktop"
+        slot = (folder / "active-slot").read_text(encoding="ascii").strip()
+        if slot not in ("0", "1"):
+            return False
+        with desktop_wallpaper() as call:
+            targets = _targets(call)
+            files = {device: folder / f"wallpaper-{slot}-{w}x{h}.jpg"
+                     for device, (w, h) in targets.items()}
+            if not all(path.is_file() for path in files.values()):
+                return False
+            for device, path in files.items():
+                call(3, ctypes.HRESULT, (ctypes.c_wchar_p, ctypes.c_wchar_p),
+                     device, str(path.resolve()))
+        return True
+    finally:
+        _assignment.release()
