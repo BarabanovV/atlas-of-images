@@ -9,10 +9,20 @@ from unittest.mock import Mock, patch
 from PIL import Image
 
 from wallpaper_atlas.platforms.windows import wallpaper as win
-from wallpaper_atlas.platforms.windows.monitors import _work_area
+from wallpaper_atlas.platforms.windows.monitors import _work_area, card_geometry
 
 
 class CardPlacementTests(unittest.TestCase):
+    def test_card_dimensions_follow_monitor_dpi(self):
+        self.assertEqual(card_geometry((0, 0, 3840, 2160), 144), "810x585+1515+787")
+        self.assertEqual(card_geometry((3840, 563, 1920, 1080), 96), "540x390+4530+908")
+        self.assertEqual(card_geometry((-1920, -120, 1920, 1040), 96), "540x390+-1230+205")
+
+    def test_moved_card_clamps_to_work_area(self):
+        area = (-800, 0, 800, 600)
+        self.assertEqual(card_geometry(area, 192, (-350, 500)), "680x480+-712+24")
+        self.assertEqual(card_geometry(area, 96, (-760, 80)), "540x390+-760+80")
+
     def setUp(self):
         self.user = Mock()
         self.user.GetForegroundWindow.return_value = 10

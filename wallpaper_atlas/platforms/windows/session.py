@@ -7,9 +7,12 @@ from .startup import is_packaged
 
 
 def enable_dpi() -> int:
-    # Tk 8.6 lays out windows at the system DPI.
-    ctypes.windll.user32.SetProcessDPIAware()
-    return ctypes.windll.user32.GetDpiForSystem()
+    user = ctypes.windll.user32
+    # Use physical coordinates even when the executable has a system-DPI manifest.
+    user.SetThreadDpiAwarenessContext.restype = ctypes.c_void_p
+    if not user.SetThreadDpiAwarenessContext(ctypes.c_void_p(-4)):  # PER_MONITOR_AWARE_V2
+        user.SetProcessDPIAware()
+    return user.GetDpiForSystem()
 
 
 def set_app_identity():
