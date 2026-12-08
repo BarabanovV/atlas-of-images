@@ -42,22 +42,46 @@ def desktop_wallpaper():
         ole32.CoUninitialize()
 
 
-def monitors(call):
+def _monitor_size(call, device_id):
     from ctypes.wintypes import RECT
 
+    rect = RECT()
+    result = call(7, ctypes.HRESULT, (ctypes.c_wchar_p, ctypes.POINTER(RECT)), device_id, ctypes.byref(rect))
+    if result == 1:  # S_FALSE: a remembered, detached display.
+        return None
+    return rect.right - rect.left, rect.bottom - rect.top
+
+
+def _active_monitor_count():
+    return ctypes.windll.user32.GetSystemMetrics(80)  # SM_CMONITORS
+
+
+def monitors(call):
     count = ctypes.c_uint()
     call(6, ctypes.HRESULT, (ctypes.POINTER(ctypes.c_uint),), ctypes.byref(count))
+    found = 0
+    failure = None
     for index in range(count.value):
         device = ctypes.c_void_p()
         call(5, ctypes.HRESULT, (ctypes.c_uint, ctypes.POINTER(ctypes.c_void_p)),
              index, ctypes.byref(device))
         try:
             device_id = ctypes.wstring_at(device)
-            rect = RECT()
-            call(7, ctypes.HRESULT, (ctypes.c_wchar_p, ctypes.POINTER(RECT)), device_id, ctypes.byref(rect))
-            yield device_id, (rect.right - rect.left, rect.bottom - rect.top)
+            try:
+                size = _monitor_size(call, device_id)
+            except OSError as error:
+                # Windows 11 can return E_FAIL instead of S_FALSE for a disabled output.
+                if getattr(error, "winerror", None) != -2147467259:
+                    raise
+                failure = error
+                continue
+            if size and min(size) > 0:
+                found += 1
+                yield device_id, size
         finally:
             ctypes.windll.ole32.CoTaskMemFree(device)
+    if failure and (not found or found != _active_monitor_count()):
+        raise failure
 
 
 def display_sizes() -> list[tuple[int, int]]:
