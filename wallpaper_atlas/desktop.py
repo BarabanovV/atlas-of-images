@@ -1150,9 +1150,54 @@ class Desktop:
         if monitor is not None:
             dialog.geometry(f"{width}x{height}+{x + (w - width) // 2}+{y + (h - height) // 2}")
             dialog.deiconify()
+        if sys.platform == "win32":
+            self.track_card_display(dialog, frame, article)
         dialog.bind("<Escape>", lambda _: dialog.destroy())
         dialog.lift()
         dialog.focus_force()
+
+    def track_card_display(self, dialog, frame, article):
+        from .platforms.windows.monitors import card_display, card_geometry
+
+        # Tk scaling is shared by all windows. Use pixel fonts local to this card.
+        family, serif = self.article_fonts
+        previous = None
+
+        def resize():
+            nonlocal previous
+            if not dialog.winfo_exists() or dialog.state() != "normal" or not dialog.winfo_ismapped():
+                return
+            display = card_display(dialog.winfo_id())
+            if not display or previous == display:
+                return
+            area, dpi = display
+            position = (dialog.winfo_x(), dialog.winfo_y()) if previous else None
+            previous = display
+            scale = dpi / 96
+
+            def pixels(points):
+                return -round(points * dpi / 72)
+
+            frame.configure(padding=round(11 * scale))
+            article.configure(font=(family, pixels(11)), padx=round(22 * scale),
+                              pady=round(18 * scale), spacing1=round(scale), spacing3=round(3 * scale))
+            article.tag_configure("title", font=(serif, pixels(21)), spacing3=round(8 * scale))
+            article.tag_configure("rights", font=(family, pixels(9)))
+            style = "Info.Quiet.TButton"
+            self.style.configure(style, font=(family, pixels(10)),
+                                 padding=(round(7 * scale), round(4 * scale)))
+            for button in (self.info_favorite, self.info_exclude, self.info_source):
+                button.configure(style=style)
+            dialog.geometry(card_geometry(area, dpi, position))
+
+        def schedule(event):
+            if event.widget is dialog:
+                # Let Windows finish adjusting the non-client frame first.
+                self.root.after_idle(resize)
+
+        dialog.bind("<Configure>", schedule, add=True)
+        dialog.bind("<Map>", schedule, add=True)
+        self.root.after_idle(resize)
 
     def refresh_wallpaper_info(self):
         if self.wallpaper_info is None or not self.wallpaper_info.winfo_exists():

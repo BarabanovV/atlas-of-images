@@ -53,3 +53,23 @@ def _read_area(user, monitor):
         if rect.right > rect.left and rect.bottom > rect.top:
             return rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top
     return None
+
+
+def card_display(hwnd):
+    """Use the card's own monitor, even when the pointer has since moved."""
+    user = ctypes.windll.user32
+    user.MonitorFromWindow.restype = wt.HANDLE
+    monitor = user.MonitorFromWindow(wt.HWND(hwnd), 2)
+    area = _read_area(user, wt.HANDLE(monitor))
+    dpi = user.GetDpiForWindow(wt.HWND(hwnd))
+    return (area, dpi) if area and dpi else None
+
+
+def card_geometry(area, dpi, position=None):
+    x, y, w, h = area
+    width = min(round(540 * dpi / 96), round(.85 * w))
+    height = min(round(390 * dpi / 96), round(.8 * h))
+    left, top = position or (x + (w - width) // 2, y + (h - height) // 2)
+    left = max(x, min(left, x + w - width - round(16 * dpi / 96)))
+    top = max(y, min(top, y + h - height - round(48 * dpi / 96)))
+    return f"{width}x{height}+{left}+{top}"
