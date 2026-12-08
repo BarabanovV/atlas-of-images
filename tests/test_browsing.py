@@ -26,6 +26,82 @@ class BrowsingTests(TestCase):
     def ready(self):
         self.wait(lambda: not self.app.busy and self.app.photo is not None)
 
+    def test_info_tracks_applied_wallpaper_with_visible_and_hidden_preview(self):
+        try:
+            root = tk.Tk()
+        except tk.TclError as error:
+            self.skipTest(str(error))
+        with TemporaryDirectory() as tmp, closing(Library(Path(tmp))) as db, patch.object(
+                desktop, "set_wallpaper") as apply:
+            data = sample()
+            collection.install(data, Path(tmp) / "collection.json")
+            db.import_records(collection.Selection(data, "all", "en").records())
+            for row in db.list_images():
+                Image.new("RGB", (120, 90)).save(db.cache / f"{row['id']}.jpg")
+            self.app = app = desktop.Desktop(root, Path(tmp), "en", None, auto=False, interval="5")
+            try:
+                self.ready()
+                app.show_wallpaper_info()
+                root.update()
+                dialog = app.wallpaper_info
+                geometry = dialog.geometry()
+                self.assertIsNone(app.info_item)
+                app.apply_current()
+                first = app.info_item
+                self.assertEqual(first, db.applied()["id"])
+                app.buttons["next"].invoke()
+                self.ready()
+                self.assertEqual(first, app.info_item)
+                preview = app.current
+                with patch.object(app, "rotation_seconds", return_value=1):
+                    app.auto = True
+                    app.schedule_rotation()
+                    for hide in (False, True):
+                        if hide:
+                            root.withdraw()
+                            root.update()
+                        previous = app.info_item
+                        self.wait(lambda: app.info_item != previous)
+                        self.assertIs(app.current, preview)
+                        self.assertIs(app.wallpaper_info, dialog)
+                        self.assertEqual(dialog.geometry(), geometry)
+                        applied = db.applied()
+                        self.assertEqual(app.info_item, applied["id"])
+                        self.assertIn(applied["title"], app.info_article.get("1.0", "end"))
+                    app.toggle_rotation()
+                with patch.object(desktop.webbrowser, "open") as source, patch.object(
+                        app, "exclude_image") as exclude, patch.object(app, "toggle_favorite") as favorite:
+                    app.info_source.invoke()
+                    app.info_exclude.invoke()
+                    app.info_favorite.invoke()
+                    source.assert_called_once_with(applied["page_url"])
+                    exclude.assert_called_once_with(applied["id"])
+                    favorite.assert_called_once_with(applied["id"])
+                apply.side_effect = OSError("test failure")
+                with self.assertLogs(desktop.logger, "ERROR"):
+                    app.apply()
+                self.assertEqual(app.info_item, applied["id"])
+                # A batch can end in a failed download after two successful changes.
+                other = next(dict(r) for r in db.list_images()
+                             if r["id"] not in (app.info_item, preview[0]["id"]))
+                db.mark_applied(other["id"])
+                app.sync_rotation([(preview, "applied"), ((other, None), "applied"),
+                                   (None, "load_error")], keep_preview=True)
+                self.assertEqual(app.info_item, other["id"])
+                self.assertNotIn(applied["title"] + "\n", app.info_article.get("1.0", "end"))
+                app.toggle_wallpaper_info()
+                self.assertFalse(dialog.winfo_exists())
+                apply.side_effect = None
+                app.apply()
+                self.assertIsNone(app.wallpaper_info)
+                app.toggle_wallpaper_info()
+                self.assertEqual(app.info_item, preview[0]["id"])
+            finally:
+                app.quit()
+                app.executor.shutdown()
+                app.prefetch.shutdown()
+                app.preview_worker.shutdown()
+
     def test_browse_does_not_replace_timer_and_timer_does_not_replace_preview(self):
         try:
             root = tk.Tk()

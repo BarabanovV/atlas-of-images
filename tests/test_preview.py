@@ -101,6 +101,7 @@ class PreviewTests(TestCase):
         app.current, app.photo, app.busy = visible, object(), False
         app.ids, app.cursor = [3], 0
         app.rotation_job, app.tray = None, None
+        app.wallpaper_info = None
         app.browsing, app.busy = False, False
         app.update_indicator = Mock()
         app.rotation = Mock()
