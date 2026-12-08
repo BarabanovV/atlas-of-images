@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "data_version": "2026-12-08.1",
+  "data_version": "2026-12-08.2",
   "file": "collection.json",
-  "sha256": "2877478db50a750db19fc05440e7c9a9bb0f6ded670fdc880203ace3af9fa002",
-  "records": 453,
+  "sha256": "706d5a01c827caece08a86b2050b1b5d02a26a29cf314a5573b79822d72c9e18",
+  "records": 475,
   "counts": {
-    "painting": 427,
+    "painting": 449,
     "space": 26
   }
 }

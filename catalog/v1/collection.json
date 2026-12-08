@@ -1,8 +1,8 @@
 {
-  "sha256": "a2da40e75635f561a79007b5b5522e087afd99ee3027ed1222b497199ac6fe4a",
+  "sha256": "024464a8a7893304eefbfde454e2aff52580e10cf67e4de002210c5d2529d801",
   "catalog": {
     "rules_version": 1,
-    "data_version": "2026-12-08.1",
+    "data_version": "2026-12-08.2",
     "categories": {
       "all": {
         "en": "All",
@@ -35504,6 +35504,1802 @@
         },
         "genre": {
           "id": "landscape"
+        }
+      },
+      {
+        "accession_number": "1974.100",
+        "creation_date": "1905–8",
+        "creators": [
+          "Arkhyp Kuindzhi (Arkhip Ivanovich Kuindzhi)"
+        ],
+        "credit_line": "Rogers Fund, 1974",
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A red sun slips beneath a towering cloud. A narrow reflection connects the distant horizon to the dark riverbank."
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Un sol vermell es pon sota un núvol immens. Un reflex estret uneix l’horitzó amb la riba fosca.",
+              "translation_source_hash": "08b18af501e48b57487e2a4bb7429cd8abba5cdc0f73be1fe178036f0c5da112"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Un sol rojo se pone bajo una nube enorme. Un estrecho reflejo une el horizonte con la orilla oscura.",
+              "translation_source_hash": "08b18af501e48b57487e2a4bb7429cd8abba5cdc0f73be1fe178036f0c5da112"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Под огромным облаком садится красное солнце. Узкая дорожка света тянется от горизонта к тёмному берегу.",
+              "translation_source_hash": "08b18af501e48b57487e2a4bb7429cd8abba5cdc0f73be1fe178036f0c5da112"
+            }
+          }
+        },
+        "domain": "painting",
+        "genre": {
+          "id": "landscape"
+        },
+        "holding_institution": "The Metropolitan Museum of Art",
+        "image": {
+          "rights": {
+            "checked_on": "2026-12-08",
+            "evidence_field": "isPublicDomain",
+            "evidence_url": "https://www.metmuseum.org/art/collection/search/436833",
+            "status": "CC0-1.0",
+            "terms_url": "https://www.metmuseum.org/hubs/open-access"
+          },
+          "url": "https://images.metmuseum.org/CRDImages/ep/original/DT2557.jpg",
+          "width": 3811,
+          "height": 2764
+        },
+        "record_id": "436833",
+        "record_url": "https://www.metmuseum.org/art/collection/search/436833",
+        "schema_version": 1,
+        "source": "met",
+        "source_revision": "ad6448492f3dbd08097099202c52be8d1c70fab6a4bbf896857b3b10eb68a267",
+        "themes": [
+          {
+            "id": "sunset"
+          }
+        ],
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Red Sunset"
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Posta de sol vermella",
+              "translation_source_hash": "ca71ce0ab327a0426e3ad20f19b0a674c674bdf20cb494da76c0afa0c576dd01"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Atardecer rojo",
+              "translation_source_hash": "ca71ce0ab327a0426e3ad20f19b0a674c674bdf20cb494da76c0afa0c576dd01"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Красный закат",
+              "translation_source_hash": "ca71ce0ab327a0426e3ad20f19b0a674c674bdf20cb494da76c0afa0c576dd01"
+            }
+          }
+        }
+      },
+      {
+        "accession_number": "1972.145.4",
+        "creation_date": "1871",
+        "creators": [
+          "Alexei Kondratievich Savrasov"
+        ],
+        "credit_line": "Gift of Humanities Fund Inc., 1972",
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Dark masts stand out against a break in the clouds. A band of light runs along the quiet river."
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Els pals foscos es retallen en una clariana entre els núvols. Una franja de llum recorre el riu en calma.",
+              "translation_source_hash": "c3843f25503fc6728da38f7e129af3b3f4f498406b6f0159df0b6fdbdd9bb25d"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Los mástiles oscuros se recortan en un claro entre las nubes. Una franja de luz recorre el río en calma.",
+              "translation_source_hash": "c3843f25503fc6728da38f7e129af3b3f4f498406b6f0159df0b6fdbdd9bb25d"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "На фоне просвета в тучах темнеют мачты. По тихой реке тянется полоса света.",
+              "translation_source_hash": "c3843f25503fc6728da38f7e129af3b3f4f498406b6f0159df0b6fdbdd9bb25d"
+            }
+          }
+        },
+        "domain": "painting",
+        "genre": {
+          "id": "landscape"
+        },
+        "holding_institution": "The Metropolitan Museum of Art",
+        "image": {
+          "rights": {
+            "checked_on": "2026-12-08",
+            "evidence_field": "isPublicDomain",
+            "evidence_url": "https://www.metmuseum.org/art/collection/search/437631",
+            "status": "CC0-1.0",
+            "terms_url": "https://www.metmuseum.org/hubs/open-access"
+          },
+          "url": "https://images.metmuseum.org/CRDImages/ep/original/DP-23542-001.jpg",
+          "width": 4000,
+          "height": 2449
+        },
+        "record_id": "437631",
+        "record_url": "https://www.metmuseum.org/art/collection/search/437631",
+        "schema_version": 1,
+        "source": "met",
+        "source_revision": "a7c56529494020b06bdd92284a65d035075a8b795a31b6396dc9f485a1f6265d",
+        "themes": [
+          {
+            "id": "night"
+          }
+        ],
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Night Scene on the Volga"
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Nit al Volga",
+              "translation_source_hash": "1cc59833c16f692d8975fe3b428498aeccfc3c32448d81f0784cf6a3d58f15fe"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Noche en el Volga",
+              "translation_source_hash": "1cc59833c16f692d8975fe3b428498aeccfc3c32448d81f0784cf6a3d58f15fe"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Ночь на Волге",
+              "translation_source_hash": "1cc59833c16f692d8975fe3b428498aeccfc3c32448d81f0784cf6a3d58f15fe"
+            }
+          }
+        }
+      },
+      {
+        "accession_number": "1975.280.2",
+        "creators": [
+          "Ivan Konstantinovich Aivazovsky (Hovhannes Aivazian)"
+        ],
+        "credit_line": "Bequest of Mary Jane Dastich, in memory of her husband, General Frank Dastich, 1975",
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Moonlight catches the crests of the waves. A ship passes beyond the surf, its smoke trailing across the sky."
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "La lluna il·lumina les crestes de les onades. Més enllà de la rompuda, un vaixell deixa una estela de fum al cel.",
+              "translation_source_hash": "94742002a5c31c8299b7db84b68e382d6bdbc772b94dc589e5a8d674879be96f"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "La luna ilumina las crestas de las olas. Más allá de la rompiente, un barco deja una estela de humo en el cielo.",
+              "translation_source_hash": "94742002a5c31c8299b7db84b68e382d6bdbc772b94dc589e5a8d674879be96f"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Луна освещает гребни волн. За полосой прибоя идёт корабль, оставляя в небе шлейф дыма.",
+              "translation_source_hash": "94742002a5c31c8299b7db84b68e382d6bdbc772b94dc589e5a8d674879be96f"
+            }
+          }
+        },
+        "domain": "painting",
+        "genre": {
+          "id": "seascape"
+        },
+        "holding_institution": "The Metropolitan Museum of Art",
+        "image": {
+          "rights": {
+            "checked_on": "2026-12-08",
+            "evidence_field": "isPublicDomain",
+            "evidence_url": "https://www.metmuseum.org/art/collection/search/437979",
+            "status": "CC0-1.0",
+            "terms_url": "https://www.metmuseum.org/hubs/open-access"
+          },
+          "url": "https://images.metmuseum.org/CRDImages/ep/original/DP-23290-001.jpg",
+          "width": 4000,
+          "height": 2701
+        },
+        "record_id": "437979",
+        "record_url": "https://www.metmuseum.org/art/collection/search/437979",
+        "schema_version": 1,
+        "source": "met",
+        "source_revision": "f72dd3cc1c52b82062e6dfb3f89bd9fc2b470fe8a0daa1b1d8feab57e4a7a25d",
+        "themes": [
+          {
+            "id": "night"
+          },
+          {
+            "id": "sea"
+          }
+        ],
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Ship by Moonlight"
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Vaixell a la llum de la lluna",
+              "translation_source_hash": "196f9146bd6be6e982ac547fe10e5ffce533c8bf0d88aba51f6bc085d868d6a1"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Barco a la luz de la luna",
+              "translation_source_hash": "196f9146bd6be6e982ac547fe10e5ffce533c8bf0d88aba51f6bc085d868d6a1"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Корабль при лунном свете",
+              "translation_source_hash": "196f9146bd6be6e982ac547fe10e5ffce533c8bf0d88aba51f6bc085d868d6a1"
+            }
+          }
+        }
+      },
+      {
+        "accession_number": "1972.145.3",
+        "creation_date": "1880",
+        "creators": [
+          "Vladimir Egorovich Makovsky"
+        ],
+        "credit_line": "Gift of Humanities Fund Inc., 1972",
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A street vendor carries his wares through the snow. The dark figure stands out against the pale street. The museum provides a black-and-white reproduction."
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Un venedor porta la mercaderia per la neu. La seva figura fosca destaca sobre el carrer clar. El museu ofereix una reproducció en blanc i negre.",
+              "translation_source_hash": "c9301bcc222cdd6057515b366cf25513dda26a6b1447a6a05e53eec71544a307"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Un vendedor lleva su mercancía por la nieve. Su figura oscura destaca sobre la calle clara. El museo ofrece una reproducción en blanco y negro.",
+              "translation_source_hash": "c9301bcc222cdd6057515b366cf25513dda26a6b1447a6a05e53eec71544a307"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Коробейник несёт свой товар по снегу. Его тёмная фигура выделяется на светлом фоне улицы. Музей предоставляет чёрно-белую репродукцию.",
+              "translation_source_hash": "c9301bcc222cdd6057515b366cf25513dda26a6b1447a6a05e53eec71544a307"
+            }
+          }
+        },
+        "domain": "painting",
+        "genre": {
+          "id": "genre-scene"
+        },
+        "holding_institution": "The Metropolitan Museum of Art",
+        "image": {
+          "rights": {
+            "checked_on": "2026-12-08",
+            "evidence_field": "isPublicDomain",
+            "evidence_url": "https://www.metmuseum.org/art/collection/search/436939",
+            "status": "CC0-1.0",
+            "terms_url": "https://www.metmuseum.org/hubs/open-access"
+          },
+          "url": "https://images.metmuseum.org/CRDImages/ep/original/ep1972.145.3.bw.R.jpg",
+          "width": 1963,
+          "height": 3459
+        },
+        "record_id": "436939",
+        "record_url": "https://www.metmuseum.org/art/collection/search/436939",
+        "schema_version": 1,
+        "source": "met",
+        "source_revision": "b80e9c21520f43eb896838fbc0451b31af7f2ed6f0a1cf20c101e84165d71c1b",
+        "themes": [
+          {
+            "id": "winter"
+          },
+          {
+            "id": "occupations"
+          }
+        ],
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "The Peddler"
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "El venedor ambulant",
+              "translation_source_hash": "25e545c37009347476b21984de85f587cf1efa8278d11d34f15fd3415c25df44"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "El vendedor ambulante",
+              "translation_source_hash": "25e545c37009347476b21984de85f587cf1efa8278d11d34f15fd3415c25df44"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Коробейник",
+              "translation_source_hash": "25e545c37009347476b21984de85f587cf1efa8278d11d34f15fd3415c25df44"
+            }
+          }
+        }
+      },
+      {
+        "accession_number": "1975.280.6",
+        "creation_date": "possibly ca. 1870–82",
+        "creators": [
+          "Vasilii Grigorievich Perov"
+        ],
+        "credit_line": "Bequest of Mary Jane Dastich, in memory of her husband, General Frank Dastich, 1975",
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Light falls across an older man’s forehead and long hair, leaving one side of his face in shadow. The museum provides a black-and-white reproduction."
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "La llum cau sobre el front i els cabells llargs d’un home gran i deixa mig rostre a l’ombra. El museu ofereix una reproducció en blanc i negre.",
+              "translation_source_hash": "c746a0b379aeec65b8735ae836030248cede6fc0cd5768c49ae63c99a3aa51cc"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "La luz cae sobre la frente y el pelo largo de un hombre mayor y deja medio rostro en sombra. El museo ofrece una reproducción en blanco y negro.",
+              "translation_source_hash": "c746a0b379aeec65b8735ae836030248cede6fc0cd5768c49ae63c99a3aa51cc"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Свет падает на лоб и длинные волосы пожилого мужчины. Половина лица остаётся в тени. Музей предоставляет чёрно-белую репродукцию.",
+              "translation_source_hash": "c746a0b379aeec65b8735ae836030248cede6fc0cd5768c49ae63c99a3aa51cc"
+            }
+          }
+        },
+        "domain": "painting",
+        "genre": {
+          "id": "portrait"
+        },
+        "holding_institution": "The Metropolitan Museum of Art",
+        "image": {
+          "rights": {
+            "checked_on": "2026-12-08",
+            "evidence_field": "isPublicDomain",
+            "evidence_url": "https://www.metmuseum.org/art/collection/search/437270",
+            "status": "CC0-1.0",
+            "terms_url": "https://www.metmuseum.org/hubs/open-access"
+          },
+          "url": "https://images.metmuseum.org/CRDImages/ep/original/ep1975.280.6.bw.R.jpg",
+          "width": 2443,
+          "height": 3675
+        },
+        "record_id": "437270",
+        "record_url": "https://www.metmuseum.org/art/collection/search/437270",
+        "schema_version": 1,
+        "source": "met",
+        "source_revision": "93638c06890c25175b2ab99abb221e978df088d3fe0e40a92ee7c284b0f29f71",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Head of a Man"
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Cap d’home",
+              "translation_source_hash": "a45655ace9aec2c6061665c6c896c156e5cc544e781c4cab2eaa8b41ea5d3cfe"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Cabeza de hombre",
+              "translation_source_hash": "a45655ace9aec2c6061665c6c896c156e5cc544e781c4cab2eaa8b41ea5d3cfe"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Мужская голова",
+              "translation_source_hash": "a45655ace9aec2c6061665c6c896c156e5cc544e781c4cab2eaa8b41ea5d3cfe"
+            }
+          }
+        }
+      },
+      {
+        "accession_number": "89.15.21",
+        "creation_date": "ca. 1662",
+        "creators": [
+          "Johannes Vermeer"
+        ],
+        "credit_line": "Marquand Collection, Gift of Henry G. Marquand, 1889",
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "One hand rests on the pitcher, the other on the window frame. Daylight picks out the folds of a white headdress."
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "La noia recolza una mà a la gerra i l’altra al marc de la finestra. La llum del dia ressalta els plecs de la còfia blanca.",
+              "translation_source_hash": "ddc6ae7685e54a08b0dbfa941949d4c7e5bc5f1ca82c1fba00c6f7352340959f"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "La joven apoya una mano en la jarra y la otra en el marco de la ventana. La luz del día resalta los pliegues de su toca blanca.",
+              "translation_source_hash": "ddc6ae7685e54a08b0dbfa941949d4c7e5bc5f1ca82c1fba00c6f7352340959f"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Одной рукой девушка держит кувшин, другой касается оконной рамы. Дневной свет подчёркивает складки белого чепца.",
+              "translation_source_hash": "ddc6ae7685e54a08b0dbfa941949d4c7e5bc5f1ca82c1fba00c6f7352340959f"
+            }
+          }
+        },
+        "domain": "painting",
+        "genre": {
+          "id": "genre-scene"
+        },
+        "holding_institution": "The Metropolitan Museum of Art",
+        "image": {
+          "rights": {
+            "checked_on": "2026-12-08",
+            "evidence_field": "isPublicDomain",
+            "evidence_url": "https://www.metmuseum.org/art/collection/search/437881",
+            "status": "CC0-1.0",
+            "terms_url": "https://www.metmuseum.org/hubs/open-access"
+          },
+          "url": "https://images.metmuseum.org/CRDImages/ep/original/DP353257.jpg",
+          "width": 3437,
+          "height": 3866
+        },
+        "record_id": "437881",
+        "record_url": "https://www.metmuseum.org/art/collection/search/437881",
+        "schema_version": 1,
+        "source": "met",
+        "source_revision": "d14901b9c2124bd767cc1a4ca6286092eeedc3067a627449bd94869489bcefce",
+        "themes": [
+          {
+            "id": "interiors"
+          },
+          {
+            "id": "everyday-life"
+          }
+        ],
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Young Woman with a Water Pitcher"
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Noia amb una gerra d’aigua",
+              "translation_source_hash": "9c907690529866c722793582d739b7b8abdfed322d676c9936abab8b68cb92ec"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Joven con una jarra de agua",
+              "translation_source_hash": "9c907690529866c722793582d739b7b8abdfed322d676c9936abab8b68cb92ec"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Девушка с кувшином воды",
+              "translation_source_hash": "9c907690529866c722793582d739b7b8abdfed322d676c9936abab8b68cb92ec"
+            }
+          }
+        }
+      },
+      {
+        "accession_number": "25.110.24",
+        "creation_date": "ca. 1662–63",
+        "creators": [
+          "Johannes Vermeer"
+        ],
+        "credit_line": "Bequest of Collis P. Huntington, 1900",
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A young woman turns towards the window as she tunes her lute. A large map hangs behind her."
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Una noia es gira cap a la finestra mentre afina el llaüt. Darrere seu penja un mapa gran.",
+              "translation_source_hash": "e2f33239231be3361d4e753b5e7782a5622d051579a284810e56754aaf94d6b7"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Una joven se vuelve hacia la ventana mientras afina el laúd. Detrás de ella cuelga un gran mapa.",
+              "translation_source_hash": "e2f33239231be3361d4e753b5e7782a5622d051579a284810e56754aaf94d6b7"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Настраивая лютню, девушка оборачивается к окну. Позади неё висит большая карта.",
+              "translation_source_hash": "e2f33239231be3361d4e753b5e7782a5622d051579a284810e56754aaf94d6b7"
+            }
+          }
+        },
+        "domain": "painting",
+        "genre": {
+          "id": "genre-scene"
+        },
+        "holding_institution": "The Metropolitan Museum of Art",
+        "image": {
+          "rights": {
+            "checked_on": "2026-12-08",
+            "evidence_field": "isPublicDomain",
+            "evidence_url": "https://www.metmuseum.org/art/collection/search/437880",
+            "status": "CC0-1.0",
+            "terms_url": "https://www.metmuseum.org/hubs/open-access"
+          },
+          "url": "https://images.metmuseum.org/CRDImages/ep/original/DP354965.jpg",
+          "width": 3374,
+          "height": 3870
+        },
+        "record_id": "437880",
+        "record_url": "https://www.metmuseum.org/art/collection/search/437880",
+        "schema_version": 1,
+        "source": "met",
+        "source_revision": "95a5413c7d7a0a84f592b467da8949596308942ec8681ea0426b732a5c3f9016",
+        "themes": [
+          {
+            "id": "music"
+          },
+          {
+            "id": "interiors"
+          }
+        ],
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Young Woman with a Lute"
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Noia amb llaüt",
+              "translation_source_hash": "de0120f207a0322e1bacb91e09f620caceb8b94a8feb7bf6e8cd9b7d301f008f"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Joven con laúd",
+              "translation_source_hash": "de0120f207a0322e1bacb91e09f620caceb8b94a8feb7bf6e8cd9b7d301f008f"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Девушка с лютней",
+              "translation_source_hash": "de0120f207a0322e1bacb91e09f620caceb8b94a8feb7bf6e8cd9b7d301f008f"
+            }
+          }
+        }
+      },
+      {
+        "accession_number": "29.100.6",
+        "creation_date": "ca. 1599–1600",
+        "creators": [
+          "El Greco (Domenikos Theotokopoulos)"
+        ],
+        "credit_line": "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929",
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "The skyline of Toledo rises above a steep green hillside. Flashes of light break through the storm clouds."
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "El perfil de Toledo s’alça damunt d’un vessant verd i costerut. Espurnes de llum travessen els núvols de tempesta.",
+              "translation_source_hash": "31d66918c2b1436de535f16e587a8575faa085285b00afdca5bffde57269fa7d"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "El perfil de Toledo se alza sobre una empinada ladera verde. Destellos de luz atraviesan las nubes de tormenta.",
+              "translation_source_hash": "31d66918c2b1436de535f16e587a8575faa085285b00afdca5bffde57269fa7d"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Башни Толедо вырастают над крутым зелёным склоном. Сквозь грозовые тучи прорываются вспышки света.",
+              "translation_source_hash": "31d66918c2b1436de535f16e587a8575faa085285b00afdca5bffde57269fa7d"
+            }
+          }
+        },
+        "domain": "painting",
+        "genre": {
+          "id": "landscape"
+        },
+        "holding_institution": "The Metropolitan Museum of Art",
+        "image": {
+          "rights": {
+            "checked_on": "2026-12-08",
+            "evidence_field": "isPublicDomain",
+            "evidence_url": "https://www.metmuseum.org/art/collection/search/436575",
+            "status": "CC0-1.0",
+            "terms_url": "https://www.metmuseum.org/hubs/open-access"
+          },
+          "url": "https://images.metmuseum.org/CRDImages/ep/original/DP349564.jpg",
+          "width": 3496,
+          "height": 3934
+        },
+        "record_id": "436575",
+        "record_url": "https://www.metmuseum.org/art/collection/search/436575",
+        "schema_version": 1,
+        "source": "met",
+        "source_revision": "c3c374cf56e99bfbe16c45c9b152f8fc3821d2bbc1cd30655fc966e6771cc35a",
+        "themes": [
+          {
+            "id": "cities"
+          },
+          {
+            "id": "architecture"
+          }
+        ],
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "View of Toledo"
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Vista de Toledo",
+              "translation_source_hash": "73880f00980a93da995506ad0093ba727ad7f4ad648f961e01fd91e419b6c736"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Vista de Toledo",
+              "translation_source_hash": "73880f00980a93da995506ad0093ba727ad7f4ad648f961e01fd91e419b6c736"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Вид Толедо",
+              "translation_source_hash": "73880f00980a93da995506ad0093ba727ad7f4ad648f961e01fd91e419b6c736"
+            }
+          }
+        }
+      },
+      {
+        "accession_number": "31.45",
+        "creation_date": "1787",
+        "creators": [
+          "Jacques Louis David"
+        ],
+        "credit_line": "Catharine Lorillard Wolfe Collection, Wolfe Fund, 1931",
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Socrates raises one finger as he reaches for the cup of poison. His companions turn away or cover their faces."
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Sòcrates alça un dit mentre allarga la mà cap a la copa de verí. Els seus companys es giren o es tapen la cara.",
+              "translation_source_hash": "ac6338683902ce11e55ea0de5881009a4e3395cb193839058ceb63a021ebb816"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Sócrates levanta un dedo mientras tiende la mano hacia la copa de veneno. Sus compañeros se vuelven o se cubren la cara.",
+              "translation_source_hash": "ac6338683902ce11e55ea0de5881009a4e3395cb193839058ceb63a021ebb816"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Сократ указывает вверх и тянется к чаше с ядом. Его спутники отворачиваются или закрывают лица.",
+              "translation_source_hash": "ac6338683902ce11e55ea0de5881009a4e3395cb193839058ceb63a021ebb816"
+            }
+          }
+        },
+        "domain": "painting",
+        "genre": {
+          "id": "history-painting"
+        },
+        "holding_institution": "The Metropolitan Museum of Art",
+        "image": {
+          "rights": {
+            "checked_on": "2026-12-08",
+            "evidence_field": "isPublicDomain",
+            "evidence_url": "https://www.metmuseum.org/art/collection/search/436105",
+            "status": "CC0-1.0",
+            "terms_url": "https://www.metmuseum.org/hubs/open-access"
+          },
+          "url": "https://images.metmuseum.org/CRDImages/ep/original/DP-13139-001.jpg",
+          "width": 4000,
+          "height": 2663
+        },
+        "record_id": "436105",
+        "record_url": "https://www.metmuseum.org/art/collection/search/436105",
+        "schema_version": 1,
+        "source": "met",
+        "source_revision": "eaff5a04103361fed9fba6f10ea7bed80ccdc595d664b6997c6bd32f0eee06a6",
+        "themes": [
+          {
+            "id": "antiquity"
+          }
+        ],
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "The Death of Socrates"
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "La mort de Sòcrates",
+              "translation_source_hash": "038f4c9b3c68da14e91db3223be5f8898b31703f4a6577b4c9171af206573caf"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "La muerte de Sócrates",
+              "translation_source_hash": "038f4c9b3c68da14e91db3223be5f8898b31703f4a6577b4c9171af206573caf"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Смерть Сократа",
+              "translation_source_hash": "038f4c9b3c68da14e91db3223be5f8898b31703f4a6577b4c9171af206573caf"
+            }
+          }
+        }
+      },
+      {
+        "accession_number": "61.198",
+        "creation_date": "1653",
+        "creators": [
+          "Rembrandt (Rembrandt van Rijn)"
+        ],
+        "credit_line": "Purchase, special contributions and funds given or bequeathed by friends of the Museum, 1961",
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Aristotle rests a hand on the head of Homer. Light touches the stone face, a silk sleeve and a gold chain."
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Aristòtil posa la mà damunt el cap d’Homer. La llum frega el rostre de pedra, una màniga de seda i una cadena d’or.",
+              "translation_source_hash": "1c10eef5a1cf62f2cd83a922d0aa92c01b953972bf3e30ba83d84ade623c2eb9"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Aristóteles apoya la mano sobre la cabeza de Homero. La luz roza el rostro de piedra, una manga de seda y una cadena de oro.",
+              "translation_source_hash": "1c10eef5a1cf62f2cd83a922d0aa92c01b953972bf3e30ba83d84ade623c2eb9"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Аристотель кладёт руку на голову Гомера. Свет выхватывает из полумрака каменное лицо, шёлковый рукав и золотую цепь.",
+              "translation_source_hash": "1c10eef5a1cf62f2cd83a922d0aa92c01b953972bf3e30ba83d84ade623c2eb9"
+            }
+          }
+        },
+        "domain": "painting",
+        "genre": {
+          "id": "history-painting"
+        },
+        "holding_institution": "The Metropolitan Museum of Art",
+        "image": {
+          "rights": {
+            "checked_on": "2026-12-08",
+            "evidence_field": "isPublicDomain",
+            "evidence_url": "https://www.metmuseum.org/art/collection/search/437394",
+            "status": "CC0-1.0",
+            "terms_url": "https://www.metmuseum.org/hubs/open-access"
+          },
+          "url": "https://images.metmuseum.org/CRDImages/ep/original/DP-30758-001.jpg",
+          "width": 3792,
+          "height": 4000
+        },
+        "record_id": "437394",
+        "record_url": "https://www.metmuseum.org/art/collection/search/437394",
+        "schema_version": 1,
+        "source": "met",
+        "source_revision": "55dc9232dd6b412cea4964f19e98a56f6bd1fa7213e4e947834413cf65d8776a",
+        "themes": [
+          {
+            "id": "antiquity"
+          },
+          {
+            "id": "literature"
+          }
+        ],
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Aristotle with a Bust of Homer"
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Aristòtil amb un bust d’Homer",
+              "translation_source_hash": "97c2ed90fac098305aac03b42697fe0d037fbbc4bbcf4cc1a5811adc34d78201"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Aristóteles con un busto de Homero",
+              "translation_source_hash": "97c2ed90fac098305aac03b42697fe0d037fbbc4bbcf4cc1a5811adc34d78201"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Аристотель с бюстом Гомера",
+              "translation_source_hash": "97c2ed90fac098305aac03b42697fe0d037fbbc4bbcf4cc1a5811adc34d78201"
+            }
+          }
+        }
+      },
+      {
+        "accession_number": "14.40.618",
+        "creation_date": "1660",
+        "creators": [
+          "Rembrandt (Rembrandt van Rijn)"
+        ],
+        "credit_line": "Bequest of Benjamin Altman, 1913",
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Beneath a dark beret, Rembrandt looks directly at the viewer. Thick strokes catch the light on his forehead."
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Sota una boina fosca, Rembrandt mira directament l’espectador. Pinzellades gruixudes capten la llum al front.",
+              "translation_source_hash": "b38a46a6d67f7b60b8aae6db5abd1809ac367a63d7e9c95eea998f7e80524f33"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Bajo una boina oscura, Rembrandt mira directamente al espectador. Pinceladas espesas captan la luz en la frente.",
+              "translation_source_hash": "b38a46a6d67f7b60b8aae6db5abd1809ac367a63d7e9c95eea998f7e80524f33"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Из-под тёмного берета Рембрандт смотрит прямо на зрителя. Густые мазки передают свет на лбу.",
+              "translation_source_hash": "b38a46a6d67f7b60b8aae6db5abd1809ac367a63d7e9c95eea998f7e80524f33"
+            }
+          }
+        },
+        "domain": "painting",
+        "genre": {
+          "id": "portrait"
+        },
+        "holding_institution": "The Metropolitan Museum of Art",
+        "image": {
+          "rights": {
+            "checked_on": "2026-12-08",
+            "evidence_field": "isPublicDomain",
+            "evidence_url": "https://www.metmuseum.org/art/collection/search/437397",
+            "status": "CC0-1.0",
+            "terms_url": "https://www.metmuseum.org/hubs/open-access"
+          },
+          "url": "https://images.metmuseum.org/CRDImages/ep/original/DP-16323-001.jpg",
+          "width": 3298,
+          "height": 4000
+        },
+        "record_id": "437397",
+        "record_url": "https://www.metmuseum.org/art/collection/search/437397",
+        "schema_version": 1,
+        "source": "met",
+        "source_revision": "fa35e574a0130457a547f4236d1b8534cdd63861cd95c9d35933bc9bc5f104ec",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Self-Portrait"
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Autoretrat",
+              "translation_source_hash": "3d182893e7f38470cd65af024f4841b2164d024c79ab67cf09625a674b3cb430"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Autorretrato",
+              "translation_source_hash": "3d182893e7f38470cd65af024f4841b2164d024c79ab67cf09625a674b3cb430"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Автопортрет",
+              "translation_source_hash": "3d182893e7f38470cd65af024f4841b2164d024c79ab67cf09625a674b3cb430"
+            }
+          }
+        }
+      },
+      {
+        "accession_number": "1971.86",
+        "creation_date": "1650",
+        "creators": [
+          "Velázquez (Diego Rodríguez de Silva y Velázquez)"
+        ],
+        "credit_line": "Purchase, Fletcher and Rogers Funds, and Bequest of Miss Adelaide Milton de Groot (1876-1967), by exchange, supplemented by gifts from friends of the Museum, 1971",
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Juan de Pareja turns to meet the viewer’s gaze. A white lace collar stands out against his dark clothing."
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Juan de Pareja es gira cap a l’espectador. Un coll blanc de punta destaca sobre la roba fosca.",
+              "translation_source_hash": "d82ec4fbfbc0594a64f2711dcb069e6bb7b04094c85a4dd813d6f8d88133dbcd"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Juan de Pareja se vuelve hacia el espectador. Un cuello blanco de encaje destaca sobre la ropa oscura.",
+              "translation_source_hash": "d82ec4fbfbc0594a64f2711dcb069e6bb7b04094c85a4dd813d6f8d88133dbcd"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Хуан де Пареха оборачивается к зрителю. На тёмной одежде выделяется белый кружевной воротник.",
+              "translation_source_hash": "d82ec4fbfbc0594a64f2711dcb069e6bb7b04094c85a4dd813d6f8d88133dbcd"
+            }
+          }
+        },
+        "domain": "painting",
+        "genre": {
+          "id": "portrait"
+        },
+        "holding_institution": "The Metropolitan Museum of Art",
+        "image": {
+          "rights": {
+            "checked_on": "2026-12-08",
+            "evidence_field": "isPublicDomain",
+            "evidence_url": "https://www.metmuseum.org/art/collection/search/437869",
+            "status": "CC0-1.0",
+            "terms_url": "https://www.metmuseum.org/hubs/open-access"
+          },
+          "url": "https://images.metmuseum.org/CRDImages/ep/original/DP-14286-001.jpg",
+          "width": 3427,
+          "height": 3968
+        },
+        "record_id": "437869",
+        "record_url": "https://www.metmuseum.org/art/collection/search/437869",
+        "schema_version": 1,
+        "source": "met",
+        "source_revision": "eb8f7a240d4eb97c09689b1dd718e2e6275535ca33e789ad675d8e1fe4aeb56e",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Juan de Pareja (ca. 1608–1670)"
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Juan de Pareja (cap al 1608–1670)",
+              "translation_source_hash": "0f59d210667330d482b201991c56508a900597a905b0669681f3bb568eaaaa52"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Juan de Pareja (hacia 1608–1670)",
+              "translation_source_hash": "0f59d210667330d482b201991c56508a900597a905b0669681f3bb568eaaaa52"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Хуан де Пареха (ок. 1608–1670)",
+              "translation_source_hash": "0f59d210667330d482b201991c56508a900597a905b0669681f3bb568eaaaa52"
+            }
+          }
+        }
+      },
+      {
+        "accession_number": "52.81",
+        "creation_date": "1597",
+        "creators": [
+          "Caravaggio (Michelangelo Merisi)"
+        ],
+        "credit_line": "Rogers Fund, 1952",
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A lute player faces the viewer while a companion studies the sheet music. The figures fill almost the entire canvas."
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Un llaütista mira l’espectador mentre un company estudia la partitura. Les figures ocupen gairebé tota la tela.",
+              "translation_source_hash": "c4101ed6261b91b8a3b77d82e23297775065d9d59c950fb20a27a7e72bb07a29"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Un laudista mira al espectador mientras un compañero estudia la partitura. Las figuras ocupan casi todo el lienzo.",
+              "translation_source_hash": "c4101ed6261b91b8a3b77d82e23297775065d9d59c950fb20a27a7e72bb07a29"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Лютнист смотрит на зрителя, а его товарищ изучает ноты. Фигуры занимают почти весь холст.",
+              "translation_source_hash": "c4101ed6261b91b8a3b77d82e23297775065d9d59c950fb20a27a7e72bb07a29"
+            }
+          }
+        },
+        "domain": "painting",
+        "genre": {
+          "id": "genre-scene"
+        },
+        "holding_institution": "The Metropolitan Museum of Art",
+        "image": {
+          "rights": {
+            "checked_on": "2026-12-08",
+            "evidence_field": "isPublicDomain",
+            "evidence_url": "https://www.metmuseum.org/art/collection/search/435844",
+            "status": "CC0-1.0",
+            "terms_url": "https://www.metmuseum.org/hubs/open-access"
+          },
+          "url": "https://images.metmuseum.org/CRDImages/ep/original/DP-687-001.jpg",
+          "width": 4000,
+          "height": 3105
+        },
+        "record_id": "435844",
+        "record_url": "https://www.metmuseum.org/art/collection/search/435844",
+        "schema_version": 1,
+        "source": "met",
+        "source_revision": "82d57c6e26834154dd2c76717f300dfab12a77da8d8d4d917b73674108dd3683",
+        "themes": [
+          {
+            "id": "music"
+          }
+        ],
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "The Musicians"
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Els músics",
+              "translation_source_hash": "6af5ed1c4cbf11bdfd98a02b0152e4653faa7f4ff1d6ae3888b868582aae4e12"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Los músicos",
+              "translation_source_hash": "6af5ed1c4cbf11bdfd98a02b0152e4653faa7f4ff1d6ae3888b868582aae4e12"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Музыканты",
+              "translation_source_hash": "6af5ed1c4cbf11bdfd98a02b0152e4653faa7f4ff1d6ae3888b868582aae4e12"
+            }
+          }
+        }
+      },
+      {
+        "accession_number": "1987.47.1",
+        "creation_date": "1874",
+        "creators": [
+          "Edgar Degas"
+        ],
+        "credit_line": "Bequest of Mrs. Harry Payne Bingham, 1986",
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A dance master leans on a long stick. Around him, dancers wait, stretch and adjust their costumes."
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "El mestre de dansa es recolza en un bastó llarg. Al seu voltant, les ballarines esperen, fan estiraments i s’arreglen el vestuari.",
+              "translation_source_hash": "7564350cd97a932d72fc60c512d7e7b9197ff34e223a690e2edc7d1fdb320497"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "El maestro de danza se apoya en un largo bastón. A su alrededor, las bailarinas esperan, estiran y se arreglan el vestuario.",
+              "translation_source_hash": "7564350cd97a932d72fc60c512d7e7b9197ff34e223a690e2edc7d1fdb320497"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Учитель танцев опирается на длинную трость. Вокруг него балерины ждут своей очереди, разминаются и поправляют костюмы.",
+              "translation_source_hash": "7564350cd97a932d72fc60c512d7e7b9197ff34e223a690e2edc7d1fdb320497"
+            }
+          }
+        },
+        "domain": "painting",
+        "genre": {
+          "id": "genre-scene"
+        },
+        "holding_institution": "The Metropolitan Museum of Art",
+        "image": {
+          "rights": {
+            "checked_on": "2026-12-08",
+            "evidence_field": "isPublicDomain",
+            "evidence_url": "https://www.metmuseum.org/art/collection/search/438817",
+            "status": "CC0-1.0",
+            "terms_url": "https://www.metmuseum.org/hubs/open-access"
+          },
+          "url": "https://images.metmuseum.org/CRDImages/ep/original/DP-20101-001.jpg",
+          "width": 3710,
+          "height": 4000
+        },
+        "record_id": "438817",
+        "record_url": "https://www.metmuseum.org/art/collection/search/438817",
+        "schema_version": 1,
+        "source": "met",
+        "source_revision": "10059dd5a1da4ea6bf30e778c0d1a334e1ea104018415a93e4c79525a73bdeaf",
+        "themes": [
+          {
+            "id": "dance"
+          },
+          {
+            "id": "education"
+          }
+        ],
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "The Dance Class"
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "La classe de dansa",
+              "translation_source_hash": "79307e3af26a421f7443fec731085b3e1bf2500d8ca3a45bdb2f7b15738eec03"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "La clase de danza",
+              "translation_source_hash": "79307e3af26a421f7443fec731085b3e1bf2500d8ca3a45bdb2f7b15738eec03"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Танцевальный класс",
+              "translation_source_hash": "79307e3af26a421f7443fec731085b3e1bf2500d8ca3a45bdb2f7b15738eec03"
+            }
+          }
+        }
+      },
+      {
+        "accession_number": "29.100.115",
+        "creation_date": "1874",
+        "creators": [
+          "Edouard Manet"
+        ],
+        "credit_line": "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929",
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A man in white holds the tiller. The high viewpoint leaves almost nothing but blue water behind the pair."
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Un home vestit de blanc aguanta la canya del timó. Des d’aquest punt de vista elevat, darrere la parella gairebé només es veu aigua blava.",
+              "translation_source_hash": "cba364f504021b2e3db8cb279d3afa59c99e1f9f591e82915670a8fa646a143f"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Un hombre vestido de blanco sujeta la caña del timón. Desde este punto de vista elevado, detrás de la pareja apenas se ve más que agua azul.",
+              "translation_source_hash": "cba364f504021b2e3db8cb279d3afa59c99e1f9f591e82915670a8fa646a143f"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Мужчина в белом держит румпель. С высокой точки зрения за фигурами видна почти одна голубая вода.",
+              "translation_source_hash": "cba364f504021b2e3db8cb279d3afa59c99e1f9f591e82915670a8fa646a143f"
+            }
+          }
+        },
+        "domain": "painting",
+        "genre": {
+          "id": "genre-scene"
+        },
+        "holding_institution": "The Metropolitan Museum of Art",
+        "image": {
+          "rights": {
+            "checked_on": "2026-12-08",
+            "evidence_field": "isPublicDomain",
+            "evidence_url": "https://www.metmuseum.org/art/collection/search/436947",
+            "status": "CC0-1.0",
+            "terms_url": "https://www.metmuseum.org/hubs/open-access"
+          },
+          "url": "https://images.metmuseum.org/CRDImages/ep/original/DP-25466-001.jpg",
+          "width": 4000,
+          "height": 3052
+        },
+        "record_id": "436947",
+        "record_url": "https://www.metmuseum.org/art/collection/search/436947",
+        "schema_version": 1,
+        "source": "met",
+        "source_revision": "3d9bc5daa64d9e6bd183cc076b4365cd361a150c3e43abfcfbbbfe17907b6dd1",
+        "themes": [
+          {
+            "id": "everyday-life"
+          }
+        ],
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Boating"
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "En barca",
+              "translation_source_hash": "18761524b7f1d36bacca088d300533e4a56f2a68e2d0281ae81dbab51efcaeb3"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "En barca",
+              "translation_source_hash": "18761524b7f1d36bacca088d300533e4a56f2a68e2d0281ae81dbab51efcaeb3"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "В лодке",
+              "translation_source_hash": "18761524b7f1d36bacca088d300533e4a56f2a68e2d0281ae81dbab51efcaeb3"
+            }
+          }
+        }
+      },
+      {
+        "accession_number": "1996.435",
+        "creation_date": "1889",
+        "creators": [
+          "Vincent van Gogh"
+        ],
+        "credit_line": "The Walter H. and Leonore Annenberg Collection, Gift of Walter H. and Leonore Annenberg, 1996, Bequest of Walter H. Annenberg, 2002",
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Augustine Roulin holds a cord used to rock a cradle outside the frame. Pale flowers dot the dark wallpaper."
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Augustine Roulin sosté el cordó amb què gronxa un bressol fora del quadre. Flors clares esquitxen el paper fosc de la paret.",
+              "translation_source_hash": "ba6007ef2cb2e3a31741fd88255390e2cbc307e390d336c77a0e667a84cc6136"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Augustine Roulin sostiene el cordón con el que mece una cuna fuera del cuadro. Flores claras salpican el papel oscuro de la pared.",
+              "translation_source_hash": "ba6007ef2cb2e3a31741fd88255390e2cbc307e390d336c77a0e667a84cc6136"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Огюстина Рулен держит шнур, которым качает колыбель за пределами картины. На тёмных обоях рассыпаны светлые цветы.",
+              "translation_source_hash": "ba6007ef2cb2e3a31741fd88255390e2cbc307e390d336c77a0e667a84cc6136"
+            }
+          }
+        },
+        "domain": "painting",
+        "genre": {
+          "id": "portrait"
+        },
+        "holding_institution": "The Metropolitan Museum of Art",
+        "image": {
+          "rights": {
+            "checked_on": "2026-12-08",
+            "evidence_field": "isPublicDomain",
+            "evidence_url": "https://www.metmuseum.org/art/collection/search/437984",
+            "status": "CC0-1.0",
+            "terms_url": "https://www.metmuseum.org/hubs/open-access"
+          },
+          "url": "https://images.metmuseum.org/CRDImages/ep/original/DP-19279-001.jpg",
+          "width": 3177,
+          "height": 4000
+        },
+        "record_id": "437984",
+        "record_url": "https://www.metmuseum.org/art/collection/search/437984",
+        "schema_version": 1,
+        "source": "met",
+        "source_revision": "18af62b2138d9f2238a49a54eaa0d4f3ee614298875ebf142484c0e22ee27181",
+        "themes": [
+          {
+            "id": "flowers"
+          }
+        ],
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "La Berceuse (Woman Rocking a Cradle; Augustine-Alix Pellicot Roulin, 1851–1930)"
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "La gronxadora (Augustine Roulin, 1851–1930)",
+              "translation_source_hash": "f28467e193b76cebb87caf4b81d21b2334844a5187b908caaafce38af51fae37"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "La mecedora (Augustine Roulin, 1851–1930)",
+              "translation_source_hash": "f28467e193b76cebb87caf4b81d21b2334844a5187b908caaafce38af51fae37"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Колыбельная (Огюстина Рулен, 1851–1930)",
+              "translation_source_hash": "f28467e193b76cebb87caf4b81d21b2334844a5187b908caaafce38af51fae37"
+            }
+          }
+        }
+      },
+      {
+        "accession_number": "29.100.125",
+        "creation_date": "1883",
+        "creators": [
+          "Auguste Renoir"
+        ],
+        "credit_line": "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929",
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A woman seated in a wicker chair looks back over her shoulder. Behind her, pale waves roll towards the beach."
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Una dona asseguda en una butaca de vímet mira per damunt de l’espatlla. Al darrere, onades clares arriben a la platja.",
+              "translation_source_hash": "9e847f51446b640eba1c1e00be5edb11b3dcab5dcb4ee3f11a3e7582598e8ac8"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Una mujer sentada en un sillón de mimbre mira por encima del hombro. A su espalda, olas claras llegan a la playa.",
+              "translation_source_hash": "9e847f51446b640eba1c1e00be5edb11b3dcab5dcb4ee3f11a3e7582598e8ac8"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Сидящая в плетёном кресле женщина оборачивается через плечо. За её спиной к пляжу бегут светлые волны.",
+              "translation_source_hash": "9e847f51446b640eba1c1e00be5edb11b3dcab5dcb4ee3f11a3e7582598e8ac8"
+            }
+          }
+        },
+        "domain": "painting",
+        "genre": {
+          "id": "portrait"
+        },
+        "holding_institution": "The Metropolitan Museum of Art",
+        "image": {
+          "rights": {
+            "checked_on": "2026-12-08",
+            "evidence_field": "isPublicDomain",
+            "evidence_url": "https://www.metmuseum.org/art/collection/search/437430",
+            "status": "CC0-1.0",
+            "terms_url": "https://www.metmuseum.org/hubs/open-access"
+          },
+          "url": "https://images.metmuseum.org/CRDImages/ep/original/DP-14936-039.jpg",
+          "width": 3162,
+          "height": 4000
+        },
+        "record_id": "437430",
+        "record_url": "https://www.metmuseum.org/art/collection/search/437430",
+        "schema_version": 1,
+        "source": "met",
+        "source_revision": "0a10f596c64b2af72359a6ba25a90801d1355a473746b82237ecfd095bbe0780",
+        "themes": [
+          {
+            "id": "sea"
+          }
+        ],
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "By the Seashore"
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "A la vora del mar",
+              "translation_source_hash": "4517997caebab559e10e0b18e9dd2ebceffa0cc32165dd430249ca97873b06be"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "A orillas del mar",
+              "translation_source_hash": "4517997caebab559e10e0b18e9dd2ebceffa0cc32165dd430249ca97873b06be"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "На берегу моря",
+              "translation_source_hash": "4517997caebab559e10e0b18e9dd2ebceffa0cc32165dd430249ca97873b06be"
+            }
+          }
+        }
+      },
+      {
+        "accession_number": "64.148",
+        "creation_date": "1912–13",
+        "creators": [
+          "Gustav Klimt"
+        ],
+        "credit_line": "Gift of André and Clara Mertens, in memory of her mother, Jenny Pulitzer Steiner, 1964",
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A girl in a white dress stands with her hands on her hips. A violet background meets a field of colorful flowers."
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Una nena de blanc posa amb les mans a la cintura. El fons violeta s’uneix a un camp de flors de colors.",
+              "translation_source_hash": "603587ba20cc4c96c38b369d902bb902e611ceeb62aecda910d9e3fe442e3b15"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Una niña de blanco posa con las manos en la cintura. El fondo violeta se une a un campo de flores de colores.",
+              "translation_source_hash": "603587ba20cc4c96c38b369d902bb902e611ceeb62aecda910d9e3fe442e3b15"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Девочка в белом платье стоит, подбоченясь. Лиловый фон переходит в пёстрый цветочный ковёр.",
+              "translation_source_hash": "603587ba20cc4c96c38b369d902bb902e611ceeb62aecda910d9e3fe442e3b15"
+            }
+          }
+        },
+        "domain": "painting",
+        "genre": {
+          "id": "portrait"
+        },
+        "holding_institution": "The Metropolitan Museum of Art",
+        "image": {
+          "rights": {
+            "checked_on": "2026-12-08",
+            "evidence_field": "isPublicDomain",
+            "evidence_url": "https://www.metmuseum.org/art/collection/search/436819",
+            "status": "CC0-1.0",
+            "terms_url": "https://www.metmuseum.org/hubs/open-access"
+          },
+          "url": "https://images.metmuseum.org/CRDImages/ep/original/DP243354.jpg",
+          "width": 2876,
+          "height": 3877
+        },
+        "record_id": "436819",
+        "record_url": "https://www.metmuseum.org/art/collection/search/436819",
+        "schema_version": 1,
+        "source": "met",
+        "source_revision": "708f5e75a0d13796630a208308d61dcbbefeb0222917dada970f1c3d1e28ba42",
+        "themes": [
+          {
+            "id": "flowers"
+          },
+          {
+            "id": "children"
+          }
+        ],
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Mäda Primavesi (1903–2000)"
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Mäda Primavesi (1903–2000)",
+              "translation_source_hash": "50a016d7317ec541052ff9d5d91d5f8c33c93631b531ee4da75ff15536b9a6a5"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Mäda Primavesi (1903–2000)",
+              "translation_source_hash": "50a016d7317ec541052ff9d5d91d5f8c33c93631b531ee4da75ff15536b9a6a5"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Меда Примавези (1903–2000)",
+              "translation_source_hash": "50a016d7317ec541052ff9d5d91d5f8c33c93631b531ee4da75ff15536b9a6a5"
+            }
+          }
+        }
+      },
+      {
+        "accession_number": "61.101.17",
+        "creation_date": "1887–88",
+        "creators": [
+          "Georges Seurat"
+        ],
+        "credit_line": "Bequest of Stephen C. Clark, 1960",
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A trombonist stands above the silhouettes of spectators. Rows of gaslights trace the top of the stage."
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Un trombonista s’alça sobre les siluetes del públic. Una filera de llums de gas ressegueix la part alta de l’escenari.",
+              "translation_source_hash": "fd2c40be1ebb852dfde65766e2e73ce558ac6d96096b3d6e1a7da8c91c3b7954"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Un trombonista se alza sobre las siluetas del público. Una fila de luces de gas recorre la parte alta del escenario.",
+              "translation_source_hash": "fd2c40be1ebb852dfde65766e2e73ce558ac6d96096b3d6e1a7da8c91c3b7954"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Над силуэтами зрителей возвышается тромбонист. По верхнему краю сцены тянется ряд газовых огней.",
+              "translation_source_hash": "fd2c40be1ebb852dfde65766e2e73ce558ac6d96096b3d6e1a7da8c91c3b7954"
+            }
+          }
+        },
+        "domain": "painting",
+        "genre": {
+          "id": "genre-scene"
+        },
+        "holding_institution": "The Metropolitan Museum of Art",
+        "image": {
+          "rights": {
+            "checked_on": "2026-12-08",
+            "evidence_field": "isPublicDomain",
+            "evidence_url": "https://www.metmuseum.org/art/collection/search/437654",
+            "status": "CC0-1.0",
+            "terms_url": "https://www.metmuseum.org/hubs/open-access"
+          },
+          "url": "https://images.metmuseum.org/CRDImages/ep/original/DP375450_cropped.jpg",
+          "width": 3920,
+          "height": 2621
+        },
+        "record_id": "437654",
+        "record_url": "https://www.metmuseum.org/art/collection/search/437654",
+        "schema_version": 1,
+        "source": "met",
+        "source_revision": "8453f4fa9f01ad532c045807aae99a39edfd137629bace3cb4c1f65b00b9af42",
+        "themes": [
+          {
+            "id": "music"
+          },
+          {
+            "id": "night"
+          }
+        ],
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Circus Sideshow (Parade de cirque)"
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Parada de circ",
+              "translation_source_hash": "208e640c73131374c4bbe8061a46a20e0a7b2bc4244041ca43d9cc42dbcd454b"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Parada de circo",
+              "translation_source_hash": "208e640c73131374c4bbe8061a46a20e0a7b2bc4244041ca43d9cc42dbcd454b"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Цирковой парад",
+              "translation_source_hash": "208e640c73131374c4bbe8061a46a20e0a7b2bc4244041ca43d9cc42dbcd454b"
+            }
+          }
+        }
+      },
+      {
+        "accession_number": "08.228",
+        "creation_date": "1836",
+        "creators": [
+          "Thomas Cole"
+        ],
+        "credit_line": "Gift of Mrs. Russell Sage, 1908",
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Storm clouds hang over a wooded slope on the left. To the right, the sun lights a broad bend in the Connecticut River."
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "A l’esquerra, núvols de tempesta cobreixen un vessant boscós. A la dreta, el sol il·lumina un ample meandre del riu Connecticut.",
+              "translation_source_hash": "645792f538e16cf3c9eee2ebccff13a966a229f535868d1d9ffc82376198ee57"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "A la izquierda, nubes de tormenta cubren una ladera boscosa. A la derecha, el sol ilumina un amplio meandro del río Connecticut.",
+              "translation_source_hash": "645792f538e16cf3c9eee2ebccff13a966a229f535868d1d9ffc82376198ee57"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Слева над лесистым склоном нависли грозовые тучи. Справа солнце освещает широкую излучину реки Коннектикут.",
+              "translation_source_hash": "645792f538e16cf3c9eee2ebccff13a966a229f535868d1d9ffc82376198ee57"
+            }
+          }
+        },
+        "domain": "painting",
+        "genre": {
+          "id": "landscape"
+        },
+        "holding_institution": "The Metropolitan Museum of Art",
+        "image": {
+          "rights": {
+            "checked_on": "2026-12-08",
+            "evidence_field": "isPublicDomain",
+            "evidence_url": "https://www.metmuseum.org/art/collection/search/10497",
+            "status": "CC0-1.0",
+            "terms_url": "https://www.metmuseum.org/hubs/open-access"
+          },
+          "url": "https://images.metmuseum.org/CRDImages/ad/original/DP-12550-001.jpg",
+          "width": 4000,
+          "height": 2733
+        },
+        "record_id": "10497",
+        "record_url": "https://www.metmuseum.org/art/collection/search/10497",
+        "schema_version": 1,
+        "source": "met",
+        "source_revision": "40c454b6cf712c6ef70cca067fbe551c069d4b9130d06716db05452d16d515c4",
+        "themes": [
+          {
+            "id": "forest"
+          }
+        ],
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "View from Mount Holyoke, Northampton, Massachusetts, after a Thunderstorm—The Oxbow"
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Vista des del mont Holyoke després de la tempesta. El meandre del riu Connecticut",
+              "translation_source_hash": "78971b163a2003c2c238aea403ebc71a26a2e81048b70b136607a11e30f8454f"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Vista desde el monte Holyoke tras la tormenta. El meandro del río Connecticut",
+              "translation_source_hash": "78971b163a2003c2c238aea403ebc71a26a2e81048b70b136607a11e30f8454f"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Вид с горы Холиок после грозы. Излучина реки Коннектикут",
+              "translation_source_hash": "78971b163a2003c2c238aea403ebc71a26a2e81048b70b136607a11e30f8454f"
+            }
+          }
+        }
+      },
+      {
+        "accession_number": "07.123",
+        "creation_date": "1863",
+        "creators": [
+          "Albert Bierstadt"
+        ],
+        "credit_line": "Rogers Fund, 1907",
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A waterfall draws the eye from the snow-covered peaks to a lake. A camp occupies the grassy foreground."
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Una cascada guia la mirada des dels cims nevats fins a un llac. Un campament ocupa el prat en primer terme.",
+              "translation_source_hash": "04b677414bc8328bdac8bf823b8fd2c5d7addd0e5717865748c8324adc1b4a2a"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Una cascada guía la mirada desde las cumbres nevadas hasta un lago. Un campamento ocupa la pradera en primer plano.",
+              "translation_source_hash": "04b677414bc8328bdac8bf823b8fd2c5d7addd0e5717865748c8324adc1b4a2a"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Водопад ведёт взгляд от снежных вершин к озеру. На травянистом берегу раскинулся лагерь.",
+              "translation_source_hash": "04b677414bc8328bdac8bf823b8fd2c5d7addd0e5717865748c8324adc1b4a2a"
+            }
+          }
+        },
+        "domain": "painting",
+        "genre": {
+          "id": "landscape"
+        },
+        "holding_institution": "The Metropolitan Museum of Art",
+        "image": {
+          "rights": {
+            "checked_on": "2026-12-08",
+            "evidence_field": "isPublicDomain",
+            "evidence_url": "https://www.metmuseum.org/art/collection/search/10154",
+            "status": "CC0-1.0",
+            "terms_url": "https://www.metmuseum.org/hubs/open-access"
+          },
+          "url": "https://images.metmuseum.org/CRDImages/ad/original/DT82.jpg",
+          "width": 3811,
+          "height": 2284
+        },
+        "record_id": "10154",
+        "record_url": "https://www.metmuseum.org/art/collection/search/10154",
+        "schema_version": 1,
+        "source": "met",
+        "source_revision": "b0159f218c5363e2e6108eb01dde44cf96b10c3e25dc4b431d7d335daf942a2e",
+        "themes": [
+          {
+            "id": "mountains"
+          }
+        ],
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "The Rocky Mountains, Lander's Peak"
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Les muntanyes Rocalloses, pic Lander",
+              "translation_source_hash": "def112bb0745842b8ad66b34efa73da5cd1655d2783d1ba27ae36fbacc7c392f"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Las Montañas Rocosas, pico Lander",
+              "translation_source_hash": "def112bb0745842b8ad66b34efa73da5cd1655d2783d1ba27ae36fbacc7c392f"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Скалистые горы. Пик Ландера",
+              "translation_source_hash": "def112bb0745842b8ad66b34efa73da5cd1655d2783d1ba27ae36fbacc7c392f"
+            }
+          }
+        }
+      },
+      {
+        "accession_number": "11.116.2",
+        "creation_date": "1894",
+        "creators": [
+          "Winslow Homer"
+        ],
+        "credit_line": "Gift of George A. Hearn, in memory of Arthur Hoppock Hearn, 1911",
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A patch of moonlight breaks across the waves. The white foam outlines the rocks along the shore."
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Un reflex de lluna travessa les onades. L’escuma blanca dibuixa les roques de la riba.",
+              "translation_source_hash": "161cab1113288ad65f8238c08d74f5fa3aac30f639293f2abd9f63c0d07e3dff"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Un reflejo de luna atraviesa las olas. La espuma blanca dibuja las rocas de la orilla.",
+              "translation_source_hash": "161cab1113288ad65f8238c08d74f5fa3aac30f639293f2abd9f63c0d07e3dff"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "На волнах вспыхивает лунный свет. Белая пена очерчивает прибрежные скалы.",
+              "translation_source_hash": "161cab1113288ad65f8238c08d74f5fa3aac30f639293f2abd9f63c0d07e3dff"
+            }
+          }
+        },
+        "domain": "painting",
+        "genre": {
+          "id": "seascape"
+        },
+        "holding_institution": "The Metropolitan Museum of Art",
+        "image": {
+          "rights": {
+            "checked_on": "2026-12-08",
+            "evidence_field": "isPublicDomain",
+            "evidence_url": "https://www.metmuseum.org/art/collection/search/11127",
+            "status": "CC0-1.0",
+            "terms_url": "https://www.metmuseum.org/hubs/open-access"
+          },
+          "url": "https://images.metmuseum.org/CRDImages/ad/original/DP232469.jpg",
+          "width": 3909,
+          "height": 2970
+        },
+        "record_id": "11127",
+        "record_url": "https://www.metmuseum.org/art/collection/search/11127",
+        "schema_version": 1,
+        "source": "met",
+        "source_revision": "c76017b91d5b146edf69f87a3371699a3b6deb411fa58a2128726fac4bad6ced",
+        "themes": [
+          {
+            "id": "sea"
+          },
+          {
+            "id": "night"
+          }
+        ],
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Moonlight, Wood Island Light"
+          },
+          "translations": {
+            "ca": {
+              "origin": "machine",
+              "text": "Clar de lluna al far de Wood Island",
+              "translation_source_hash": "9ee639ce1035549edbc7d608fd789a5f2f5a0977fd96c72c5bf6118aa689106d"
+            },
+            "es": {
+              "origin": "machine",
+              "text": "Luz de luna en el faro de Wood Island",
+              "translation_source_hash": "9ee639ce1035549edbc7d608fd789a5f2f5a0977fd96c72c5bf6118aa689106d"
+            },
+            "ru": {
+              "origin": "machine",
+              "text": "Лунный свет у маяка Вуд-Айленд",
+              "translation_source_hash": "9ee639ce1035549edbc7d608fd789a5f2f5a0977fd96c72c5bf6118aa689106d"
+            }
+          }
         }
       }
     ]
