@@ -31,6 +31,9 @@ jobs:
         run: python -m pip install . "PyInstaller>=6,<7"
       - name: Run offline tests
         run: python -m unittest discover -s tests -v
+      - name: Verify the WinRT startup bindings used by the MSIX
+        run: |
+          python -c "from winrt.windows.applicationmodel import StartupTask, StartupTaskState; from winrt.windows.foundation import IAsyncOperation; assert StartupTask.get_async and StartupTask.request_enable_async and IAsyncOperation.get and StartupTaskState.ENABLED.value == 2"
       - name: Build and unpack unsigned MSIX
         env:
           STORE_BUILD: ${{ inputs.store && github.ref == 'refs/heads/main' }}
@@ -53,6 +56,11 @@ jobs:
           ./packaging/windows/build.ps1 -MakeAppx $makeAppx.FullName @identity
           & $makeAppx.FullName unpack /p "dist\AtlasOfImages-$kind-x64.msix" /d "$env:RUNNER_TEMP\preview" /o
           if ($LASTEXITCODE) { throw 'Could not unpack preview MSIX.' }
+          foreach ($ns in 'applicationmodel', 'foundation') {
+            if (!(Get-ChildItem "$env:RUNNER_TEMP\preview" -Recurse -Filter '_table.pywinrt' | Where-Object { $_.Directory.Name -eq $ns })) {
+              throw "Missing WinRT projection for $ns"
+            }
+          }
       - name: Check the packaged application opens a responsive window
         working-directory: ${{ runner.temp }}\preview
         run: |

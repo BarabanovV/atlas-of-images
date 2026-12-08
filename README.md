@@ -73,7 +73,9 @@ Use **Don’t show again** on the card to exclude the preview, or in the tray to
 
 Click **Set wallpaper** to apply the preview, or **Start** in the footer to fetch and apply a new image immediately and repeat at the interval chosen in Settings. Manual browsing and auto rotation both use the same saved categories. Atlas prepares up to two images while browsing and one while rotating in the background. **Pause** cancels the timer. The interval and rotation state are remembered. Use **Open source** in the image card to visit the source record.
 
-On Windows, closing the window hides it in the notification area while rotation continues. Click the tray icon to reopen the window. **Next wallpaper** applies a new image from your selected categories, including when rotation is paused. **About this image** opens the card for the wallpaper last applied by Atlas. The menu also lets you pause rotation or quit. The **Start at Windows sign-in** switch in Settings enables background launch for the source build. In the packaged version, use **Windows startup settings…** after opening the application once.
+On Windows, closing the window hides it in the notification area while rotation continues. Click the tray icon to reopen the window. **Next wallpaper** applies a new image from your selected categories, including when rotation is paused. **About this image** opens the card for the wallpaper last applied by Atlas. The menu also lets you pause rotation or quit.
+
+Starting with 0.3.4, the Microsoft Store app requests background launch at sign-in when you first open a new profile. Use **Settings → Start at Windows sign-in** to change it. If Windows controls the setting, Atlas links to **Windows startup settings…**. A system policy may prevent changes. Updates preserve existing profiles. Sign-in launch and automatic wallpaper rotation are separate settings.
 
 On Windows, choose and save a combination under **Settings → Shortcut for About this image**. The shortcut is off by default. Windows Store 0.3.0 opens the card with this shortcut.
 
@@ -117,7 +119,7 @@ The snapshot is ignored by Git. Existing profiles keep their selections. Use `py
 
 **Check.** Choose **Set wallpaper** and check light and dark appearance. Start one-minute rotation, close the window and check the next change. Use the panel menu to reopen Atlas, apply the next wallpaper, see the last applied card, pause or quit. Closing quits if no indicator connects. If the indicator disconnects, Atlas restores the hidden window.
 
-**Settings.** Sign-in launch creates a per-profile XDG autostart entry. Saving a shortcut adds a GNOME custom keybinding that invokes the running app. GNOME reserves it even while Atlas is closed. Choose an unused combination and check GNOME Keyboard settings for conflicts with system shortcuts. Both options are off by default.
+**Settings.** Starting with 0.3.4, the Snap creates a GNOME autostart entry on first opening a new profile. Disable it in Atlas settings. Updates preserve your choice. Source installations require opting in. Saving a shortcut adds a GNOME custom keybinding that invokes the running app. GNOME reserves it even while Atlas is closed. Choose an unused combination and check GNOME Keyboard settings for conflicts with system shortcuts. The shortcut is off by default.
 
 **Remove the preview.** Turn off sign-in launch, set the shortcut to **Off** and save, then quit via the panel. Choose another wallpaper in GNOME before removing rendered files. Removing the virtual environment leaves the profile intact.
 

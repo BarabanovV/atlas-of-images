@@ -3,10 +3,46 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 VALUE_NAME = "Wallpaper Atlas"
+
+
+def _task_state(task, states, enabled):
+    state = task.state
+    if enabled is True and state == states.DISABLED:
+        state = task.request_enable_async().get()
+    elif enabled is False and state == states.ENABLED:
+        task.disable()
+        state = task.state
+    if state not in (states.DISABLED, states.ENABLED):
+        return None  # Only Windows can change a user or policy override.
+    return state == states.ENABLED
+
+
+def _packaged_startup(enabled):
+    from winrt.runtime import ApartmentType, init_apartment, uninit_apartment
+    from winrt.windows.applicationmodel import StartupTask, StartupTaskState
+
+    init_apartment(ApartmentType.MULTI_THREADED)
+    try:
+        task = StartupTask.get_async("WallpaperAtlasStartup").get()
+        return _task_state(task, StartupTaskState, enabled)
+    finally:
+        uninit_apartment()
+
+
+def packaged_startup(enabled=None):
+    # WinRT blocking waits need an MTA thread, independent of Tk's apartment.
+    try:
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            return pool.submit(_packaged_startup, enabled).result()
+    except (ImportError, OSError, RuntimeError, AttributeError, ValueError):
+        import logging
+        logging.getLogger(__name__).exception("Windows startup settings unavailable")
+        return None
 
 
 def is_packaged() -> bool:
@@ -50,7 +86,9 @@ def set_startup(directory: Path, enabled: bool):
     import winreg
 
     if is_packaged():
-        raise OSError("Enable the package startup task through Windows Settings.")
+        if packaged_startup(enabled) is not enabled:
+            raise OSError("Change startup through Windows Settings.")
+        return
     if enabled:
         with winreg.CreateKeyEx(winreg.HKEY_CURRENT_USER, RUN_KEY, 0, winreg.KEY_SET_VALUE) as key:
             winreg.SetValueEx(key, VALUE_NAME, 0, winreg.REG_SZ, startup_command(directory))

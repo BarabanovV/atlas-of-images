@@ -19,7 +19,7 @@ from . import APP_NAME, REPOSITORY_URL, __version__
 from .atlas import AllExcluded, prepare_discovery
 from .branding import icon_image
 from .collection import Selection, as_image, load, refresh, saved_categories
-from .library import Library
+from .library import Library, data_directory
 from .rotation import Rotation
 from .localization import LANGUAGES, STRINGS
 from .platforms import set_wallpaper
@@ -379,14 +379,15 @@ class Desktop:
         self.interval_picker.bind("<<ComboboxSelected>>", self.change_interval)
         self.startup_control = None
         if os.name == "nt":
-            from .platforms.windows.startup import is_packaged, startup_enabled
+            from .platforms.windows.startup import is_packaged, packaged_startup, startup_enabled
 
-            self.packaged = is_packaged()
-            if self.packaged:
+            enabled = packaged_startup() if is_packaged() else startup_enabled()
+            self.system_startup_only = enabled is None
+            if self.system_startup_only:
                 self.startup_control = ttk.Button(sheet, style="Quiet.TButton",
                                                   command=lambda: os.startfile("ms-settings:startupapps"))
             else:
-                self.start_at_login = tk.BooleanVar(dialog, value=startup_enabled())
+                self.start_at_login = tk.BooleanVar(dialog, value=enabled)
                 self.startup_control = switch(sheet, self.switch_images,
                                               variable=self.start_at_login, command=self.change_startup)
         elif self.ubuntu_session is not None:
@@ -610,7 +611,7 @@ class Desktop:
             self.settings_close.configure(text=strings["close"])
             if self.startup_control is not None:
                 label = "ubuntu_startup" if self.ubuntu_session is not None else (
-                    "startup_settings" if self.packaged else "startup")
+                    "startup_settings" if self.system_startup_only else "startup")
                 self.startup_control.configure(text=strings[label])
             if self.portal_shortcut is not None:
                 self.portal_shortcut.refresh()
@@ -1322,6 +1323,26 @@ def run(directory: Path, language: str | None = None, image_id: int | None = Non
             messagebox.showinfo(APP_NAME, f"{APP_NAME} is already running. Open it from the tray.")
 
 
+def new_install(directory, startup):
+    # Older profiles have no first-run marker. The database predates this feature.
+    return (not startup and directory.resolve() == data_directory().resolve()
+            and not (directory / "atlas.sqlite3").exists())
+
+
+def enable_first_login(directory, *, ubuntu_session):
+    """Only installed apps may opt in on first interactive use of a new profile."""
+    if os.name == "nt":
+        from .platforms.windows.startup import is_packaged, packaged_startup
+
+        if is_packaged():
+            packaged_startup(True)
+    elif ubuntu_session is not None:
+        from .platforms.ubuntu.startup import entry_path, is_snap, set_startup
+
+        if is_snap() and not entry_path(directory).exists():
+            set_startup(directory, True)
+
+
 def run_window(directory: Path, language: str | None, image_id: int | None, *, startup: bool, ubuntu_session=None):
     if sys.platform == "linux":
         from .platforms.ubuntu.identity import set_process_name
@@ -1336,6 +1357,7 @@ def run_window(directory: Path, language: str | None, image_id: int | None, *, s
 
         dpi = enable_dpi()
         set_app_identity()
+    fresh = new_install(directory, startup)
     library = Library(directory)
     try:
         saved = library.preference("language")
@@ -1379,6 +1401,11 @@ def run_window(directory: Path, language: str | None, image_id: int | None, *, s
         from .platforms.ubuntu.session import attach
 
         attach(ubuntu_session, desktop, startup)
+    if fresh:
+        try:
+            enable_first_login(directory, ubuntu_session=ubuntu_session)
+        except OSError:
+            logger.exception("Could not enable background launch")
     try:
         root.mainloop()
     finally:
