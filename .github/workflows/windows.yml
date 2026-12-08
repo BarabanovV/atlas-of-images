@@ -75,6 +75,11 @@ jobs:
               throw "Missing WinRT projection for $ns"
             }
           }
+      - name: Verify installed preview startup on a clean Windows profile
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.store)
+        timeout-minutes: 3
+        shell: powershell
+        run: ./tests/windows_installed_startup.ps1
       - name: Check the packaged application opens a responsive window
         working-directory: ${{ runner.temp }}\preview
         run: |
