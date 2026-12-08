@@ -9,10 +9,71 @@ from unittest.mock import Mock, patch
 from PIL import Image
 
 from wallpaper_atlas.platforms.windows import wallpaper as win
+from wallpaper_atlas.platforms.windows.monitors import _work_area
+
+
+class CardPlacementTests(unittest.TestCase):
+    def setUp(self):
+        self.user = Mock()
+        self.user.GetForegroundWindow.return_value = 10
+        self.user.MonitorFromWindow.return_value = 1
+        self.user.MonitorFromPoint.return_value = 2
+        self.user.GetMonitorInfoW.side_effect = self.read_area
+        self.window_class("TkTopLevel")
+
+    def window_class(self, name):
+        def read_name(hwnd, buffer, length):
+            buffer.value = name
+            return len(name)
+        self.user.GetClassNameW.side_effect = read_name
+
+    @staticmethod
+    def read_area(monitor, info):
+        work = info._obj.work
+        work.left, work.top, work.right, work.bottom = (
+            (-1920, -120, 0, 920) if monitor == 1 else (0, 0, 3840, 2100))
+        return True
+
+    def test_foreground_beats_pointer_and_keeps_negative_coordinates(self):
+        self.assertEqual(_work_area(self.user), (-1920, -120, 1920, 1040))
+        self.user.GetCursorPos.assert_not_called()
+
+    def test_desktop_and_taskbar_use_pointer(self):
+        for name in ("Progman", "WorkerW", "Shell_TrayWnd", "Shell_SecondaryTrayWnd"):
+            self.window_class(name)
+            self.assertEqual(_work_area(self.user), (0, 0, 3840, 2100))
+        self.user.MonitorFromWindow.assert_not_called()
+
+    def test_display_disappears_or_pointer_is_unavailable(self):
+        self.user.MonitorFromWindow.return_value = None
+        self.assertEqual(_work_area(self.user), (0, 0, 3840, 2100))
+        self.user.GetForegroundWindow.return_value = None
+        self.user.GetCursorPos.return_value = False
+        self.assertIsNone(_work_area(self.user))
 
 
 @unittest.skipUnless(sys.platform == "win32", "Windows wallpaper COM interface")
 class WindowsMonitorTests(unittest.TestCase):
+    def test_ctrl_shift_i_routes_to_toggle_on_every_activation(self):
+        from wallpaper_atlas.desktop import Desktop
+        from wallpaper_atlas.platforms.windows.hotkey import WallpaperHotkey, MOD_NOREPEAT
+
+        app = Mock()
+        with patch.object(WallpaperHotkey, "call", return_value=(True, 0)) as api:
+            Desktop.bind_windows_hotkey(app, "Ctrl+Shift+I")
+            hotkey = app.wallpaper_hotkey
+            try:
+                api.assert_called_once_with(hotkey.register, hotkey.registration,
+                                            MOD_NOREPEAT | 6, ord("I"))
+                app.root.grab_current.return_value = None
+                for count in (1, 2, 3):
+                    hotkey.pressed.put(hotkey.registration)
+                    hotkey.poll()
+                    self.assertEqual(app.toggle_wallpaper_info.call_count, count)
+                app.show_wallpaper_info.assert_not_called()
+            finally:
+                hotkey.close()
+
     def enumerate(self, results, active):
         names = [ctypes.create_unicode_buffer(str(i)) for i in range(len(results))]
 

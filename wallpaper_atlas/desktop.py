@@ -1080,6 +1080,12 @@ class Desktop:
         article.configure(state="disabled")
         article.yview_moveto(0)
 
+    def bind_windows_hotkey(self, value):
+        from .platforms.windows.hotkey import WallpaperHotkey
+
+        self.wallpaper_hotkey = WallpaperHotkey(self.root, self.toggle_wallpaper_info)
+        self.wallpaper_hotkey.change(Shortcut.parse(value))
+
     def toggle_wallpaper_info(self):
         dialog = self.wallpaper_info
         if dialog is not None and dialog.winfo_exists() and dialog.state() not in ("withdrawn", "iconic"):
@@ -1090,6 +1096,13 @@ class Desktop:
 
     def show_wallpaper_info(self):
         strings = self.strings
+        # Capture focus before destroying an old card or mapping a new window.
+        if sys.platform == "win32":
+            from .platforms.windows.monitors import foreground_work_area
+
+            monitor = foreground_work_area()
+        else:
+            monitor = self.window_monitor() if sys.platform == "linux" else None
         library = Library(self.directory)
         try:
             record = library.applied()
@@ -1097,7 +1110,6 @@ class Desktop:
             library.close()
         if self.wallpaper_info is not None and self.wallpaper_info.winfo_exists():
             self.wallpaper_info.destroy()
-        monitor = self.window_monitor() if sys.platform == "linux" else None
         dialog = self.wallpaper_info = tk.Toplevel(self.root)
         dialog.title(strings["tray_about"])
         width, height = round(540 * self.ui_scale), round(390 * self.ui_scale)
@@ -1123,7 +1135,7 @@ class Desktop:
         self.info_body.pack(fill="both", expand=True)
         article = self.info_article = self.make_article(self.info_body)
         self.render_wallpaper_info(record)
-        if record is not None and monitor is not None:
+        if sys.platform == "linux" and record is not None and monitor is not None:
             # Lay out the wrapped text at its final width before showing the window.
             frame.place(width=width, height=height)
             frame.update_idletasks()
@@ -1345,11 +1357,8 @@ def run_window(directory: Path, language: str | None, image_id: int | None, *, s
     root.after(12000 if desktop.collection["records"] else 0, desktop.daily_update)
     root.protocol("WM_DELETE_WINDOW", desktop.close_window)
     if os.name == "nt":
-        from .platforms.windows.hotkey import WallpaperHotkey
-
         try:
-            desktop.wallpaper_hotkey = WallpaperHotkey(root, desktop.toggle_wallpaper_info)
-            desktop.wallpaper_hotkey.change(Shortcut.parse(hotkey))
+            desktop.bind_windows_hotkey(hotkey)
         except OSError:
             desktop.hotkey_unavailable = True
             logger.exception("Could not register the wallpaper shortcut")
