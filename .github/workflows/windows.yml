@@ -33,7 +33,21 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Verify the WinRT startup bindings used by the MSIX
         run: |
-          python -c "from winrt.windows.applicationmodel import StartupTask, StartupTaskState; from winrt.windows.foundation import IAsyncOperation; assert StartupTask.get_async and StartupTask.request_enable_async and IAsyncOperation.get and StartupTaskState.ENABLED.value == 2"
+          @'
+          import asyncio
+          from winrt.windows.applicationmodel import StartupTask, StartupTaskState
+          from winrt.windows.storage.streams import InMemoryRandomAccessStream
+          from winrt.runtime import ApartmentType, init_apartment, uninit_apartment
+          async def probe():
+              assert StartupTask.get_async and StartupTask.request_enable_async and StartupTaskState.ENABLED.value == 2
+              stream = InMemoryRandomAccessStream()
+              assert await stream.flush_async()
+          init_apartment(ApartmentType.MULTI_THREADED)
+          try:
+              asyncio.run(probe())
+          finally:
+              uninit_apartment()
+          '@ | python -
       - name: Build and unpack unsigned MSIX
         env:
           STORE_BUILD: ${{ inputs.store && github.ref == 'refs/heads/main' }}

@@ -1,8 +1,8 @@
 from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest import TestCase
-from unittest.mock import Mock, patch
+from unittest import IsolatedAsyncioTestCase
+from unittest.mock import AsyncMock, Mock, patch
 from xml.etree import ElementTree
 
 from wallpaper_atlas import desktop
@@ -11,7 +11,7 @@ from wallpaper_atlas.platforms.ubuntu import startup as ubuntu
 from wallpaper_atlas.platforms.windows import startup as windows
 
 
-class FirstLoginTests(TestCase):
+class FirstLoginTests(IsolatedAsyncioTestCase):
     def test_existing_profile_and_opt_out_survive_upgrade(self):
         with TemporaryDirectory() as tmp:
             profile = Path(tmp)
@@ -41,20 +41,20 @@ class FirstLoginTests(TestCase):
                     self.assertEqual(updated.db.execute("SELECT image_id FROM desktop").fetchone()[0], 1)
                     self.assertEqual(updated.db.execute("SELECT id FROM images WHERE blocked").fetchone()[0], 2)
 
-    def test_windows_respects_user_and_policy(self):
+    async def test_windows_respects_user_and_policy(self):
         states = Mock(DISABLED=0, DISABLED_BY_USER=1, ENABLED=2, DISABLED_BY_POLICY=3, ENABLED_BY_POLICY=4)
         for state in (1, 3, 4):
             task = Mock(state=state)
             for value in (True, False, None):
-                self.assertIsNone(windows._task_state(task, states, value))
+                self.assertIsNone(await windows._task_state(task, states, value))
             task.request_enable_async.assert_not_called()
             task.disable.assert_not_called()
         task = Mock(state=0)
-        task.request_enable_async.return_value.get.return_value = 2
-        self.assertTrue(windows._task_state(task, states, True))
+        task.request_enable_async = AsyncMock(return_value=2)
+        self.assertTrue(await windows._task_state(task, states, True))
         task.state = 2
         task.disable.side_effect = lambda: setattr(task, "state", 0)
-        self.assertFalse(windows._task_state(task, states, False))
+        self.assertFalse(await windows._task_state(task, states, False))
 
     def test_store_registration_is_runtime_only(self):
         path = Path(__file__).resolve().parents[1] / "packaging/windows/AppxManifest.xml"

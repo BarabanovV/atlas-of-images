@@ -10,10 +10,10 @@ RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 VALUE_NAME = "Wallpaper Atlas"
 
 
-def _task_state(task, states, enabled):
+async def _task_state(task, states, enabled):
     state = task.state
     if enabled is True and state == states.DISABLED:
-        state = task.request_enable_async().get()
+        state = await task.request_enable_async()
     elif enabled is False and state == states.ENABLED:
         task.disable()
         state = task.state
@@ -23,13 +23,17 @@ def _task_state(task, states, enabled):
 
 
 def _packaged_startup(enabled):
+    import asyncio
     from winrt.runtime import ApartmentType, init_apartment, uninit_apartment
     from winrt.windows.applicationmodel import StartupTask, StartupTaskState
 
+    async def update():
+        task = await StartupTask.get_async("WallpaperAtlasStartup")
+        return await _task_state(task, StartupTaskState, enabled)
+
     init_apartment(ApartmentType.MULTI_THREADED)
     try:
-        task = StartupTask.get_async("WallpaperAtlasStartup").get()
-        return _task_state(task, StartupTaskState, enabled)
+        return asyncio.run(asyncio.wait_for(update(), timeout=3))
     finally:
         uninit_apartment()
 
@@ -39,7 +43,7 @@ def packaged_startup(enabled=None):
     try:
         with ThreadPoolExecutor(max_workers=1) as pool:
             return pool.submit(_packaged_startup, enabled).result()
-    except (ImportError, OSError, RuntimeError, AttributeError, ValueError):
+    except (ImportError, OSError, RuntimeError, AttributeError, ValueError, TypeError):
         import logging
         logging.getLogger(__name__).exception("Windows startup settings unavailable")
         return None
