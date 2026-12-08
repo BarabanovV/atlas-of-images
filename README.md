@@ -76,7 +76,7 @@ On Windows, closing the window hides it in the notification area while rotation 
 
 On Windows, choose and save a combination under **Settings → Shortcut for About this image** to open that card from any window while Atlas is running. The shortcut is off by default.
 
-Atlas works with Windows' native virtual desktop controls and needs no hotkey remapper. The Store build applies wallpapers to the active desktop. On Windows 11 build 26300 with one active display, the source build can also synchronize the wallpaper across virtual desktops.
+Atlas works with Windows' native virtual desktop controls and needs no hotkey remapper. During automatic rotation, Atlas restores the last rendered wallpaper when Explorer reports a virtual desktop switch. This keeps the timer and history intact. If Explorer does not expose the active desktop or the screen sizes have changed, the next rotation applies the artwork normally. On Windows 11 build 26300, the source build can also share the largest canvas across virtual desktops when all displays have the same aspect ratio.
 
 The interface defaults to English. Choose English, Russian, Spanish, or Catalan in Settings. The choice is saved locally. You can also pass `gui --language en|ru|es|ca` with a single language code. Each field falls back to its original language if a translation is unavailable. **Settings → About Atlas of Images** shows the app version, author, and license.
 

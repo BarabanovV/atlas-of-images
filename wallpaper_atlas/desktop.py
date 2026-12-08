@@ -1320,6 +1320,9 @@ def run_window(directory: Path, language: str | None, image_id: int | None, *, s
     root.protocol("WM_DELETE_WINDOW", desktop.close_window)
     if os.name == "nt":
         from .platforms.windows.hotkey import WallpaperHotkey
+        from .platforms.windows.workspaces import WorkspaceWatcher
+
+        WorkspaceWatcher(desktop)
 
         try:
             desktop.wallpaper_hotkey = WallpaperHotkey(root, desktop.show_wallpaper_info)
