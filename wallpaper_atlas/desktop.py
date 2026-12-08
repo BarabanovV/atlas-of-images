@@ -412,7 +412,7 @@ class Desktop:
             self.hotkey_key.grid(row=1, column=1, padx=6)
             self.hotkey_save = ttk.Button(hotkey_controls, command=self.save_wallpaper_hotkey)
             self.hotkey_save.grid(row=1, column=2, sticky="w")
-        if sys.platform == "linux":
+        if sys.platform in ("linux", "win32"):
             self.pointer_option = tk.BooleanVar(dialog, value=self.follow_pointer)
             self.pointer_control = switch(sheet, self.switch_images, variable=self.pointer_option,
                                           command=self.change_monitor)
@@ -602,8 +602,9 @@ class Desktop:
             self.language_picker.selection_clear()
             self.interval_label.configure(text=strings["interval"])
             self.catalog_button.configure(text=strings["categories"] + "…")
-            if sys.platform == "linux":
-                self.pointer_control.configure(text=strings["follow_pointer"])
+            if sys.platform in ("linux", "win32"):
+                label = "card_pointer" if sys.platform == "win32" else "follow_pointer"
+                self.pointer_control.configure(text=strings[label])
             self.update_excluded_count()
             self.about_button.configure(text=strings["about_app"] + "…")
             self.settings_close.configure(text=strings["close"])
@@ -1100,7 +1101,7 @@ class Desktop:
         if sys.platform == "win32":
             from .platforms.windows.monitors import foreground_work_area
 
-            monitor = foreground_work_area()
+            monitor = foreground_work_area(self.follow_pointer)
         else:
             monitor = self.window_monitor() if sys.platform == "linux" else None
         library = Library(self.directory)

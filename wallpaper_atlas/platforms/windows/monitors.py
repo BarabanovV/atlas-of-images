@@ -8,7 +8,7 @@ class MonitorInfo(ctypes.Structure):
     _fields_ = [("size", wt.DWORD), ("bounds", wt.RECT), ("work", wt.RECT), ("flags", wt.DWORD)]
 
 
-def foreground_work_area():
+def foreground_work_area(follow_pointer=False):
     user = ctypes.WinDLL("user32")
     user.GetForegroundWindow.restype = wt.HWND
     user.GetClassNameW.argtypes = (wt.HWND, wt.LPWSTR, ctypes.c_int)
@@ -18,10 +18,21 @@ def foreground_work_area():
     user.MonitorFromPoint.argtypes = (wt.POINT, wt.DWORD)
     user.MonitorFromPoint.restype = wt.HANDLE
     user.GetMonitorInfoW.argtypes = (wt.HANDLE, ctypes.POINTER(MonitorInfo))
-    return _work_area(user)
+    return _work_area(user, follow_pointer)
 
 
-def _work_area(user):
+def _pointer_area(user):
+    point = wt.POINT()
+    if user.GetCursorPos(ctypes.byref(point)):
+        return _read_area(user, user.MonitorFromPoint(point, 2))  # MONITOR_DEFAULTTONEAREST
+    return None
+
+
+def _work_area(user, follow_pointer=False):
+    if follow_pointer:
+        area = _pointer_area(user)
+        if area:
+            return area
     window = user.GetForegroundWindow()
     name = ctypes.create_unicode_buffer(256)
     if window and user.GetClassNameW(window, name, len(name)) and name.value not in (
@@ -31,10 +42,7 @@ def _work_area(user):
         if area:
             return area
     # Explorer's desktop can span all displays. Use the pointer in that case.
-    point = wt.POINT()
-    if user.GetCursorPos(ctypes.byref(point)):
-        return _read_area(user, user.MonitorFromPoint(point, 2))  # MONITOR_DEFAULTTONEAREST
-    return None
+    return None if follow_pointer else _pointer_area(user)
 
 
 def _read_area(user, monitor):

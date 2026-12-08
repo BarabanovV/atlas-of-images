@@ -38,6 +38,12 @@ class CardPlacementTests(unittest.TestCase):
         self.assertEqual(_work_area(self.user), (-1920, -120, 1920, 1040))
         self.user.GetCursorPos.assert_not_called()
 
+    def test_follow_pointer_wins_even_with_an_active_window_elsewhere(self):
+        self.assertEqual(_work_area(self.user, True), (0, 0, 3840, 2100))
+        self.user.GetForegroundWindow.assert_not_called()
+        self.user.GetCursorPos.return_value = False
+        self.assertEqual(_work_area(self.user, True), (-1920, -120, 1920, 1040))
+
     def test_desktop_and_taskbar_use_pointer(self):
         for name in ("Progman", "WorkerW", "Shell_TrayWnd", "Shell_SecondaryTrayWnd"):
             self.window_class(name)

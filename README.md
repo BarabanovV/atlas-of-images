@@ -1,16 +1,17 @@
 # Atlas of Images
 
-Atlas of Images is a desktop wallpaper app that brings paintings and images from space to your desktop. Browse a randomized selection, read the image card, or let the app rotate wallpapers on a timer. Windows and the experimental Ubuntu GNOME preview have a tray menu and optional sign-in launch.
+Explore paintings and space images on your desktop. Choose a theme, browse the catalog or let Atlas change the wallpaper on a timer. Open the image card to learn about the work and visit its source.
 
 ## Install Atlas of Images
 
-The public Windows installer is pending. [GitHub Releases](https://github.com/BarabanovV/atlas-of-images/releases) is where downloadable releases will appear. The GitHub **Download ZIP** option gives you the source code.
+- **Windows x64:** Open [Atlas of Images in Microsoft Store](https://apps.microsoft.com/detail/9P7H7DM38NGN), select **Install**, then open Atlas from Start.
+- **Ubuntu GNOME amd64:** Install [Atlas of Images from the Snap Store](https://snapcraft.io/atlas-of-images) or run `sudo snap install atlas-of-images`.
 
-To try Atlas today with Python installed, use the [Windows source preview](#windows-source-preview) or the [Ubuntu GNOME instructions](#run-on-ubuntu-gnome). Once Atlas opens, choose **Settings → Language → Català** to switch the interface to Catalan.
+Open **Settings → Categories** to choose what you see. Pick an interval in **Settings**, then start rotation in the main window. To change the interface language, use **Settings → Language**. For development, see the [Windows](#windows-source-preview) and [Ubuntu](#run-on-ubuntu-gnome) source instructions below.
 
 ## What’s on my desktop?
 
-The card shows the title, creator, date, and explanation where the source provides them. It links back to the source and shows available credits and usage terms. Descriptions use the original language when no translation is available. The development CLI can exclude catalog images from future rotations.
+The card shows the title, creator, date, and explanation where the source provides them. It links back to the source and shows available credits and usage terms. Descriptions use the original language when no translation is available.
 
 Browsing leaves the timer running. The countdown shows when the next change is due. While you browse, automatic changes leave your preview in place. Choose **Show current wallpaper** to return to the desktop image. **Set wallpaper** applies the visible preview and starts a full interval.
 
@@ -74,7 +75,9 @@ Click **Set wallpaper** to apply the preview, or **Start** in the footer to fetc
 
 On Windows, closing the window hides it in the notification area while rotation continues. Click the tray icon to reopen the window. **Next wallpaper** applies a new image from your selected categories, including when rotation is paused. **About this image** opens the card for the wallpaper last applied by Atlas. The menu also lets you pause rotation or quit. The **Start at Windows sign-in** switch in Settings enables background launch for the source build. In the packaged version, use **Windows startup settings…** after opening the application once.
 
-On Windows, choose and save a combination under **Settings → Shortcut for About this image** to open that card from any window while Atlas is running. The shortcut is off by default.
+On Windows, choose and save a combination under **Settings → Shortcut for About this image**. The shortcut is off by default. Windows Store 0.3.0 opens the card with this shortcut.
+
+**Next release:** Press the shortcut again to close the card. The open card follows successful wallpaper changes without moving or stealing focus. On Windows, enable **Open the image card on the display under the pointer** in Settings to use the mouse location even when another display has focus. With the switch off, Atlas prefers the active window. Move the pointer and reopen the card to move it to another monitor.
 
 Atlas works with Windows' native virtual desktop controls and needs no hotkey remapper. The Store build applies wallpapers to the active desktop. On Windows 11 build 26300 with one active display, the source build can also synchronize the wallpaper across virtual desktops.
 
