@@ -22,13 +22,16 @@ assert Gtk.MAJOR_VERSION == 3 and Indicator.Indicator
 data = collection.load(profile)
 assert data["records"]
 print("Catalog:", data["data_version"], len(data["records"]))
-set_startup(profile, True)
+assert desktop.new_install(profile, False)
+desktop.enable_first_login(profile, ubuntu_session=True)
 assert "Exec=atlas-of-images --startup" in entry_path(profile).read_text()
 set_startup(profile, False)
 instance = register(profile, True)
 assert register(profile, False) is None and instance.take_activation()
 
 library = Library(profile)
+assert not desktop.new_install(profile, False)
+assert not entry_path(profile).exists()
 try:
     library.import_records(collection.Selection(data, "all", "en").records())
     library.mark_applied(2)
