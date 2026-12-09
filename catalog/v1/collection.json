@@ -1,8 +1,8 @@
 {
-  "sha256": "1ad2fe3c7d5967765e274a9f8c77cfa53750f29abb7cd8881a736230e6d76c25",
+  "sha256": "ded4deed3449e6de4bcf944617c2ab82944c027e13828480396f99b475ce74c2",
   "catalog": {
     "rules_version": 1,
-    "data_version": "2026-12-09.3",
+    "data_version": "2026-12-09.4",
     "categories": {
       "all": {
         "en": "All",
@@ -66801,6 +66801,11 @@
         },
         "holding_institution": "Biblioteka Narodowa, Warszawa"
       }
-    ]
+    ],
+    "thematic_collections": {
+      "painting": [
+        "christmas"
+      ]
+    }
   }
 }
