@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tkinter as tk
 from tempfile import TemporaryDirectory
 from unittest import TestCase, skipUnless
 from unittest.mock import Mock, patch
@@ -11,10 +12,33 @@ from unittest.mock import Mock, patch
 from PIL import Image
 
 from wallpaper_atlas.platforms.ubuntu import startup, wallpaper
-from wallpaper_atlas.platforms.ubuntu.monitors import displays, primary_monitor, render, window_geometry, window_monitor
+from wallpaper_atlas.platforms.ubuntu.monitors import compositor_position, displays, primary_monitor, render, window_geometry, window_monitor
 
 
 class CompositionTests(TestCase):
+    @patch("tkinter.Toplevel")
+    def test_wait_for_mutter_to_finish_placing_the_probe(self, toplevel):
+        root = tk.Tcl()
+        root.wait_variable = lambda variable: root.tk.call("vwait", str(variable))
+        probe = toplevel.return_value
+
+        def configure():
+            placed = probe.bind.call_args.args[1]
+            placed(Mock(widget=probe, x=67, y=32, width=16, height=16))
+            root.after(5, placed, Mock(widget=probe, x=1784, y=376, width=16, height=16))
+
+        probe.deiconify.side_effect = configure
+        self.assertEqual(compositor_position(root), (1792, 384))
+        probe.destroy.assert_called_once()
+        self.assertFalse(root.tk.call("after", "info"))
+
+    @patch.dict(os.environ, {"XDG_SESSION_TYPE": "wayland", "XDG_CURRENT_DESKTOP": "GNOME"})
+    @patch("wallpaper_atlas.platforms.ubuntu.monitors.randr_monitors", return_value=[(0, 0, 1280, 800, True)])
+    @patch("wallpaper_atlas.platforms.ubuntu.monitors.compositor_position")
+    def test_single_monitor_skips_probe(self, position, screens):
+        self.assertEqual(window_monitor(Mock(), True), (0, 0, 1280, 800))
+        position.assert_not_called()
+
     @patch.dict(os.environ, {"XDG_SESSION_TYPE": "wayland", "XDG_CURRENT_DESKTOP": "ubuntu:GNOME"})
     @patch("wallpaper_atlas.platforms.ubuntu.monitors.randr_monitors")
     @patch("wallpaper_atlas.platforms.ubuntu.monitors.compositor_position")
