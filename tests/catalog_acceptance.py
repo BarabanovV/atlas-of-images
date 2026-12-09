@@ -8,6 +8,7 @@ import subprocess
 import sys
 import time
 import tkinter as tk
+from tkinter import ttk
 from unittest.mock import patch
 
 from PIL import Image
@@ -56,10 +57,46 @@ def verify_card(app):
 KEYS = ("painting/still-life", "space/space-galaxies")
 
 
+def check_picker(app, data, lang):
+    def children(parent):
+        for widget in parent.winfo_children():
+            yield widget
+            yield from children(widget)
+
+    def verify(initial, terms, expected):
+        saved = []
+        dialog = desktop.choose_catalog(app.root, app.strings, data, lang, initial,
+                                        lambda keys: saved.append(keys) or True)
+        dialog.update_idletasks()
+        widgets = list(children(dialog))
+        labels = [w.cget("text") for w in widgets if isinstance(w, tk.Label)]
+        assert labels.count(app.strings["thematic_collections"]) == 1
+
+        def click(text):
+            button, = (w for w in widgets if isinstance(w, (tk.Button, ttk.Button)) and w.cget("text") == text)
+            button.invoke()
+
+        for term in terms:
+            click(data["categories"][term][lang])
+        assert any(w.cget("text").endswith(f"{expected} / {len(data['records'])}")
+                   for w in widgets if isinstance(w, ttk.Label))
+        click(app.strings["save_categories"])
+        assert len(catalog.Selection(data, saved[0], lang).records()) == expected
+
+    for term, count in (("animal-painting", 7), ("cityscape", 2), ("abstract", 1),
+                        ("literature", 5), ("symbols-allegories", 2), ("christmas", 106)):
+        verify((), [term], count)
+    verify((), ["christmas", "history-painting"], 167)
+    verify(("painting",), ["christmas"], 652)
+    print(lang, data["data_version"], "category dialog counts, union and exclusions passed", flush=True)
+
+
 def choose(profile, data, lang):
     catalog.install(data, profile / "collection.json")
     keys = KEYS
     with window(profile, lang) as app:
+        if data["data_version"] == "2026-12-09.4":
+            check_picker(app, data, lang)
         for key in ("all", "painting", "space"):
             assert app.save_selection((key,))
             wait(app)

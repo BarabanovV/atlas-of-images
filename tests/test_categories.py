@@ -128,6 +128,56 @@ class CategoryTests(TestCase):
                 button(strings["save_categories" if commit else "cancel"]).invoke()
                 self.assertEqual(saved, [("painting/still-life", "space/space-galaxies")] if commit else [])
 
+    def test_thematic_collections_follow_catalog_without_changing_keys(self):
+        import tkinter as tk
+        from tkinter import ttk
+        from wallpaper_atlas.localization import STRINGS
+        from wallpaper_atlas.source_dialog import choose_catalog
+
+        try:
+            root = tk.Tk()
+        except tk.TclError as error:
+            self.skipTest(str(error))
+        self.addCleanup(root.destroy)
+
+        def widgets(parent):
+            for child in parent.winfo_children():
+                yield child
+                yield from widgets(child)
+
+        self.data["categories"]["untranslated"] = {"en": "Untranslated"}
+        self.data["categories"]["christmas"] = dict.fromkeys(STRINGS, "Christmas")
+        self.data["records"][0]["themes"] = [{"id": "christmas"}]
+        for lang, strings in STRINGS.items():
+            for groups in ([], ["unused", "untranslated"], ["christmas"], ["christmas", "flowers"]):
+                if groups:
+                    self.data["thematic_collections"] = {"painting": groups}
+                else:
+                    self.data.pop("thematic_collections", None)
+                saved = []
+                dialog = choose_catalog(root, strings, self.data, lang, ("painting/christmas",),
+                                        lambda keys: saved.append(keys) or True)
+                controls = list(widgets(dialog))
+                buttons = [w for w in controls if isinstance(w, (tk.Button, ttk.Button))]
+                titles = [w.cget("text") for w in buttons]
+                self.assertEqual(titles.count("Christmas"), 1)
+                self.assertNotIn("unused", titles)
+                self.assertNotIn("Untranslated", titles)
+                headers = [w for w in controls if isinstance(w, tk.Label)
+                           and w.cget("text") == strings["thematic_collections"]]
+                self.assertEqual(len(headers), int("christmas" in groups))
+                if headers:
+                    for title, key in (("Christmas", "christmas"), ("flowers", "flowers")):
+                        self.assertEqual(controls.index(buttons[titles.index(title)]) > controls.index(headers[0]),
+                                         key in groups)
+                if "flowers" in groups:
+                    buttons[titles.index("flowers")].invoke()
+                    buttons[titles.index("still-life")].invoke()
+                buttons[titles.index(strings["save_categories"])].invoke()
+                selection = Selection(self.data, saved[0], lang)
+                self.assertIn("painting/christmas", saved[0])
+                self.assertEqual(len(selection.records()), 2 if "flowers" in groups else 1)
+
     def test_partial_section_survives_saving_and_reopening(self):
         import tkinter as tk
         from tkinter import ttk

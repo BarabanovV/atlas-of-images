@@ -184,7 +184,14 @@ def choose_catalog(parent, strings, data, language, keys, on_save):
         section = tk.Frame(body, bg=surface)
         slots.append(section)
         panel = tk.Frame(section, bg=surface)
-        for term in (None, *terms):
+        thematic = set(data.get("thematic_collections", {}).get(domain, ()))
+        collections = [term for term in terms if term in thematic]
+        regular = [term for term in terms if term not in thematic]
+        for term in (None, *regular, *collections):
+            if collections and term == collections[0]:
+                tk.Frame(panel, height=1, bg="#EDE6DC").pack(fill="x", padx=pad, pady=pad // 2)
+                tk.Label(panel, text=strings["thematic_collections"], bg=surface, fg=accent,
+                         font=bold, anchor="w", padx=0).pack(fill="x", padx=pad, pady=(0, pad // 4))
             key = domain if term is None else f"{domain}/{term}"
             row = tk.Frame(section if not term else panel, background=surface)
             row.pack(fill="x", padx=pad, pady=round((8 if not term else 5) * scale))

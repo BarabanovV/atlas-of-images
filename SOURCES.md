@@ -4,7 +4,7 @@ Atlas 0.3.0 uses a [reviewed catalog](https://barabanovv.github.io/atlas-of-imag
 
 ## Collection and update policy
 
-The initial 0.3.0 snapshot contains 300 records. Atlas checks the public manifest at startup and daily. New editions follow review, independently of application releases. A failed validation leaves the last usable catalog in place. The table describes Atlas intake, not a guaranteed schedule from each provider.
+The initial 0.3.0 snapshot contains 300 records. Atlas checks the public manifest at startup and every 15 minutes. New editions follow review, independently of application releases. A failed validation leaves the last usable catalog in place. The table describes Atlas intake, not a guaranteed schedule from each provider.
 
 | Source | Coverage and key | Intake and image links | Rights checks |
 |---|---|---|---|
