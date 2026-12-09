@@ -1,4 +1,5 @@
 """Offline checks using synthetic provider records and disposable profiles."""
+from concurrent.futures import Future
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
@@ -34,6 +35,52 @@ def sample():
 
 
 class CollectionTests(TestCase):
+    def test_tray_poll_skips_overlap_and_retries_after_network_failure(self):
+        app = Mock(refreshing=False, busy=False, collection=sample())
+        app.root.grab_current.return_value = None
+        app.check_updates = lambda: Desktop.check_updates(app)
+        app.poll_catalog = lambda: Desktop.poll_catalog(app)
+        pending = Future()
+        app.updater.submit.return_value = pending
+        app.poll_catalog()
+        finish, timer = app.root.after.call_args_list
+        self.assertEqual(timer.args, (900_000, app.poll_catalog))
+        timer.args[1]()
+        app.updater.submit.assert_called_once_with(c.refresh, app.directory, "test")
+        pending.set_exception(TimeoutError())
+        with self.assertLogs("wallpaper_atlas.desktop", level="WARNING"):
+            finish.args[1]()
+        self.assertFalse(app.refreshing)
+        app.root.after.call_args.args[1]()
+        self.assertEqual(app.updater.submit.call_count, 2)
+        app.schedule_rotation.assert_not_called()
+        app.navigate.assert_not_called()
+
+    def test_equal_or_older_version_downloads_only_manifest(self):
+        with TemporaryDirectory() as tmp:
+            for version in ("2026-12-09.3", "2026-12-09.2"):
+                manifest = dict(schema_version=1, data_version=version, file="collection.json")
+                with patch.object(c, "download", return_value=c.json.dumps(manifest)) as download:
+                    self.assertFalse(c.refresh(Path(tmp), "2026-12-09.3"))
+                    download.assert_called_once_with("manifest.json", 16384)
+
+    @patch("wallpaper_atlas.desktop.Rotation")
+    @patch("wallpaper_atlas.desktop.load")
+    def test_refresh_preserves_active_rotation_deadline(self, load, rotation):
+        app = Mock(refreshing=False, busy=False, collection=sample(), auto=True,
+                   strings={"categories": "Categories"})
+        app.root.grab_current.return_value = None
+        app.rotation.deadline = 12345
+        app.schedule_rotation = lambda: Desktop.schedule_rotation(app)
+        app.updater.submit.return_value = Future()
+        app.updater.submit.return_value.set_result(True)
+        load.return_value = dict(sample(), data_version="2026-12-09.3")
+        Desktop.check_updates(app)
+        app.root.after.call_args.args[1]()
+        self.assertIs(app.collection, load.return_value)
+        self.assertEqual(rotation.call_args.kwargs["deadline"], 12345)
+        app.navigate.assert_not_called()
+
     def test_update_keeps_last_good_snapshot(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -605,9 +605,9 @@ class Desktop:
 
         self.root.after(500, finish)
 
-    def daily_update(self):
+    def poll_catalog(self):
         self.check_updates()
-        self.root.after(86_400_000, self.daily_update)
+        self.root.after(15 * 60 * 1000, self.poll_catalog)
 
     def translate(self):
         self.browse.configure(text=self.strings["categories" if self.collection["records"] else "retry"] + "…")
@@ -1449,7 +1449,7 @@ def run_window(directory: Path, language: str | None, image_id: int | None, *, s
     desktop = Desktop(root, directory, language or (saved if saved in LANGUAGES else "en"), image_id,
                       auto=auto, interval=interval if interval in INTERVALS else "10")
     desktop.updater = ThreadPoolExecutor(max_workers=1)
-    root.after(12000 if desktop.collection["records"] else 0, desktop.daily_update)
+    root.after(12000 if desktop.collection["records"] else 0, desktop.poll_catalog)
     root.protocol("WM_DELETE_WINDOW", desktop.close_window)
     if os.name == "nt":
         try:
