@@ -54,8 +54,9 @@ def randr_monitors():
         yield x, y, width, height, "*" in fields[1]
 
 
-def window_monitor(root, follow_pointer):
-    screens = list(randr_monitors())
+def window_monitor(root, follow_pointer, screens=None):
+    if screens is None:
+        screens = list(randr_monitors())
     point = None
     if follow_pointer and len(screens) > 1:
         if (os.environ.get("XDG_SESSION_TYPE") == "wayland"

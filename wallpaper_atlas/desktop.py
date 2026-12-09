@@ -194,6 +194,7 @@ class Desktop:
         self.style.configure("Hint.TLabel", foreground=MUTED, font=(family, 9))
         self.switch_images = switch_style(root, scale)
         self.article_fonts = (family, serif)
+        self.text_scale = 1.0
 
         controls = ttk.Frame(root, padding=(20, 12, 20, 14))
         controls.pack(fill="x")
@@ -259,6 +260,7 @@ class Desktop:
         article_frame = ttk.Frame(card)
         article_frame.pack(fill="both", expand=True)
         self.article = self.make_article(article_frame)
+        self.refresh_text_scale()
 
         self.preview.bind("<Configure>", self.schedule_preview)
         self.preview.bind("<Unmap>", self.release_preview)
@@ -272,10 +274,34 @@ class Desktop:
         self.update_controls()
         root.after_idle(lambda: self.navigate(1, automatic=self.auto and image_id is None))
 
-    def make_article(self, parent):
+    def refresh_text_scale(self):
+        if sys.platform != "linux":
+            return
+        from .platforms.ubuntu.typography import display_scales
+
         family, serif = self.article_fonts
+        self.canvas_scale, scale = display_scales(self.root, family, self.screens)
+        if scale == self.text_scale:
+            return
+        self.text_scale = scale
+        self.style.configure(".", font=(family, round(10 * scale)))
+        self.style.configure("Brand.TLabel", font=(serif, round(22 * scale)))
+        self.style.configure("Section.TLabel", font=(family, round(10 * scale), "bold"))
+        self.style.configure("Hint.TLabel", font=(family, round(9 * scale)))
+        self.set_article_fonts(self.article)
+        if self.wallpaper_info is not None and self.wallpaper_info.winfo_exists():
+            self.set_article_fonts(self.info_article)
+
+    def set_article_fonts(self, article):
+        family, serif = self.article_fonts
+        article.configure(font=(family, round(11 * self.text_scale)))
+        article.tag_configure("title", font=(serif, round(21 * self.text_scale)), foreground=INK, spacing3=12)
+        article.tag_configure("meta", foreground=MUTED)
+        article.tag_configure("rights", font=(family, round(9 * self.text_scale)), foreground=MUTED)
+
+    def make_article(self, parent):
         article = tk.Text(parent, wrap="word", state="disabled", width=1, height=1,
-                          background=SURFACE, foreground=INK, font=(family, 11),
+                          background=SURFACE, foreground=INK,
                           relief="flat", highlightthickness=0,
                           padx=round(22 * self.ui_scale), pady=round(18 * self.ui_scale),
                           spacing1=2, spacing3=4)
@@ -283,9 +309,7 @@ class Desktop:
         article.configure(yscrollcommand=scrollbar.set)
         scrollbar.pack(side="right", fill="y")
         article.pack(side="left", fill="both", expand=True)
-        article.tag_configure("title", font=(serif, 21), foreground=INK, spacing3=12)
-        article.tag_configure("meta", foreground=MUTED)
-        article.tag_configure("rights", font=(family, 9), foreground=MUTED)
+        self.set_article_fonts(article)
         return article
 
     @property
@@ -476,9 +500,10 @@ class Desktop:
         self.about_button.focus_set()
 
     def window_monitor(self):
-        from .platforms.ubuntu.monitors import window_monitor
+        from .platforms.ubuntu.monitors import randr_monitors, window_monitor
 
-        return window_monitor(self.root, self.follow_pointer)
+        self.screens = list(randr_monitors())
+        return window_monitor(self.root, self.follow_pointer, self.screens)
 
     def place_main_window(self):
         from .platforms.ubuntu.monitors import window_geometry
@@ -502,6 +527,7 @@ class Desktop:
         if sys.platform == "linux":
             self.root.attributes("-zoomed", False)
             self.place_main_window()
+            self.refresh_text_scale()
         self.root.deiconify()
         self.queue_preload()
         self.root.lift()
@@ -1105,6 +1131,7 @@ class Desktop:
             monitor = foreground_work_area(self.follow_pointer)
         else:
             monitor = self.window_monitor() if sys.platform == "linux" else None
+            self.refresh_text_scale()
         library = Library(self.directory)
         try:
             record = library.applied()
@@ -1115,11 +1142,11 @@ class Desktop:
         dialog = self.wallpaper_info = tk.Toplevel(self.root)
         dialog.title(strings["tray_about"])
         width, height = round(540 * self.ui_scale), round(390 * self.ui_scale)
-        if sys.platform == "linux" and record is not None:
+        if sys.platform == "linux":
             # XWayland can scale the text independently of Tk's reported screen DPI.
-            body = font.Font(root=dialog, font=(self.article_fonts[0], 11))
-            width = min(max(680, 72 * body.measure("0")), round(dialog.winfo_screenwidth() * 0.85))
-            height = min(max(460, 17 * body.metrics("linespace")), round(dialog.winfo_screenheight() * 0.8))
+            body = font.Font(root=dialog, font=self.article.cget("font"))
+            width = max(round(680 * self.canvas_scale), 72 * body.measure("0"))
+            height = max(round(460 * self.canvas_scale), 17 * body.metrics("linespace"))
         if monitor is not None:
             x, y, w, h = monitor
             width, height = min(width, round(.85 * w)), min(height, round(.8 * h))

@@ -12,7 +12,17 @@ from unittest.mock import Mock, patch
 from PIL import Image
 
 from wallpaper_atlas.platforms.ubuntu import startup, wallpaper
+from wallpaper_atlas.platforms.ubuntu.typography import font_factor
 from wallpaper_atlas.platforms.ubuntu.monitors import compositor_position, displays, primary_monitor, render, window_geometry, window_monitor
+
+
+class TypographyTests(TestCase):
+    def test_mixed_dpi_after_login_and_after_relaunch(self):
+        self.assertEqual(font_factor(8960, 4480, 322, 322), 2)
+        self.assertEqual(font_factor(8960, 4480, 653, 322), 1)
+        self.assertEqual(font_factor(1280, 1280, 345, 346), 1)
+        self.assertEqual(font_factor(1280, 1280, 690, 345), 0.5)
+        self.assertEqual(font_factor(0, 0, 345, 346), 1)
 
 
 class CompositionTests(TestCase):
