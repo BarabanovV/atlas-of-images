@@ -55,9 +55,9 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m wallpaper_atlas gui
 ```
 
-Choose **Categories** in the main window or in Settings. Expand a section and select any combination of genres and topics. The total counts each matching work once. **All** resets the selection. Cancel leaves the current selection unchanged. Atlas preserves earlier single-category choices and asks users of legacy feeds to choose categories explicitly. Missing categories never switch the app to a broader selection.
+Choose **Categories** in the main window or in Settings. Expand a section and select any combination of genres and topics. Under **Painting**, **Thematic collections** groups curated subjects such as Christmas and New Year. You can combine them with genres. The total counts each matching work once. **All** resets the selection. Cancel leaves the current selection unchanged. Atlas preserves earlier single-category choices and asks users of legacy feeds to choose categories explicitly. Missing categories never switch the app to a broader selection.
 
-To try the [reviewed catalog](https://barabanovv.github.io/atlas-of-images/) in an isolated profile, run the following PowerShell commands from the checkout after installing the source preview. A source checkout downloads its first snapshot automatically. Atlas checks GitHub Pages at startup and every 24 hours. It validates the manifest, checksums, source eligibility and categories before replacing the local snapshot. A failed download leaves the existing catalog in place. Images are downloaded on demand.
+To try the [reviewed catalog](https://barabanovv.github.io/atlas-of-images/) in an isolated profile, run the following PowerShell commands from the checkout after installing the source preview. A source checkout downloads its first snapshot automatically. Atlas checks GitHub Pages at startup and every 15 minutes, including while running in the tray. Only a newer catalog version triggers a full catalog download. It validates the manifest, checksums, source eligibility and categories before replacing the local snapshot. A failed download leaves the existing catalog in place. Images are downloaded on demand.
 
 ```powershell
 New-Item -ItemType Directory -Force .\atlas-data | Out-Null

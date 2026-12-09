@@ -209,6 +209,14 @@ for code, labels in {
 }.items():
     STRINGS[code].update(zip(("ubuntu_startup", "ubuntu_hotkey_error"), labels, strict=True))
 
+for code, label in {
+    "en": "Thematic collections",
+    "ru": "Тематические подборки",
+    "es": "Colecciones temáticas",
+    "ca": "Col·leccions temàtiques",
+}.items():
+    STRINGS[code]["thematic_collections"] = label
+
 for code, labels in {
     "en": ("Entire collection", "Save", "Favorites", "Add to favorites", "Remove from favorites",
            "Show favorites more often", "Remove", "No favorites yet"),

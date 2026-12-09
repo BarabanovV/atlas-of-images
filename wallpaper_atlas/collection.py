@@ -126,6 +126,12 @@ def validate(data):
                 raise ValueError("Empty catalog text")
     if domains != {"painting", "space"} or len(genres) < 5 or genres & {"all", "legacy", *domains, *topics}:
         raise ValueError("Incomplete collection or reserved genre ID")
+    collections = data.get("thematic_collections", {})
+    if not isinstance(collections, dict) or any(
+        not isinstance(terms, list) or not all(isinstance(term, str) for term in terms)
+        for terms in collections.values()
+    ):
+        raise ValueError("Invalid thematic collections")
     for key, labels in data["categories"].items():
         if not isinstance(labels, dict) or not all(isinstance(label, str) for label in labels.values()):
             raise ValueError(f"Invalid category labels for {key}")
@@ -258,7 +264,7 @@ def category_groups(data):
         groups.setdefault(row["domain"], set()).update(classifications(row))
     labels = data["categories"]
     return {domain: tuple(key for key in labels if key in groups[domain] and
-                          all(labels[key].get(lang) for lang in ("en", "ru", "es", "ca")))
+                          all(labels[key].get(lang, "").strip() for lang in ("en", "ru", "es", "ca")))
             for domain in labels if domain in groups}
 
 
