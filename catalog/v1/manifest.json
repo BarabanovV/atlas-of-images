@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "data_version": "2026-12-08.4",
+  "data_version": "2026-12-09.1",
   "file": "collection.json",
-  "sha256": "aad1dffb2e928a0d3aaa67f8f33ec4078a3950e071fc494ac52361bf6867ef3d",
+  "sha256": "d7ffdb7a10ed57bf8a017bdb53994279749fc21061b9146f70c5e513404c1908",
   "records": 750,
   "counts": {
     "painting": 656,

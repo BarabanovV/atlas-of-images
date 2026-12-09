@@ -1,8 +1,8 @@
 {
-  "sha256": "d7a9f8d35c2815c4ae05742e21330918338bf1674103b0b00291852aba8fdadb",
+  "sha256": "7dd93f2a925eaf8c0aa57079e4976588442d654fadc33694b2ff706393674829",
   "catalog": {
     "rules_version": 1,
-    "data_version": "2026-12-08.4",
+    "data_version": "2026-12-09.1",
     "categories": {
       "all": {
         "en": "All",
@@ -99,6 +99,42 @@
         "ru": "Галактики",
         "es": "Galaxias",
         "ca": "Galàxies"
+      },
+      "animal-painting": {
+        "en": "Animal painting",
+        "ru": "Анималистика",
+        "es": "Pintura de animales",
+        "ca": "Pintura d’animals"
+      },
+      "cityscape": {
+        "en": "Cityscape",
+        "ru": "Городской пейзаж",
+        "es": "Paisaje urbano",
+        "ca": "Paisatge urbà"
+      },
+      "abstract": {
+        "en": "Abstract",
+        "ru": "Абстракция",
+        "es": "Abstracto",
+        "ca": "Abstracte"
+      },
+      "literature": {
+        "en": "Literature",
+        "ru": "Литература",
+        "es": "Literatura",
+        "ca": "Literatura"
+      },
+      "symbols-allegories": {
+        "en": "Symbols and allegories",
+        "ru": "Символы и аллегории",
+        "es": "Símbolos y alegorías",
+        "ca": "Símbols i al·legories"
+      },
+      "christmas": {
+        "en": "Christmas",
+        "ru": "Рождество",
+        "es": "Navidad",
+        "ca": "Nadal"
       }
     },
     "records": [
@@ -25738,7 +25774,10 @@
           {
             "id": "animals"
           }
-        ]
+        ],
+        "genre": {
+          "id": "animal-painting"
+        }
       },
       {
         "schema_version": 1,
@@ -25897,7 +25936,12 @@
               "translation_source_hash": "6dc5937a10dbeb9aa77b491ddc1f7ceeed8802ac7f343c4c432622c9245506c8"
             }
           }
-        }
+        },
+        "themes": [
+          {
+            "id": "symbols-allegories"
+          }
+        ]
       },
       {
         "schema_version": 1,
@@ -26143,7 +26187,10 @@
           {
             "id": "animals"
           }
-        ]
+        ],
+        "genre": {
+          "id": "animal-painting"
+        }
       },
       {
         "schema_version": 1,
@@ -27719,7 +27766,12 @@
               "translation_source_hash": "e1cd1f971c6615fcea72314ecd05862ff0b6e5a7ab812ec3875fbc82f969589f"
             }
           }
-        }
+        },
+        "themes": [
+          {
+            "id": "literature"
+          }
+        ]
       },
       {
         "schema_version": 1,
@@ -28040,7 +28092,10 @@
           {
             "id": "forest"
           }
-        ]
+        ],
+        "genre": {
+          "id": "animal-painting"
+        }
       },
       {
         "schema_version": 1,
@@ -28840,7 +28895,10 @@
           {
             "id": "animals"
           }
-        ]
+        ],
+        "genre": {
+          "id": "animal-painting"
+        }
       },
       {
         "schema_version": 1,
@@ -32286,7 +32344,15 @@
               "translation_source_hash": "240477040dfaebfc44c3bfd17948bb4943fb124da790f8fc5b39ee475df0798d"
             }
           }
-        }
+        },
+        "themes": [
+          {
+            "id": "symbols-allegories"
+          },
+          {
+            "id": "literature"
+          }
+        ]
       },
       {
         "schema_version": 1,
@@ -32442,7 +32508,10 @@
           {
             "id": "animals"
           }
-        ]
+        ],
+        "genre": {
+          "id": "animal-painting"
+        }
       },
       {
         "schema_version": 1,
@@ -32521,7 +32590,10 @@
           {
             "id": "animals"
           }
-        ]
+        ],
+        "genre": {
+          "id": "animal-painting"
+        }
       },
       {
         "schema_version": 1,
@@ -33226,7 +33298,12 @@
               "translation_source_hash": "d8b0490e14b24066cfddd0c1a444694a5adb6e7a6b696c10359f68f8953e4829"
             }
           }
-        }
+        },
+        "themes": [
+          {
+            "id": "literature"
+          }
+        ]
       },
       {
         "schema_version": 1,
@@ -33690,7 +33767,10 @@
           {
             "id": "animals"
           }
-        ]
+        ],
+        "genre": {
+          "id": "animal-painting"
+        }
       },
       {
         "schema_version": 1,
@@ -34154,6 +34234,13 @@
               "translation_source_hash": "9c9444f46d1147554a24e0b8f264042e6b9189fccc44193ef37d642f75757f3b"
             }
           }
+        },
+        "facets": {
+          "style": [
+            {
+              "id": "abstract"
+            }
+          ]
         }
       },
       {
@@ -34870,7 +34957,10 @@
           {
             "id": "cities"
           }
-        ]
+        ],
+        "genre": {
+          "id": "cityscape"
+        }
       },
       {
         "schema_version": 1,
@@ -39976,6 +40066,9 @@
         "themes": [
           {
             "id": "religion"
+          },
+          {
+            "id": "christmas"
           }
         ],
         "title": {
@@ -41152,6 +41245,9 @@
         "themes": [
           {
             "id": "religion"
+          },
+          {
+            "id": "christmas"
           }
         ],
         "title": {
@@ -44256,6 +44352,9 @@
         "themes": [
           {
             "id": "religion"
+          },
+          {
+            "id": "christmas"
           }
         ],
         "title": {
@@ -53026,6 +53125,9 @@
         "themes": [
           {
             "id": "religion"
+          },
+          {
+            "id": "christmas"
           }
         ],
         "title": {
