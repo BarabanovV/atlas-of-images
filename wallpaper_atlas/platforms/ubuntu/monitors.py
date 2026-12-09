@@ -54,8 +54,9 @@ def randr_monitors():
         yield x, y, width, height, "*" in fields[1]
 
 
-def window_monitor(root, follow_pointer):
-    screens = list(randr_monitors())
+def window_monitor(root, follow_pointer, screens=None):
+    if screens is None:
+        screens = list(randr_monitors())
     point = None
     if follow_pointer and len(screens) > 1:
         if (os.environ.get("XDG_SESSION_TYPE") == "wayland"
@@ -69,8 +70,8 @@ def window_monitor(root, follow_pointer):
 def compositor_position(root):
     """Ask Mutter to place a transparent splash on the current output.
 
-    XWayland's pointer can be stale over native Wayland surfaces. The first
-    Map event still has Tk's origin, so wait for the compositor's Configure.
+    XWayland's pointer can be stale over native Wayland surfaces. Mutter can
+    report a temporary work-area origin before centering the splash.
     """
     import tkinter as tk
 
@@ -78,12 +79,15 @@ def compositor_position(root):
     probe.withdraw()
     ready = tk.BooleanVar(root)
     position = None
+    settle = None
 
     def placed(event):
-        nonlocal position
+        nonlocal position, settle
         if event.widget == probe and (event.x or event.y):
             position = event.x + event.width // 2, event.y + event.height // 2
-            ready.set(True)
+            if settle is not None:
+                root.after_cancel(settle)
+            settle = root.after(50, ready.set, True)
 
     timeout = root.after(200, ready.set, True)
     try:
@@ -97,6 +101,8 @@ def compositor_position(root):
         return position
     finally:
         root.after_cancel(timeout)
+        if settle is not None:
+            root.after_cancel(settle)
         probe.destroy()
 
 
