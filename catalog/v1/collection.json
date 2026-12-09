@@ -1,8 +1,8 @@
 {
-  "sha256": "39bbf1d4235533ea5c18aba2b5e492627c3378be368a68f00ea2be9be73e5d6e",
+  "sha256": "1ad2fe3c7d5967765e274a9f8c77cfa53750f29abb7cd8881a736230e6d76c25",
   "catalog": {
     "rules_version": 1,
-    "data_version": "2026-12-09.2",
+    "data_version": "2026-12-09.3",
     "categories": {
       "all": {
         "en": "All",
@@ -131,16 +131,10 @@
         "ca": "Símbols i al·legories"
       },
       "christmas": {
-        "en": "Christmas",
-        "ru": "Рождество",
-        "es": "Navidad",
-        "ca": "Nadal"
-      },
-      "new-year": {
-        "en": "New Year",
-        "ru": "Новый год",
-        "es": "Año Nuevo",
-        "ca": "Cap d’Any"
+        "en": "Christmas and New Year",
+        "ru": "Рождество и Новый год",
+        "es": "Navidad y Año Nuevo",
+        "ca": "Nadal i Cap d’Any"
       }
     },
     "records": [
@@ -61748,6 +61742,9 @@
           },
           {
             "id": "festivities"
+          },
+          {
+            "id": "christmas"
           }
         ],
         "title": {
@@ -62078,6 +62075,9 @@
           },
           {
             "id": "festivities"
+          },
+          {
+            "id": "christmas"
           }
         ],
         "genre": {
@@ -62162,6 +62162,9 @@
           },
           {
             "id": "festivities"
+          },
+          {
+            "id": "christmas"
           }
         ],
         "genre": {
@@ -62327,6 +62330,9 @@
           },
           {
             "id": "festivities"
+          },
+          {
+            "id": "christmas"
           }
         ],
         "title": {
@@ -62408,6 +62414,9 @@
           },
           {
             "id": "religion"
+          },
+          {
+            "id": "christmas"
           }
         ],
         "genre": {
@@ -66696,6 +66705,9 @@
           },
           {
             "id": "children"
+          },
+          {
+            "id": "christmas"
           }
         ],
         "genre": {
@@ -66779,6 +66791,9 @@
           },
           {
             "id": "children"
+          },
+          {
+            "id": "christmas"
           }
         ],
         "genre": {
