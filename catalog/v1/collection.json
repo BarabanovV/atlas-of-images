@@ -1,8 +1,8 @@
 {
-  "sha256": "ded4deed3449e6de4bcf944617c2ab82944c027e13828480396f99b475ce74c2",
+  "sha256": "63e74f6d08f619291478fb2176bc03dd52e919e96aa2450e12b086f172eb9bc6",
   "catalog": {
     "rules_version": 1,
-    "data_version": "2026-12-09.4",
+    "data_version": "2026-12-10.1",
     "categories": {
       "all": {
         "en": "All",
@@ -66800,6 +66800,4511 @@
           "id": "genre-scene"
         },
         "holding_institution": "Biblioteka Narodowa, Warszawa"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "9bf245465a8bc7770d1cdd8793812344d1bfffff4cb9d2fbad4c621081669f4e",
+        "record_id": "145061487",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Georg_Sch%C3%B6bel_-_Weihnachtsmarkt.jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "c. 1890–1891",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Christmas Market"
+          },
+          "translations": {
+            "ru": {
+              "text": "Рождественская ярмарка",
+              "origin": "editorial",
+              "translation_source_hash": "59c7638449dea27bf8496bb3c3e29e2c1670bd4c2e1b95f303d52f678dfbb3b2"
+            },
+            "es": {
+              "text": "Mercado de Navidad",
+              "origin": "editorial",
+              "translation_source_hash": "59c7638449dea27bf8496bb3c3e29e2c1670bd4c2e1b95f303d52f678dfbb3b2"
+            },
+            "ca": {
+              "text": "Mercat de Nadal",
+              "origin": "editorial",
+              "translation_source_hash": "59c7638449dea27bf8496bb3c3e29e2c1670bd4c2e1b95f303d52f678dfbb3b2"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Lanterns light the stalls from within. A little fir tree rises above the crowd of shoppers."
+          },
+          "translations": {
+            "ru": {
+              "text": "Фонари освещают прилавки изнутри. Над толпой покупателей возвышается маленькая ёлка.",
+              "origin": "editorial",
+              "translation_source_hash": "eaacc54f3dfd36afd3945f45c986f772b43f6326bb1f393a8777f1f22615e0d4"
+            },
+            "es": {
+              "text": "Los faroles iluminan los puestos desde dentro. Un pequeño abeto sobresale entre la multitud.",
+              "origin": "editorial",
+              "translation_source_hash": "eaacc54f3dfd36afd3945f45c986f772b43f6326bb1f393a8777f1f22615e0d4"
+            },
+            "ca": {
+              "text": "Els fanals il·luminen les parades des de dins. Un petit avet sobresurt entre la gent.",
+              "origin": "editorial",
+              "translation_source_hash": "eaacc54f3dfd36afd3945f45c986f772b43f6326bb1f393a8777f1f22615e0d4"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Georg_Sch%C3%B6bel_-_Weihnachtsmarkt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Georg_Sch%C3%B6bel_-_Weihnachtsmarkt.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Georg_Sch%C3%B6bel_-_Weihnachtsmarkt.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 4146,
+          "height": 2652
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Georg Schöbel"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "dbcd78126cb4759a5362690d89f03c670ed363b0c4a3c03dce60b32375c5bb90",
+        "record_id": "161122180",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Emmerich_Kirall_Wien_Christkindlmarkt_am_Hof.jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "1930",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "The Old Christmas Market on Am Hof, Vienna"
+          },
+          "translations": {
+            "ru": {
+              "text": "Старая рождественская ярмарка на площади Ам-Хоф в Вене",
+              "origin": "editorial",
+              "translation_source_hash": "e1e39f3bef737b662a8f13c20944832d224fe61b63746001064c75be978b288d"
+            },
+            "es": {
+              "text": "El antiguo mercado navideño de la plaza Am Hof de Viena",
+              "origin": "editorial",
+              "translation_source_hash": "e1e39f3bef737b662a8f13c20944832d224fe61b63746001064c75be978b288d"
+            },
+            "ca": {
+              "text": "L’antic mercat de Nadal de la plaça Am Hof de Viena",
+              "origin": "editorial",
+              "translation_source_hash": "e1e39f3bef737b662a8f13c20944832d224fe61b63746001064c75be978b288d"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Footprints and wheel tracks meet in front of the snowy stalls. In the distance stands the monument that marks Vienna’s Am Hof square."
+          },
+          "translations": {
+            "ru": {
+              "text": "Перед заснеженными торговыми рядами сходятся следы прохожих и колеи экипажей. За палатками виден памятник на венской площади Ам-Хоф.",
+              "origin": "editorial",
+              "translation_source_hash": "cc77d152ebb78edd97753c9cf2189c532e0172b2ec94cffdff504a6f21a82873"
+            },
+            "es": {
+              "text": "Las huellas y las rodadas se cruzan ante los puestos nevados. Al fondo se alza el monumento de la plaza Am Hof de Viena.",
+              "origin": "editorial",
+              "translation_source_hash": "cc77d152ebb78edd97753c9cf2189c532e0172b2ec94cffdff504a6f21a82873"
+            },
+            "ca": {
+              "text": "Les petjades i les roderes es creuen davant les parades nevades. Al fons s’alça el monument de la plaça Am Hof de Viena.",
+              "origin": "editorial",
+              "translation_source_hash": "cc77d152ebb78edd97753c9cf2189c532e0172b2ec94cffdff504a6f21a82873"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Emmerich_Kirall_Wien_Christkindlmarkt_am_Hof.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Emmerich_Kirall_Wien_Christkindlmarkt_am_Hof.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Emmerich_Kirall_Wien_Christkindlmarkt_am_Hof.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 5000,
+          "height": 3465
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "genre": {
+          "id": "cityscape"
+        },
+        "creators": [
+          "Emmerich Kirall"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "6733bc26e4a0979bffe4ee55f0b8f5d20b776482103648b6bb409de6d1320d8f",
+        "record_id": "113136004",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Rose_O%27Neill_-_When_We_All_Believe_(Santa_Claus_and_children_illustration_from_the_1903_December_2_issue_of_Puck).jpg",
+        "credit_line": "Restoration by Adam Cuerden · Wikimedia Commons",
+        "creation_date": "1903",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "When We All Believe"
+          },
+          "translations": {
+            "ru": {
+              "text": "Когда мы все верим",
+              "origin": "editorial",
+              "translation_source_hash": "65a8340c2e75ee864db8e88fcae8a06a6b4e5e098bddfc2a79dc34db4f0a48fd"
+            },
+            "es": {
+              "text": "Cuando todos creemos",
+              "origin": "editorial",
+              "translation_source_hash": "65a8340c2e75ee864db8e88fcae8a06a6b4e5e098bddfc2a79dc34db4f0a48fd"
+            },
+            "ca": {
+              "text": "Quan tots hi creiem",
+              "origin": "editorial",
+              "translation_source_hash": "65a8340c2e75ee864db8e88fcae8a06a6b4e5e098bddfc2a79dc34db4f0a48fd"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Children press in from every side. A small boy in a checked shirt stands face to face with Santa."
+          },
+          "translations": {
+            "ru": {
+              "text": "Дети обступили Санту со всех сторон. Малыш в клетчатой рубашке оказался с ним лицом к лицу.",
+              "origin": "editorial",
+              "translation_source_hash": "33f66ee2a7cb480a70fe4bc8e8481852ec5497b42a114cf253a7de5617c11c7d"
+            },
+            "es": {
+              "text": "Los niños rodean a Papá Noel. Un pequeño con camisa de cuadros se encuentra cara a cara con él.",
+              "origin": "editorial",
+              "translation_source_hash": "33f66ee2a7cb480a70fe4bc8e8481852ec5497b42a114cf253a7de5617c11c7d"
+            },
+            "ca": {
+              "text": "Els infants envolten el Pare Noel. Un menut amb camisa de quadres s’hi troba cara a cara.",
+              "origin": "editorial",
+              "translation_source_hash": "33f66ee2a7cb480a70fe4bc8e8481852ec5497b42a114cf253a7de5617c11c7d"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Rose_O%27Neill_-_When_We_All_Believe_%28Santa_Claus_and_children_illustration_from_the_1903_December_2_issue_of_Puck%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Rose_O%27Neill_-_When_We_All_Believe_(Santa_Claus_and_children_illustration_from_the_1903_December_2_issue_of_Puck).jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Rose_O%27Neill_-_When_We_All_Believe_(Santa_Claus_and_children_illustration_from_the_1903_December_2_issue_of_Puck).jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 7696,
+          "height": 5152
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          },
+          {
+            "id": "children"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Rose O’Neill"
+        ],
+        "holding_institution": "Library of Congress"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "4ef65bc40bbaf154cafa6044772946082ffb5127b1257aa20acf81c752988ae7",
+        "record_id": "24039016",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Pieter_Brueghel_de_Jonge_-_De_volkstelling_in_Betlehem_(KMSKA).jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "17th century",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "The Census at Bethlehem"
+          },
+          "translations": {
+            "ru": {
+              "text": "Перепись в Вифлееме",
+              "origin": "editorial",
+              "translation_source_hash": "c43a96b40957673ffd16d406513f1fc3c9bdb11f1749f6319c61afac4e5274da"
+            },
+            "es": {
+              "text": "El censo en Belén",
+              "origin": "editorial",
+              "translation_source_hash": "c43a96b40957673ffd16d406513f1fc3c9bdb11f1749f6319c61afac4e5274da"
+            },
+            "ca": {
+              "text": "El cens a Betlem",
+              "origin": "editorial",
+              "translation_source_hash": "c43a96b40957673ffd16d406513f1fc3c9bdb11f1749f6319c61afac4e5274da"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Brueghel sets the story of the census in a snowbound village. Beyond the queue at the inn, children play on the frozen water."
+          },
+          "translations": {
+            "ru": {
+              "text": "Брейгель переносит историю переписи в заснеженную деревню. За очередью у постоялого двора на льду играют дети.",
+              "origin": "editorial",
+              "translation_source_hash": "50ac065c0a64a3243bfcac473fce19480a2231451d1d1b504773b75f9ecff427"
+            },
+            "es": {
+              "text": "Brueghel sitúa el censo en una aldea nevada. Más allá de la cola ante la posada, los niños juegan sobre el hielo.",
+              "origin": "editorial",
+              "translation_source_hash": "50ac065c0a64a3243bfcac473fce19480a2231451d1d1b504773b75f9ecff427"
+            },
+            "ca": {
+              "text": "Brueghel situa el cens en un poble nevat. Més enllà de la cua davant l’hostal, els infants juguen sobre el gel.",
+              "origin": "editorial",
+              "translation_source_hash": "50ac065c0a64a3243bfcac473fce19480a2231451d1d1b504773b75f9ecff427"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Pieter_Brueghel_de_Jonge_-_De_volkstelling_in_Betlehem_%28KMSKA%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Pieter_Brueghel_de_Jonge_-_De_volkstelling_in_Betlehem_(KMSKA).jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Pieter_Brueghel_de_Jonge_-_De_volkstelling_in_Betlehem_(KMSKA).jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 6711,
+          "height": 4661
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "genre": {
+          "id": "history-painting"
+        },
+        "creators": [
+          "Pieter Brueghel the Younger"
+        ],
+        "holding_institution": "Koninklijk Museum voor Schone Kunsten Antwerpen"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "1c7faf5b134fc1fa5cfd351732089b93f82027bbc9ac5791497743b5d91cea1a",
+        "record_id": "40940835",
+        "record_url": "https://commons.wikimedia.org/wiki/File:William_James_Glackens_-_Christmas_Shoppers.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1912",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Christmas Shoppers"
+          },
+          "translations": {
+            "ru": {
+              "text": "За рождественскими подарками",
+              "origin": "editorial",
+              "translation_source_hash": "4165507ecaef381fcccd87903d5eaa0203c91a71dc3ce7fdef3cfc1ab97a9762"
+            },
+            "es": {
+              "text": "De compras por Navidad",
+              "origin": "editorial",
+              "translation_source_hash": "4165507ecaef381fcccd87903d5eaa0203c91a71dc3ce7fdef3cfc1ab97a9762"
+            },
+            "ca": {
+              "text": "De compres per Nadal",
+              "origin": "editorial",
+              "translation_source_hash": "4165507ecaef381fcccd87903d5eaa0203c91a71dc3ce7fdef3cfc1ab97a9762"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A green bus cuts through the crowds. A few quick strokes are enough to pick out a hat, a coat or a parcel."
+          },
+          "translations": {
+            "ru": {
+              "text": "Зелёный автобус пробирается сквозь толпу. Нескольких быстрых штрихов хватает, чтобы разглядеть шляпу, пальто или свёрток.",
+              "origin": "editorial",
+              "translation_source_hash": "53c08030af647cadf84d2e7c88e437ee0eda3d3198be8246d6c4a711634a1351"
+            },
+            "es": {
+              "text": "Un autobús verde se abre paso entre la multitud. Bastan unos trazos rápidos para distinguir un sombrero, un abrigo o un paquete.",
+              "origin": "editorial",
+              "translation_source_hash": "53c08030af647cadf84d2e7c88e437ee0eda3d3198be8246d6c4a711634a1351"
+            },
+            "ca": {
+              "text": "Un autobús verd s’obre pas entre la gent. Amb quatre traços ràpids distingim un barret, un abric o un paquet.",
+              "origin": "editorial",
+              "translation_source_hash": "53c08030af647cadf84d2e7c88e437ee0eda3d3198be8246d6c4a711634a1351"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/William_James_Glackens_-_Christmas_Shoppers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:William_James_Glackens_-_Christmas_Shoppers.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:William_James_Glackens_-_Christmas_Shoppers.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 4000,
+          "height": 2256
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "genre": {
+          "id": "cityscape"
+        },
+        "creators": [
+          "William James Glackens"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "73f9ad743c12eef9920406d09a67f236d8a889c6ab88bef59097043d998d93b9",
+        "record_id": "113182120",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Christmas_Delivery.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1894–1895",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Christmas Delivery"
+          },
+          "translations": {
+            "ru": {
+              "text": "Рождественская доставка",
+              "origin": "editorial",
+              "translation_source_hash": "0794969a607d89348b7d38f8be75253bb1538e6a492de52477f13b880b9020d8"
+            },
+            "es": {
+              "text": "Reparto de Navidad",
+              "origin": "editorial",
+              "translation_source_hash": "0794969a607d89348b7d38f8be75253bb1538e6a492de52477f13b880b9020d8"
+            },
+            "ca": {
+              "text": "Repartiment de Nadal",
+              "origin": "editorial",
+              "translation_source_hash": "0794969a607d89348b7d38f8be75253bb1538e6a492de52477f13b880b9020d8"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A winged courier pedals among the stars, laden with toys. A ribbon of light marks the bicycle’s path."
+          },
+          "translations": {
+            "ru": {
+              "text": "Крылатый курьер везёт игрушки на велосипеде среди звёзд. За ним тянется светлая полоса.",
+              "origin": "editorial",
+              "translation_source_hash": "a5afc7d3edecd46b4f8be0c333cd9356a71d78b4d8e08f1a570da7cd0ab3a094"
+            },
+            "es": {
+              "text": "Un mensajero alado pedalea entre las estrellas cargado de juguetes. Una estela de luz marca su camino.",
+              "origin": "editorial",
+              "translation_source_hash": "a5afc7d3edecd46b4f8be0c333cd9356a71d78b4d8e08f1a570da7cd0ab3a094"
+            },
+            "ca": {
+              "text": "Un missatger alat pedala entre els estels carregat de joguines. Un rastre de llum en marca el camí.",
+              "origin": "editorial",
+              "translation_source_hash": "a5afc7d3edecd46b4f8be0c333cd9356a71d78b4d8e08f1a570da7cd0ab3a094"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Christmas_Delivery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Christmas_Delivery.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Christmas_Delivery.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 4000,
+          "height": 3327
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "creators": [
+          "José Frappa"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "eaecdc48879eec15c6983ad89bf579a0823fbff5c00bc242e1020095e0e1029e",
+        "record_id": "13408858",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Jan_Havicksz._Steen_%E2%80%93_Het_Sint-Nicolaasfeest_%E2%80%93_Google_Art_Project.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "c. 1663–1665",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "The Feast of Saint Nicholas"
+          },
+          "translations": {
+            "ru": {
+              "text": "Праздник святого Николая",
+              "origin": "editorial",
+              "translation_source_hash": "94d9b99829a4af65ab3a12c529515f401c773cd815c770d199918422c4ddb5e0"
+            },
+            "es": {
+              "text": "La fiesta de San Nicolás",
+              "origin": "editorial",
+              "translation_source_hash": "94d9b99829a4af65ab3a12c529515f401c773cd815c770d199918422c4ddb5e0"
+            },
+            "ca": {
+              "text": "La festa de Sant Nicolau",
+              "origin": "editorial",
+              "translation_source_hash": "94d9b99829a4af65ab3a12c529515f401c773cd815c770d199918422c4ddb5e0"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A little girl hugs her presents while a boy wipes his eyes. Saint Nicholas has brought them very different surprises."
+          },
+          "translations": {
+            "ru": {
+              "text": "Девочка прижимает к себе подарки, а мальчик вытирает глаза. Святой Николай приготовил им совсем разные сюрпризы.",
+              "origin": "editorial",
+              "translation_source_hash": "757bdba1f747f7b4df2ae069900264cc8fee58ae9b5eb2b61df14617f6a2a63a"
+            },
+            "es": {
+              "text": "Una niña abraza sus regalos mientras un niño se seca los ojos. San Nicolás les ha traído sorpresas muy distintas.",
+              "origin": "editorial",
+              "translation_source_hash": "757bdba1f747f7b4df2ae069900264cc8fee58ae9b5eb2b61df14617f6a2a63a"
+            },
+            "ca": {
+              "text": "Una nena abraça els regals mentre un nen s’eixuga els ulls. Sant Nicolau els ha portat sorpreses ben diferents.",
+              "origin": "editorial",
+              "translation_source_hash": "757bdba1f747f7b4df2ae069900264cc8fee58ae9b5eb2b61df14617f6a2a63a"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Jan_Havicksz._Steen_%E2%80%93_Het_Sint-Nicolaasfeest_%E2%80%93_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Jan_Havicksz._Steen_%E2%80%93_Het_Sint-Nicolaasfeest_%E2%80%93_Google_Art_Project.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Jan_Havicksz._Steen_%E2%80%93_Het_Sint-Nicolaasfeest_%E2%80%93_Google_Art_Project.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 4000,
+          "height": 4690
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          },
+          {
+            "id": "children"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Jan Steen"
+        ],
+        "holding_institution": "Rijksmuseum"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "e9b55d66c9f6432fe75ace9fc82e9da5cf62cc94dabc5bd3ec2747c6cb94cc20",
+        "record_id": "203608841",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Friedrich_K%C3%B6nig_Weihnacht.jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "before 1941",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Christmas"
+          },
+          "translations": {
+            "ru": {
+              "text": "Рождество",
+              "origin": "editorial",
+              "translation_source_hash": "a09948e8f60826341f088092969bdc3cef5820892945890434f80d3a92f8da4b"
+            },
+            "es": {
+              "text": "Navidad",
+              "origin": "editorial",
+              "translation_source_hash": "a09948e8f60826341f088092969bdc3cef5820892945890434f80d3a92f8da4b"
+            },
+            "ca": {
+              "text": "Nadal",
+              "origin": "editorial",
+              "translation_source_hash": "a09948e8f60826341f088092969bdc3cef5820892945890434f80d3a92f8da4b"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Tiny flames and hanging ornaments fill the branches. At the lower edge a face emerges from the glow of the candles."
+          },
+          "translations": {
+            "ru": {
+              "text": "Среди ветвей мерцают крошечные огоньки и висят украшения. Внизу из золотистого света свечей проступает лицо.",
+              "origin": "editorial",
+              "translation_source_hash": "52d67d777dfa80d081f1f8ea0f10769c4ef3e295ff803fbdf0551a91dfe8cf72"
+            },
+            "es": {
+              "text": "Pequeñas llamas y adornos llenan las ramas. En el borde inferior asoma un rostro a la luz de las velas.",
+              "origin": "editorial",
+              "translation_source_hash": "52d67d777dfa80d081f1f8ea0f10769c4ef3e295ff803fbdf0551a91dfe8cf72"
+            },
+            "ca": {
+              "text": "Les branques són plenes de flames diminutes i ornaments. A la vora inferior apareix un rostre a la llum de les espelmes.",
+              "origin": "editorial",
+              "translation_source_hash": "52d67d777dfa80d081f1f8ea0f10769c4ef3e295ff803fbdf0551a91dfe8cf72"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Friedrich_K%C3%B6nig_Weihnacht.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Friedrich_K%C3%B6nig_Weihnacht.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Friedrich_K%C3%B6nig_Weihnacht.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 3407,
+          "height": 5000
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "creators": [
+          "Friedrich König"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "fcf5a94bfba7d08a65b85471073747ed14eb9fff4cecaeeeed5e083bca76cfa9",
+        "record_id": "64499025",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Johann_Hamza_-_Gifts_from_St_Nicholas.jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "1873",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Gifts from Saint Nicholas"
+          },
+          "translations": {
+            "ru": {
+              "text": "Подарки святого Николая",
+              "origin": "editorial",
+              "translation_source_hash": "69f9c98ccab4340027774ee746272d76564ce6d6ef839334025014dbe59068cc"
+            },
+            "es": {
+              "text": "Regalos de San Nicolás",
+              "origin": "editorial",
+              "translation_source_hash": "69f9c98ccab4340027774ee746272d76564ce6d6ef839334025014dbe59068cc"
+            },
+            "ca": {
+              "text": "Regals de Sant Nicolau",
+              "origin": "editorial",
+              "translation_source_hash": "69f9c98ccab4340027774ee746272d76564ce6d6ef839334025014dbe59068cc"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "The visitors are still at the door, but everyone has turned to watch the children gather around their gifts."
+          },
+          "translations": {
+            "ru": {
+              "text": "Гости ещё стоят у двери, но все уже повернулись к детям, собравшимся вокруг подарков.",
+              "origin": "editorial",
+              "translation_source_hash": "461027a942989c9cd1c483c2cfd284fb1285421920135719a4a885e3cb5007d7"
+            },
+            "es": {
+              "text": "Las visitas siguen junto a la puerta, pero todos se han vuelto para ver a los niños reunidos en torno a sus regalos.",
+              "origin": "editorial",
+              "translation_source_hash": "461027a942989c9cd1c483c2cfd284fb1285421920135719a4a885e3cb5007d7"
+            },
+            "ca": {
+              "text": "Els convidats encara són a la porta, però tothom s’ha girat per veure els infants aplegats al voltant dels regals.",
+              "origin": "editorial",
+              "translation_source_hash": "461027a942989c9cd1c483c2cfd284fb1285421920135719a4a885e3cb5007d7"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Johann_Hamza_-_Gifts_from_St_Nicholas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Johann_Hamza_-_Gifts_from_St_Nicholas.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Johann_Hamza_-_Gifts_from_St_Nicholas.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 4855,
+          "height": 3914
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          },
+          {
+            "id": "children"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Johann Hamza"
+        ],
+        "holding_institution": "Private collection"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "a72a74c50ec113dee0a2cf95ce007f9008b0f3429659440983cb2dedd882f183",
+        "record_id": "68574558",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Pieter_Brueghel_the_Younger_-_The_king_drinks.jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "before 1616",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "The King Drinks"
+          },
+          "translations": {
+            "ru": {
+              "text": "Король пьёт!",
+              "origin": "editorial",
+              "translation_source_hash": "e70b6e96d6b175da934e2e76fa9a620f979d48a79534eafebd6a963f3a13f6d0"
+            },
+            "es": {
+              "text": "¡El rey bebe!",
+              "origin": "editorial",
+              "translation_source_hash": "e70b6e96d6b175da934e2e76fa9a620f979d48a79534eafebd6a963f3a13f6d0"
+            },
+            "ca": {
+              "text": "El rei beu!",
+              "origin": "editorial",
+              "translation_source_hash": "e70b6e96d6b175da934e2e76fa9a620f979d48a79534eafebd6a963f3a13f6d0"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "The king raises his cup and the company cheers. A child at the edge of the feast has a smaller audience of chickens and a dog."
+          },
+          "translations": {
+            "ru": {
+              "text": "Король поднимает кубок под возгласы гостей. У малыша на краю пирушки своя публика — куры и собака.",
+              "origin": "editorial",
+              "translation_source_hash": "c45d55b68660830ae908caa1321db6bd904a31f3c3a1e482e2582bf21ffa0bdf"
+            },
+            "es": {
+              "text": "El rey levanta la copa entre vítores. A un lado del banquete, un niño tiene su propio público de gallinas y un perro.",
+              "origin": "editorial",
+              "translation_source_hash": "c45d55b68660830ae908caa1321db6bd904a31f3c3a1e482e2582bf21ffa0bdf"
+            },
+            "ca": {
+              "text": "El rei alça la copa entre aclamacions. A un costat del banquet, un infant té el seu propi públic de gallines i un gos.",
+              "origin": "editorial",
+              "translation_source_hash": "c45d55b68660830ae908caa1321db6bd904a31f3c3a1e482e2582bf21ffa0bdf"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Pieter_Brueghel_the_Younger_-_The_king_drinks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Pieter_Brueghel_the_Younger_-_The_king_drinks.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Pieter_Brueghel_the_Younger_-_The_king_drinks.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 6048,
+          "height": 4158
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Pieter Brueghel the Younger"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "df2e8dbf8fed8188e3d3b274cc69a12a266a4a76feaf31dbd951a83735f7a55f",
+        "record_id": "179137729",
+        "record_url": "https://commons.wikimedia.org/wiki/File:To_Nina_for_Christmas_-_Wassily_Kandinsky,_GAC.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1926",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "To Nina for Christmas"
+          },
+          "translations": {
+            "ru": {
+              "text": "Нине на Рождество",
+              "origin": "editorial",
+              "translation_source_hash": "1dfb14ea3462242f0b1b4e80bf15572deac252dd2d1e88e482de5b75024a715d"
+            },
+            "es": {
+              "text": "A Nina por Navidad",
+              "origin": "editorial",
+              "translation_source_hash": "1dfb14ea3462242f0b1b4e80bf15572deac252dd2d1e88e482de5b75024a715d"
+            },
+            "ca": {
+              "text": "A la Nina per Nadal",
+              "origin": "editorial",
+              "translation_source_hash": "1dfb14ea3462242f0b1b4e80bf15572deac252dd2d1e88e482de5b75024a715d"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Kandinsky’s Christmas dedication to Nina takes the form of two bright clusters of lines and shapes floating against a dark ground."
+          },
+          "translations": {
+            "ru": {
+              "text": "Рождественское посвящение Нине Кандинский составил из двух созвездий ярких линий и фигур на тёмном фоне.",
+              "origin": "editorial",
+              "translation_source_hash": "7636326e7a5a6ec59e65615715a47ccb0e76b57b7cb3be6dc47a34c8ddc152bd"
+            },
+            "es": {
+              "text": "En esta dedicatoria navideña a Nina, Kandinsky reúne líneas y formas luminosas en dos grupos que flotan sobre un fondo oscuro.",
+              "origin": "editorial",
+              "translation_source_hash": "7636326e7a5a6ec59e65615715a47ccb0e76b57b7cb3be6dc47a34c8ddc152bd"
+            },
+            "ca": {
+              "text": "En aquesta dedicatòria nadalenca a la Nina, Kandinsky aplega línies i formes lluminoses en dos grups que suren sobre un fons fosc.",
+              "origin": "editorial",
+              "translation_source_hash": "7636326e7a5a6ec59e65615715a47ccb0e76b57b7cb3be6dc47a34c8ddc152bd"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/To_Nina_for_Christmas_-_Wassily_Kandinsky%2C_GAC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:To_Nina_for_Christmas_-_Wassily_Kandinsky,_GAC.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:To_Nina_for_Christmas_-_Wassily_Kandinsky,_GAC.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 7422,
+          "height": 5345
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "creators": [
+          "Wassily Kandinsky"
+        ],
+        "holding_institution": "Musée national d’art moderne, Centre Pompidou",
+        "facets": {
+          "style": [
+            {
+              "id": "abstract"
+            }
+          ]
+        }
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "afd20b3e0dce9731a24535065f6607c4743387e659686a29715624801fd7d447",
+        "record_id": "9596010",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Waldm%C3%BCller_-_Christtagmorgen.jpeg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1844",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Christmas Morning"
+          },
+          "translations": {
+            "ru": {
+              "text": "Рождественское утро",
+              "origin": "editorial",
+              "translation_source_hash": "d2af947c710197ff5c864c67fdb774c76520b732315ac499244f908565719e43"
+            },
+            "es": {
+              "text": "La mañana de Navidad",
+              "origin": "editorial",
+              "translation_source_hash": "d2af947c710197ff5c864c67fdb774c76520b732315ac499244f908565719e43"
+            },
+            "ca": {
+              "text": "El matí de Nadal",
+              "origin": "editorial",
+              "translation_source_hash": "d2af947c710197ff5c864c67fdb774c76520b732315ac499244f908565719e43"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Daylight pours through a small window. Children crowd around the table, each eager to see what the others have found."
+          },
+          "translations": {
+            "ru": {
+              "text": "Из маленького окна льётся дневной свет. Дети столпились у стола, каждому хочется посмотреть, что досталось остальным.",
+              "origin": "editorial",
+              "translation_source_hash": "11cee02a7fbec1229fd3ad0c3d849ef925ab90274cb47c2c0db816ad356611ea"
+            },
+            "es": {
+              "text": "La luz entra por una pequeña ventana. Los niños se agolpan alrededor de la mesa para ver qué han encontrado los demás.",
+              "origin": "editorial",
+              "translation_source_hash": "11cee02a7fbec1229fd3ad0c3d849ef925ab90274cb47c2c0db816ad356611ea"
+            },
+            "ca": {
+              "text": "La llum entra per una finestra petita. Els infants s’apleguen al voltant de la taula per veure què han trobat els altres.",
+              "origin": "editorial",
+              "translation_source_hash": "11cee02a7fbec1229fd3ad0c3d849ef925ab90274cb47c2c0db816ad356611ea"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Waldm%C3%BCller_-_Christtagmorgen.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Waldm%C3%BCller_-_Christtagmorgen.jpeg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Waldm%C3%BCller_-_Christtagmorgen.jpeg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 4704,
+          "height": 3684
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          },
+          {
+            "id": "children"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Ferdinand Georg Waldmüller"
+        ],
+        "holding_institution": "Belvedere"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "780ab4916f174437ac8efdfb64f8751619d1ec204b6ff6770e54b60f07652f6e",
+        "record_id": "179260685",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Richard_Teschner_Die_Botschaft.jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "1924",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "The Message"
+          },
+          "translations": {
+            "ru": {
+              "text": "Весть",
+              "origin": "editorial",
+              "translation_source_hash": "6ef5723906f695613d13d83d56fa8715ee419708d2c97fb6f2d6fc0bb43f3549"
+            },
+            "es": {
+              "text": "El mensaje",
+              "origin": "editorial",
+              "translation_source_hash": "6ef5723906f695613d13d83d56fa8715ee419708d2c97fb6f2d6fc0bb43f3549"
+            },
+            "ca": {
+              "text": "El missatge",
+              "origin": "editorial",
+              "translation_source_hash": "6ef5723906f695613d13d83d56fa8715ee419708d2c97fb6f2d6fc0bb43f3549"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A winged messenger rides high on the shoulders of a traveller with a staff. Teschner prints the snowy night in shades of blue."
+          },
+          "translations": {
+            "ru": {
+              "text": "Крылатый вестник сидит на плечах путника с посохом. В цветном офорте Тешнера снежная ночь переливается оттенками синего.",
+              "origin": "editorial",
+              "translation_source_hash": "f3e9f7e10bb9e235ed4594c77baf69ad76dec44f0cc8f083c124432108e18e2d"
+            },
+            "es": {
+              "text": "Un mensajero alado viaja a hombros de un caminante con bastón. Teschner imprime la noche nevada en tonos azules.",
+              "origin": "editorial",
+              "translation_source_hash": "f3e9f7e10bb9e235ed4594c77baf69ad76dec44f0cc8f083c124432108e18e2d"
+            },
+            "ca": {
+              "text": "Un missatger alat viatja a coll d’un caminant amb bastó. Teschner imprimeix la nit nevada en tons blaus.",
+              "origin": "editorial",
+              "translation_source_hash": "f3e9f7e10bb9e235ed4594c77baf69ad76dec44f0cc8f083c124432108e18e2d"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Richard_Teschner_Die_Botschaft.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Richard_Teschner_Die_Botschaft.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Richard_Teschner_Die_Botschaft.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 3663,
+          "height": 4759
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "creators": [
+          "Richard Teschner"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "85467e2d163a2902c8cd57c7fe74ef4e6d8e67c547bc6d4c0c773f0636ef45ba",
+        "record_id": "12150492",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Pieter_Brueghel_II_-_De_aanbidding_der_koningen.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1590–1638",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "The Adoration of the Magi"
+          },
+          "translations": {
+            "ru": {
+              "text": "Поклонение волхвов",
+              "origin": "editorial",
+              "translation_source_hash": "0758d078f478c04e781bcf7430919441e8574c635b8454d06b52eaaa2164ecc0"
+            },
+            "es": {
+              "text": "La adoración de los Reyes Magos",
+              "origin": "editorial",
+              "translation_source_hash": "0758d078f478c04e781bcf7430919441e8574c635b8454d06b52eaaa2164ecc0"
+            },
+            "ca": {
+              "text": "L’adoració dels Reis d’Orient",
+              "origin": "editorial",
+              "translation_source_hash": "0758d078f478c04e781bcf7430919441e8574c635b8454d06b52eaaa2164ecc0"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "The procession winds between snow-covered roofs and bare trees. The visitors have gathered by a low shelter at the edge of the village."
+          },
+          "translations": {
+            "ru": {
+              "text": "Шествие петляет между заснеженными крышами и голыми деревьями. Гости собрались у низкого навеса на краю деревни.",
+              "origin": "editorial",
+              "translation_source_hash": "333f16ed73a415934a8bb793f4ffc5681327b27c60bd7b29880856e5b7466b51"
+            },
+            "es": {
+              "text": "La comitiva serpentea entre tejados nevados y árboles desnudos. Los visitantes se reúnen junto a un cobertizo a las afueras de la aldea.",
+              "origin": "editorial",
+              "translation_source_hash": "333f16ed73a415934a8bb793f4ffc5681327b27c60bd7b29880856e5b7466b51"
+            },
+            "ca": {
+              "text": "La comitiva serpenteja entre teulades nevades i arbres despullats. Els visitants s’apleguen al costat d’un cobert als afores del poble.",
+              "origin": "editorial",
+              "translation_source_hash": "333f16ed73a415934a8bb793f4ffc5681327b27c60bd7b29880856e5b7466b51"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Pieter_Brueghel_II_-_De_aanbidding_der_koningen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Pieter_Brueghel_II_-_De_aanbidding_der_koningen.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Pieter_Brueghel_II_-_De_aanbidding_der_koningen.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 6234,
+          "height": 4468
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "genre": {
+          "id": "history-painting"
+        },
+        "creators": [
+          "Pieter Brueghel the Younger"
+        ],
+        "holding_institution": "Rijksmuseum"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "6e561f64cec054ee658d2455e724784efacfed0192b4995cf8609b42d4b60d1f",
+        "record_id": "58051317",
+        "record_url": "https://commons.wikimedia.org/wiki/File:A_Twelfth_Night_Feast_-_%E2%80%98The_King_drinks%E2%80%99,_by_Jan_Steen.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "c. 1661",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "A Twelfth Night Feast: The King Drinks"
+          },
+          "translations": {
+            "ru": {
+              "text": "Праздник Трёх королей. Король пьёт!",
+              "origin": "editorial",
+              "translation_source_hash": "bc7a95544958f3978f25389fffbd165246701c33f8a4e9c829b22f5fdf0dff55"
+            },
+            "es": {
+              "text": "Una fiesta de Reyes: ¡El rey bebe!",
+              "origin": "editorial",
+              "translation_source_hash": "bc7a95544958f3978f25389fffbd165246701c33f8a4e9c829b22f5fdf0dff55"
+            },
+            "ca": {
+              "text": "Una festa de Reis: el rei beu!",
+              "origin": "editorial",
+              "translation_source_hash": "bc7a95544958f3978f25389fffbd165246701c33f8a4e9c829b22f5fdf0dff55"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "While the adults raise a toast, a child in the foreground has a game of his own. Look for the little skittles on the tiled floor."
+          },
+          "translations": {
+            "ru": {
+              "text": "Пока взрослые произносят тост, у ребёнка на переднем плане своя игра. Посмотрите на крошечные кегли на плиточном полу.",
+              "origin": "editorial",
+              "translation_source_hash": "9f77ff12cc0c1d1ceae75d2995043b87e69b9e90799bbd9eba48899b16bba506"
+            },
+            "es": {
+              "text": "Mientras los mayores brindan, un niño sigue con su propio juego. Busca los pequeños bolos en el suelo de baldosas.",
+              "origin": "editorial",
+              "translation_source_hash": "9f77ff12cc0c1d1ceae75d2995043b87e69b9e90799bbd9eba48899b16bba506"
+            },
+            "ca": {
+              "text": "Mentre els grans brinden, un infant continua jugant. Busca les petites bitlles al terra de rajoles.",
+              "origin": "editorial",
+              "translation_source_hash": "9f77ff12cc0c1d1ceae75d2995043b87e69b9e90799bbd9eba48899b16bba506"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/A_Twelfth_Night_Feast_-_%E2%80%98The_King_drinks%E2%80%99%2C_by_Jan_Steen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:A_Twelfth_Night_Feast_-_%E2%80%98The_King_drinks%E2%80%99,_by_Jan_Steen.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:A_Twelfth_Night_Feast_-_%E2%80%98The_King_drinks%E2%80%99,_by_Jan_Steen.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 5178,
+          "height": 3861
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          },
+          {
+            "id": "children"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Jan Steen"
+        ],
+        "holding_institution": "Royal Collection"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "fe2e60c3740378b7a1f834579a4caab1bdbe13bff3a5e6ed5e12876e000b6907",
+        "record_id": "22195821",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Jacob_Jordaens_-_The_Feast_of_the_Bean_King_-_Google_Art_Project.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1640–1645",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "The Feast of the Bean King"
+          },
+          "translations": {
+            "ru": {
+              "text": "Праздник бобового короля",
+              "origin": "editorial",
+              "translation_source_hash": "d6f2a2a278ff4e6e7f19b1affc6a5ec00b4876c4949449dbb0415d04e27b13ee"
+            },
+            "es": {
+              "text": "La fiesta del rey del haba",
+              "origin": "editorial",
+              "translation_source_hash": "d6f2a2a278ff4e6e7f19b1affc6a5ec00b4876c4949449dbb0415d04e27b13ee"
+            },
+            "ca": {
+              "text": "La festa del rei de la fava",
+              "origin": "editorial",
+              "translation_source_hash": "d6f2a2a278ff4e6e7f19b1affc6a5ec00b4876c4949449dbb0415d04e27b13ee"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Whoever found the bean in the festive cake became king for the evening. Jordaens brings the laughing faces so close that we seem to have a seat at the table."
+          },
+          "translations": {
+            "ru": {
+              "text": "Тот, кому в праздничном пироге попадался боб, становился королём вечера. Йорданс так приблизил смеющиеся лица, что мы будто сами сидим за столом.",
+              "origin": "editorial",
+              "translation_source_hash": "533006fd7f6af456677f05e51ae9f2e286ffe44d5727496350021b1a036a54be"
+            },
+            "es": {
+              "text": "Quien encontraba el haba en el pastel era rey por una noche. Jordaens acerca tanto los rostros risueños que parece que tenemos sitio en la mesa.",
+              "origin": "editorial",
+              "translation_source_hash": "533006fd7f6af456677f05e51ae9f2e286ffe44d5727496350021b1a036a54be"
+            },
+            "ca": {
+              "text": "Qui trobava la fava al pastís era rei per una nit. Jordaens acosta tant les cares rialleres que sembla que tinguem lloc a taula.",
+              "origin": "editorial",
+              "translation_source_hash": "533006fd7f6af456677f05e51ae9f2e286ffe44d5727496350021b1a036a54be"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Jacob_Jordaens_-_The_Feast_of_the_Bean_King_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Jacob_Jordaens_-_The_Feast_of_the_Bean_King_-_Google_Art_Project.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Jacob_Jordaens_-_The_Feast_of_the_Bean_King_-_Google_Art_Project.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 6400,
+          "height": 5158
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Jacob Jordaens"
+        ],
+        "holding_institution": "Kunsthistorisches Museum Wien"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "0b90307a7e67afd612ceaa68d8a0ceedee03d2ea7aa08050e04bc77930e1adce",
+        "record_id": "203273528",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Josef_Kr%C3%A4nzle_Christkindl_mit_Weihnachtsbaum.jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "before 1937",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "The Christkind with a Christmas Tree"
+          },
+          "translations": {
+            "ru": {
+              "text": "Рождественский ангел с ёлкой",
+              "origin": "editorial",
+              "translation_source_hash": "744d4cac1a1ea30a2e68b3704e92f679e5bc368bedb3e34ce1ee731e2c36cb0c"
+            },
+            "es": {
+              "text": "El ángel de Navidad con un abeto",
+              "origin": "editorial",
+              "translation_source_hash": "744d4cac1a1ea30a2e68b3704e92f679e5bc368bedb3e34ce1ee731e2c36cb0c"
+            },
+            "ca": {
+              "text": "L’àngel de Nadal amb un avet",
+              "origin": "editorial",
+              "translation_source_hash": "744d4cac1a1ea30a2e68b3704e92f679e5bc368bedb3e34ce1ee731e2c36cb0c"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A winged figure carries a little fir past the glowing windows. A trail of footprints winds through the snow."
+          },
+          "translations": {
+            "ru": {
+              "text": "Ангел с маленькой ёлкой проходит мимо светящихся окон. По снегу за ним тянется цепочка следов.",
+              "origin": "editorial",
+              "translation_source_hash": "c213ab0c298a3737964bc8e2b6ed6284cd264618a8c1f9c7147cb07aaacf7bae"
+            },
+            "es": {
+              "text": "Un ángel lleva un pequeño abeto junto a las ventanas iluminadas. Un rastro de huellas serpentea por la nieve.",
+              "origin": "editorial",
+              "translation_source_hash": "c213ab0c298a3737964bc8e2b6ed6284cd264618a8c1f9c7147cb07aaacf7bae"
+            },
+            "ca": {
+              "text": "Un àngel duu un avet petit vora les finestres il·luminades. Un rastre de petjades serpenteja per la neu.",
+              "origin": "editorial",
+              "translation_source_hash": "c213ab0c298a3737964bc8e2b6ed6284cd264618a8c1f9c7147cb07aaacf7bae"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Josef_Kr%C3%A4nzle_Christkindl_mit_Weihnachtsbaum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Josef_Kr%C3%A4nzle_Christkindl_mit_Weihnachtsbaum.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Josef_Kr%C3%A4nzle_Christkindl_mit_Weihnachtsbaum.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 3391,
+          "height": 5000
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "creators": [
+          "Josef Kränzle"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "b4e05443f68c0f6f5fa79510f8df7625bfda78f7b666aa0931ad2adf00835e62",
+        "record_id": "160235717",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Christmas_belles_-_DPLA_-_9e6044a9e81dd2627adc804cbc84b802.jpg",
+        "credit_line": "Harper’s Weekly · Wikimedia Commons",
+        "creation_date": "1869",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Christmas Belles"
+          },
+          "translations": {
+            "ru": {
+              "text": "Рождественская прогулка на санях",
+              "origin": "editorial",
+              "translation_source_hash": "2bdba3b994da3af6d97aadbce153d14f34544c5e2f36002c2bd3a56680138f75"
+            },
+            "es": {
+              "text": "Paseo navideño en trineo",
+              "origin": "editorial",
+              "translation_source_hash": "2bdba3b994da3af6d97aadbce153d14f34544c5e2f36002c2bd3a56680138f75"
+            },
+            "ca": {
+              "text": "Passeig de Nadal en trineu",
+              "origin": "editorial",
+              "translation_source_hash": "2bdba3b994da3af6d97aadbce153d14f34544c5e2f36002c2bd3a56680138f75"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "The runners stretch almost the full width of the print. The passengers turn to watch the other sleighs racing alongside."
+          },
+          "translations": {
+            "ru": {
+              "text": "Сани проносятся совсем рядом, полозья растянулись почти на всю ширину листа. Пассажирки оборачиваются к соседним упряжкам.",
+              "origin": "editorial",
+              "translation_source_hash": "644088c2c4d2b906d8cf3a6f54f97b75b36319f033b4d414110cde9378206f79"
+            },
+            "es": {
+              "text": "El trineo pasa tan cerca que los patines ocupan casi todo el ancho de la estampa. Las pasajeras se vuelven para mirar los otros trineos.",
+              "origin": "editorial",
+              "translation_source_hash": "644088c2c4d2b906d8cf3a6f54f97b75b36319f033b4d414110cde9378206f79"
+            },
+            "ca": {
+              "text": "El trineu passa tan a prop que els patins ocupen gairebé tota l’amplada de l’estampa. Les passatgeres es giren per mirar els altres trineus.",
+              "origin": "editorial",
+              "translation_source_hash": "644088c2c4d2b906d8cf3a6f54f97b75b36319f033b4d414110cde9378206f79"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Christmas_belles_-_DPLA_-_9e6044a9e81dd2627adc804cbc84b802.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Christmas_belles_-_DPLA_-_9e6044a9e81dd2627adc804cbc84b802.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Christmas_belles_-_DPLA_-_9e6044a9e81dd2627adc804cbc84b802.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 5152,
+          "height": 3539
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Winslow Homer"
+        ],
+        "holding_institution": "Boston Public Library"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "d5bac63f1cd3b953d1450f582ab9d39e808d82c5965c5ee8cc79f4d6744ea57b",
+        "record_id": "32629185",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Die_Gartenlaube_(1889)_b_824.jpg",
+        "credit_line": "Die Gartenlaube · Wikimedia Commons",
+        "creation_date": "1889",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Christmas Eve on Unter den Linden"
+          },
+          "translations": {
+            "ru": {
+              "text": "Сочельник на Унтер-ден-Линден",
+              "origin": "editorial",
+              "translation_source_hash": "03df0e1d40fe811790e22c33ad19e4ae85128c7084dde22b7ef4c25881db7304"
+            },
+            "es": {
+              "text": "Nochebuena en Unter den Linden",
+              "origin": "editorial",
+              "translation_source_hash": "03df0e1d40fe811790e22c33ad19e4ae85128c7084dde22b7ef4c25881db7304"
+            },
+            "ca": {
+              "text": "La nit de Nadal a Unter den Linden",
+              "origin": "editorial",
+              "translation_source_hash": "03df0e1d40fe811790e22c33ad19e4ae85128c7084dde22b7ef4c25881db7304"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Light spills from the shops along the Berlin boulevard. In the foreground, shoppers clutch parcels as they weave through the crowd."
+          },
+          "translations": {
+            "ru": {
+              "text": "Витрины заливают светом берлинский бульвар. На переднем плане покупатели со свёртками пробираются сквозь толпу.",
+              "origin": "editorial",
+              "translation_source_hash": "d781dcf2ed11e1baa3d4764c05d5655bd85d33cbae064ffc769e45c62958648f"
+            },
+            "es": {
+              "text": "Los escaparates iluminan la avenida berlinesa. En primer plano, los compradores se abren paso entre la multitud con sus paquetes.",
+              "origin": "editorial",
+              "translation_source_hash": "d781dcf2ed11e1baa3d4764c05d5655bd85d33cbae064ffc769e45c62958648f"
+            },
+            "ca": {
+              "text": "Els aparadors il·luminen l’avinguda de Berlín. En primer terme, els compradors s’obren pas entre la gent amb els paquets.",
+              "origin": "editorial",
+              "translation_source_hash": "d781dcf2ed11e1baa3d4764c05d5655bd85d33cbae064ffc769e45c62958648f"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Die_Gartenlaube_%281889%29_b_824.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Die_Gartenlaube_(1889)_b_824.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Die_Gartenlaube_(1889)_b_824.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 5216,
+          "height": 3741
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "genre": {
+          "id": "cityscape"
+        },
+        "creators": [
+          "Fredr. Stahl"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "fefd0696bcde876c7e310465bb1d65bb1d3cc3722b4b428871cb72673dd98c8e",
+        "record_id": "5494046",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Die_Gartenlaube_(1878)_849.jpg",
+        "credit_line": "Die Gartenlaube · Wikimedia Commons",
+        "creation_date": "1878",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Christmas on the Country Road"
+          },
+          "translations": {
+            "ru": {
+              "text": "Рождество в дороге",
+              "origin": "editorial",
+              "translation_source_hash": "9695032b853e3e8fb950660fd3c0e5940bb12262091216d34c77b44db71d8bb2"
+            },
+            "es": {
+              "text": "Navidad en el camino",
+              "origin": "editorial",
+              "translation_source_hash": "9695032b853e3e8fb950660fd3c0e5940bb12262091216d34c77b44db71d8bb2"
+            },
+            "ca": {
+              "text": "Nadal al camí",
+              "origin": "editorial",
+              "translation_source_hash": "9695032b853e3e8fb950660fd3c0e5940bb12262091216d34c77b44db71d8bb2"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "The coach has stopped in the snow. Through the bright window the driver can see a Christmas tree inside the house."
+          },
+          "translations": {
+            "ru": {
+              "text": "Карета остановилась среди снегов. Сквозь освещённое окно кучер видит в доме рождественскую ёлку.",
+              "origin": "editorial",
+              "translation_source_hash": "c3aa423b4ff6e0600ae6ed300eb56aa76be8ef895ecd26e98bf8b1ac71384d93"
+            },
+            "es": {
+              "text": "El carruaje se ha detenido en la nieve. Por la ventana iluminada, el cochero ve un árbol de Navidad dentro de la casa.",
+              "origin": "editorial",
+              "translation_source_hash": "c3aa423b4ff6e0600ae6ed300eb56aa76be8ef895ecd26e98bf8b1ac71384d93"
+            },
+            "ca": {
+              "text": "El carruatge s’ha aturat a la neu. Per la finestra il·luminada, el cotxer veu un arbre de Nadal dins la casa.",
+              "origin": "editorial",
+              "translation_source_hash": "c3aa423b4ff6e0600ae6ed300eb56aa76be8ef895ecd26e98bf8b1ac71384d93"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Die_Gartenlaube_%281878%29_849.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Die_Gartenlaube_(1878)_849.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Die_Gartenlaube_(1878)_849.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 4256,
+          "height": 3092
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "After Ignaz Ellminger"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "943acb0841b8eca52cf8ecf003385ace6c5f373f5e40677b7f5e62a0861eaa85",
+        "record_id": "161264539",
+        "record_url": "https://commons.wikimedia.org/wiki/File:The_Christmas-tree_-_DPLA_-_c34d70a0695f571f676dfaef990a41ff.jpg",
+        "credit_line": "Harper’s Weekly · Wikimedia Commons",
+        "creation_date": "1858",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "The Christmas Tree"
+          },
+          "translations": {
+            "ru": {
+              "text": "Рождественская ёлка",
+              "origin": "editorial",
+              "translation_source_hash": "e3f4c405d354877ed1187377490195b63af7167890458b549e0cc53d2d053c27"
+            },
+            "es": {
+              "text": "El árbol de Navidad",
+              "origin": "editorial",
+              "translation_source_hash": "e3f4c405d354877ed1187377490195b63af7167890458b549e0cc53d2d053c27"
+            },
+            "ca": {
+              "text": "L’arbre de Nadal",
+              "origin": "editorial",
+              "translation_source_hash": "e3f4c405d354877ed1187377490195b63af7167890458b549e0cc53d2d053c27"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A man holds a little bell aloft. The children reach up, turn and dance beneath the branches as the adults look on."
+          },
+          "translations": {
+            "ru": {
+              "text": "Мужчина высоко поднял колокольчик. Под ветвями ёлки дети тянутся вверх, кружатся и танцуют на глазах у взрослых.",
+              "origin": "editorial",
+              "translation_source_hash": "bacd00f4aaebd7228b2d9112c59aac6aa8e3b95ed589413c18c3b34d7d685ee5"
+            },
+            "es": {
+              "text": "Un hombre levanta una campanilla. Bajo las ramas, los niños estiran los brazos, giran y bailan ante la mirada de los mayores.",
+              "origin": "editorial",
+              "translation_source_hash": "bacd00f4aaebd7228b2d9112c59aac6aa8e3b95ed589413c18c3b34d7d685ee5"
+            },
+            "ca": {
+              "text": "Un home alça una campaneta. Sota les branques, els infants estiren els braços, giren i ballen davant la mirada dels grans.",
+              "origin": "editorial",
+              "translation_source_hash": "bacd00f4aaebd7228b2d9112c59aac6aa8e3b95ed589413c18c3b34d7d685ee5"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/The_Christmas-tree_-_DPLA_-_c34d70a0695f571f676dfaef990a41ff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:The_Christmas-tree_-_DPLA_-_c34d70a0695f571f676dfaef990a41ff.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:The_Christmas-tree_-_DPLA_-_c34d70a0695f571f676dfaef990a41ff.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 4608,
+          "height": 3069
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          },
+          {
+            "id": "children"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Winslow Homer"
+        ],
+        "holding_institution": "Boston Public Library"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "c4916a2bbf800c0c390b6964d1caa67239f049167283a8a16df1e602bfd7479e",
+        "record_id": "33899451",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Det_kan_man_tidsnok_faa.jpg",
+        "credit_line": "Punch (Denmark) · Wikimedia Commons",
+        "creation_date": "1892",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "There Is Still Time for That"
+          },
+          "translations": {
+            "ru": {
+              "text": "Это ещё успеется",
+              "origin": "editorial",
+              "translation_source_hash": "e3497e93d8ca7660a0673baa7f203c927038108f560611efa5c70043d52c0307"
+            },
+            "es": {
+              "text": "Para eso aún hay tiempo",
+              "origin": "editorial",
+              "translation_source_hash": "e3497e93d8ca7660a0673baa7f203c927038108f560611efa5c70043d52c0307"
+            },
+            "ca": {
+              "text": "Per a això encara hi ha temps",
+              "origin": "editorial",
+              "translation_source_hash": "e3497e93d8ca7660a0673baa7f203c927038108f560611efa5c70043d52c0307"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "The boy shows off his Christmas present in a Danish cartoon. His father gave him a sabre, so could Mother buy him an opponent?"
+          },
+          "translations": {
+            "ru": {
+              "text": "Герой датской карикатуры хвастается рождественским подарком. Папа подарил ему саблю. Не купит ли мама противника?",
+              "origin": "editorial",
+              "translation_source_hash": "ff3e41a22c19658ad52cbc426a3e24ffc22e8ec412195de12d9dd6ca38ad5823"
+            },
+            "es": {
+              "text": "El niño de esta viñeta danesa presume de su regalo de Navidad. Papá le ha dado un sable. ¿Podría mamá comprarle un adversario?",
+              "origin": "editorial",
+              "translation_source_hash": "ff3e41a22c19658ad52cbc426a3e24ffc22e8ec412195de12d9dd6ca38ad5823"
+            },
+            "ca": {
+              "text": "El nen d’aquesta vinyeta danesa presumeix del regal de Nadal. El pare li ha donat un sabre. Li podria comprar un adversari, la mare?",
+              "origin": "editorial",
+              "translation_source_hash": "ff3e41a22c19658ad52cbc426a3e24ffc22e8ec412195de12d9dd6ca38ad5823"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Det_kan_man_tidsnok_faa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Det_kan_man_tidsnok_faa.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Det_kan_man_tidsnok_faa.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 7603,
+          "height": 6915
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          },
+          {
+            "id": "children"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        }
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "fc17f5f45624ebcfd647af7da6ed97296e36d8aa6cc37a61f9649a9de4d5e732",
+        "record_id": "67822941",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Puck_Christmas_1903_-_L.M._Glackens._LCCN2010652324.jpg",
+        "credit_line": "Puck · Wikimedia Commons",
+        "creation_date": "1903",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Christmas Carols, Puck Christmas Issue"
+          },
+          "translations": {
+            "ru": {
+              "text": "Колядки. Рождественский выпуск Puck",
+              "origin": "editorial",
+              "translation_source_hash": "47103d323ff1e141cc4a8dc23d10d5a30537aa144dfac6cc9f6f32d23845ce88"
+            },
+            "es": {
+              "text": "Villancicos, número de Navidad de Puck",
+              "origin": "editorial",
+              "translation_source_hash": "47103d323ff1e141cc4a8dc23d10d5a30537aa144dfac6cc9f6f32d23845ce88"
+            },
+            "ca": {
+              "text": "Nadales, número de Nadal de Puck",
+              "origin": "editorial",
+              "translation_source_hash": "47103d323ff1e141cc4a8dc23d10d5a30537aa144dfac6cc9f6f32d23845ce88"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "The singers have started their carol. The guest by the fire has already fallen asleep over his Christmas dinner."
+          },
+          "translations": {
+            "ru": {
+              "text": "Певцы затянули рождественскую песню, а гость у камина уже задремал за праздничным столом.",
+              "origin": "editorial",
+              "translation_source_hash": "70280fe8168482ebeb57b9bfa15c0b183eb1177f656dfd057be35f3ad8c5707c"
+            },
+            "es": {
+              "text": "Los cantores ya han empezado el villancico, pero el invitado junto a la chimenea se ha dormido en plena cena de Navidad.",
+              "origin": "editorial",
+              "translation_source_hash": "70280fe8168482ebeb57b9bfa15c0b183eb1177f656dfd057be35f3ad8c5707c"
+            },
+            "ca": {
+              "text": "Els cantaires ja han començat la nadala, però el convidat vora la llar de foc s’ha adormit en ple sopar de Nadal.",
+              "origin": "editorial",
+              "translation_source_hash": "70280fe8168482ebeb57b9bfa15c0b183eb1177f656dfd057be35f3ad8c5707c"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Puck_Christmas_1903_-_L.M._Glackens._LCCN2010652324.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Puck_Christmas_1903_-_L.M._Glackens._LCCN2010652324.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Puck_Christmas_1903_-_L.M._Glackens._LCCN2010652324.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 4248,
+          "height": 5530
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Louis M. Glackens"
+        ],
+        "holding_institution": "Library of Congress"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "07ee03f86da5de6868c717cb0ebb6e95e77e7741688dbe7c393981d040b100b1",
+        "record_id": "119907529",
+        "record_url": "https://commons.wikimedia.org/wiki/File:PuckMagazineChristmas1896.jpg",
+        "credit_line": "Puck · Wikimedia Commons",
+        "creation_date": "1896",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Santa’s Story, Puck Christmas Issue"
+          },
+          "translations": {
+            "ru": {
+              "text": "Сказка Санты. Рождественский выпуск Puck",
+              "origin": "editorial",
+              "translation_source_hash": "1caac015c32c4427747522d7bd5c9e07cfd8be782fa5f18a5d7ff981ebc59df6"
+            },
+            "es": {
+              "text": "El cuento de Papá Noel, número de Navidad de Puck",
+              "origin": "editorial",
+              "translation_source_hash": "1caac015c32c4427747522d7bd5c9e07cfd8be782fa5f18a5d7ff981ebc59df6"
+            },
+            "ca": {
+              "text": "El conte del Pare Noel, número de Nadal de Puck",
+              "origin": "editorial",
+              "translation_source_hash": "1caac015c32c4427747522d7bd5c9e07cfd8be782fa5f18a5d7ff981ebc59df6"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Santa has settled into a green armchair beside a child with a picture book. A doll peeks out of the open sack at their feet."
+          },
+          "translations": {
+            "ru": {
+              "text": "Санта устроился в зелёном кресле рядом с ребёнком, у которого на коленях книжка с картинками. Из мешка у их ног выглядывает кукла.",
+              "origin": "editorial",
+              "translation_source_hash": "44073fbcabca42c63268823694e6e5babe7ac59671924777adde15e6611fae30"
+            },
+            "es": {
+              "text": "Papá Noel se acomoda en un sillón verde junto a un niño con un libro ilustrado. A sus pies asoma una muñeca del saco abierto.",
+              "origin": "editorial",
+              "translation_source_hash": "44073fbcabca42c63268823694e6e5babe7ac59671924777adde15e6611fae30"
+            },
+            "ca": {
+              "text": "El Pare Noel s’asseu en una butaca verda al costat d’un infant amb un llibre il·lustrat. Als seus peus, una nina treu el cap del sac obert.",
+              "origin": "editorial",
+              "translation_source_hash": "44073fbcabca42c63268823694e6e5babe7ac59671924777adde15e6611fae30"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/PuckMagazineChristmas1896.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:PuckMagazineChristmas1896.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:PuckMagazineChristmas1896.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 4107,
+          "height": 5555
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          },
+          {
+            "id": "children"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Charles Jay Taylor"
+        ],
+        "holding_institution": "Library of Congress"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "67e69b1a485142976bf542f18ed8e02dc039833a407df3f6478dac94229fe91f",
+        "record_id": "15027690",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Santa1905PuckCover.jpg",
+        "credit_line": "Puck · Wikimedia Commons",
+        "creation_date": "1905",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "A Christmas Kiss, Puck Christmas Issue"
+          },
+          "translations": {
+            "ru": {
+              "text": "Рождественский поцелуй. Обложка Puck",
+              "origin": "editorial",
+              "translation_source_hash": "690ebbb4764502db03db04e954968555eb7ecbd1d8603c1d60dcd0e0b21b2edc"
+            },
+            "es": {
+              "text": "Un beso de Navidad, portada de Puck",
+              "origin": "editorial",
+              "translation_source_hash": "690ebbb4764502db03db04e954968555eb7ecbd1d8603c1d60dcd0e0b21b2edc"
+            },
+            "ca": {
+              "text": "Un petó de Nadal, portada de Puck",
+              "origin": "editorial",
+              "translation_source_hash": "690ebbb4764502db03db04e954968555eb7ecbd1d8603c1d60dcd0e0b21b2edc"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A wreath frames Santa’s rosy face. The sprig of mistletoe above the pair gives away the joke on this magazine cover."
+          },
+          "translations": {
+            "ru": {
+              "text": "Венок обрамляет румяное лицо Санты. Веточка омелы над парой подсказывает, почему Санта целует свою спутницу.",
+              "origin": "editorial",
+              "translation_source_hash": "5b28e5c9b73a99771a9d4a147bd624d8facbaebeda2b7809cdcf18c2d6f54656"
+            },
+            "es": {
+              "text": "Una corona enmarca la cara sonrosada de Papá Noel. El muérdago sobre la pareja da la clave de la broma de esta portada.",
+              "origin": "editorial",
+              "translation_source_hash": "5b28e5c9b73a99771a9d4a147bd624d8facbaebeda2b7809cdcf18c2d6f54656"
+            },
+            "ca": {
+              "text": "Una corona emmarca la cara rosada del Pare Noel. El vesc damunt la parella dona la clau de la broma de la portada.",
+              "origin": "editorial",
+              "translation_source_hash": "5b28e5c9b73a99771a9d4a147bd624d8facbaebeda2b7809cdcf18c2d6f54656"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Santa1905PuckCover.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Santa1905PuckCover.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Santa1905PuckCover.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 3696,
+          "height": 4984
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Carl Hassmann"
+        ],
+        "holding_institution": "Library of Congress"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "e6cb56d7005b4dcddf6abc17c4d4c953fce11d94f52a9419ec1286c72ba27a20",
+        "record_id": "67888964",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Christmas_in_a_mining_camp_-_Will_Crawford._LCCN2011649407.jpg",
+        "credit_line": "Puck · Wikimedia Commons",
+        "creation_date": "1912",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Christmas in a Mining Camp"
+          },
+          "translations": {
+            "ru": {
+              "text": "Рождество в посёлке старателей",
+              "origin": "editorial",
+              "translation_source_hash": "9d20caf8638df7a04a9fa577c85befd8bf3add63941fa1520504903e91fdf149"
+            },
+            "es": {
+              "text": "Navidad en un campamento minero",
+              "origin": "editorial",
+              "translation_source_hash": "9d20caf8638df7a04a9fa577c85befd8bf3add63941fa1520504903e91fdf149"
+            },
+            "ca": {
+              "text": "Nadal en un campament miner",
+              "origin": "editorial",
+              "translation_source_hash": "9d20caf8638df7a04a9fa577c85befd8bf3add63941fa1520504903e91fdf149"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A man at the door interrupts the celebration. Every face turns towards him, but the trumpeter still has his instrument raised."
+          },
+          "translations": {
+            "ru": {
+              "text": "Человек на пороге прерывает веселье. Все повернулись к нему, а трубач ещё не успел опустить трубу.",
+              "origin": "editorial",
+              "translation_source_hash": "2c909dac78da59253a13f68113735f23332c56ec531a62d70a69aa6b71b95c98"
+            },
+            "es": {
+              "text": "Un hombre en la puerta interrumpe la fiesta. Todos se vuelven hacia él, pero el trompetista aún tiene la trompeta en alto.",
+              "origin": "editorial",
+              "translation_source_hash": "2c909dac78da59253a13f68113735f23332c56ec531a62d70a69aa6b71b95c98"
+            },
+            "ca": {
+              "text": "Un home a la porta interromp la festa. Tothom es gira cap a ell, però el trompetista encara té la trompeta enlaire.",
+              "origin": "editorial",
+              "translation_source_hash": "2c909dac78da59253a13f68113735f23332c56ec531a62d70a69aa6b71b95c98"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Christmas_in_a_mining_camp_-_Will_Crawford._LCCN2011649407.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Christmas_in_a_mining_camp_-_Will_Crawford._LCCN2011649407.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Christmas_in_a_mining_camp_-_Will_Crawford._LCCN2011649407.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 8420,
+          "height": 5629
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Will Crawford"
+        ],
+        "holding_institution": "Library of Congress"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "4eac94f6da5e4e5562a8b7ac47a7a8a8b850c12019e7f3486217762d4f14f817",
+        "record_id": "112135439",
+        "record_url": "https://commons.wikimedia.org/wiki/File:If_Santa_Claus_knew.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1901",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "If Santa Claus Knew"
+          },
+          "translations": {
+            "ru": {
+              "text": "Если бы Санта знал",
+              "origin": "editorial",
+              "translation_source_hash": "2f71cf5e7363c457118e93f47ad02756fcab5792ac9d7fb5648331117dc39146"
+            },
+            "es": {
+              "text": "Si Papá Noel lo supiera",
+              "origin": "editorial",
+              "translation_source_hash": "2f71cf5e7363c457118e93f47ad02756fcab5792ac9d7fb5648331117dc39146"
+            },
+            "ca": {
+              "text": "Si el Pare Noel ho sabés",
+              "origin": "editorial",
+              "translation_source_hash": "2f71cf5e7363c457118e93f47ad02756fcab5792ac9d7fb5648331117dc39146"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "With a few curves and large areas of red, white and blue, the designer turns Santa’s smile into a poster for a Christmas song."
+          },
+          "translations": {
+            "ru": {
+              "text": "Несколько плавных линий и большие пятна красного, белого и синего — так на плакате рождественской песни появляется улыбка Санты.",
+              "origin": "editorial",
+              "translation_source_hash": "ca0a57d9f6461c0658b08ca34c7814c0baeb06bdc935d2a70175bdef27e31c7e"
+            },
+            "es": {
+              "text": "Unas pocas curvas y grandes manchas de rojo, blanco y azul dibujan la sonrisa de Papá Noel en este cartel de una canción navideña.",
+              "origin": "editorial",
+              "translation_source_hash": "ca0a57d9f6461c0658b08ca34c7814c0baeb06bdc935d2a70175bdef27e31c7e"
+            },
+            "ca": {
+              "text": "Unes quantes corbes i grans taques de vermell, blanc i blau dibuixen el somriure del Pare Noel en aquest cartell d’una cançó de Nadal.",
+              "origin": "editorial",
+              "translation_source_hash": "ca0a57d9f6461c0658b08ca34c7814c0baeb06bdc935d2a70175bdef27e31c7e"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/If_Santa_Claus_knew.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:If_Santa_Claus_knew.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:If_Santa_Claus_knew.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 4149,
+          "height": 5408
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "fc8b7395c7661f181aa68b8920dee81e5665a50717ebac21cd622ee83fcd8897",
+        "record_id": "119440347",
+        "record_url": "https://commons.wikimedia.org/wiki/File:PuckMagazineChristmas1895.jpg",
+        "credit_line": "Puck · Wikimedia Commons",
+        "creation_date": "1895",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Under the Mistletoe, Puck Christmas Issue"
+          },
+          "translations": {
+            "ru": {
+              "text": "Под омелой. Рождественский выпуск Puck",
+              "origin": "editorial",
+              "translation_source_hash": "e33df0e40530620e962dd5fecc9f4d68bf65f14386ba7769adc9694783a43f87"
+            },
+            "es": {
+              "text": "Bajo el muérdago, número de Navidad de Puck",
+              "origin": "editorial",
+              "translation_source_hash": "e33df0e40530620e962dd5fecc9f4d68bf65f14386ba7769adc9694783a43f87"
+            },
+            "ca": {
+              "text": "Sota el vesc, número de Nadal de Puck",
+              "origin": "editorial",
+              "translation_source_hash": "e33df0e40530620e962dd5fecc9f4d68bf65f14386ba7769adc9694783a43f87"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "The reader has yet to notice the mistletoe being held over her head. Its leaves reappear in the green border of the cover."
+          },
+          "translations": {
+            "ru": {
+              "text": "Читательница ещё не заметила, что над её головой держат омелу. Её листья повторяются в зелёной рамке обложки.",
+              "origin": "editorial",
+              "translation_source_hash": "de5f32c9eb100875be833f69ad7580f15063adf099035c4237fcb1123d6186b0"
+            },
+            "es": {
+              "text": "La lectora todavía no ha visto el muérdago que sostienen sobre su cabeza. Sus hojas se repiten en la orla verde de la portada.",
+              "origin": "editorial",
+              "translation_source_hash": "de5f32c9eb100875be833f69ad7580f15063adf099035c4237fcb1123d6186b0"
+            },
+            "ca": {
+              "text": "La lectora encara no ha vist el vesc que li sostenen damunt del cap. Les fulles es repeteixen a l’orla verda de la portada.",
+              "origin": "editorial",
+              "translation_source_hash": "de5f32c9eb100875be833f69ad7580f15063adf099035c4237fcb1123d6186b0"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/PuckMagazineChristmas1895.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:PuckMagazineChristmas1895.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:PuckMagazineChristmas1895.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 4021,
+          "height": 5421
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Charles Jay Taylor"
+        ],
+        "holding_institution": "Library of Congress"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "9b1a3e9ad7d814c602c31e7673889ebbd68f3803e0f19c3afce394ef1cee24a7",
+        "record_id": "143486690",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Santa_Claus_-_Sunkist_Ad_(1928).jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1928",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Santa Claus with a Sack of Lemons"
+          },
+          "translations": {
+            "ru": {
+              "text": "Санта с мешком лимонов",
+              "origin": "editorial",
+              "translation_source_hash": "91d190753f2ed2309eef54e0edc19bb0fe23f52b57a951857f4e72e6bc5247c4"
+            },
+            "es": {
+              "text": "Papá Noel con un saco de limones",
+              "origin": "editorial",
+              "translation_source_hash": "91d190753f2ed2309eef54e0edc19bb0fe23f52b57a951857f4e72e6bc5247c4"
+            },
+            "ca": {
+              "text": "El Pare Noel amb un sac de llimones",
+              "origin": "editorial",
+              "translation_source_hash": "91d190753f2ed2309eef54e0edc19bb0fe23f52b57a951857f4e72e6bc5247c4"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "What is in Santa’s sack? This bright red lithograph was a label for crates of Sunkist lemons from Santa Paula, California."
+          },
+          "translations": {
+            "ru": {
+              "text": "Что у Санты в мешке? Ярко-красную литографию печатали для ящиков с лимонами Sunkist из калифорнийского города Санта-Пола.",
+              "origin": "editorial",
+              "translation_source_hash": "f5a2e2bb8b67297c7d0266f5e03314b56d2f482388627a5bc1a09cf6247d26bc"
+            },
+            "es": {
+              "text": "¿Qué lleva Papá Noel en el saco? Esta litografía roja servía de etiqueta para las cajas de limones Sunkist de Santa Paula, California.",
+              "origin": "editorial",
+              "translation_source_hash": "f5a2e2bb8b67297c7d0266f5e03314b56d2f482388627a5bc1a09cf6247d26bc"
+            },
+            "ca": {
+              "text": "Què duu el Pare Noel al sac? Aquesta litografia vermella feia d’etiqueta per a les caixes de llimones Sunkist de Santa Paula, Califòrnia.",
+              "origin": "editorial",
+              "translation_source_hash": "f5a2e2bb8b67297c7d0266f5e03314b56d2f482388627a5bc1a09cf6247d26bc"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Santa_Claus_-_Sunkist_Ad_%281928%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Santa_Claus_-_Sunkist_Ad_(1928).jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Santa_Claus_-_Sunkist_Ad_(1928).jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 4684,
+          "height": 3295
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "creators": [
+          "Schmidt Litho. Co."
+        ],
+        "holding_institution": "Boston Public Library"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "9ff221bc1fad0e4ab4bb14bdca621b0fd1dc2a8550774bf8d0471c749a653b89",
+        "record_id": "203033599",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Santa_Claus_Entering_Chimney.jpg",
+        "credit_line": "The Literary Digest · Wikimedia Commons",
+        "creation_date": "1914",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Santa Claus Entering a Chimney"
+          },
+          "translations": {
+            "ru": {
+              "text": "Санта спускается в дымоход",
+              "origin": "editorial",
+              "translation_source_hash": "5e5d956105309b1a41e6da674fee56edb9c7a5740720a0640637df938904ff76"
+            },
+            "es": {
+              "text": "Papá Noel entra por la chimenea",
+              "origin": "editorial",
+              "translation_source_hash": "5e5d956105309b1a41e6da674fee56edb9c7a5740720a0640637df938904ff76"
+            },
+            "ca": {
+              "text": "El Pare Noel entra per la xemeneia",
+              "origin": "editorial",
+              "translation_source_hash": "5e5d956105309b1a41e6da674fee56edb9c7a5740720a0640637df938904ff76"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Toys spill out of the sack behind Santa’s head. He braces both hands on the brickwork before squeezing down the chimney."
+          },
+          "translations": {
+            "ru": {
+              "text": "Над головой Санты из мешка выглядывают игрушки. Прежде чем спуститься в дымоход, он упирается обеими руками в кирпичную кладку.",
+              "origin": "editorial",
+              "translation_source_hash": "6ad9f2778ea35c33fdc232d7b79426bb752a5b19630e310e630a007f3232b26d"
+            },
+            "es": {
+              "text": "Los juguetes asoman del saco por detrás de la cabeza de Papá Noel. Apoya las manos en los ladrillos antes de bajar por la chimenea.",
+              "origin": "editorial",
+              "translation_source_hash": "6ad9f2778ea35c33fdc232d7b79426bb752a5b19630e310e630a007f3232b26d"
+            },
+            "ca": {
+              "text": "Les joguines treuen el cap del sac darrere el Pare Noel. Recolza les mans als maons abans de baixar per la xemeneia.",
+              "origin": "editorial",
+              "translation_source_hash": "6ad9f2778ea35c33fdc232d7b79426bb752a5b19630e310e630a007f3232b26d"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Santa_Claus_Entering_Chimney.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Santa_Claus_Entering_Chimney.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Santa_Claus_Entering_Chimney.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 4334,
+          "height": 4879
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "a2361f7da32972b32080257bf28262378907d71e47db76ee5a9cd9130c1805e1",
+        "record_id": "162218273",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Christmas_out_of_doors_-_DPLA_-_f06e6ce85ffac1893d5682c7d880ead5.jpg",
+        "credit_line": "Harper’s Weekly · Wikimedia Commons",
+        "creation_date": "1858",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Christmas Out of Doors"
+          },
+          "translations": {
+            "ru": {
+              "text": "Рождество на улице",
+              "origin": "editorial",
+              "translation_source_hash": "1eb1207a7aae76df977b7943c18167e371066b8183c91a23dc0c6433a10b39b4"
+            },
+            "es": {
+              "text": "Navidad al aire libre",
+              "origin": "editorial",
+              "translation_source_hash": "1eb1207a7aae76df977b7943c18167e371066b8183c91a23dc0c6433a10b39b4"
+            },
+            "ca": {
+              "text": "Nadal a l’aire lliure",
+              "origin": "editorial",
+              "translation_source_hash": "1eb1207a7aae76df977b7943c18167e371066b8183c91a23dc0c6433a10b39b4"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Wreaths hang in the windows and snow falls in the lamplight. Behind a curtain two silhouettes appear to kiss."
+          },
+          "translations": {
+            "ru": {
+              "text": "В окнах висят венки, в свете фонаря кружится снег. За занавеской видны два силуэта, словно слившиеся в поцелуе.",
+              "origin": "editorial",
+              "translation_source_hash": "24d5360f54b7302ac5a9352d61d6bf50cf6466ec84f8c9808720049913118e5b"
+            },
+            "es": {
+              "text": "Hay coronas en las ventanas y la nieve cae a la luz de la farola. Tras una cortina, dos siluetas parecen besarse.",
+              "origin": "editorial",
+              "translation_source_hash": "24d5360f54b7302ac5a9352d61d6bf50cf6466ec84f8c9808720049913118e5b"
+            },
+            "ca": {
+              "text": "Hi ha corones a les finestres i la neu cau a la llum del fanal. Darrere una cortina, dues siluetes semblen besar-se.",
+              "origin": "editorial",
+              "translation_source_hash": "24d5360f54b7302ac5a9352d61d6bf50cf6466ec84f8c9808720049913118e5b"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Christmas_out_of_doors_-_DPLA_-_f06e6ce85ffac1893d5682c7d880ead5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Christmas_out_of_doors_-_DPLA_-_f06e6ce85ffac1893d5682c7d880ead5.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Christmas_out_of_doors_-_DPLA_-_f06e6ce85ffac1893d5682c7d880ead5.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 4564,
+          "height": 3065
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Winslow Homer"
+        ],
+        "holding_institution": "Boston Public Library"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "cdac2ec54139ab15ffc2e83199cd9f4f5a05e9c7aa24af0a870314b74e8d6fb4",
+        "record_id": "118504970",
+        "record_url": "https://commons.wikimedia.org/wiki/File:PuckMagazine2Jan1895.jpg",
+        "credit_line": "Puck · Wikimedia Commons",
+        "creation_date": "1895",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Welcome to the New Year"
+          },
+          "translations": {
+            "ru": {
+              "text": "Встреча Нового года",
+              "origin": "editorial",
+              "translation_source_hash": "edaac037efcf55422189fe4210d4cd661221c245a7d6557b0914fdffb9cc3dd0"
+            },
+            "es": {
+              "text": "Bienvenida al Año Nuevo",
+              "origin": "editorial",
+              "translation_source_hash": "edaac037efcf55422189fe4210d4cd661221c245a7d6557b0914fdffb9cc3dd0"
+            },
+            "ca": {
+              "text": "Benvinguda a l’Any Nou",
+              "origin": "editorial",
+              "translation_source_hash": "edaac037efcf55422189fe4210d4cd661221c245a7d6557b0914fdffb9cc3dd0"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "The old year disappears in a swirl of blue. The new one, wearing a sash marked 1895, floats straight into an embrace."
+          },
+          "translations": {
+            "ru": {
+              "text": "Старый год исчезает в синем вихре. Новый, с лентой «1895», летит прямо в распахнутые объятия.",
+              "origin": "editorial",
+              "translation_source_hash": "75dd0c0012d1a721ffa889a5e6caef28d4c8704473ddf29a50e01a39be7040b0"
+            },
+            "es": {
+              "text": "El año viejo se esfuma en un remolino azul. El año nuevo, con una banda que dice 1895, vuela hacia unos brazos abiertos.",
+              "origin": "editorial",
+              "translation_source_hash": "75dd0c0012d1a721ffa889a5e6caef28d4c8704473ddf29a50e01a39be7040b0"
+            },
+            "ca": {
+              "text": "L’any vell s’esvaeix en un remolí blau. L’any nou, amb una banda que diu 1895, vola cap a uns braços oberts.",
+              "origin": "editorial",
+              "translation_source_hash": "75dd0c0012d1a721ffa889a5e6caef28d4c8704473ddf29a50e01a39be7040b0"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/PuckMagazine2Jan1895.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:PuckMagazine2Jan1895.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:PuckMagazine2Jan1895.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 3690,
+          "height": 5147
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "creators": [
+          "John S. Pughe"
+        ],
+        "holding_institution": "Library of Congress"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "b574d155d02b1d3bb1e8dc2b0960d0f0ea611dfe61d5562d65ca42217952433e",
+        "record_id": "76621202",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Georg_Janny_-_Christkindlmarkt.jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "1922",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Christmas Market"
+          },
+          "translations": {
+            "ru": {
+              "text": "Рождественская ярмарка",
+              "origin": "editorial",
+              "translation_source_hash": "59c7638449dea27bf8496bb3c3e29e2c1670bd4c2e1b95f303d52f678dfbb3b2"
+            },
+            "es": {
+              "text": "Mercado de Navidad",
+              "origin": "editorial",
+              "translation_source_hash": "59c7638449dea27bf8496bb3c3e29e2c1670bd4c2e1b95f303d52f678dfbb3b2"
+            },
+            "ca": {
+              "text": "Mercat de Nadal",
+              "origin": "editorial",
+              "translation_source_hash": "59c7638449dea27bf8496bb3c3e29e2c1670bd4c2e1b95f303d52f678dfbb3b2"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A man carries a fir tree on his shoulder and holds a child’s hand. Warm light spills from the stalls onto the snow."
+          },
+          "translations": {
+            "ru": {
+              "text": "Мужчина несёт на плече ёлку и ведёт за руку ребёнка. Из-под навесов на снег льётся тёплый свет.",
+              "origin": "editorial",
+              "translation_source_hash": "5a9a0b16b9d0206d47a60de02925f5e2ec1cec8c38bfbff6ba3526c563d8c00d"
+            },
+            "es": {
+              "text": "Un hombre lleva un abeto al hombro y a un niño de la mano. La luz cálida de los puestos se derrama sobre la nieve.",
+              "origin": "editorial",
+              "translation_source_hash": "5a9a0b16b9d0206d47a60de02925f5e2ec1cec8c38bfbff6ba3526c563d8c00d"
+            },
+            "ca": {
+              "text": "Un home duu un avet a l’espatlla i un infant de la mà. La llum càlida de les parades s’escampa sobre la neu.",
+              "origin": "editorial",
+              "translation_source_hash": "5a9a0b16b9d0206d47a60de02925f5e2ec1cec8c38bfbff6ba3526c563d8c00d"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Georg_Janny_-_Christkindlmarkt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Georg_Janny_-_Christkindlmarkt.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Georg_Janny_-_Christkindlmarkt.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 3001,
+          "height": 2073
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "genre": {
+          "id": "cityscape"
+        },
+        "creators": [
+          "Georg Janny"
+        ],
+        "holding_institution": "Private collection"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "d115cdf39d12b142c1e9203a95125793fd5863f20e5b142127305cbce2593a7e",
+        "record_id": "202582993",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Carl_Larsson._Nu_%C3%A4r_det_jul_igen_%E2%80%93_olja_1907.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1907",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Now It’s Christmas Again"
+          },
+          "translations": {
+            "ru": {
+              "text": "Снова Рождество",
+              "origin": "editorial",
+              "translation_source_hash": "37111fd3b9901422ef77b15ce805a09dfdbabb982905909efebbeb6b1aaf1854"
+            },
+            "es": {
+              "text": "Ya es Navidad otra vez",
+              "origin": "editorial",
+              "translation_source_hash": "37111fd3b9901422ef77b15ce805a09dfdbabb982905909efebbeb6b1aaf1854"
+            },
+            "ca": {
+              "text": "Ja torna a ser Nadal",
+              "origin": "editorial",
+              "translation_source_hash": "37111fd3b9901422ef77b15ce805a09dfdbabb982905909efebbeb6b1aaf1854"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A woman carrying a jug steps towards us. Across the three panels, the eye travels from the loom to the decorated tree."
+          },
+          "translations": {
+            "ru": {
+              "text": "Женщина с кувшином шагает нам навстречу. По трём частям картины взгляд движется от ткацкого станка к нарядной ёлке.",
+              "origin": "editorial",
+              "translation_source_hash": "c374e0862008ec19c149533814e500102cca474e583bcc59a6ee740daf733061"
+            },
+            "es": {
+              "text": "Una mujer con una jarra avanza hacia nosotros. La mirada recorre los tres paneles desde el telar hasta el árbol de Navidad.",
+              "origin": "editorial",
+              "translation_source_hash": "c374e0862008ec19c149533814e500102cca474e583bcc59a6ee740daf733061"
+            },
+            "ca": {
+              "text": "Una dona amb una gerra avança cap a nosaltres. La mirada recorre els tres plafons des del teler fins a l’arbre de Nadal.",
+              "origin": "editorial",
+              "translation_source_hash": "c374e0862008ec19c149533814e500102cca474e583bcc59a6ee740daf733061"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Carl_Larsson._Nu_%C3%A4r_det_jul_igen_%E2%80%93_olja_1907.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Carl_Larsson._Nu_%C3%A4r_det_jul_igen_%E2%80%93_olja_1907.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Carl_Larsson._Nu_%C3%A4r_det_jul_igen_%E2%80%93_olja_1907.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 3543,
+          "height": 1380
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          },
+          {
+            "id": "children"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Carl Larsson"
+        ],
+        "holding_institution": "Helsingborgs museum"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "b9850a2d9f087dee420616a270bdaab36f26523d10f207f7e94154cbc14d9494",
+        "record_id": "104005521",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Berry_Weihnachtsabend.jpeg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1899–1901",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Christmas Eve"
+          },
+          "translations": {
+            "ru": {
+              "text": "Сочельник",
+              "origin": "editorial",
+              "translation_source_hash": "fa19ef10a6b967c38d6c9a5ed91c46f587efa31bd2fd58965d2ba64ebff2d86a"
+            },
+            "es": {
+              "text": "Nochebuena",
+              "origin": "editorial",
+              "translation_source_hash": "fa19ef10a6b967c38d6c9a5ed91c46f587efa31bd2fd58965d2ba64ebff2d86a"
+            },
+            "ca": {
+              "text": "Nit de Nadal",
+              "origin": "editorial",
+              "translation_source_hash": "fa19ef10a6b967c38d6c9a5ed91c46f587efa31bd2fd58965d2ba64ebff2d86a"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A horse pulls a load of wood across the snow. The last golden light above the peaks glimmers in hundreds of tiny strokes below."
+          },
+          "translations": {
+            "ru": {
+              "text": "Лошадь тянет по снегу сани с дровами. Золотой свет над вершинами рассыпается по снегу сотнями мелких мазков.",
+              "origin": "editorial",
+              "translation_source_hash": "ae46a210809455253d3809be26685949b4cdc2afba987a3858680632379969c9"
+            },
+            "es": {
+              "text": "Un caballo arrastra un trineo cargado de leña. El resplandor dorado sobre las cumbres se reparte en cientos de pinceladas sobre la nieve.",
+              "origin": "editorial",
+              "translation_source_hash": "ae46a210809455253d3809be26685949b4cdc2afba987a3858680632379969c9"
+            },
+            "ca": {
+              "text": "Un cavall arrossega un trineu carregat de llenya. La claror daurada sobre els cims s’escampa en centenars de pinzellades damunt la neu.",
+              "origin": "editorial",
+              "translation_source_hash": "ae46a210809455253d3809be26685949b4cdc2afba987a3858680632379969c9"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Berry_Weihnachtsabend.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Berry_Weihnachtsabend.jpeg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Berry_Weihnachtsabend.jpeg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 3688,
+          "height": 2581
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          }
+        ],
+        "genre": {
+          "id": "landscape"
+        },
+        "creators": [
+          "Peter Robert Berry"
+        ],
+        "holding_institution": "Berry Museum, St. Moritz"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "38bf70c72d2def3949a68c8ce6cfde9fa9297bc7419cf044b958e922eadeec8c",
+        "record_id": "15625757",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Lovis_Corinth_Weihnachtsbescherung_1913.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1913",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Christmas Presents"
+          },
+          "translations": {
+            "ru": {
+              "text": "Рождественские подарки",
+              "origin": "editorial",
+              "translation_source_hash": "568dee8cbc2d1b2b338637c5587d4bb2bff08d666bfe7712aa03fd2371a25fe4"
+            },
+            "es": {
+              "text": "Regalos de Navidad",
+              "origin": "editorial",
+              "translation_source_hash": "568dee8cbc2d1b2b338637c5587d4bb2bff08d666bfe7712aa03fd2371a25fe4"
+            },
+            "ca": {
+              "text": "Regals de Nadal",
+              "origin": "editorial",
+              "translation_source_hash": "568dee8cbc2d1b2b338637c5587d4bb2bff08d666bfe7712aa03fd2371a25fe4"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Candle flames flicker among the dark branches. On the red carpet, two dolls in their best dresses seem to be waiting for presents too."
+          },
+          "translations": {
+            "ru": {
+              "text": "Среди тёмных ветвей мерцают свечи. Внизу на красном ковре две нарядные куклы будто тоже ждут подарков.",
+              "origin": "editorial",
+              "translation_source_hash": "8ae61b40034dd572bd3a2d7e76d26343438aa23b6daec877b5028063f7a54027"
+            },
+            "es": {
+              "text": "Las velas titilan entre las ramas oscuras. Sobre la alfombra roja, dos muñecas vestidas de fiesta parecen esperar sus regalos.",
+              "origin": "editorial",
+              "translation_source_hash": "8ae61b40034dd572bd3a2d7e76d26343438aa23b6daec877b5028063f7a54027"
+            },
+            "ca": {
+              "text": "Les espelmes tremolen entre les branques fosques. A la catifa vermella, dues nines mudades també semblen esperar els regals.",
+              "origin": "editorial",
+              "translation_source_hash": "8ae61b40034dd572bd3a2d7e76d26343438aa23b6daec877b5028063f7a54027"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Lovis_Corinth_Weihnachtsbescherung_1913.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Lovis_Corinth_Weihnachtsbescherung_1913.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Lovis_Corinth_Weihnachtsbescherung_1913.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 2001,
+          "height": 3000
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          },
+          {
+            "id": "children"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Lovis Corinth"
+        ],
+        "holding_institution": "Lentos Kunstmuseum Linz"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "535730a3366df137216be68dd69989c8a6bd9b20e627f18179b79656ec96d75a",
+        "record_id": "64551944",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Carl_Reichert_-_Christmas.jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "by 1918",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Christmas"
+          },
+          "translations": {
+            "ru": {
+              "text": "Рождество",
+              "origin": "editorial",
+              "translation_source_hash": "a09948e8f60826341f088092969bdc3cef5820892945890434f80d3a92f8da4b"
+            },
+            "es": {
+              "text": "Navidad",
+              "origin": "editorial",
+              "translation_source_hash": "a09948e8f60826341f088092969bdc3cef5820892945890434f80d3a92f8da4b"
+            },
+            "ca": {
+              "text": "Nadal",
+              "origin": "editorial",
+              "translation_source_hash": "a09948e8f60826341f088092969bdc3cef5820892945890434f80d3a92f8da4b"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Seven dogs surround a little tree. The puppy on the right is just tall enough to peer under the lowest branches."
+          },
+          "translations": {
+            "ru": {
+              "text": "Семь собак обступили ёлочку. Щенок справа как раз такого роста, чтобы заглянуть под нижние ветки.",
+              "origin": "editorial",
+              "translation_source_hash": "a03e6bc6d0de95889fe5f650513ae39798740595162850aeae0c9964d4cdda5b"
+            },
+            "es": {
+              "text": "Siete perros rodean un abeto pequeño. El cachorro de la derecha tiene la altura justa para mirar por debajo de las ramas.",
+              "origin": "editorial",
+              "translation_source_hash": "a03e6bc6d0de95889fe5f650513ae39798740595162850aeae0c9964d4cdda5b"
+            },
+            "ca": {
+              "text": "Set gossos envolten un avet petit. El cadell de la dreta té l’alçada justa per mirar sota les branques més baixes.",
+              "origin": "editorial",
+              "translation_source_hash": "a03e6bc6d0de95889fe5f650513ae39798740595162850aeae0c9964d4cdda5b"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Carl_Reichert_-_Christmas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Carl_Reichert_-_Christmas.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Carl_Reichert_-_Christmas.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 3285,
+          "height": 1939
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          },
+          {
+            "id": "animals"
+          }
+        ],
+        "genre": {
+          "id": "animal-painting"
+        },
+        "creators": [
+          "Carl Reichert"
+        ],
+        "holding_institution": "Private collection"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "9c65e0748bb38c254504d269fd28a4bb659ee03d4f8df3b4944e27ff0b6c86de",
+        "record_id": "74578244",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Emil_Barbarini_-_At_Christmas_Time.jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "by 1933",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "At Christmas Time"
+          },
+          "translations": {
+            "ru": {
+              "text": "В рождественскую пору",
+              "origin": "editorial",
+              "translation_source_hash": "6d3a970f97026550991ddc820ba39c525651f049324f76d0c25293118db1418e"
+            },
+            "es": {
+              "text": "En Navidad",
+              "origin": "editorial",
+              "translation_source_hash": "6d3a970f97026550991ddc820ba39c525651f049324f76d0c25293118db1418e"
+            },
+            "ca": {
+              "text": "Per Nadal",
+              "origin": "editorial",
+              "translation_source_hash": "6d3a970f97026550991ddc820ba39c525651f049324f76d0c25293118db1418e"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A lantern hangs beneath the arch. On the right, a little fir for sale stands at the edge of a pool of orange light."
+          },
+          "translations": {
+            "ru": {
+              "text": "Под аркой висит фонарь. Справа, на краю оранжевого пятна света, стоит маленькая ёлка на продажу.",
+              "origin": "editorial",
+              "translation_source_hash": "d460f3668a370b50d14fa2a13bc02de88f29190564a6d9447ef0e7f5313ae984"
+            },
+            "es": {
+              "text": "Un farol cuelga bajo el arco. A la derecha, en el borde de una mancha de luz anaranjada, hay un pequeño abeto en venta.",
+              "origin": "editorial",
+              "translation_source_hash": "d460f3668a370b50d14fa2a13bc02de88f29190564a6d9447ef0e7f5313ae984"
+            },
+            "ca": {
+              "text": "Un fanal penja sota l’arc. A la dreta, al límit d’una taca de llum ataronjada, hi ha un avet petit en venda.",
+              "origin": "editorial",
+              "translation_source_hash": "d460f3668a370b50d14fa2a13bc02de88f29190564a6d9447ef0e7f5313ae984"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Emil_Barbarini_-_At_Christmas_Time.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Emil_Barbarini_-_At_Christmas_Time.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Emil_Barbarini_-_At_Christmas_Time.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 3771,
+          "height": 2441
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Emil Barbarini"
+        ],
+        "holding_institution": "Private collection"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "adfb3b3a4f1ee077dacf0de4d9ff0fbda191c3a17bfefe2255f8e10b850b2953",
+        "record_id": "46359611",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Konstantin_Makovsky_-_Christmastide_Divination.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "c. 1905",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Christmastide Divination"
+          },
+          "translations": {
+            "ru": {
+              "text": "Святочные гадания",
+              "origin": "editorial",
+              "translation_source_hash": "2c7c1d7ee8fba7e969abdca5905d26b031ba962dbbf508ce9d7706c2b715895d"
+            },
+            "es": {
+              "text": "Adivinación en las fiestas navideñas",
+              "origin": "editorial",
+              "translation_source_hash": "2c7c1d7ee8fba7e969abdca5905d26b031ba962dbbf508ce9d7706c2b715895d"
+            },
+            "ca": {
+              "text": "Endevinació per les festes de Nadal",
+              "origin": "editorial",
+              "translation_source_hash": "2c7c1d7ee8fba7e969abdca5905d26b031ba962dbbf508ce9d7706c2b715895d"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "The young women have gathered in a circle on the floor. All eyes are on the rooster whose next move will tell their fortunes."
+          },
+          "translations": {
+            "ru": {
+              "text": "Девушки расселись на полу вокруг петуха. Все ждут, куда он шагнёт, чтобы узнать свою судьбу.",
+              "origin": "editorial",
+              "translation_source_hash": "bc6e315352220aa5f30e898ad6881a3b37419d6c5d35e270b5ea523fdcb1bad5"
+            },
+            "es": {
+              "text": "Las jóvenes se han sentado en círculo en el suelo. Todas miran al gallo, cuyo próximo paso les revelará el futuro.",
+              "origin": "editorial",
+              "translation_source_hash": "bc6e315352220aa5f30e898ad6881a3b37419d6c5d35e270b5ea523fdcb1bad5"
+            },
+            "ca": {
+              "text": "Les joves s’han assegut a terra fent rotllana. Totes miren el gall, que amb el pròxim pas els revelarà el futur.",
+              "origin": "editorial",
+              "translation_source_hash": "bc6e315352220aa5f30e898ad6881a3b37419d6c5d35e270b5ea523fdcb1bad5"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Konstantin_Makovsky_-_Christmastide_Divination.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Konstantin_Makovsky_-_Christmastide_Divination.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Konstantin_Makovsky_-_Christmastide_Divination.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 3000,
+          "height": 2047
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Konstantin Makovsky"
+        ],
+        "holding_institution": "State Museum of the History of Religion"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "62fc028befe2e8e85bb7300ab64ca51df191887613817e10a742cc3dc760deb8",
+        "record_id": "170115087",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Carl_Fr%C3%B6schl_Weihnachtsabend.jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "before 1934",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Christmas Eve"
+          },
+          "translations": {
+            "ru": {
+              "text": "Вечер накануне Рождества",
+              "origin": "editorial",
+              "translation_source_hash": "fa19ef10a6b967c38d6c9a5ed91c46f587efa31bd2fd58965d2ba64ebff2d86a"
+            },
+            "es": {
+              "text": "La noche de Navidad",
+              "origin": "editorial",
+              "translation_source_hash": "fa19ef10a6b967c38d6c9a5ed91c46f587efa31bd2fd58965d2ba64ebff2d86a"
+            },
+            "ca": {
+              "text": "La nit de Nadal",
+              "origin": "editorial",
+              "translation_source_hash": "fa19ef10a6b967c38d6c9a5ed91c46f587efa31bd2fd58965d2ba64ebff2d86a"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A little dog trots ahead of a man carrying a parcel. In this etching the falling snow catches the light of the street lamps."
+          },
+          "translations": {
+            "ru": {
+              "text": "Собачка бежит впереди мужчины со свёртком. На офорте особенно хорошо видны снежинки в свете уличных фонарей.",
+              "origin": "editorial",
+              "translation_source_hash": "dd2e9b1bbbb20a35c71a53b13df152680e276ccb223c0cea1f0b5f863d95571b"
+            },
+            "es": {
+              "text": "Un perrito trota delante de un hombre con un paquete. En este aguafuerte los copos de nieve brillan a la luz de las farolas.",
+              "origin": "editorial",
+              "translation_source_hash": "dd2e9b1bbbb20a35c71a53b13df152680e276ccb223c0cea1f0b5f863d95571b"
+            },
+            "ca": {
+              "text": "Un gosset trota davant d’un home amb un paquet. En aquest aiguafort els flocs de neu brillen a la llum dels fanals.",
+              "origin": "editorial",
+              "translation_source_hash": "dd2e9b1bbbb20a35c71a53b13df152680e276ccb223c0cea1f0b5f863d95571b"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Carl_Fr%C3%B6schl_Weihnachtsabend.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Carl_Fr%C3%B6schl_Weihnachtsabend.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Carl_Fr%C3%B6schl_Weihnachtsabend.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 2739,
+          "height": 3817
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Carl Fröschl"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "21feb9a78e9dd2d9ce9fa31e3848c4adc5bd580551156e8f26e2a7ddee67dbc6",
+        "record_id": "17143419",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Karl_Wenzel_Zajicek_Christkindlmarkt_Am_Hof.jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "by 1923",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Christmas Market on Am Hof, Vienna"
+          },
+          "translations": {
+            "ru": {
+              "text": "Ёлочный базар на площади Ам-Хоф в Вене",
+              "origin": "editorial",
+              "translation_source_hash": "8728bceabb459d016853ee8b0a44c97517858b1360f198b45861eb1d446591fa"
+            },
+            "es": {
+              "text": "Mercado navideño en la plaza Am Hof de Viena",
+              "origin": "editorial",
+              "translation_source_hash": "8728bceabb459d016853ee8b0a44c97517858b1360f198b45861eb1d446591fa"
+            },
+            "ca": {
+              "text": "Mercat de Nadal a la plaça Am Hof de Viena",
+              "origin": "editorial",
+              "translation_source_hash": "8728bceabb459d016853ee8b0a44c97517858b1360f198b45861eb1d446591fa"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Fir trees cluster around the base of the equestrian monument. One shopper is already carrying a tree across the snowy square."
+          },
+          "translations": {
+            "ru": {
+              "text": "У подножия конного памятника вырос целый лес ёлок. Один из покупателей уже несёт свою через заснеженную площадь.",
+              "origin": "editorial",
+              "translation_source_hash": "816f02db939bda80b4c4a0a83b7b3fe33a2e4f15a5121b0349926b67c5738cde"
+            },
+            "es": {
+              "text": "Un bosque de abetos rodea el pedestal de la estatua ecuestre. Un comprador ya cruza la plaza nevada con el suyo.",
+              "origin": "editorial",
+              "translation_source_hash": "816f02db939bda80b4c4a0a83b7b3fe33a2e4f15a5121b0349926b67c5738cde"
+            },
+            "ca": {
+              "text": "Un bosc d’avets envolta el pedestal de l’estàtua eqüestre. Un comprador ja travessa la plaça nevada amb el seu.",
+              "origin": "editorial",
+              "translation_source_hash": "816f02db939bda80b4c4a0a83b7b3fe33a2e4f15a5121b0349926b67c5738cde"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Karl_Wenzel_Zajicek_Christkindlmarkt_Am_Hof.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Karl_Wenzel_Zajicek_Christkindlmarkt_Am_Hof.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Karl_Wenzel_Zajicek_Christkindlmarkt_Am_Hof.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 3272,
+          "height": 2497
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          }
+        ],
+        "genre": {
+          "id": "cityscape"
+        },
+        "creators": [
+          "Carl Wenzel Zajicek"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "833f3854f5e0ee6d56f522cdf3f952f10cda07dd377ba5a8c60ef4bb8a7bd160",
+        "record_id": "37647754",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Paul_Klee_~_Weihnachtsbaum_mit_Christkind_u._Eisenbahn_~_1884.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1884",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Christmas Tree with the Christ Child and a Train"
+          },
+          "translations": {
+            "ru": {
+              "text": "Ёлка с младенцем Христом и игрушечной железной дорогой",
+              "origin": "editorial",
+              "translation_source_hash": "1aaf2f57299cb49f791a5c285cad955421ca432f3edc64c1798ad09640e02c06"
+            },
+            "es": {
+              "text": "Árbol de Navidad con el Niño Jesús y un tren",
+              "origin": "editorial",
+              "translation_source_hash": "1aaf2f57299cb49f791a5c285cad955421ca432f3edc64c1798ad09640e02c06"
+            },
+            "ca": {
+              "text": "Arbre de Nadal amb el Nen Jesús i un tren",
+              "origin": "editorial",
+              "translation_source_hash": "1aaf2f57299cb49f791a5c285cad955421ca432f3edc64c1798ad09640e02c06"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Klee drew this tree as a child. Red candles tower above the branches and a tiny train sets off at the bottom left."
+          },
+          "translations": {
+            "ru": {
+              "text": "Эту ёлку Клее нарисовал ребёнком. Над ветками высятся красные свечи, а внизу слева отправляется в путь крошечный поезд.",
+              "origin": "editorial",
+              "translation_source_hash": "3f3d3be8be2c87a378c838a63a557059d33c74761bd16fd22d9296c00ab3f123"
+            },
+            "es": {
+              "text": "Klee dibujó este árbol de niño. Las velas rojas sobresalen de las ramas y abajo a la izquierda arranca un tren diminuto.",
+              "origin": "editorial",
+              "translation_source_hash": "3f3d3be8be2c87a378c838a63a557059d33c74761bd16fd22d9296c00ab3f123"
+            },
+            "ca": {
+              "text": "Klee va dibuixar aquest arbre de petit. Les espelmes vermelles sobresurten de les branques i a baix a l’esquerra arrenca un tren minúscul.",
+              "origin": "editorial",
+              "translation_source_hash": "3f3d3be8be2c87a378c838a63a557059d33c74761bd16fd22d9296c00ab3f123"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Paul_Klee_~_Weihnachtsbaum_mit_Christkind_u._Eisenbahn_~_1884.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Paul_Klee_~_Weihnachtsbaum_mit_Christkind_u._Eisenbahn_~_1884.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Paul_Klee_~_Weihnachtsbaum_mit_Christkind_u._Eisenbahn_~_1884.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 2134,
+          "height": 3124
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          }
+        ],
+        "creators": [
+          "Paul Klee"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "03d217648a6d5b79eb8d7b06574e0dbdeeacd155d31d84d027df6f23c5c85af3",
+        "record_id": "102669971",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Hans_G%C3%B6tzinger_Schneemann_in_einem_Hof_in_Lichtenthal_1907.jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "1907",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Snowman in a Courtyard in Lichtental"
+          },
+          "translations": {
+            "ru": {
+              "text": "Снеговик во дворе в Лихтентале",
+              "origin": "editorial",
+              "translation_source_hash": "94f105911a00109cdfddb4722d54b3bf0b7861534447573a2595aaf766ab3aea"
+            },
+            "es": {
+              "text": "Un muñeco de nieve en un patio de Lichtental",
+              "origin": "editorial",
+              "translation_source_hash": "94f105911a00109cdfddb4722d54b3bf0b7861534447573a2595aaf766ab3aea"
+            },
+            "ca": {
+              "text": "Un ninot de neu en un pati de Lichtental",
+              "origin": "editorial",
+              "translation_source_hash": "94f105911a00109cdfddb4722d54b3bf0b7861534447573a2595aaf766ab3aea"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A snowman in a broad hat stands taller than the children. Beyond the roofs, a church tower rises out of the pencil-grey sky."
+          },
+          "translations": {
+            "ru": {
+              "text": "Снеговик в широкополой шляпе выше самих ребят. Над крышами в сером карандашном небе проступает колокольня.",
+              "origin": "editorial",
+              "translation_source_hash": "70ec996b13f9a9a904d54bd49a8cec544809d90edcb178bd99ed712b3d3465d5"
+            },
+            "es": {
+              "text": "El muñeco de nieve con sombrero de ala ancha es más alto que los niños. Tras los tejados asoma un campanario en el cielo gris trazado a lápiz.",
+              "origin": "editorial",
+              "translation_source_hash": "70ec996b13f9a9a904d54bd49a8cec544809d90edcb178bd99ed712b3d3465d5"
+            },
+            "ca": {
+              "text": "El ninot de neu amb barret d’ala ampla és més alt que els nens. Darrere les teulades treu el cap un campanar al cel gris dibuixat a llapis.",
+              "origin": "editorial",
+              "translation_source_hash": "70ec996b13f9a9a904d54bd49a8cec544809d90edcb178bd99ed712b3d3465d5"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Hans_G%C3%B6tzinger_Schneemann_in_einem_Hof_in_Lichtenthal_1907.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Hans_G%C3%B6tzinger_Schneemann_in_einem_Hof_in_Lichtenthal_1907.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Hans_G%C3%B6tzinger_Schneemann_in_einem_Hof_in_Lichtenthal_1907.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 5088,
+          "height": 3858
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "children"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Hans Götzinger"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "a927a1f8c4ce2469b8da9bc2eb91f25a8dc9b979d870b0e1bacafb0fae14b9c8",
+        "record_id": "143384594",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Ferdinand_Mallitsch_Schneeballschlacht.jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "1867",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Snowball Fight after School"
+          },
+          "translations": {
+            "ru": {
+              "text": "Игра в снежки после школы",
+              "origin": "editorial",
+              "translation_source_hash": "4736fa1efa9bc34f8c39499dd54e169efe615176bce9331c98340b7b236859d5"
+            },
+            "es": {
+              "text": "Batalla de bolas de nieve después de clase",
+              "origin": "editorial",
+              "translation_source_hash": "4736fa1efa9bc34f8c39499dd54e169efe615176bce9331c98340b7b236859d5"
+            },
+            "ca": {
+              "text": "Batalla de boles de neu en sortir d’escola",
+              "origin": "editorial",
+              "translation_source_hash": "4736fa1efa9bc34f8c39499dd54e169efe615176bce9331c98340b7b236859d5"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "The children in red stand out against the snow. Reinforcements are already on their way through the gap in the fence."
+          },
+          "translations": {
+            "ru": {
+              "text": "Дети в красном сразу заметны на снегу. Через калитку к ним уже спешит подкрепление.",
+              "origin": "editorial",
+              "translation_source_hash": "95513adf4aa516cf7b49da0e1b35e434644a8bf092ffc8cf34e5d76ea2e67cb9"
+            },
+            "es": {
+              "text": "Los niños de rojo destacan sobre la nieve. Por la abertura de la valla ya llegan refuerzos.",
+              "origin": "editorial",
+              "translation_source_hash": "95513adf4aa516cf7b49da0e1b35e434644a8bf092ffc8cf34e5d76ea2e67cb9"
+            },
+            "ca": {
+              "text": "Els nens de vermell destaquen sobre la neu. Per l’obertura de la tanca ja arriben reforços.",
+              "origin": "editorial",
+              "translation_source_hash": "95513adf4aa516cf7b49da0e1b35e434644a8bf092ffc8cf34e5d76ea2e67cb9"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Ferdinand_Mallitsch_Schneeballschlacht.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Ferdinand_Mallitsch_Schneeballschlacht.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Ferdinand_Mallitsch_Schneeballschlacht.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 5863,
+          "height": 4414
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "children"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Ferdinand Mallitsch"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "77e339a8d3ac373902010938a5df050bd0d0091c499b4ca6ff39294f8a0187a3",
+        "record_id": "118754624",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro,_De_ydre_boulevarder_i_snevejr_1879.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1879",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "The Outer Boulevards in the Snow"
+          },
+          "translations": {
+            "ru": {
+              "text": "Внешние бульвары Парижа во время снегопада",
+              "origin": "editorial",
+              "translation_source_hash": "4892a6bd3018336711524b996c2492f2f486ff3050a6d2a9dbbd2b0153899433"
+            },
+            "es": {
+              "text": "Los bulevares exteriores de París bajo la nieve",
+              "origin": "editorial",
+              "translation_source_hash": "4892a6bd3018336711524b996c2492f2f486ff3050a6d2a9dbbd2b0153899433"
+            },
+            "ca": {
+              "text": "Els bulevards exteriors de París sota la neu",
+              "origin": "editorial",
+              "translation_source_hash": "4892a6bd3018336711524b996c2492f2f486ff3050a6d2a9dbbd2b0153899433"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A pedestrian hurries across the boulevard ahead of a horse-drawn omnibus. The rows of trees fade into the greenish snow haze."
+          },
+          "translations": {
+            "ru": {
+              "text": "Прохожий торопится перебежать бульвар перед конным омнибусом. Ряды деревьев теряются в зеленоватой снежной дымке.",
+              "origin": "editorial",
+              "translation_source_hash": "c2be19e32a2bb97e2d286e928f6ebc6f38f2ac0654b5ab79a6ea98efc302aca8"
+            },
+            "es": {
+              "text": "Un peatón cruza a toda prisa el bulevar delante de un ómnibus de caballos. Las hileras de árboles se pierden en la neblina verdosa.",
+              "origin": "editorial",
+              "translation_source_hash": "c2be19e32a2bb97e2d286e928f6ebc6f38f2ac0654b5ab79a6ea98efc302aca8"
+            },
+            "ca": {
+              "text": "Un vianant travessa de pressa el bulevard davant d’un òmnibus de cavalls. Les fileres d’arbres es perden en la boirina verdosa.",
+              "origin": "editorial",
+              "translation_source_hash": "c2be19e32a2bb97e2d286e928f6ebc6f38f2ac0654b5ab79a6ea98efc302aca8"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Camille_Pissarro%2C_De_ydre_boulevarder_i_snevejr_1879.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro,_De_ydre_boulevarder_i_snevejr_1879.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro,_De_ydre_boulevarder_i_snevejr_1879.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 3957,
+          "height": 3302
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          }
+        ],
+        "genre": {
+          "id": "cityscape"
+        },
+        "creators": [
+          "Camille Pissarro"
+        ],
+        "holding_institution": "Musée Marmottan Monet"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "213500ac0ed51e99ea0fd94a955078c1e58ded15cb02fc02629fd8b9c0a892b3",
+        "record_id": "75854600",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Winter_Night.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1914",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Winter Evening"
+          },
+          "translations": {
+            "ru": {
+              "text": "Зимний вечер",
+              "origin": "editorial",
+              "translation_source_hash": "53e691b1aceab98f2e6231850bc0b2d9993a019d9037f65588398fb1e32c0b5d"
+            },
+            "es": {
+              "text": "Atardecer de invierno",
+              "origin": "editorial",
+              "translation_source_hash": "53e691b1aceab98f2e6231850bc0b2d9993a019d9037f65588398fb1e32c0b5d"
+            },
+            "ca": {
+              "text": "Capvespre d’hivern",
+              "origin": "editorial",
+              "translation_source_hash": "53e691b1aceab98f2e6231850bc0b2d9993a019d9037f65588398fb1e32c0b5d"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A single yellow light shines between the snowy boughs. Look closely at the blues that make up the snow."
+          },
+          "translations": {
+            "ru": {
+              "text": "Между заснеженными ветвями светится жёлтый огонёк. Присмотритесь, сколько оттенков синего в этом снегу.",
+              "origin": "editorial",
+              "translation_source_hash": "033e4a8a3c7d5daf0c175a06bcb8a87f07d8fd2e430fc51aa3022eb4225066a1"
+            },
+            "es": {
+              "text": "Una luz amarilla brilla entre las ramas nevadas. Fíjate en cuántos tonos de azul hay en la nieve.",
+              "origin": "editorial",
+              "translation_source_hash": "033e4a8a3c7d5daf0c175a06bcb8a87f07d8fd2e430fc51aa3022eb4225066a1"
+            },
+            "ca": {
+              "text": "Una llum groga brilla entre les branques nevades. Fixa’t en quants tons de blau hi ha a la neu.",
+              "origin": "editorial",
+              "translation_source_hash": "033e4a8a3c7d5daf0c175a06bcb8a87f07d8fd2e430fc51aa3022eb4225066a1"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Winter_Night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Winter_Night.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Winter_Night.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 5199,
+          "height": 4068
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          }
+        ],
+        "genre": {
+          "id": "landscape"
+        },
+        "creators": [
+          "Gustaf Fjæstad"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "5cb426e8e71a694fa13fe4d98cf870193e19b7012a6bb5b26d0c402a3662f910",
+        "record_id": "203477380",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Hans_Larwin_Winterfreuden_nach_der_Schule_1907.jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "1907",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Winter Fun after School"
+          },
+          "translations": {
+            "ru": {
+              "text": "Зимние забавы после школы",
+              "origin": "editorial",
+              "translation_source_hash": "15d5206b0f40e7060c7bc988384b2f660c0d87b30e744fbc06166a2498879c56"
+            },
+            "es": {
+              "text": "Diversión invernal después de clase",
+              "origin": "editorial",
+              "translation_source_hash": "15d5206b0f40e7060c7bc988384b2f660c0d87b30e744fbc06166a2498879c56"
+            },
+            "ca": {
+              "text": "Diversió a la neu en sortir d’escola",
+              "origin": "editorial",
+              "translation_source_hash": "15d5206b0f40e7060c7bc988384b2f660c0d87b30e744fbc06166a2498879c56"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Two boys still have their schoolbooks under their arms. Behind them a whole line of children slides down the slope."
+          },
+          "translations": {
+            "ru": {
+              "text": "Двое мальчишек ещё держат под мышкой учебники. А за их спинами целая вереница ребят уже съезжает с горки.",
+              "origin": "editorial",
+              "translation_source_hash": "6e1a3843ee6b252da1b346c68944cd4d07f100bb258f84ae2aa71d4383e01a66"
+            },
+            "es": {
+              "text": "Dos niños aún llevan los libros bajo el brazo. A sus espaldas, toda una fila de niños se desliza cuesta abajo.",
+              "origin": "editorial",
+              "translation_source_hash": "6e1a3843ee6b252da1b346c68944cd4d07f100bb258f84ae2aa71d4383e01a66"
+            },
+            "ca": {
+              "text": "Dos nens encara duen els llibres sota el braç. Al darrere, tota una filera de criatures llisca pendent avall.",
+              "origin": "editorial",
+              "translation_source_hash": "6e1a3843ee6b252da1b346c68944cd4d07f100bb258f84ae2aa71d4383e01a66"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Hans_Larwin_Winterfreuden_nach_der_Schule_1907.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Hans_Larwin_Winterfreuden_nach_der_Schule_1907.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Hans_Larwin_Winterfreuden_nach_der_Schule_1907.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 5000,
+          "height": 3294
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "children"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Hans Larwin"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "0838d137abbc1aed5e8c02422ed2548dc95ae24b70a76540543a7b6ff44486fd",
+        "record_id": "150967936",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Alfred_von_Wierusz-Kowalski_-_Schlittenfahrt_mit_Pferden.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "19th century",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Horse-Drawn Sleigh Ride"
+          },
+          "translations": {
+            "ru": {
+              "text": "Катание на санях",
+              "origin": "editorial",
+              "translation_source_hash": "b91ddea4c39c80a7eef8e5323f69fbdbbac570dfde542ba34d2d62c0d3a653d3"
+            },
+            "es": {
+              "text": "Paseo en trineos de caballos",
+              "origin": "editorial",
+              "translation_source_hash": "b91ddea4c39c80a7eef8e5323f69fbdbbac570dfde542ba34d2d62c0d3a653d3"
+            },
+            "ca": {
+              "text": "Passeig en trineus de cavalls",
+              "origin": "editorial",
+              "translation_source_hash": "b91ddea4c39c80a7eef8e5323f69fbdbbac570dfde542ba34d2d62c0d3a653d3"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "One sleigh follows another around the bend. The runners leave blue lines in the sunlit snow."
+          },
+          "translations": {
+            "ru": {
+              "text": "Одни сани за другими выходят из-за поворота. На залитом солнцем снегу полозья оставляют голубые полосы.",
+              "origin": "editorial",
+              "translation_source_hash": "ac3696996b42ac956c366d1c352f08d2e198b2b7d8e2585b02d2ad1cdb03c54e"
+            },
+            "es": {
+              "text": "Los trineos salen de la curva uno tras otro. Los patines dejan líneas azules en la nieve iluminada por el sol.",
+              "origin": "editorial",
+              "translation_source_hash": "ac3696996b42ac956c366d1c352f08d2e198b2b7d8e2585b02d2ad1cdb03c54e"
+            },
+            "ca": {
+              "text": "Els trineus surten del revolt l’un rere l’altre. Els patins deixen línies blaves a la neu il·luminada pel sol.",
+              "origin": "editorial",
+              "translation_source_hash": "ac3696996b42ac956c366d1c352f08d2e198b2b7d8e2585b02d2ad1cdb03c54e"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Alfred_von_Wierusz-Kowalski_-_Schlittenfahrt_mit_Pferden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Alfred_von_Wierusz-Kowalski_-_Schlittenfahrt_mit_Pferden.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Alfred_von_Wierusz-Kowalski_-_Schlittenfahrt_mit_Pferden.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 4724,
+          "height": 2998
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Alfred Wierusz-Kowalski"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "f42b491f3fd930cba8ead1ba42a3c8e0b2b2a6224690c712d55070f04430b371",
+        "record_id": "144035225",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Fritz_Syberg,_Vinteren_er_kommet_Landskab_med_sk%C3%B8jtel%C3%B8bere,_,_KMS3583,_Statens_Museum_for_Kunst.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1919–1921",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Winter Has Come. Landscape with Skaters"
+          },
+          "translations": {
+            "ru": {
+              "text": "Пришла зима. Пейзаж с конькобежцами",
+              "origin": "editorial",
+              "translation_source_hash": "777634ca1125a323cc611d990519734ea2d93d6876e1bccf92b081f68acb6b67"
+            },
+            "es": {
+              "text": "Ha llegado el invierno. Paisaje con patinadores",
+              "origin": "editorial",
+              "translation_source_hash": "777634ca1125a323cc611d990519734ea2d93d6876e1bccf92b081f68acb6b67"
+            },
+            "ca": {
+              "text": "Ha arribat l’hivern. Paisatge amb patinadors",
+              "origin": "editorial",
+              "translation_source_hash": "777634ca1125a323cc611d990519734ea2d93d6876e1bccf92b081f68acb6b67"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "One skater leans forward and pushes off. A faint reflection follows the skater across the ice."
+          },
+          "translations": {
+            "ru": {
+              "text": "Конькобежец наклонился вперёд и оттолкнулся. Следом по льду скользит его бледное отражение.",
+              "origin": "editorial",
+              "translation_source_hash": "912a071cd0d7b21a2072e12af1593d1f0bf37301778aed1bb0dd9ed0b8c834c8"
+            },
+            "es": {
+              "text": "Un patinador se inclina hacia delante y toma impulso. Un tenue reflejo lo sigue por el hielo.",
+              "origin": "editorial",
+              "translation_source_hash": "912a071cd0d7b21a2072e12af1593d1f0bf37301778aed1bb0dd9ed0b8c834c8"
+            },
+            "ca": {
+              "text": "Un patinador s’inclina endavant i pren impuls. Un reflex tènue el segueix pel gel.",
+              "origin": "editorial",
+              "translation_source_hash": "912a071cd0d7b21a2072e12af1593d1f0bf37301778aed1bb0dd9ed0b8c834c8"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Fritz_Syberg%2C_Vinteren_er_kommet_Landskab_med_sk%C3%B8jtel%C3%B8bere%2C_%2C_KMS3583%2C_Statens_Museum_for_Kunst.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Fritz_Syberg,_Vinteren_er_kommet_Landskab_med_sk%C3%B8jtel%C3%B8bere,_,_KMS3583,_Statens_Museum_for_Kunst.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Fritz_Syberg,_Vinteren_er_kommet_Landskab_med_sk%C3%B8jtel%C3%B8bere,_,_KMS3583,_Statens_Museum_for_Kunst.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 5129,
+          "height": 3547
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          }
+        ],
+        "genre": {
+          "id": "landscape"
+        },
+        "creators": [
+          "Fritz Syberg"
+        ],
+        "holding_institution": "Statens Museum for Kunst"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "2da0dd5194761c34d1890ecfed02019ee1c3b6822e8cbb535a076d7fcc537c45",
+        "record_id": "64051001",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Hendrik_Avercamp_-_Winter_scene_with_skaters.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1610–1615",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Winter Landscape near a Village"
+          },
+          "translations": {
+            "ru": {
+              "text": "Зимний пейзаж у деревни",
+              "origin": "editorial",
+              "translation_source_hash": "d9175b01e731415dcaecc333185b106e498ab5391790719e84d1afaf1c76ad04"
+            },
+            "es": {
+              "text": "Paisaje invernal junto a una aldea",
+              "origin": "editorial",
+              "translation_source_hash": "d9175b01e731415dcaecc333185b106e498ab5391790719e84d1afaf1c76ad04"
+            },
+            "ca": {
+              "text": "Paisatge d’hivern vora un poble",
+              "origin": "editorial",
+              "translation_source_hash": "d9175b01e731415dcaecc333185b106e498ab5391790719e84d1afaf1c76ad04"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "The frozen water has become the village square. Some people glide into the distance while others stop by the bank to talk."
+          },
+          "translations": {
+            "ru": {
+              "text": "Замёрзший водоём стал деревенской площадью. Одни скользят вдаль, другие остановились у берега поболтать.",
+              "origin": "editorial",
+              "translation_source_hash": "5f683948b67872c517ea01f6077564828c818da1012af6f3f7db0137c8000268"
+            },
+            "es": {
+              "text": "El agua helada se ha convertido en la plaza del pueblo. Unos se deslizan a lo lejos y otros se paran a charlar en la orilla.",
+              "origin": "editorial",
+              "translation_source_hash": "5f683948b67872c517ea01f6077564828c818da1012af6f3f7db0137c8000268"
+            },
+            "ca": {
+              "text": "L’aigua glaçada s’ha convertit en la plaça del poble. Uns llisquen cap a la llunyania i altres s’aturen a xerrar a la vora.",
+              "origin": "editorial",
+              "translation_source_hash": "5f683948b67872c517ea01f6077564828c818da1012af6f3f7db0137c8000268"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Hendrik_Avercamp_-_Winter_scene_with_skaters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Hendrik_Avercamp_-_Winter_scene_with_skaters.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Hendrik_Avercamp_-_Winter_scene_with_skaters.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 4392,
+          "height": 2500
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          }
+        ],
+        "genre": {
+          "id": "landscape"
+        },
+        "creators": [
+          "Hendrick Avercamp"
+        ],
+        "holding_institution": "Rose-Marie and Eijk van Otterloo Collection"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "9883b6e153c3df63353c9f696761161b9c581e4532078a5431be4fabf16e55d1",
+        "record_id": "62027429",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Rudolf_Ferdinandovich_Frentz_-_Sleigh_Ride_in_Winter.jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "by 1918",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Sleigh Ride in Winter"
+          },
+          "translations": {
+            "ru": {
+              "text": "Зимняя прогулка на санях",
+              "origin": "editorial",
+              "translation_source_hash": "53a4c492c5ffefb99538003d90b3acf698cf5b4b8873c0dc456089ded504dfb5"
+            },
+            "es": {
+              "text": "Paseo invernal en trineo",
+              "origin": "editorial",
+              "translation_source_hash": "53a4c492c5ffefb99538003d90b3acf698cf5b4b8873c0dc456089ded504dfb5"
+            },
+            "ca": {
+              "text": "Passeig d’hivern en trineu",
+              "origin": "editorial",
+              "translation_source_hash": "53a4c492c5ffefb99538003d90b3acf698cf5b4b8873c0dc456089ded504dfb5"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A pale horse races along the forest road. More sleighs emerge from the bend between the trees."
+          },
+          "translations": {
+            "ru": {
+              "text": "Светлая лошадь мчится по лесной дороге. За поворотом между деревьями видны ещё несколько саней.",
+              "origin": "editorial",
+              "translation_source_hash": "ebfe5d6621af889eb8eab00cac2cd8511c3dff0182aaab77837ec14c1bbb190b"
+            },
+            "es": {
+              "text": "Un caballo claro corre por el camino del bosque. Otros trineos asoman entre los árboles al doblar la curva.",
+              "origin": "editorial",
+              "translation_source_hash": "ebfe5d6621af889eb8eab00cac2cd8511c3dff0182aaab77837ec14c1bbb190b"
+            },
+            "ca": {
+              "text": "Un cavall clar corre pel camí del bosc. Més trineus treuen el cap entre els arbres en tombar el revolt.",
+              "origin": "editorial",
+              "translation_source_hash": "ebfe5d6621af889eb8eab00cac2cd8511c3dff0182aaab77837ec14c1bbb190b"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Rudolf_Ferdinandovich_Frentz_-_Sleigh_Ride_in_Winter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Rudolf_Ferdinandovich_Frentz_-_Sleigh_Ride_in_Winter.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Rudolf_Ferdinandovich_Frentz_-_Sleigh_Ride_in_Winter.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 5436,
+          "height": 3910
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Rudolf Frentz"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "abb6b4fd21d76aebe9c47e24599f06d4bfe59db93084c00c4838732d4a111cca",
+        "record_id": "203824429",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Walter_Moras_-_Winterlandschaft_in_Schierke_(1917).jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "1917",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Winter Landscape in Schierke"
+          },
+          "translations": {
+            "ru": {
+              "text": "Зимний пейзаж в Ширке",
+              "origin": "editorial",
+              "translation_source_hash": "b16682eb813abeda4060e1c673285bc545c5bbb6212336cefc926ed99151a2f8"
+            },
+            "es": {
+              "text": "Paisaje invernal en Schierke",
+              "origin": "editorial",
+              "translation_source_hash": "b16682eb813abeda4060e1c673285bc545c5bbb6212336cefc926ed99151a2f8"
+            },
+            "ca": {
+              "text": "Paisatge d’hivern a Schierke",
+              "origin": "editorial",
+              "translation_source_hash": "b16682eb813abeda4060e1c673285bc545c5bbb6212336cefc926ed99151a2f8"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Low sunlight reaches the bright red house. Long blue shadows cross the snow in front of the village."
+          },
+          "translations": {
+            "ru": {
+              "text": "Низкое солнце освещает ярко-красный дом. По снегу перед деревней тянутся длинные голубые тени.",
+              "origin": "editorial",
+              "translation_source_hash": "89db63d3a27c148feb3fb6f45d6d39b3ba09ff8fa96679ef5872a235484c631c"
+            },
+            "es": {
+              "text": "El sol bajo ilumina la casa de un rojo vivo. Largas sombras azules cruzan la nieve frente al pueblo.",
+              "origin": "editorial",
+              "translation_source_hash": "89db63d3a27c148feb3fb6f45d6d39b3ba09ff8fa96679ef5872a235484c631c"
+            },
+            "ca": {
+              "text": "El sol baix il·lumina la casa d’un vermell viu. Llargues ombres blaves travessen la neu davant del poble.",
+              "origin": "editorial",
+              "translation_source_hash": "89db63d3a27c148feb3fb6f45d6d39b3ba09ff8fa96679ef5872a235484c631c"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Walter_Moras_-_Winterlandschaft_in_Schierke_%281917%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Walter_Moras_-_Winterlandschaft_in_Schierke_(1917).jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Walter_Moras_-_Winterlandschaft_in_Schierke_(1917).jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 9145,
+          "height": 6078
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          }
+        ],
+        "genre": {
+          "id": "landscape"
+        },
+        "creators": [
+          "Walter Moras"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "51df8df4401becdbb3b3524e1872d2b03d86e96dfa2ff70572fac642d6aeeb8b",
+        "record_id": "140223603",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Emile_Claus_-_The_Skaters_-_1892-A_-_Museum_of_Fine_Arts_Ghent_(MSK).jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1890s",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "The Skaters"
+          },
+          "translations": {
+            "ru": {
+              "text": "На коньках",
+              "origin": "editorial",
+              "translation_source_hash": "9477e4bf4a2d9a3a420140673c666f39bf884937171c5eedef00fbf2bc70e82f"
+            },
+            "es": {
+              "text": "Los patinadores",
+              "origin": "editorial",
+              "translation_source_hash": "9477e4bf4a2d9a3a420140673c666f39bf884937171c5eedef00fbf2bc70e82f"
+            },
+            "ca": {
+              "text": "Els patinadors",
+              "origin": "editorial",
+              "translation_source_hash": "9477e4bf4a2d9a3a420140673c666f39bf884937171c5eedef00fbf2bc70e82f"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A tiny sled rests on the pink ice. Farther back, another child carries one down the snowy bank."
+          },
+          "translations": {
+            "ru": {
+              "text": "На розовом льду стоят маленькие санки. Чуть поодаль другой ребёнок несёт свои с заснеженного берега.",
+              "origin": "editorial",
+              "translation_source_hash": "12a645e537df363580c547cfc1772f88923b4e85d3c4a86a927e849166b5c0ad"
+            },
+            "es": {
+              "text": "Un pequeño trineo descansa sobre el hielo rosado. Al fondo, otro niño baja por la orilla nevada con el suyo.",
+              "origin": "editorial",
+              "translation_source_hash": "12a645e537df363580c547cfc1772f88923b4e85d3c4a86a927e849166b5c0ad"
+            },
+            "ca": {
+              "text": "Un trineu petit reposa sobre el gel rosat. Al fons, un altre infant baixa per la riba nevada amb el seu.",
+              "origin": "editorial",
+              "translation_source_hash": "12a645e537df363580c547cfc1772f88923b4e85d3c4a86a927e849166b5c0ad"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Emile_Claus_-_The_Skaters_-_1892-A_-_Museum_of_Fine_Arts_Ghent_%28MSK%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Emile_Claus_-_The_Skaters_-_1892-A_-_Museum_of_Fine_Arts_Ghent_(MSK).jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Emile_Claus_-_The_Skaters_-_1892-A_-_Museum_of_Fine_Arts_Ghent_(MSK).jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 5000,
+          "height": 3644
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "children"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Emile Claus"
+        ],
+        "holding_institution": "Museum voor Schone Kunsten Gent"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "3e4bb94ae226e808ee6d7ddf8602487ffb59979f189a393380b2f2a5e0e2d9a8",
+        "record_id": "69358109",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Joseph_Andreas_Weiss_Schlittenfahrt_%C3%BCber_die_Neva_1866.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1866",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Sleigh Ride across the Neva"
+          },
+          "translations": {
+            "ru": {
+              "text": "Катание на санях по Неве",
+              "origin": "editorial",
+              "translation_source_hash": "8270954c38051b415cb466e643a0f7139a1492b42ea1accc7624bca5d70c1947"
+            },
+            "es": {
+              "text": "Paseo en trineo por el Nevá",
+              "origin": "editorial",
+              "translation_source_hash": "8270954c38051b415cb466e643a0f7139a1492b42ea1accc7624bca5d70c1947"
+            },
+            "ca": {
+              "text": "Passeig en trineu pel Nevà",
+              "origin": "editorial",
+              "translation_source_hash": "8270954c38051b415cb466e643a0f7139a1492b42ea1accc7624bca5d70c1947"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Sleighs cross the frozen Neva towards the dome of Saint Isaac’s Cathedral. The winter sun turns the track to gold."
+          },
+          "translations": {
+            "ru": {
+              "text": "Сани пересекают замёрзшую Неву. Вдали виден купол Исаакиевского собора, а зимнее солнце золотит следы полозьев.",
+              "origin": "editorial",
+              "translation_source_hash": "5f0d7f5f54e095ded5d72bc26e08bc8f22fe8d4b0c2a6c98590d7203b3e71d13"
+            },
+            "es": {
+              "text": "Los trineos cruzan el Nevá helado hacia la cúpula de la catedral de San Isaac. El sol de invierno dora las huellas.",
+              "origin": "editorial",
+              "translation_source_hash": "5f0d7f5f54e095ded5d72bc26e08bc8f22fe8d4b0c2a6c98590d7203b3e71d13"
+            },
+            "ca": {
+              "text": "Els trineus travessen el Nevà glaçat cap a la cúpula de la catedral de Sant Isaac. El sol d’hivern daura les petjades.",
+              "origin": "editorial",
+              "translation_source_hash": "5f0d7f5f54e095ded5d72bc26e08bc8f22fe8d4b0c2a6c98590d7203b3e71d13"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Joseph_Andreas_Weiss_Schlittenfahrt_%C3%BCber_die_Neva_1866.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Joseph_Andreas_Weiss_Schlittenfahrt_%C3%BCber_die_Neva_1866.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Joseph_Andreas_Weiss_Schlittenfahrt_%C3%BCber_die_Neva_1866.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 4557,
+          "height": 3681
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          }
+        ],
+        "genre": {
+          "id": "cityscape"
+        },
+        "creators": [
+          "Joseph Andreas Weiss"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "210421aee6e389a448d2a2332c7105581d27175316388756ff4ee3185801aa8e",
+        "record_id": "177011398",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Julius_Sergius_Klever_Winterlandschaft_mit_Br%C3%BCcke.jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "before 1924",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Winter Landscape with a Bridge"
+          },
+          "translations": {
+            "ru": {
+              "text": "Зимний пейзаж с мостом",
+              "origin": "editorial",
+              "translation_source_hash": "081ef5b4cc4cf0dd8d22c3ed1f20aaa13c36fe919a37c85e1f679542436f4755"
+            },
+            "es": {
+              "text": "Paisaje de invierno con un puente",
+              "origin": "editorial",
+              "translation_source_hash": "081ef5b4cc4cf0dd8d22c3ed1f20aaa13c36fe919a37c85e1f679542436f4755"
+            },
+            "ca": {
+              "text": "Paisatge d’hivern amb un pont",
+              "origin": "editorial",
+              "translation_source_hash": "081ef5b4cc4cf0dd8d22c3ed1f20aaa13c36fe919a37c85e1f679542436f4755"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A small wooden bridge leads to a snow-covered cottage. A pale disk glows between the crooked branches."
+          },
+          "translations": {
+            "ru": {
+              "text": "К заснеженному домику ведёт деревянный мостик. Между изогнутыми ветвями светится бледный диск.",
+              "origin": "editorial",
+              "translation_source_hash": "ebc2857c4e75119137f0fbb729c491e998b4be68e186ad721354e1ccc8f3014a"
+            },
+            "es": {
+              "text": "Un pequeño puente de madera conduce a una casa nevada. Un disco pálido brilla entre las ramas retorcidas.",
+              "origin": "editorial",
+              "translation_source_hash": "ebc2857c4e75119137f0fbb729c491e998b4be68e186ad721354e1ccc8f3014a"
+            },
+            "ca": {
+              "text": "Un pontet de fusta duu a una casa nevada. Un disc pàl·lid brilla entre les branques retorçades.",
+              "origin": "editorial",
+              "translation_source_hash": "ebc2857c4e75119137f0fbb729c491e998b4be68e186ad721354e1ccc8f3014a"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Julius_Sergius_Klever_Winterlandschaft_mit_Br%C3%BCcke.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Julius_Sergius_Klever_Winterlandschaft_mit_Br%C3%BCcke.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Julius_Sergius_Klever_Winterlandschaft_mit_Br%C3%BCcke.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-10"
+          },
+          "width": 8212,
+          "height": 5834
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          }
+        ],
+        "genre": {
+          "id": "landscape"
+        },
+        "creators": [
+          "Julius von Klever"
+        ]
       }
     ],
     "thematic_collections": {
