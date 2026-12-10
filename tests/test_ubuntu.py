@@ -179,7 +179,7 @@ class UbuntuTests(TestCase):
                     wallpaper, "displays", return_value=screens), patch.object(
                     wallpaper, "render", side_effect=AssertionError("unexpected render")):
                 wallpaper.set_wallpaper(image)
-                first = Path(tmp) / "desktop" / "gnome-0.jpg"
+                first, = (Path(tmp) / "desktop").glob("gnome-*.jpg")
                 self.assertEqual(values["picture-uri"], first.as_uri())
                 self.assertEqual(first.read_bytes(), image.read_bytes())
                 wallpaper.set_wallpaper(image)
@@ -188,6 +188,37 @@ class UbuntuTests(TestCase):
                 self.assertEqual(values["picture-options"], "scaled")
                 image.unlink()
                 self.assertTrue(first.exists())
+
+    def test_quick_changes_never_reuse_a_cached_uri_for_different_pixels(self):
+        values = {"picture-options": "zoom", "picture-uri": "", "picture-uri-dark": ""}
+
+        def settings(operation, schema, key, *args):
+            if operation == "writable":
+                return "true"
+            if operation == "set":
+                values[key] = args[0]
+            return values[key]
+
+        with TemporaryDirectory() as tmp, patch.dict(os.environ, {"XDG_CURRENT_DESKTOP": "GNOME"}):
+            image = Path(tmp) / "images" / "test.jpg"
+            image.parent.mkdir()
+            folder = Path(tmp) / "desktop"
+            folder.mkdir()
+            other = folder / "gnome-personal.jpg"
+            other.write_bytes(b"keep")
+            cached = {}
+            screens = [(0, 0, 128, 72, 256, 144), (128, 0, 192, 108, 192, 108)]
+            with patch.object(wallpaper, "gsettings", settings), patch.object(
+                    wallpaper, "displays", return_value=screens):
+                for color in ("red", "blue", "green", "yellow", "blue", "red"):
+                    Image.new("RGB", (192, 108), color).save(image)
+                    wallpaper.set_wallpaper(image)
+                    uri = values["picture-uri"]
+                    self.assertEqual(uri, values["picture-uri-dark"])
+                    output, = (f for f in folder.iterdir() if f.as_uri() == uri)
+                    self.assertEqual(cached.setdefault(uri, output.read_bytes()), image.read_bytes())
+                    self.assertLessEqual(len(list(folder.iterdir())), 4)
+            self.assertEqual(other.read_bytes(), b"keep")
 
     def test_failed_write_keeps_previous_render_and_both_settings(self):
         original = {"picture-options": "'zoom'", "picture-uri": "'file:///old'",
@@ -217,6 +248,7 @@ class UbuntuTests(TestCase):
                     wallpaper.set_wallpaper(image)
             self.assertEqual(values, original)
             self.assertEqual(active.read_bytes(), b"previous")
+            self.assertEqual(list(active.parent.iterdir()), [active])
 
     def test_gnome_shortcut_round_trip_and_collision(self):
         try:
