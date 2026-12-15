@@ -7,7 +7,7 @@ import subprocess
 
 from PIL import Image
 
-from ...composition import compose_wallpaper
+from ...composition import DEFAULT_STYLE, compose_wallpaper
 from .startup import is_snap
 
 
@@ -125,7 +125,7 @@ def window_geometry(monitor):
     return w, h, x + (width - w) // 2, y + (height - h) // 2
 
 
-def render(image, screens):
+def render(image, screens, style=DEFAULT_STYLE):
     if not screens:
         raise ValueError("No active screens")
     largest = max(screens, key=lambda s: s[4] * s[5])
@@ -135,7 +135,7 @@ def render(image, screens):
             # Fractional scaling can inflate XWayland pixels beyond the physical panel.
             scale = min(1, sqrt(3840 * 2160 / (width * height)))
             width, height = max(1, round(width * scale)), max(1, round(height * scale))
-        return compose_wallpaper(image, (width, height)), "scaled"
+        return compose_wallpaper(image, (width, height), style), "scaled"
 
     left = min(s[0] for s in screens)
     top = min(s[1] for s in screens)
@@ -149,5 +149,5 @@ def render(image, screens):
         x, y = x - left, y - top
         origin = round(x * scale), round(y * scale)
         size = round((x + w) * scale) - origin[0], round((y + h) * scale) - origin[1]
-        canvas.paste(compose_wallpaper(image, size), origin)
+        canvas.paste(compose_wallpaper(image, size, style), origin)
     return canvas, "spanned"

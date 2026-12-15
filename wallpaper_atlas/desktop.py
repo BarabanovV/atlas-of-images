@@ -13,12 +13,13 @@ import tkinter as tk
 from tkinter import font, messagebox, ttk
 import webbrowser
 
-from PIL import Image, ImageOps, ImageTk
+from PIL import Image, ImageTk
 
 from . import APP_NAME, REPOSITORY_URL, __version__
 from .atlas import AllExcluded, prepare_discovery
 from .branding import icon_image
 from .collection import Selection, as_image, load, refresh, saved_categories
+from .composition import BACKGROUND_STYLES, DEFAULT_STYLE, compose_wallpaper
 from .library import Library, data_directory
 from .rotation import Rotation
 from .localization import LANGUAGES, STRINGS
@@ -90,10 +91,10 @@ def load_card(directory: Path, selection, selected_id: int | None, exclude: int 
         library.close()
 
 
-def fit_preview(path, frame):
+def fit_preview(path, frame, style):
     with Image.open(path) as image:
         image.draft("RGB", frame)
-        return ImageOps.contain(image, frame, Image.Resampling.LANCZOS)
+        return compose_wallpaper(image, frame, style)
 
 
 class Desktop:
@@ -106,6 +107,8 @@ class Desktop:
         self.collection = load(directory)
         with closing(Library(directory)) as library:
             self.keys = saved_categories(library)
+            style = library.preference("background_style")
+            self.background_style = style if style in BACKGROUND_STYLES else DEFAULT_STYLE
             self.follow_pointer = library.preference("follow_pointer") == "1"
             self.favorite_ids = {row["id"] for row in library.favorites()}
             applied = library.applied()
@@ -382,6 +385,46 @@ class Desktop:
             self.follow_pointer = value
             self.settings_error.set("")
 
+    def change_background(self):
+        value = self.background_option.get()
+        try:
+            self.preference("background_style", value)
+        except sqlite3.Error:
+            self.background_option.set(self.background_style)
+            self.settings_error.set(self.strings["preference_error"])
+        else:
+            self.background_style = value
+            self.settings_error.set("")
+            self.release_preview()
+            self.schedule_preview()
+
+    def background_controls(self, sheet):
+        group = ttk.Frame(sheet)
+        group.grid(row=5, columnspan=2, sticky="ew", pady=(6, 0))
+        self.background_label = ttk.Label(group, style="Section.TLabel")
+        self.background_label.grid(row=0, columnspan=3, sticky="w")
+        self.background_option = tk.StringVar(group, value=self.background_style)
+        self.background_choices = {}
+        for column, style in enumerate(BACKGROUND_STYLES):
+            group.columnconfigure(column, weight=1, uniform="background")
+            choice = ttk.Radiobutton(group, variable=self.background_option, value=style,
+                                     compound="top", command=self.change_background)
+            choice.grid(row=1, column=column, pady=5, padx=3)
+            self.background_choices[style] = choice
+        self.background_hint = ttk.Label(group, style="Hint.TLabel", wraplength=round(340 * self.ui_scale))
+        self.background_hint.grid(row=2, columnspan=3, sticky="w")
+        if self.current:
+            size = round(86 * self.ui_scale), round(48 * self.ui_scale)
+            try:
+                with Image.open(self.current[1]) as image:
+                    image.draft("RGB", size)
+                    for style, choice in self.background_choices.items():
+                        sample = compose_wallpaper(image, size, style)
+                        choice.image = ImageTk.PhotoImage(sample, master=group)
+                        choice.configure(image=choice.image)
+            except (OSError, ValueError, Image.DecompressionBombError):
+                logger.debug("Background samples unavailable", exc_info=True)
+
     def open_settings(self):
         if self.settings is not None and self.settings.winfo_exists():
             return
@@ -442,24 +485,31 @@ class Desktop:
             self.pointer_control = switch(sheet, self.switch_images, variable=self.pointer_option,
                                           command=self.change_monitor)
             self.pointer_control.grid(row=4, columnspan=2, sticky="w", pady=5)
+        self.background_controls(sheet)
         self.catalog_button = ttk.Button(sheet, command=self.open_catalog)
-        self.catalog_button.grid(row=5, columnspan=2, sticky="ew", pady=(8, 0))
+        self.catalog_button.grid(row=6, columnspan=2, sticky="ew", pady=(8, 0))
         self.favorites_button = ttk.Button(sheet, command=self.open_favorites)
-        self.favorites_button.grid(row=6, columnspan=2, sticky="ew", pady=(4, 0))
+        self.favorites_button.grid(row=7, columnspan=2, sticky="ew", pady=(4, 0))
         self.exclusions_button = ttk.Button(sheet, command=self.open_exclusions)
-        self.exclusions_button.grid(row=7, columnspan=2, sticky="ew", pady=(4, 0))
+        self.exclusions_button.grid(row=8, columnspan=2, sticky="ew", pady=(4, 0))
         self.settings_error = tk.StringVar(dialog)
         if self.hotkey_unavailable:
             self.settings_error.set(self.strings["hotkey_conflict"])
         ttk.Label(sheet, textvariable=self.settings_error, style="Hint.TLabel", wraplength=360).grid(
-            row=8, columnspan=2, sticky="w", pady=(4, 0))
+            row=9, columnspan=2, sticky="w", pady=(4, 0))
         self.about_button = ttk.Button(sheet, command=self.open_about, style="Quiet.TButton")
-        self.about_button.grid(row=9, column=0, sticky="w")
+        self.about_button.grid(row=10, column=0, sticky="w")
         self.settings_close = ttk.Button(sheet, command=dialog.destroy)
-        self.settings_close.grid(row=9, column=1, sticky="e")
+        self.settings_close.grid(row=10, column=1, sticky="e")
         self.translate()
         self.update_controls()
+        dialog.update_idletasks()
+        if dialog.winfo_reqheight() > self.root.winfo_screenheight() - 90:
+            for choice in self.background_choices.values():
+                choice.configure(image="")
+            self.background_hint.grid_remove()
         self.wait_dialog(dialog, self.root, self.settings_close)
+        self.background_choices.clear()
         self.settings = None
         self.settings_button.focus_set()
 
@@ -628,6 +678,10 @@ class Desktop:
             self.language_picker.set(LANGUAGES[self.language])
             self.language_picker.selection_clear()
             self.interval_label.configure(text=strings["interval"])
+            self.background_label.configure(text=strings["background"])
+            self.background_hint.configure(text=strings["background_hint"])
+            for style, choice in self.background_choices.items():
+                choice.configure(text=strings[style])
             self.catalog_button.configure(text=strings["categories"] + "…")
             if sys.platform in ("linux", "win32"):
                 label = "card_pointer" if sys.platform == "win32" else "follow_pointer"
@@ -1065,7 +1119,7 @@ class Desktop:
         self.cancel_rotation()
         if self.auto and self.selection.available():
             self.rotation = Rotation(self.executor, self.directory, self.selection, self.applied_id,
-                                     self.rotation_seconds(), load_card, set_wallpaper, deadline=deadline)
+                                     self.rotation_seconds(), load_card, self.apply_wallpaper, deadline=deadline)
             self.offer_preload()
             self.rotation_job = self.root.after(self.rotation.poll_delay(), self.poll_rotation)
         self.update_countdown()
@@ -1288,7 +1342,7 @@ class Desktop:
         frame_width = min(bounds[0], max(1, round(bounds[1] * ratio)))
         frame_height = max(1, round(frame_width / ratio))
         frame = (frame_width, frame_height)
-        self.preview_future = self.preview_worker.submit(fit_preview, self.current[1], frame)
+        self.preview_future = self.preview_worker.submit(fit_preview, self.current[1], frame, self.background_style)
         self.preview_job = self.root.after(25, self.finish_preview, width, height, frame)
 
     def finish_preview(self, width, height, frame):
@@ -1333,10 +1387,13 @@ class Desktop:
             logger.exception("Could not save paused rotation state")
         self.translate()
 
+    def apply_wallpaper(self, path):
+        set_wallpaper(path, self.background_style)
+
     def apply(self):
         record, path = self.current
         try:
-            set_wallpaper(path)
+            self.apply_wallpaper(path)
             library = Library(self.directory)
             try:
                 library.mark_applied(record["id"])

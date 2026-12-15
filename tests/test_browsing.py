@@ -1,6 +1,7 @@
 from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import sqlite3
 import time
 import tkinter as tk
 from unittest import TestCase
@@ -25,6 +26,50 @@ class BrowsingTests(TestCase):
 
     def ready(self):
         self.wait(lambda: not self.app.busy and self.app.photo is not None)
+
+    def test_background_choice_is_persisted_and_does_not_apply_on_selection(self):
+        with TemporaryDirectory() as tmp, closing(Library(Path(tmp))) as db, patch.object(
+                desktop, "set_wallpaper") as apply:
+            data = sample()
+            collection.install(data, Path(tmp) / "collection.json")
+            db.import_records(collection.Selection(data, "all", "en").records())
+            for row in db.list_images():
+                Image.new("RGB", (90, 150), "orange").save(db.cache / f"{row['id']}.jpg")
+            db.set_preference("background_style", "unknown")
+            for expected in ("glow", "gallery"):
+                try:
+                    root = tk.Tk()
+                except tk.TclError as error:
+                    self.skipTest(str(error))
+                self.app = app = desktop.Desktop(root, Path(tmp), "ru", None)
+                try:
+                    self.ready()
+                    self.assertEqual(app.background_style, expected)
+                    if expected == "gallery":
+                        app.apply_current()
+                        apply.assert_called_once_with(app.current[1], "gallery")
+                        break
+
+                    def choose(dialog, parent, focus):
+                        self.assertEqual(app.background_choices["gallery"].cget("text"), "Галерея")
+                        with patch.object(app, "preference", side_effect=sqlite3.OperationalError()):
+                            app.background_choices["blur"].invoke()
+                        self.assertEqual(app.background_option.get(), "glow")
+                        self.assertTrue(app.settings_error.get())
+                        app.background_choices["gallery"].invoke()
+                        self.assertIsNone(app.photo)
+                        self.assertFalse(app.settings_error.get())
+                        dialog.destroy()
+                    with patch.object(app, "wait_dialog", choose):
+                        app.open_settings()
+                    self.ready()
+                    self.assertEqual(db.preference("background_style"), "gallery")
+                    apply.assert_not_called()
+                finally:
+                    app.quit()
+                    app.executor.shutdown()
+                    app.prefetch.shutdown()
+                    app.preview_worker.shutdown()
 
     def test_info_tracks_applied_wallpaper_with_visible_and_hidden_preview(self):
         try:
@@ -132,6 +177,7 @@ class BrowsingTests(TestCase):
                 app.buttons["previous"].invoke()
                 self.ready()
                 card = app.current
+                app.background_style = "blur"
                 clock.timer.cancel()
                 clock._submit()
                 self.wait(lambda: bool(clock.completed))
@@ -140,6 +186,7 @@ class BrowsingTests(TestCase):
                 self.assertIs(app.current, card)
                 self.assertEqual(db.applied()["id"], app.applied_id)
                 self.assertEqual(apply.call_count, 2)
+                self.assertEqual(apply.call_args.args[1], "blur")
                 app.show_applied()
                 self.ready()
                 self.assertEqual(app.current[0]["id"], app.applied_id)

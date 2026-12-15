@@ -46,7 +46,7 @@ class PreviewTests(TestCase):
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / "test.jpg"
             Image.new("RGB", (2400, 1600)).save(path)
-            self.assertEqual(fit_preview(path, (600, 300)).size, (450, 300))
+            self.assertEqual(fit_preview(path, (600, 300), "blur").size, (600, 300))
             with Image.open(path) as image:
                 self.assertEqual(image.size, (2400, 1600))
 
@@ -65,6 +65,7 @@ class PreviewTests(TestCase):
         app.busy = False
         app.root = root
         app.ui_scale = 1
+        app.background_style = "glow"
         app.preview_ratio = None
         app.preview = tk.Canvas(root, width=320, height=240)
         app.preview.pack()
@@ -101,6 +102,7 @@ class PreviewTests(TestCase):
         app.current, app.photo, app.busy = visible, object(), False
         app.ids, app.cursor = [3], 0
         app.rotation_job, app.tray = None, None
+        app.background_style = "gallery"
         app.wallpaper_info = None
         app.browsing, app.busy = False, False
         app.update_indicator = Mock()
@@ -113,7 +115,7 @@ class PreviewTests(TestCase):
         with patch("wallpaper_atlas.desktop.set_wallpaper") as wallpaper, patch(
                 "wallpaper_atlas.desktop.Library") as library:
             app.apply_current()
-            wallpaper.assert_called_once_with(visible[1])
+            wallpaper.assert_called_once_with(visible[1], "gallery")
             library.return_value.mark_applied.assert_called_once_with(3)
         self.assertEqual((app.current, app.applied_id, app.ids[app.cursor]), (visible, 3, 3))
         self.assertEqual(app.ids, [3, 4])

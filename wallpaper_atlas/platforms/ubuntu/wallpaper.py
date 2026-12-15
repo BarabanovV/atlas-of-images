@@ -11,6 +11,7 @@ from tempfile import NamedTemporaryFile
 
 from PIL import Image
 
+from ...composition import DEFAULT_STYLE, save_wallpaper
 from .monitors import displays, render
 
 
@@ -30,7 +31,7 @@ def is_gnome():
     return "gnome" in os.environ.get("XDG_CURRENT_DESKTOP", "").casefold().split(":")
 
 
-def set_wallpaper(path: Path):
+def set_wallpaper(path: Path, style: str = DEFAULT_STYLE):
     if not is_gnome():
         raise NotImplementedError("On Linux, a GNOME desktop session is required.")
 
@@ -63,8 +64,8 @@ def set_wallpaper(path: Path):
                                                   for *_, w, h in screens):
                     copyfile(path, staging)
                 else:
-                    canvas, placement = render(image, screens)
-                    canvas.save(staging, format="JPEG", quality=94)
+                    canvas, placement = render(image, screens, style)
+                    save_wallpaper(canvas, staging)
                 # GNOME can keep a texture cached by URI across rapid changes.
                 with staging.open("rb") as rendered:
                     digest = file_digest(rendered, "sha256").hexdigest()
