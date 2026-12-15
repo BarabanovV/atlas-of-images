@@ -98,8 +98,8 @@ class CompositionTests(TestCase):
                                    (5120, 342, 3840, 2160, 3840, 2160)])
         with patch("wallpaper_atlas.platforms.ubuntu.monitors.compose_wallpaper") as compose:
             image = Image.new("RGB", (20, 40))
-            self.assertEqual(render(image, screens)[1], "scaled")
-            compose.assert_called_once_with(image, (3840, 2160))
+            self.assertEqual(render(image, screens, "blur")[1], "scaled")
+            compose.assert_called_once_with(image, (3840, 2160), "blur")
         run.side_effect = subprocess.TimeoutExpired("xrandr", 2)
         self.assertEqual(displays(), [])
 

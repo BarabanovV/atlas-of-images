@@ -23,11 +23,13 @@ On Ubuntu, the window opens centered on the primary display at 75% of its width 
 
 Atlas prepares up to two upcoming images while browsing and one during background rotation. The disk cache is limited to eight images and 250 MiB, with active files protected. It retains up to 100 browsing history entries separately from image files. If the connection drops, matching cached images can still be selected.
 
-On Windows, paintings and space images are displayed in full with their original proportions. A gradient sampled from the image fills the rest of each monitor. The app preview shows the original image against a neutral surface and uses a thin outline to indicate the screen proportions.
+Atlas keeps the full image in its original proportions on Windows and Ubuntu. In **Settings**, choose how to fill the space around it. **Glow** (the default) fades colors from the edges, **Gallery** adds a dark neutral surround, and **Blur** softly reflects the image. When the image fits the screen exactly, all three look the same.
+
+The preview shows your choice immediately. Select **Set wallpaper** to apply it now, or wait for the next automatic change. Atlas remembers the choice across restarts.
 
 ### Display resolution
 
-Windows reports the active resolution of each monitor when Atlas applies a wallpaper. Atlas renders a canvas at each reported size, so 1080p, 1440p, 4K, ultrawide, and portrait displays use their own dimensions. Ubuntu reads active modes from Mutter and uses the same gradient composition. Screens with the same aspect ratio share the highest-resolution canvas. For mixed aspect ratios, Atlas builds a spanned canvas with a separate composition at each screen’s logical position. If Mutter is unavailable, GNOME scales the original proportionally.
+Windows reports the active resolution of each monitor when Atlas applies a wallpaper. Atlas renders a canvas at each reported size, so 1080p, 1440p, 4K, ultrawide, and portrait displays use their own dimensions. Ubuntu reads active modes from Mutter and uses the same background settings. Screens with the same aspect ratio share the highest-resolution canvas. For mixed aspect ratios, Atlas builds a spanned canvas with a separate composition at each screen’s logical position. If Mutter is unavailable, GNOME scales the original proportionally.
 
 The image cache caps the longest edge at 3840 pixels, without upscaling during caching. That cap is independent of the display resolution. The final canvas can be larger than the cached image, with fine detail limited by the source.
 

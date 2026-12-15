@@ -19,8 +19,11 @@ from wallpaper_atlas import collection, desktop
 from wallpaper_atlas.library import Library
 
 
-def apply_windows(path, original):
-    original(path)
+def apply_windows(path, original, style):
+    if style is None:
+        original(path)
+    else:
+        original(path, style)
     verify_windows(path)
 
 
@@ -109,9 +112,9 @@ def run(directory, baseline, native=False):
 
     original = desktop.set_wallpaper
 
-    def apply(path):
+    def apply(path, style=None):
         if native:
-            apply_windows(path, original)
+            apply_windows(path, original, style)
         applied.append(path)
 
     with patch("wallpaper_atlas.library.open_url", download), patch.object(

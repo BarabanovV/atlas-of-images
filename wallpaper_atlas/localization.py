@@ -261,3 +261,15 @@ for code, text in {
     "ca": "Confirma la drecera al GNOME.",
 }.items():
     STRINGS[code]["portal_wait"] = text
+
+for code, labels in {
+    "en": ("Background around the image", "Glow", "Gallery", "Blur",
+           "The full image stays visible. Applies the next time the wallpaper changes."),
+    "ru": ("Фон вокруг изображения", "Свечение", "Галерея", "Размытие",
+           "Изображение видно целиком. Новый фон появится при следующей смене обоев."),
+    "es": ("Fondo alrededor de la imagen", "Resplandor", "Galería", "Desenfoque",
+           "La imagen se verá completa. Se aplicará la próxima vez que cambie el fondo de escritorio."),
+    "ca": ("Fons al voltant de la imatge", "Resplendor", "Galeria", "Desenfocament",
+           "La imatge es veurà sencera. S’aplicarà el proper cop que canviï el fons d’escriptori."),
+}.items():
+    STRINGS[code].update(zip(("background", "glow", "gallery", "blur", "background_hint"), labels, strict=True))

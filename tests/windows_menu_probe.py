@@ -35,8 +35,8 @@ def probe(directory):
         Image.new("RGB", (640, 480), tuple(sha256(url.encode()).digest()[:3])).save(data, "JPEG")
         return BytesIO(data.getvalue())
 
-    def apply(path):
-        apply_windows(path, original_apply)
+    def apply(path, style):
+        apply_windows(path, original_apply, style)
         ticks.append(time.monotonic())
 
     ticks = []

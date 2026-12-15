@@ -10,7 +10,7 @@ from uuid import UUID
 
 from PIL import Image
 
-from ...composition import compose_wallpaper
+from ...composition import DEFAULT_STYLE, compose_wallpaper, save_wallpaper
 from .startup import is_packaged
 
 
@@ -147,16 +147,16 @@ def _targets(call):
 _assignment = Lock()
 
 
-def set_wallpaper(path: Path):
+def set_wallpaper(path: Path, style: str = DEFAULT_STYLE):
     with _assignment:
-        _set_wallpaper(path)
+        _set_wallpaper(path, style)
 
 
-def _set_wallpaper(path: Path):
+def _set_wallpaper(path: Path, style: str):
     # Reopen COM on each attempt. Keep the same artwork and history entry.
     for delay in (0.25, 0.75, 1.5, None):
         try:
-            return _apply_once(path)
+            return _apply_once(path, style)
         except OSError as error:
             if delay is None or not (
                 isinstance(error, _LayoutChanged)
@@ -166,7 +166,7 @@ def _set_wallpaper(path: Path):
             time.sleep(delay)
 
 
-def _apply_once(path: Path):
+def _apply_once(path: Path, style: str):
     with desktop_wallpaper() as call:
         targets = _targets(call)
         rendered_dir = path.parent.parent / "desktop"
@@ -183,7 +183,7 @@ def _apply_once(path: Path):
                 with tempfile.NamedTemporaryFile(dir=rendered_dir, delete=False) as file:
                     staging = Path(file.name)
                 try:
-                    compose_wallpaper(image, size).save(staging, format="JPEG", quality=94)
+                    save_wallpaper(compose_wallpaper(image, size, style), staging)
                     staging.replace(output)
                 finally:
                     staging.unlink(missing_ok=True)
