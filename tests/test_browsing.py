@@ -1,4 +1,5 @@
 from contextlib import closing
+import gc
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import sqlite3
@@ -15,6 +16,10 @@ from wallpaper_atlas.library import Library
 
 
 class BrowsingTests(TestCase):
+    def tearDown(self):
+        self.app = None
+        gc.collect()
+
     def wait(self, condition):
         deadline = time.monotonic() + 8
         while time.monotonic() < deadline:
@@ -70,6 +75,8 @@ class BrowsingTests(TestCase):
                     app.executor.shutdown()
                     app.prefetch.shutdown()
                     app.preview_worker.shutdown()
+                    del self.app, app, root
+                    gc.collect()
 
     def test_info_tracks_applied_wallpaper_with_visible_and_hidden_preview(self):
         try:
