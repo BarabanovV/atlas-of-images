@@ -1,8 +1,8 @@
 {
-  "sha256": "63e74f6d08f619291478fb2176bc03dd52e919e96aa2450e12b086f172eb9bc6",
+  "sha256": "998bcfd1828c1ad3550e1a2aaff0088cd86e322b1df2e017edfaacc1117e2b30",
   "catalog": {
     "rules_version": 1,
-    "data_version": "2026-12-10.1",
+    "data_version": "2026-12-16.1",
     "categories": {
       "all": {
         "en": "All",
@@ -71304,6 +71304,1671 @@
         },
         "creators": [
           "Julius von Klever"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "d27ee505fe0b6ffb17c54ae72bb1899b0b861aadd24054925a154e037697a8b7",
+        "record_id": "200965379",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Rudolf_Bernt_Winter_in_P%C3%B6tzleinsdorf_1910.jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "1910",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Winter in Pötzleinsdorf"
+          },
+          "translations": {
+            "ru": {
+              "text": "Зима в Пёцлайнсдорфе",
+              "origin": "editorial",
+              "translation_source_hash": "cd84e2238dd71f2c4a182f3674fccf888fe45e4499c89f32ef84dedb72f65bd9"
+            },
+            "es": {
+              "text": "Invierno en Pötzleinsdorf",
+              "origin": "editorial",
+              "translation_source_hash": "cd84e2238dd71f2c4a182f3674fccf888fe45e4499c89f32ef84dedb72f65bd9"
+            },
+            "ca": {
+              "text": "Hivern a Pötzleinsdorf",
+              "origin": "editorial",
+              "translation_source_hash": "cd84e2238dd71f2c4a182f3674fccf888fe45e4499c89f32ef84dedb72f65bd9"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Tracks in the snow lead past a row of yellow houses to a distant tower. A woman in blue waits by a wall."
+          },
+          "translations": {
+            "ru": {
+              "text": "Колея в снегу ведёт мимо жёлтых домов к башне вдали. У стены остановилась женщина в синем.",
+              "origin": "editorial",
+              "translation_source_hash": "06d7b6ef834c803d67f919e95ccb0bec6d3b312710c91a45c0449799206fd5dc"
+            },
+            "es": {
+              "text": "Las rodadas en la nieve pasan junto a las casas amarillas y se pierden al pie de una torre. Una mujer de azul se ha detenido junto al muro.",
+              "origin": "editorial",
+              "translation_source_hash": "06d7b6ef834c803d67f919e95ccb0bec6d3b312710c91a45c0449799206fd5dc"
+            },
+            "ca": {
+              "text": "Les roderes a la neu passen vora les cases grogues i es perden al peu d’una torre. Una dona de blau s’ha aturat al costat del mur.",
+              "origin": "editorial",
+              "translation_source_hash": "06d7b6ef834c803d67f919e95ccb0bec6d3b312710c91a45c0449799206fd5dc"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Rudolf_Bernt_Winter_in_P%C3%B6tzleinsdorf_1910.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Rudolf_Bernt_Winter_in_P%C3%B6tzleinsdorf_1910.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Rudolf_Bernt_Winter_in_P%C3%B6tzleinsdorf_1910.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-16"
+          },
+          "width": 5000,
+          "height": 3781
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "winter"
+          }
+        ],
+        "genre": {
+          "id": "cityscape"
+        },
+        "creators": [
+          "Rudolf Bernt"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "827c79afa351d404d8f3a74843ecc6ab85be099b0cbbbc073e90e42d6ea7a957",
+        "record_id": "138165372",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Walter_Moras_-_Schlittenfahrt_an_einem_sonnigen_Wintertag.jpg",
+        "credit_line": "Wikimedia Commons",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "A Sleigh Ride on a Sunny Winter Day"
+          },
+          "translations": {
+            "ru": {
+              "text": "На санях в солнечный зимний день",
+              "origin": "editorial",
+              "translation_source_hash": "effca336ad86e1fc5c5934dfe5032e21570b95846992961a6ab524f26bd72d09"
+            },
+            "es": {
+              "text": "Paseo en trineo en un día soleado de invierno",
+              "origin": "editorial",
+              "translation_source_hash": "effca336ad86e1fc5c5934dfe5032e21570b95846992961a6ab524f26bd72d09"
+            },
+            "ca": {
+              "text": "Passejada amb trineu un dia assolellat d’hivern",
+              "origin": "editorial",
+              "translation_source_hash": "effca336ad86e1fc5c5934dfe5032e21570b95846992961a6ab524f26bd72d09"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A horse pulls a sleigh around a bend by a cottage. The stream still runs between banks deep in snow."
+          },
+          "translations": {
+            "ru": {
+              "text": "У поворота за домом показались сани. Рядом с дорогой между высокими сугробами ещё бежит ручей.",
+              "origin": "editorial",
+              "translation_source_hash": "8efc48d0bfa1797b9c7fb5d02b72b20157ab932166f7f1a129e8b80648be3ff9"
+            },
+            "es": {
+              "text": "Un trineo tirado por un caballo asoma en la curva junto a la casa. El arroyo aún corre entre altas orillas de nieve.",
+              "origin": "editorial",
+              "translation_source_hash": "8efc48d0bfa1797b9c7fb5d02b72b20157ab932166f7f1a129e8b80648be3ff9"
+            },
+            "ca": {
+              "text": "Un trineu tirat per un cavall treu el cap al revolt de vora la casa. El rierol encara corre entre marges alts de neu.",
+              "origin": "editorial",
+              "translation_source_hash": "8efc48d0bfa1797b9c7fb5d02b72b20157ab932166f7f1a129e8b80648be3ff9"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Walter_Moras_-_Schlittenfahrt_an_einem_sonnigen_Wintertag.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Walter_Moras_-_Schlittenfahrt_an_einem_sonnigen_Wintertag.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Walter_Moras_-_Schlittenfahrt_an_einem_sonnigen_Wintertag.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-16"
+          },
+          "width": 3200,
+          "height": 2064
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "winter"
+          }
+        ],
+        "genre": {
+          "id": "landscape"
+        },
+        "creators": [
+          "Walter Moras"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "e6b9b4ff58b2cd848ef4b252c99a00d172d39a3bf0a2b52dffadf15ec64d9261",
+        "record_id": "22132270",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Anton_Doll_Reges_Treiben_in_einem_winterlich_verschneiten_Dorf.jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "by 1887",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "A Bustling Snow-Covered Village"
+          },
+          "translations": {
+            "ru": {
+              "text": "Оживление в заснеженной деревне",
+              "origin": "editorial",
+              "translation_source_hash": "dcd23aba87281469a114196763dae86c4bfb8298287ded272685c695899facb3"
+            },
+            "es": {
+              "text": "Bullicio en una aldea nevada",
+              "origin": "editorial",
+              "translation_source_hash": "dcd23aba87281469a114196763dae86c4bfb8298287ded272685c695899facb3"
+            },
+            "ca": {
+              "text": "Brogit en un poble nevat",
+              "origin": "editorial",
+              "translation_source_hash": "dcd23aba87281469a114196763dae86c4bfb8298287ded272685c695899facb3"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "People and horses crowd the street between steep roofs. Through the falling snow a bell tower is just visible."
+          },
+          "translations": {
+            "ru": {
+              "text": "Между домами с крутыми крышами тесно от людей и лошадей. Сквозь снегопад едва видна колокольня.",
+              "origin": "editorial",
+              "translation_source_hash": "e8a1f09567ebb1e20519173a214f4a5fefd6e4a048d7a17287bd1b66eabe39f6"
+            },
+            "es": {
+              "text": "La calle entre los tejados inclinados se llena de gente y caballos. Apenas se distingue el campanario entre los copos.",
+              "origin": "editorial",
+              "translation_source_hash": "e8a1f09567ebb1e20519173a214f4a5fefd6e4a048d7a17287bd1b66eabe39f6"
+            },
+            "ca": {
+              "text": "El carrer entre les teulades costerudes s’omple de gent i cavalls. Amb prou feines s’entreveu el campanar entre els flocs.",
+              "origin": "editorial",
+              "translation_source_hash": "e8a1f09567ebb1e20519173a214f4a5fefd6e4a048d7a17287bd1b66eabe39f6"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Anton_Doll_Reges_Treiben_in_einem_winterlich_verschneiten_Dorf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Anton_Doll_Reges_Treiben_in_einem_winterlich_verschneiten_Dorf.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Anton_Doll_Reges_Treiben_in_einem_winterlich_verschneiten_Dorf.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-16"
+          },
+          "width": 4136,
+          "height": 2715
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "winter"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Anton Doll"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "5483af12c1a14b6b8a65091deb9bc52d4141639e4e0acdd164d76fe7b4b095ca",
+        "record_id": "49254870",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Remigius_Adrianus_Haanen_-_Village_in_Winter.jpg",
+        "credit_line": "Wikimedia Commons",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Village in Winter"
+          },
+          "translations": {
+            "ru": {
+              "text": "Деревня зимой",
+              "origin": "editorial",
+              "translation_source_hash": "8e9a9bc1bb8e07e0a65f16331f546a643867aded2d11bbc46db3fb2fe00fa0d5"
+            },
+            "es": {
+              "text": "Aldea en invierno",
+              "origin": "editorial",
+              "translation_source_hash": "8e9a9bc1bb8e07e0a65f16331f546a643867aded2d11bbc46db3fb2fe00fa0d5"
+            },
+            "ca": {
+              "text": "Poble a l’hivern",
+              "origin": "editorial",
+              "translation_source_hash": "8e9a9bc1bb8e07e0a65f16331f546a643867aded2d11bbc46db3fb2fe00fa0d5"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Two small figures follow a snowy path past a great tree. Across the water the last light catches a farmhouse."
+          },
+          "translations": {
+            "ru": {
+              "text": "Две фигурки идут по тропинке мимо высокого дерева. На другом берегу солнце ещё освещает стены дома.",
+              "origin": "editorial",
+              "translation_source_hash": "cca20012341afa3b929afe95e3bd0b486e3550637a879c91f44ab3139fd9c06e"
+            },
+            "es": {
+              "text": "Dos pequeñas figuras siguen la senda nevada junto a un gran árbol. Al otro lado del agua, el sol aún ilumina la casa.",
+              "origin": "editorial",
+              "translation_source_hash": "cca20012341afa3b929afe95e3bd0b486e3550637a879c91f44ab3139fd9c06e"
+            },
+            "ca": {
+              "text": "Dues figures menudes ressegueixen el camí nevat vora un gran arbre. A l’altra banda de l’aigua, el sol encara il·lumina la casa.",
+              "origin": "editorial",
+              "translation_source_hash": "cca20012341afa3b929afe95e3bd0b486e3550637a879c91f44ab3139fd9c06e"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Remigius_Adrianus_Haanen_-_Village_in_Winter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Remigius_Adrianus_Haanen_-_Village_in_Winter.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Remigius_Adrianus_Haanen_-_Village_in_Winter.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-16"
+          },
+          "width": 3738,
+          "height": 2693
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "winter"
+          }
+        ],
+        "genre": {
+          "id": "landscape"
+        },
+        "creators": [
+          "Remigius Adrianus Haanen"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "7e099d3d51f771f05edb46986eda7de9c8c255a883e809c8885d368d588946d2",
+        "record_id": "203605112",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Anton_Doll_Schneegest%C3%B6ber.jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "before 1887",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "A Flurry of Snow"
+          },
+          "translations": {
+            "ru": {
+              "text": "Метель",
+              "origin": "editorial",
+              "translation_source_hash": "4e152b1f624fa593ca6cf05e19b05d5fa36197583c37006f436b880ac61a67ed"
+            },
+            "es": {
+              "text": "Ventisca",
+              "origin": "editorial",
+              "translation_source_hash": "4e152b1f624fa593ca6cf05e19b05d5fa36197583c37006f436b880ac61a67ed"
+            },
+            "ca": {
+              "text": "Torb",
+              "origin": "editorial",
+              "translation_source_hash": "4e152b1f624fa593ca6cf05e19b05d5fa36197583c37006f436b880ac61a67ed"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A dog runs ahead of a group battling the wind. Light from an open doorway falls across the snow."
+          },
+          "translations": {
+            "ru": {
+              "text": "Путники идут против ветра, впереди бежит собака. Из открытой двери на снег падает тёплый свет.",
+              "origin": "editorial",
+              "translation_source_hash": "1c5f863983517998869375090fc7ea75c329aa6ef1fe411fcbba9734e580099a"
+            },
+            "es": {
+              "text": "Un perro corre delante de unos caminantes que avanzan contra el viento. La luz de una puerta abierta cae sobre la nieve.",
+              "origin": "editorial",
+              "translation_source_hash": "1c5f863983517998869375090fc7ea75c329aa6ef1fe411fcbba9734e580099a"
+            },
+            "ca": {
+              "text": "Un gos corre davant d’uns caminants que avancen contra el vent. La llum d’una porta oberta cau damunt la neu.",
+              "origin": "editorial",
+              "translation_source_hash": "1c5f863983517998869375090fc7ea75c329aa6ef1fe411fcbba9734e580099a"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Anton_Doll_Schneegest%C3%B6ber.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Anton_Doll_Schneegest%C3%B6ber.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Anton_Doll_Schneegest%C3%B6ber.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-16"
+          },
+          "width": 4845,
+          "height": 3625
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "winter"
+          }
+        ],
+        "genre": {
+          "id": "landscape"
+        },
+        "creators": [
+          "Anton Doll"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "75b5b5ef7aa3d544263cf2a7149076d97aa3023f6a44a1e2e266e26615bc596e",
+        "record_id": "1406340",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Viggo_Johansen_-_Glade_jul_-_1891.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1891",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Happy Christmas"
+          },
+          "translations": {
+            "ru": {
+              "text": "Светлое Рождество",
+              "origin": "editorial",
+              "translation_source_hash": "5ad7762837679bcdac63c488e903934374b53988f7690cbc11532cd99242148e"
+            },
+            "es": {
+              "text": "Feliz Navidad",
+              "origin": "editorial",
+              "translation_source_hash": "5ad7762837679bcdac63c488e903934374b53988f7690cbc11532cd99242148e"
+            },
+            "ca": {
+              "text": "Bon Nadal",
+              "origin": "editorial",
+              "translation_source_hash": "5ad7762837679bcdac63c488e903934374b53988f7690cbc11532cd99242148e"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Children and adults join hands around the Christmas tree. Candlelight picks out their faces in the dark room."
+          },
+          "translations": {
+            "ru": {
+              "text": "Дети и взрослые взялись за руки и водят хоровод вокруг ёлки. Свет свечей выхватывает из полумрака их лица.",
+              "origin": "editorial",
+              "translation_source_hash": "7acf6166a18af6869645f8fbbebe5108b1b7d5c475d705bfbfa841bb17adb2af"
+            },
+            "es": {
+              "text": "Niños y mayores se dan la mano y bailan alrededor del árbol de Navidad. La luz de las velas ilumina sus rostros en la penumbra.",
+              "origin": "editorial",
+              "translation_source_hash": "7acf6166a18af6869645f8fbbebe5108b1b7d5c475d705bfbfa841bb17adb2af"
+            },
+            "ca": {
+              "text": "Petits i grans es donen les mans i ballen al voltant de l’arbre de Nadal. La llum de les espelmes il·lumina les cares en la penombra.",
+              "origin": "editorial",
+              "translation_source_hash": "7acf6166a18af6869645f8fbbebe5108b1b7d5c475d705bfbfa841bb17adb2af"
+            }
+          }
+        },
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Viggo_Johansen_-_Glade_jul_-_1891.jpg/3840px-Viggo_Johansen_-_Glade_jul_-_1891.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Viggo_Johansen_-_Glade_jul_-_1891.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Viggo_Johansen_-_Glade_jul_-_1891.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-16"
+          },
+          "width": 3840,
+          "height": 3092
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          },
+          {
+            "id": "children"
+          },
+          {
+            "id": "christmas-at-home"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Viggo Johansen"
+        ],
+        "holding_institution": "The Hirschsprung Collection"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "323cedced4639b83cd96016659149806c2d026a532cb761b7e6f3a2d9f767716",
+        "record_id": "19641151",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Eastman_Johnson_-_Christmas-Time,_The_Blodgett_Family.jpg",
+        "credit_line": "The Metropolitan Museum of Art, Gift of Mr. and Mrs. Stephen Whitney Blodgett, 1983 · Wikimedia Commons",
+        "creation_date": "1864",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Christmas-Time, The Blodgett Family"
+          },
+          "translations": {
+            "ru": {
+              "text": "Рождество в семье Блоджетт",
+              "origin": "editorial",
+              "translation_source_hash": "eb6f2845085f7388dc292e98b41526f5682fd730f108e419a9085f471e9d976a"
+            },
+            "es": {
+              "text": "Navidad en casa de los Blodgett",
+              "origin": "editorial",
+              "translation_source_hash": "eb6f2845085f7388dc292e98b41526f5682fd730f108e419a9085f471e9d976a"
+            },
+            "ca": {
+              "text": "Nadal a casa dels Blodgett",
+              "origin": "editorial",
+              "translation_source_hash": "eb6f2845085f7388dc292e98b41526f5682fd730f108e419a9085f471e9d976a"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "In the Blodgetts’ New York parlor, a boy shows the family a toy by a table covered in red."
+          },
+          "translations": {
+            "ru": {
+              "text": "В нью-йоркской гостиной Блоджеттов мальчик показывает семье игрушку. Все взгляды обращены к столику с красной скатертью.",
+              "origin": "editorial",
+              "translation_source_hash": "009787648670b366e48cab2b33335f483816c77423cb4e8799bf36a5c97f76ec"
+            },
+            "es": {
+              "text": "En el salón neoyorquino de los Blodgett, un niño enseña un juguete a la familia junto a una mesa cubierta con un mantel rojo.",
+              "origin": "editorial",
+              "translation_source_hash": "009787648670b366e48cab2b33335f483816c77423cb4e8799bf36a5c97f76ec"
+            },
+            "ca": {
+              "text": "Al saló dels Blodgett a Nova York, un nen ensenya una joguina a la família vora una taula amb estovalles vermelles.",
+              "origin": "editorial",
+              "translation_source_hash": "009787648670b366e48cab2b33335f483816c77423cb4e8799bf36a5c97f76ec"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Eastman_Johnson_-_Christmas-Time%2C_The_Blodgett_Family.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Eastman_Johnson_-_Christmas-Time,_The_Blodgett_Family.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Eastman_Johnson_-_Christmas-Time,_The_Blodgett_Family.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-16"
+          },
+          "width": 3087,
+          "height": 3712
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          },
+          {
+            "id": "children"
+          },
+          {
+            "id": "christmas-at-home"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Eastman Johnson"
+        ],
+        "holding_institution": "The Metropolitan Museum of Art"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "fd9cf4b06383a608916705f2a7b8a1c45e8067a7153b3adf0b248b895351c549",
+        "record_id": "114676835",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Adolph_Tidemand_-_Norwegian_Christmas_Tradition_-_Norsk_juleskik_-_TKM-1-1867_-_Trondheim_kunstmuseum.jpg",
+        "credit_line": "Tore Strønstad, Trondheim kunstmuseum · Wikimedia Commons",
+        "creation_date": "1846",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Norwegian Christmas Tradition"
+          },
+          "translations": {
+            "ru": {
+              "text": "Норвежский рождественский обычай",
+              "origin": "editorial",
+              "translation_source_hash": "3eb0038edb67e4c625cd16c813fa9555aca4ce0d8b68569d7b2c5fd27f7bdf1f"
+            },
+            "es": {
+              "text": "Una tradición navideña noruega",
+              "origin": "editorial",
+              "translation_source_hash": "3eb0038edb67e4c625cd16c813fa9555aca4ce0d8b68569d7b2c5fd27f7bdf1f"
+            },
+            "ca": {
+              "text": "Una tradició nadalenca noruega",
+              "origin": "editorial",
+              "translation_source_hash": "3eb0038edb67e4c625cd16c813fa9555aca4ce0d8b68569d7b2c5fd27f7bdf1f"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "The villagers have raised a sheaf of grain for the birds at Christmas. The first flock is already circling above the roofs."
+          },
+          "translations": {
+            "ru": {
+              "text": "К Рождеству жители деревни подняли на шесте сноп зерна для птиц. Над заснеженными крышами уже кружит стая.",
+              "origin": "editorial",
+              "translation_source_hash": "b381aeed25c37bc705562ce096f2cad02df319fc8ea6021fe0d61d335220089c"
+            },
+            "es": {
+              "text": "Por Navidad, los vecinos han colocado una gavilla en lo alto de un poste para los pájaros. Una bandada ya sobrevuela los tejados.",
+              "origin": "editorial",
+              "translation_source_hash": "b381aeed25c37bc705562ce096f2cad02df319fc8ea6021fe0d61d335220089c"
+            },
+            "ca": {
+              "text": "Per Nadal, els veïns han posat una garba al capdamunt d’un pal per als ocells. Un estol ja sobrevola les teulades.",
+              "origin": "editorial",
+              "translation_source_hash": "b381aeed25c37bc705562ce096f2cad02df319fc8ea6021fe0d61d335220089c"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Adolph_Tidemand_-_Norwegian_Christmas_Tradition_-_Norsk_juleskik_-_TKM-1-1867_-_Trondheim_kunstmuseum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Adolph_Tidemand_-_Norwegian_Christmas_Tradition_-_Norsk_juleskik_-_TKM-1-1867_-_Trondheim_kunstmuseum.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Adolph_Tidemand_-_Norwegian_Christmas_Tradition_-_Norsk_juleskik_-_TKM-1-1867_-_Trondheim_kunstmuseum.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-16"
+          },
+          "width": 2722,
+          "height": 3000
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "festivities"
+          },
+          {
+            "id": "winter"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Adolph Tidemand"
+        ],
+        "holding_institution": "Trondheim kunstmuseum"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "7a5b869f280826f2f8ed687d6fac9ea57321dda306b9ce8b58b5e6d78ba5a953",
+        "record_id": "166921628",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Fritz_Sonderland_-_Der_Schneemann_(1886).jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "1886",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "The Snowman"
+          },
+          "translations": {
+            "ru": {
+              "text": "Снеговик",
+              "origin": "editorial",
+              "translation_source_hash": "a3295881c45f6469ae599acf969e05a2d258ec81f343c42c44e4f0d35ab5a18b"
+            },
+            "es": {
+              "text": "El muñeco de nieve",
+              "origin": "editorial",
+              "translation_source_hash": "a3295881c45f6469ae599acf969e05a2d258ec81f343c42c44e4f0d35ab5a18b"
+            },
+            "ca": {
+              "text": "El ninot de neu",
+              "origin": "editorial",
+              "translation_source_hash": "a3295881c45f6469ae599acf969e05a2d258ec81f343c42c44e4f0d35ab5a18b"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Two children shape a snowman by the fence. One kneels in the snow while the other works on its face."
+          },
+          "translations": {
+            "ru": {
+              "text": "У плетня двое детей лепят снеговика. Один встал в снегу на колени, другой старательно выводит черты лица.",
+              "origin": "editorial",
+              "translation_source_hash": "3502e33074c6b094d821e10b9409f78153b10ce0d4e87a0c1ebccb37ae1b6137"
+            },
+            "es": {
+              "text": "Dos niños hacen un muñeco de nieve junto a la cerca. Uno se arrodilla en la nieve mientras el otro le da forma a la cara.",
+              "origin": "editorial",
+              "translation_source_hash": "3502e33074c6b094d821e10b9409f78153b10ce0d4e87a0c1ebccb37ae1b6137"
+            },
+            "ca": {
+              "text": "Dos infants fan un ninot de neu vora la tanca. L’un s’agenolla a la neu mentre l’altre li modela la cara.",
+              "origin": "editorial",
+              "translation_source_hash": "3502e33074c6b094d821e10b9409f78153b10ce0d4e87a0c1ebccb37ae1b6137"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Fritz_Sonderland_-_Der_Schneemann_%281886%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Fritz_Sonderland_-_Der_Schneemann_(1886).jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Fritz_Sonderland_-_Der_Schneemann_(1886).jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-16"
+          },
+          "width": 3084,
+          "height": 3844
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "children"
+          },
+          {
+            "id": "winter"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Fritz Sonderland"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "776b345c61d9d37acfe99970de04333ead175ea13d22291ce55a09ae7d03f2f7",
+        "record_id": "129138910",
+        "record_url": "https://commons.wikimedia.org/wiki/File:The_skater_(1883),_by_Ludovico_Marchetti.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1883",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "The Skater"
+          },
+          "translations": {
+            "ru": {
+              "text": "На коньках",
+              "origin": "editorial",
+              "translation_source_hash": "0a4a3cd8af645b2d71dab73a32358fbf2258e847d6463ae8de1f5036c98e13ad"
+            },
+            "es": {
+              "text": "La patinadora",
+              "origin": "editorial",
+              "translation_source_hash": "0a4a3cd8af645b2d71dab73a32358fbf2258e847d6463ae8de1f5036c98e13ad"
+            },
+            "ca": {
+              "text": "La patinadora",
+              "origin": "editorial",
+              "translation_source_hash": "0a4a3cd8af645b2d71dab73a32358fbf2258e847d6463ae8de1f5036c98e13ad"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A young woman glides past with her hands tucked into a muff. The other skaters fade into the winter haze."
+          },
+          "translations": {
+            "ru": {
+              "text": "Девушка скользит по льду, спрятав руки в муфту. В зимней дымке едва различимы другие конькобежцы.",
+              "origin": "editorial",
+              "translation_source_hash": "fb30e19463fe82bda742400a5011bffefce1afbf13193ba9a1b42b95c2fb59fd"
+            },
+            "es": {
+              "text": "Una joven se desliza por el hielo con las manos en un manguito. Los demás patinadores se desdibujan en la bruma invernal.",
+              "origin": "editorial",
+              "translation_source_hash": "fb30e19463fe82bda742400a5011bffefce1afbf13193ba9a1b42b95c2fb59fd"
+            },
+            "ca": {
+              "text": "Una noia llisca pel gel amb les mans dins d’un maniguet. Els altres patinadors es desdibuixen entre la boirina d’hivern.",
+              "origin": "editorial",
+              "translation_source_hash": "fb30e19463fe82bda742400a5011bffefce1afbf13193ba9a1b42b95c2fb59fd"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/The_skater_%281883%29%2C_by_Ludovico_Marchetti.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:The_skater_(1883),_by_Ludovico_Marchetti.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:The_skater_(1883),_by_Ludovico_Marchetti.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-16"
+          },
+          "width": 3204,
+          "height": 4104
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "winter"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Ludovico Marchetti"
+        ],
+        "holding_institution": "Private collection"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "9b1f5c4589e420a0fc83ce5490190eae64bca14ef0cec559378648d3696ac461",
+        "record_id": "73886585",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Jaroslav_V%C4%9B%C5%A1%C3%ADn_-_Funny_sleigh_ride_(c._1890).jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "circa 1890",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "A Merry Sleigh Ride"
+          },
+          "translations": {
+            "ru": {
+              "text": "Весёлая поездка на санях",
+              "origin": "editorial",
+              "translation_source_hash": "d331f17aad0c322ac437ace4bd65f1947e61b00efcff17d17fab9961af3ec949"
+            },
+            "es": {
+              "text": "Un alegre paseo en trineo",
+              "origin": "editorial",
+              "translation_source_hash": "d331f17aad0c322ac437ace4bd65f1947e61b00efcff17d17fab9961af3ec949"
+            },
+            "ca": {
+              "text": "Una alegre passejada amb trineu",
+              "origin": "editorial",
+              "translation_source_hash": "d331f17aad0c322ac437ace4bd65f1947e61b00efcff17d17fab9961af3ec949"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "The driver stands and leans forward as the horses take the bend. The passengers tumble together in a shower of snow."
+          },
+          "translations": {
+            "ru": {
+              "text": "На повороте возница привстал и подался вперёд. Из-под полозьев летит снег, а пассажиры повалились друг на друга.",
+              "origin": "editorial",
+              "translation_source_hash": "50887c4e461e33272a544eabccd3445245729d2a92112d472e492a20787668d9"
+            },
+            "es": {
+              "text": "El cochero se pone en pie y se inclina al tomar la curva. La nieve salta y los pasajeros caen unos sobre otros.",
+              "origin": "editorial",
+              "translation_source_hash": "50887c4e461e33272a544eabccd3445245729d2a92112d472e492a20787668d9"
+            },
+            "ca": {
+              "text": "El cotxer es posa dret i s’inclina en agafar el revolt. La neu salta i els passatgers cauen els uns damunt dels altres.",
+              "origin": "editorial",
+              "translation_source_hash": "50887c4e461e33272a544eabccd3445245729d2a92112d472e492a20787668d9"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Jaroslav_V%C4%9B%C5%A1%C3%ADn_-_Funny_sleigh_ride_%28c._1890%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Jaroslav_V%C4%9B%C5%A1%C3%ADn_-_Funny_sleigh_ride_(c._1890).jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Jaroslav_V%C4%9B%C5%A1%C3%ADn_-_Funny_sleigh_ride_(c._1890).jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-16"
+          },
+          "width": 4350,
+          "height": 2872
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "winter"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Jaroslav Věšín"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "89a08ff23ed6332cff43bcf8983a7f7f6764084a1fce79c8cc90a05f9559ce27",
+        "record_id": "163119788",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Gem%C3%A4lde_-_N%C3%A4chtliche_Schlittenfahrt_K%C3%B6nig_Ludwigs_II_-_R_Wenig_-_um_1880.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1879–1881",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "King Ludwig II’s Night Sleigh Ride"
+          },
+          "translations": {
+            "ru": {
+              "text": "Ночная поездка Людвига II на санях",
+              "origin": "editorial",
+              "translation_source_hash": "489e0f91d0f0f56e03644ff7ce9730de48778750419c6831ead80f6bce01d34f"
+            },
+            "es": {
+              "text": "El paseo nocturno en trineo de Luis II",
+              "origin": "editorial",
+              "translation_source_hash": "489e0f91d0f0f56e03644ff7ce9730de48778750419c6831ead80f6bce01d34f"
+            },
+            "ca": {
+              "text": "El passeig nocturn amb trineu de Lluís II",
+              "origin": "editorial",
+              "translation_source_hash": "489e0f91d0f0f56e03644ff7ce9730de48778750419c6831ead80f6bce01d34f"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A gilded sleigh crests a snowy ridge. The tall lamp casts a glow over the white horses against the blue mountains."
+          },
+          "translations": {
+            "ru": {
+              "text": "На гребне заснеженного холма появляются золочёные сани. В свете высокого фонаря на фоне синих гор белеют лошади.",
+              "origin": "editorial",
+              "translation_source_hash": "f507e1c8ac63db450477c2cd6a93f1ff51b707db7eceb4683e3f6c9bb13fa950"
+            },
+            "es": {
+              "text": "Un trineo dorado corona una colina nevada. La luz del alto farol recorta los caballos blancos contra las montañas azules.",
+              "origin": "editorial",
+              "translation_source_hash": "f507e1c8ac63db450477c2cd6a93f1ff51b707db7eceb4683e3f6c9bb13fa950"
+            },
+            "ca": {
+              "text": "Un trineu daurat arriba al cim d’un turó nevat. La llum del fanal alt destaca els cavalls blancs sobre el blau de les muntanyes.",
+              "origin": "editorial",
+              "translation_source_hash": "f507e1c8ac63db450477c2cd6a93f1ff51b707db7eceb4683e3f6c9bb13fa950"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Gem%C3%A4lde_-_N%C3%A4chtliche_Schlittenfahrt_K%C3%B6nig_Ludwigs_II_-_R_Wenig_-_um_1880.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Gem%C3%A4lde_-_N%C3%A4chtliche_Schlittenfahrt_K%C3%B6nig_Ludwigs_II_-_R_Wenig_-_um_1880.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Gem%C3%A4lde_-_N%C3%A4chtliche_Schlittenfahrt_K%C3%B6nig_Ludwigs_II_-_R_Wenig_-_um_1880.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-16"
+          },
+          "width": 3468,
+          "height": 2200
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "winter"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Peter J. R. Wenig"
+        ],
+        "holding_institution": "Marstallmuseum, Nymphenburg Palace"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "0881d4ecf105d2733f4f9ee2a59f59db165c6889881c8a6dde9feea440b713b3",
+        "record_id": "112935752",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Mos%C3%A8_di_Giosu%C3%A8_Bianchi_-_Milano,_Nevicata_in_citt%C3%A0_(Snowy_City).jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "1888",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Snowfall in Milan"
+          },
+          "translations": {
+            "ru": {
+              "text": "Снегопад в Милане",
+              "origin": "editorial",
+              "translation_source_hash": "2297a9386fd7fa1c127912293d7b20439cc9495bf40c9b622f332193ae89d057"
+            },
+            "es": {
+              "text": "Nevada en Milán",
+              "origin": "editorial",
+              "translation_source_hash": "2297a9386fd7fa1c127912293d7b20439cc9495bf40c9b622f332193ae89d057"
+            },
+            "ca": {
+              "text": "Nevada a Milà",
+              "origin": "editorial",
+              "translation_source_hash": "2297a9386fd7fa1c127912293d7b20439cc9495bf40c9b622f332193ae89d057"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A red umbrella echoes the blanket on a white horse. At the roadside a boy takes aim with a snowball."
+          },
+          "translations": {
+            "ru": {
+              "text": "Красный зонт перекликается с попоной белой лошади. На краю дороги мальчишка уже замахнулся снежком.",
+              "origin": "editorial",
+              "translation_source_hash": "8a04051bcca972f0a139fa7984fcb4454cbf606ccb7deefb0592709d7ccd0954"
+            },
+            "es": {
+              "text": "Un paraguas rojo hace juego con la manta del caballo blanco. Al borde de la calle, un chico se dispone a lanzar una bola de nieve.",
+              "origin": "editorial",
+              "translation_source_hash": "8a04051bcca972f0a139fa7984fcb4454cbf606ccb7deefb0592709d7ccd0954"
+            },
+            "ca": {
+              "text": "Un paraigua vermell fa joc amb la manta del cavall blanc. A la vora del carrer, un noi es prepara per llançar una bola de neu.",
+              "origin": "editorial",
+              "translation_source_hash": "8a04051bcca972f0a139fa7984fcb4454cbf606ccb7deefb0592709d7ccd0954"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Mos%C3%A8_di_Giosu%C3%A8_Bianchi_-_Milano%2C_Nevicata_in_citt%C3%A0_%28Snowy_City%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Mos%C3%A8_di_Giosu%C3%A8_Bianchi_-_Milano,_Nevicata_in_citt%C3%A0_(Snowy_City).jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Mos%C3%A8_di_Giosu%C3%A8_Bianchi_-_Milano,_Nevicata_in_citt%C3%A0_(Snowy_City).jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-16"
+          },
+          "width": 3144,
+          "height": 2159
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "winter"
+          }
+        ],
+        "genre": {
+          "id": "cityscape"
+        },
+        "creators": [
+          "Mosè Bianchi"
+        ],
+        "holding_institution": "Private collection"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "df5388e2e6cc6ef084184356bd951d524f13c7d38f4135d926e53dc511ccdd39",
+        "record_id": "149611733",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Paul_Fischer_-_Vinterparti_fra_Nyhavn_set_fra_Nyhavnsbroen_-_1924.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1924",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Winter Day in Nyhavn, Seen from Nyhavn Bridge"
+          },
+          "translations": {
+            "ru": {
+              "text": "Зимний день в Нюхавне. Вид с моста",
+              "origin": "editorial",
+              "translation_source_hash": "acb03eee5ba24ffc8db9f784f69076da996ac19bedafe390047b20d660ae4984"
+            },
+            "es": {
+              "text": "Día de invierno en Nyhavn visto desde el puente",
+              "origin": "editorial",
+              "translation_source_hash": "acb03eee5ba24ffc8db9f784f69076da996ac19bedafe390047b20d660ae4984"
+            },
+            "ca": {
+              "text": "Dia d’hivern a Nyhavn vist des del pont",
+              "origin": "editorial",
+              "translation_source_hash": "acb03eee5ba24ffc8db9f784f69076da996ac19bedafe390047b20d660ae4984"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A horse-drawn cart crosses the bridge among pedestrians. Across the canal, an ocher house stands out beneath the snow."
+          },
+          "translations": {
+            "ru": {
+              "text": "Среди прохожих по мосту едет повозка. За каналом в ряду заснеженных фасадов выделяется охристый дом.",
+              "origin": "editorial",
+              "translation_source_hash": "3b334287e001e3adede64e3438822dfbcb4deb7ac5d6bf8d9662a1e8d6ce7cbd"
+            },
+            "es": {
+              "text": "Un carro de caballos cruza el puente entre los peatones. Al otro lado del canal destaca una casa ocre entre los tejados nevados.",
+              "origin": "editorial",
+              "translation_source_hash": "3b334287e001e3adede64e3438822dfbcb4deb7ac5d6bf8d9662a1e8d6ce7cbd"
+            },
+            "ca": {
+              "text": "Un carro de cavalls travessa el pont entre els vianants. A l’altra banda del canal destaca una casa ocre entre les teulades nevades.",
+              "origin": "editorial",
+              "translation_source_hash": "3b334287e001e3adede64e3438822dfbcb4deb7ac5d6bf8d9662a1e8d6ce7cbd"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Paul_Fischer_-_Vinterparti_fra_Nyhavn_set_fra_Nyhavnsbroen_-_1924.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Paul_Fischer_-_Vinterparti_fra_Nyhavn_set_fra_Nyhavnsbroen_-_1924.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Paul_Fischer_-_Vinterparti_fra_Nyhavn_set_fra_Nyhavnsbroen_-_1924.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-16"
+          },
+          "width": 7211,
+          "height": 5102
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "winter"
+          }
+        ],
+        "genre": {
+          "id": "cityscape"
+        },
+        "creators": [
+          "Paul Fischer"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "140be7f5ac343b7962d445cda624edea19a389e47cf86cafae1115c4f9c8cbca",
+        "record_id": "18652504",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Anton_Doll_Verschneite_Dorflandschaft.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "by 1887",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Snow-Covered Village in the Evening Light"
+          },
+          "translations": {
+            "ru": {
+              "text": "Заснеженная деревня в вечернем свете",
+              "origin": "editorial",
+              "translation_source_hash": "f00e5f0bf8ca9e1e5e156a4b8609254732796a7abdee0150879224cfb835349b"
+            },
+            "es": {
+              "text": "Aldea nevada al atardecer",
+              "origin": "editorial",
+              "translation_source_hash": "f00e5f0bf8ca9e1e5e156a4b8609254732796a7abdee0150879224cfb835349b"
+            },
+            "ca": {
+              "text": "Poble nevat al capvespre",
+              "origin": "editorial",
+              "translation_source_hash": "f00e5f0bf8ca9e1e5e156a4b8609254732796a7abdee0150879224cfb835349b"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "A break in the clouds lights up the hill where children gather with their sleds. The houses opposite are already in shadow."
+          },
+          "translations": {
+            "ru": {
+              "text": "В просвете между тучами солнце осветило горку, где собрались дети с санками. Дома напротив уже в тени.",
+              "origin": "editorial",
+              "translation_source_hash": "53a40fc5a662083e9a948251570b3737bf5a57c4b8b6621a16a0913dbf12faee"
+            },
+            "es": {
+              "text": "Un claro entre las nubes ilumina la loma donde los niños se reúnen con sus trineos. Las casas de enfrente ya están en sombra.",
+              "origin": "editorial",
+              "translation_source_hash": "53a40fc5a662083e9a948251570b3737bf5a57c4b8b6621a16a0913dbf12faee"
+            },
+            "ca": {
+              "text": "Una clariana entre els núvols il·lumina el turó on s’apleguen els infants amb els trineus. Les cases del davant ja són a l’ombra.",
+              "origin": "editorial",
+              "translation_source_hash": "53a40fc5a662083e9a948251570b3737bf5a57c4b8b6621a16a0913dbf12faee"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Anton_Doll_Verschneite_Dorflandschaft.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Anton_Doll_Verschneite_Dorflandschaft.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Anton_Doll_Verschneite_Dorflandschaft.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-16"
+          },
+          "width": 4921,
+          "height": 2864
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "winter"
+          }
+        ],
+        "genre": {
+          "id": "landscape"
+        },
+        "creators": [
+          "Anton Doll"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "30737cff2971f47465579e51318a4611809096401c5843fd462e0b1e953b0ba4",
+        "record_id": "53910139",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Pieter_Brueghel_de_Jonge_-_Winterlandschap_met_vogelval_(Brukenthal_Museum).jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "1631",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Winter Landscape with a Bird Trap"
+          },
+          "translations": {
+            "ru": {
+              "text": "Зимний пейзаж с ловушкой для птиц",
+              "origin": "editorial",
+              "translation_source_hash": "b5642a750a407a1e17afdb4c4f1806c775d4c875f74b39014294bc713f5c71c0"
+            },
+            "es": {
+              "text": "Paisaje invernal con trampa para pájaros",
+              "origin": "editorial",
+              "translation_source_hash": "b5642a750a407a1e17afdb4c4f1806c775d4c875f74b39014294bc713f5c71c0"
+            },
+            "ca": {
+              "text": "Paisatge d’hivern amb trampa per a ocells",
+              "origin": "editorial",
+              "translation_source_hash": "b5642a750a407a1e17afdb4c4f1806c775d4c875f74b39014294bc713f5c71c0"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Skaters spread out along the frozen river. On the near bank, tiny birds gather beneath the bare branches."
+          },
+          "translations": {
+            "ru": {
+              "text": "По замёрзшей реке разъехались конькобежцы. На ближнем берегу под голыми ветвями собралась стайка птиц.",
+              "origin": "editorial",
+              "translation_source_hash": "36d196f46cfa64d048e5b7e801766a50013a4701a12a2e44ad387ba3a128a587"
+            },
+            "es": {
+              "text": "Los patinadores se dispersan por el río helado. En la orilla más cercana se juntan unos pájaros bajo las ramas desnudas.",
+              "origin": "editorial",
+              "translation_source_hash": "36d196f46cfa64d048e5b7e801766a50013a4701a12a2e44ad387ba3a128a587"
+            },
+            "ca": {
+              "text": "Els patinadors s’escampen pel riu glaçat. A la riba més propera s’apleguen uns ocells sota les branques nues.",
+              "origin": "editorial",
+              "translation_source_hash": "36d196f46cfa64d048e5b7e801766a50013a4701a12a2e44ad387ba3a128a587"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Pieter_Brueghel_de_Jonge_-_Winterlandschap_met_vogelval_%28Brukenthal_Museum%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Pieter_Brueghel_de_Jonge_-_Winterlandschap_met_vogelval_(Brukenthal_Museum).jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Pieter_Brueghel_de_Jonge_-_Winterlandschap_met_vogelval_(Brukenthal_Museum).jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-16"
+          },
+          "width": 8539,
+          "height": 5810
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "winter"
+          }
+        ],
+        "genre": {
+          "id": "landscape"
+        },
+        "creators": [
+          "Pieter Brueghel the Younger"
+        ],
+        "holding_institution": "Brukenthal National Museum"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "331fd6656460d415bd79cfb09ece3afb93a9f38ea0a740081a53d853a3176963",
+        "record_id": "21997709",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Hendrik_Avercamp_-_Winter_Scene_on_a_Canal_-_Google_Art_Project.jpg",
+        "credit_line": "Toledo Museum of Art, Purchased with funds from the Libbey Endowment, Gift of Edward Drummond Libbey · Wikimedia Commons",
+        "creation_date": "1615",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Winter Scene on a Canal"
+          },
+          "translations": {
+            "ru": {
+              "text": "Зимняя сцена на канале",
+              "origin": "editorial",
+              "translation_source_hash": "34a1bb1688fcccc0660d8489011874e9a5be56d8c1ff3009d3c61389efa3a94f"
+            },
+            "es": {
+              "text": "Escena de invierno en un canal",
+              "origin": "editorial",
+              "translation_source_hash": "34a1bb1688fcccc0660d8489011874e9a5be56d8c1ff3009d3c61389efa3a94f"
+            },
+            "ca": {
+              "text": "Escena d’hivern en un canal",
+              "origin": "editorial",
+              "translation_source_hash": "34a1bb1688fcccc0660d8489011874e9a5be56d8c1ff3009d3c61389efa3a94f"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "The canal has become a village square. Skaters weave between boats frozen in place and groups of neighbors deep in conversation."
+          },
+          "translations": {
+            "ru": {
+              "text": "Канал превратился в деревенскую площадь. Конькобежцы лавируют между вмёрзшими в лёд лодками и группками разговорившихся соседей.",
+              "origin": "editorial",
+              "translation_source_hash": "feea73d0e158f0a91ae9adde20d4aafc144e3845e098b1e59807bad5863ca45a"
+            },
+            "es": {
+              "text": "El canal se ha convertido en la plaza del pueblo. Los patinadores esquivan barcas atrapadas en el hielo y corrillos de vecinos.",
+              "origin": "editorial",
+              "translation_source_hash": "feea73d0e158f0a91ae9adde20d4aafc144e3845e098b1e59807bad5863ca45a"
+            },
+            "ca": {
+              "text": "El canal s’ha convertit en la plaça del poble. Els patinadors esquiven barques atrapades al gel i rotllanes de veïns que fan petar la xerrada.",
+              "origin": "editorial",
+              "translation_source_hash": "feea73d0e158f0a91ae9adde20d4aafc144e3845e098b1e59807bad5863ca45a"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Hendrik_Avercamp_-_Winter_Scene_on_a_Canal_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Hendrik_Avercamp_-_Winter_Scene_on_a_Canal_-_Google_Art_Project.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Hendrik_Avercamp_-_Winter_Scene_on_a_Canal_-_Google_Art_Project.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-16"
+          },
+          "width": 5201,
+          "height": 2526
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "winter"
+          }
+        ],
+        "genre": {
+          "id": "genre-scene"
+        },
+        "creators": [
+          "Hendrick Avercamp"
+        ],
+        "holding_institution": "Toledo Museum of Art"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "3d1c74377900c2dfb3dcd35bc29672e44ff9ed47ace09247f147fff03c9bd7af",
+        "record_id": "21847972",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Jan_Griffier_-_Winter_Scene_with_Skaters_-_Google_Art_Project.jpg",
+        "credit_line": "Wikimedia Commons",
+        "creation_date": "circa 1700",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Winter Scene with Skaters"
+          },
+          "translations": {
+            "ru": {
+              "text": "Зимняя сцена с конькобежцами",
+              "origin": "editorial",
+              "translation_source_hash": "6a1ade74e57d8f7ce9e2a46b1b1f73c8677170a1e009e989149260989d5a6039"
+            },
+            "es": {
+              "text": "Escena invernal con patinadores",
+              "origin": "editorial",
+              "translation_source_hash": "6a1ade74e57d8f7ce9e2a46b1b1f73c8677170a1e009e989149260989d5a6039"
+            },
+            "ca": {
+              "text": "Escena d’hivern amb patinadors",
+              "origin": "editorial",
+              "translation_source_hash": "6a1ade74e57d8f7ce9e2a46b1b1f73c8677170a1e009e989149260989d5a6039"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "From the boats in the foreground to the distant town, a winding line of skaters traces the river through the valley."
+          },
+          "translations": {
+            "ru": {
+              "text": "От лодок на переднем плане до далёкого города тянется вереница конькобежцев. По ней можно проследить изгибы реки.",
+              "origin": "editorial",
+              "translation_source_hash": "5a5c4d560e6c6386cfbb4be7a2fb03d70b04f01f9cf01a9393c4046e20fb6d13"
+            },
+            "es": {
+              "text": "Desde las barcas del primer plano hasta la ciudad lejana, una hilera de patinadores dibuja las curvas del río por el valle.",
+              "origin": "editorial",
+              "translation_source_hash": "5a5c4d560e6c6386cfbb4be7a2fb03d70b04f01f9cf01a9393c4046e20fb6d13"
+            },
+            "ca": {
+              "text": "Des de les barques de primer terme fins a la ciutat llunyana, una filera de patinadors dibuixa els revolts del riu per la vall.",
+              "origin": "editorial",
+              "translation_source_hash": "5a5c4d560e6c6386cfbb4be7a2fb03d70b04f01f9cf01a9393c4046e20fb6d13"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Jan_Griffier_-_Winter_Scene_with_Skaters_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Jan_Griffier_-_Winter_Scene_with_Skaters_-_Google_Art_Project.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Jan_Griffier_-_Winter_Scene_with_Skaters_-_Google_Art_Project.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-16"
+          },
+          "width": 4367,
+          "height": 3417
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "winter"
+          }
+        ],
+        "genre": {
+          "id": "landscape"
+        },
+        "creators": [
+          "Jan Griffier I"
+        ],
+        "holding_institution": "The Hallwyl Museum"
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "f218b3b296ba15021206745f9d9199bf1af85ec1d4b0cc40b9856de26659b7a2",
+        "record_id": "166441088",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Johann_Anton_Castell_Wintervergn%C3%BCgen_am_Wasserschloss_1862.jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "1862",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Winter Fun by the Moated Castle"
+          },
+          "translations": {
+            "ru": {
+              "text": "Зимние забавы у замка на воде",
+              "origin": "editorial",
+              "translation_source_hash": "9867d38d1546bcdc2b5ee2ec6f2a714a1856cba3967a8f119cf82f11a13a0859"
+            },
+            "es": {
+              "text": "Juegos de invierno junto al castillo rodeado de agua",
+              "origin": "editorial",
+              "translation_source_hash": "9867d38d1546bcdc2b5ee2ec6f2a714a1856cba3967a8f119cf82f11a13a0859"
+            },
+            "ca": {
+              "text": "Jocs d’hivern vora el castell envoltat d’aigua",
+              "origin": "editorial",
+              "translation_source_hash": "9867d38d1546bcdc2b5ee2ec6f2a714a1856cba3967a8f119cf82f11a13a0859"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "The sunset turns the ice to gold beneath the castle walls. On the snowy road a small dog follows a rider."
+          },
+          "translations": {
+            "ru": {
+              "text": "У стен замка закат окрасил лёд в золотой цвет. По заснеженной дороге за всадником бежит маленькая собака.",
+              "origin": "editorial",
+              "translation_source_hash": "5bd94be172f527052700ed415104690f7e7b080f17926bb69c301a3bd28ee76e"
+            },
+            "es": {
+              "text": "El atardecer tiñe de oro el hielo al pie del castillo. Por el camino nevado, un perrito sigue a un jinete.",
+              "origin": "editorial",
+              "translation_source_hash": "5bd94be172f527052700ed415104690f7e7b080f17926bb69c301a3bd28ee76e"
+            },
+            "ca": {
+              "text": "La posta de sol tenyeix d’or el gel al peu del castell. Pel camí nevat, un gosset segueix un genet.",
+              "origin": "editorial",
+              "translation_source_hash": "5bd94be172f527052700ed415104690f7e7b080f17926bb69c301a3bd28ee76e"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Johann_Anton_Castell_Wintervergn%C3%BCgen_am_Wasserschloss_1862.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Johann_Anton_Castell_Wintervergn%C3%BCgen_am_Wasserschloss_1862.jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Johann_Anton_Castell_Wintervergn%C3%BCgen_am_Wasserschloss_1862.jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-16"
+          },
+          "width": 5000,
+          "height": 3628
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "winter"
+          }
+        ],
+        "genre": {
+          "id": "landscape"
+        },
+        "creators": [
+          "Johann Anton Castell"
+        ]
+      },
+      {
+        "schema_version": 1,
+        "domain": "painting",
+        "source": "mnac",
+        "source_revision": "a054c6b25c90e8f7acff65b47cf15a9cdfe9afa05ab6f1329257a2b1dff12b38",
+        "record_id": "130563567",
+        "record_url": "https://commons.wikimedia.org/wiki/File:Josef_P%C3%BCttner_-_Wintervergn%C3%BCgen_(1860).jpg",
+        "credit_line": "Dorotheum · Wikimedia Commons",
+        "creation_date": "1860",
+        "title": {
+          "original": {
+            "language": "en",
+            "text": "Winter Pleasures"
+          },
+          "translations": {
+            "ru": {
+              "text": "Зимние забавы",
+              "origin": "editorial",
+              "translation_source_hash": "ca4f6b6b079c160a71da16df4c6f0e98d0db9da45044e66a2f1e8ed9577e4b7f"
+            },
+            "es": {
+              "text": "Diversiones de invierno",
+              "origin": "editorial",
+              "translation_source_hash": "ca4f6b6b079c160a71da16df4c6f0e98d0db9da45044e66a2f1e8ed9577e4b7f"
+            },
+            "ca": {
+              "text": "Diversions d’hivern",
+              "origin": "editorial",
+              "translation_source_hash": "ca4f6b6b079c160a71da16df4c6f0e98d0db9da45044e66a2f1e8ed9577e4b7f"
+            }
+          }
+        },
+        "description": {
+          "original": {
+            "language": "en",
+            "text": "Children pull a sled past a snow-covered cottage. Beyond the old trees, pairs of skaters glide across the pond."
+          },
+          "translations": {
+            "ru": {
+              "text": "Мимо заснеженного дома дети везут санки. За старыми деревьями по льду пруда скользят пары конькобежцев.",
+              "origin": "editorial",
+              "translation_source_hash": "5b88ed2a5cd964445c45d9c34083ebd006610b87b77becf5eddfab51047b5e9c"
+            },
+            "es": {
+              "text": "Los niños arrastran un trineo junto a una casa nevada. Tras los viejos árboles, las parejas patinan sobre el estanque.",
+              "origin": "editorial",
+              "translation_source_hash": "5b88ed2a5cd964445c45d9c34083ebd006610b87b77becf5eddfab51047b5e9c"
+            },
+            "ca": {
+              "text": "Uns infants arrosseguen un trineu vora una casa nevada. Darrere els arbres vells, les parelles patinen damunt l’estany.",
+              "origin": "editorial",
+              "translation_source_hash": "5b88ed2a5cd964445c45d9c34083ebd006610b87b77becf5eddfab51047b5e9c"
+            }
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Josef_P%C3%BCttner_-_Wintervergn%C3%BCgen_%281860%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "rights": {
+            "status": "public-domain",
+            "terms_url": "https://commons.wikimedia.org/wiki/File:Josef_P%C3%BCttner_-_Wintervergn%C3%BCgen_(1860).jpg#Licensing",
+            "evidence_url": "https://commons.wikimedia.org/wiki/File:Josef_P%C3%BCttner_-_Wintervergn%C3%BCgen_(1860).jpg",
+            "evidence_field": "LicenseShortName",
+            "checked_on": "2026-12-16"
+          },
+          "width": 5162,
+          "height": 3406
+        },
+        "themes": [
+          {
+            "id": "christmas"
+          },
+          {
+            "id": "winter"
+          }
+        ],
+        "genre": {
+          "id": "landscape"
+        },
+        "creators": [
+          "Josef Püttner"
         ]
       }
     ],
