@@ -1,5 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
@@ -65,7 +66,7 @@ async function review(browser) {
       await click('detail', '436535');
       await checkWidth();
       await click('info');
-      assert.equal(await page.locator('dialog button,dialog a').count(), 1);
+      assert.equal(await page.locator('dialog button:visible,dialog a:visible').count(), 1);
       await checkWidth();
       await close();
       assert.equal(await page.evaluate(() => document.activeElement.dataset.action), 'info');
@@ -77,6 +78,31 @@ async function review(browser) {
   console.log('Pass: locales, compact and full layouts, reading controls and focus');
   await page.setViewportSize({ width: 980, height: 600 });
   await open('ru');
+  await click('desk');
+  const currentTitle = await text('#player b');
+  assert.equal(await text('.installed'), 'Обои установлены');
+  assert.equal(await control('apply').count(), 0);
+  assert.ok(await page.locator('.caption .credit').isHidden());
+  await page.locator('.caption summary').click();
+  assert.ok(await page.locator('.caption .credit').isVisible());
+  await page.locator('#work-title').focus();
+  await keyboard('ArrowRight');
+  assert.equal(await text('#player b'), currentTitle);
+  assert.notEqual(await text('#work-title'), currentTitle);
+  assert.ok(await control('apply').isVisible());
+  await keyboard('ArrowLeft');
+  assert.equal(await text('#work-title'), currentTitle);
+  assert.equal(await control('apply').count(), 0);
+  await click('settings');
+  await click('about');
+  assert.match(await text('#sheet'), /Vladimir Barabanov/);
+  assert.equal(
+    await page.locator('#sheet a').getAttribute('href'),
+    'https://github.com/BarabanovV/atlas-of-images',
+  );
+  await close();
+  await click('catalog');
+  console.log('Pass: installed status, preview arrows, source disclosure and About');
   await keyboard('/');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'query');
   await page.keyboard.type('zzzz');
@@ -220,7 +246,7 @@ async function review(browser) {
 
   await open('es');
   await page.evaluate(() => (window.broken = true));
-  await click('detail', '436535');
+  await click('detail', '1947.196');
   await control('reload').waitFor();
   assert.ok(await control('apply').isDisabled());
   await page.evaluate(() => (window.broken = false));
@@ -229,6 +255,69 @@ async function review(browser) {
   assert.equal(await text('#player b'), await text('#work-title'));
   assert.deepEqual(errors, []);
   console.log('Pass: unavailable images and recovery');
+
+  // Exercise the same bridge as the source gallery, with no system permissions or network.
+  const fixture = await page.evaluate(() => ({
+    works: works
+      .filter((w) => w.section !== 'photography')
+      .map((w, i) => ({
+        ...w,
+        image: window.atlasMedia[w.id],
+        tags: w.section === 'painting' ? (i === 0 ? ['portrait', 'winter'] : ['portrait']) : ['nebula'],
+      })),
+    sections,
+    topics: { portrait: { en: 'Portraits' }, winter: { en: 'Winter' }, nebula: { en: 'Nebulae' } },
+    groups: { painting: ['portrait', 'winter'], space: ['nebula'] },
+    collections: { painting: ['winter', 'obsolete'] },
+    version: 'test',
+    profile: {
+      language: 'en',
+      current: works[0].id,
+      keys: ['painting/winter'],
+      eligible: [works[0].id],
+      follow: true,
+    },
+  }));
+  await page.goto('about:blank');
+  const html = readFileSync(join(__dirname, 'index.html'), 'utf8');
+  await page.setContent(html.slice(html.indexOf('<body>')));
+  await page.evaluate((fixture) => {
+    window.atlasClient = fixture;
+    window.sent = [];
+    window.webkit = {
+      messageHandlers: { atlas: { postMessage: (message) => sent.push(JSON.parse(message)) } },
+    };
+  }, fixture);
+  await page.addStyleTag({ path: join(__dirname, 'atlas.css') });
+  for (const name of ['labels', 'native', 'atlas'])
+    await page.addScriptTag({ path: join(__dirname, name + '.js') });
+  await click('section', 'space');
+  await click('topics');
+  assert.equal(await control('pickTopic', 'space/').innerText(), 'All space images');
+  await click('pickTopic', 'space/nebula');
+  assert.equal(await control('section', 'space').innerText(), 'Space · Nebulae');
+  await click('section', 'painting');
+  assert.ok(await page.evaluate(() => !topic && matches().every((w) => w.section === 'painting')));
+  await click('topics');
+  assert.equal(await control('pickTopic', 'painting/winter').count(), 0);
+  await close();
+  await click('collections');
+  assert.equal(await page.locator('.topic-choices button').count(), 1);
+  await click('pickTopic', 'painting/winter');
+  assert.equal(await text('#count'), '1');
+  assert.deepEqual(await page.evaluate(() => sent), [{ action: 'ready' }]);
+  await click('settings');
+  assert.equal(await page.locator('[data-section=painting] legend').count(), 2);
+  assert.ok(await page.isChecked('#follow'));
+  await page.uncheck('#follow');
+  assert.deepEqual(await page.evaluate(() => sent.at(-1)), { action: 'follow', enabled: false });
+  await click('bind');
+  assert.deepEqual(await page.evaluate(() => sent.at(-1)), { action: 'bind' });
+  await page.evaluate(() => receive({ action: 'shortcut', trigger: 'Ctrl+Shift+I', pending: false }));
+  assert.equal(await text('#shortcut kbd'), 'Ctrl+Shift+I');
+  assert.equal(await control('bind').count(), 0);
+  assert.deepEqual(errors, []);
+  console.log('Pass: section refinements, collections, unchanged rotation and native shortcut settings');
 }
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });

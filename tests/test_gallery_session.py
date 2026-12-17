@@ -1,0 +1,63 @@
+"""Offline checks for the Ubuntu gallery. Never use a real desktop entry or portal."""
+
+import os
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest import TestCase, skipUnless
+from unittest.mock import Mock, patch
+
+session = None
+if sys.platform == "linux":
+    try:
+        from wallpaper_atlas.platforms.ubuntu import gallery_session as session
+    except (ImportError, ValueError):
+        pass
+
+
+@skipUnless(session, "GTK bindings required")
+class GallerySessionTests(TestCase):
+    def test_shortcut_registers_the_dev_identity_on_a_dedicated_connection(self):
+        folder = Path(self.enterContext(TemporaryDirectory()))
+        self.enterContext(patch.object(session.GLib, "get_user_data_dir", return_value=str(folder)))
+        gio = self.enterContext(patch.object(session, "Gio"))
+        bus = session.register_shortcut_bus(folder / "trial")
+        self.assertIs(bus, gio.DBusConnection.new_for_address_sync.return_value)
+        gio.bus_get_sync.assert_not_called()
+        args = bus.call_sync.call_args.args
+        self.assertEqual(args[2:4], ("org.freedesktop.host.portal.Registry", "Register"))
+        self.assertEqual(args[4].unpack(), (session.APP_ID, {}))
+        entry = folder / "applications" / f"{session.APP_ID}.desktop"
+        self.assertIn("NoDisplay=true", entry.read_text())
+        self.assertIn('"--shortcut"', entry.read_text())
+        entry.write_text("Another launcher")
+        with self.assertRaises(OSError):
+            session.register_shortcut_bus(folder / "other")
+        self.assertEqual(entry.read_text(), "Another launcher")
+
+    @patch.dict(os.environ, {"WAYLAND_DISPLAY": "wayland-test"})
+    def test_wayland_resolves_each_open_and_ignores_stale_pointer_coordinates(self):
+        display, callback = Mock(), Mock()
+        display.get_n_monitors.return_value = 2
+        gtk = self.enterContext(patch.object(session, "Gtk"))
+        timer = self.enterContext(patch.object(session.GLib, "timeout_add"))
+        session.target_monitor(display, False, callback)
+        callback.assert_called_once_with(display.get_primary_monitor.return_value)
+        gtk.Window.assert_not_called()
+        for monitor in (Mock(), Mock()):
+            callback.reset_mock()
+            display.get_monitor_at_window.return_value = monitor
+            session.target_monitor(display, True, callback)
+            callback.assert_not_called()
+            self.assertFalse(timer.call_args.args[1]())
+            callback.assert_called_once_with(monitor)
+        self.assertEqual(gtk.Window.return_value.destroy.call_count, 2)
+        display.get_default_seat.assert_not_called()
+
+    def test_center_in_offset_workarea(self):
+        window, monitor = Mock(), Mock()
+        window.get_size.return_value = 560, 440
+        monitor.get_workarea.return_value = SimpleNamespace(x=-1920, y=100, width=1920, height=1040)
+        session.center_card(window, monitor)
+        window.move.assert_called_once_with(-1240, 400)

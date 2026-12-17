@@ -1,5 +1,35 @@
 const locales = ['en', 'ru', 'es', 'ca'];
 const labels = {
+  installed: 'Wallpaper set|Обои установлены|Fondo aplicado|Fons aplicat',
+  browseOnly:
+    'Preview only · Wallpaper stays the same|Листайте без смены обоев|Explora sin cambiar el fondo|Explora sense canviar el fons',
+  changeNow: 'Change wallpaper|Сменить обои|Cambiar fondo|Canvia el fons',
+  rights: 'Source and license|Источник и лицензия|Fuente y licencia|Font i llicència',
+  terms: 'License terms|Условия использования|Condiciones de uso|Condicions d’ús',
+  collections: 'Collections|Подборки|Colecciones|Col·leccions',
+  thematic: 'Thematic collections|Тематические подборки|Colecciones temáticas|Col·leccions temàtiques',
+  genres: 'Genres|Жанры|Géneros|Gèneres',
+  subjects: 'Topics|Темы|Temas|Temes',
+  wholeSpace: 'All space images|Весь космос|Todo el espacio|Tot l’espai',
+  wholePainting: 'All paintings|Вся живопись|Toda la pintura|Tota la pintura',
+  wholeSection: 'Entire section|Весь раздел|Toda la sección|Tota la secció',
+  statusFilter: 'Status|Статус|Estado|Estat',
+  anyStatus: 'Any status|Любой статус|Cualquier estado|Qualsevol estat',
+  about: 'About Atlas of Images|О программе|Acerca de Atlas of Images|Quant a Atlas of Images',
+  developer: 'Developer|Разработчик|Desarrollador|Desenvolupador',
+  repository: 'GitHub repository|Репозиторий на GitHub|Repositorio en GitHub|Repositori a GitHub',
+  description:
+    'Discover art and space, choose wallpapers and learn about each image.|Коллекция произведений искусства и снимков космоса для рабочего стола. Выбирайте обои, настраивайте автосмену и узнавайте историю работ.|Descubre obras de arte e imágenes del espacio, elige fondos y conoce la historia de cada imagen.|Descobreix obres d’art i imatges de l’espai, tria fons i coneix la història de cada imatge.',
+  catalogVersion: 'Catalog version|Версия каталога|Versión del catálogo|Versió del catàleg',
+  softwareLicense: 'Software license|Лицензия программы|Licencia de la aplicación|Llicència de l’aplicació',
+  follow:
+    'Open the image card on the display under the pointer|Открывать карточку на экране с курсором|Abrir la ficha en la pantalla del puntero|Obre la fitxa a la pantalla del punter',
+  localOnly:
+    'Only while Atlas is focused|Только в активном окне Atlas|Solo con Atlas en primer plano|Només amb Atlas en primer pla',
+  global: 'Also works from the tray|Работает и из трея|También desde la bandeja|També des de la safata',
+  waiting: 'Waiting for GNOME|Ожидание подтверждения GNOME|Esperando a GNOME|Esperant el GNOME',
+  bind: 'Enable in GNOME|Включить в GNOME|Activar en GNOME|Activa al GNOME',
+
   desk: 'Desktop|Рабочий стол|Escritorio|Escriptori',
   catalog: 'Catalog|Каталог|Catálogo|Catàleg',
   favorites: 'Favorites|Избранное|Favoritos|Preferits',
@@ -44,8 +74,8 @@ const labels = {
   close: 'Close|Закрыть|Cerrar|Tanca',
   prev: 'Previous wallpaper|Предыдущие обои|Fondo anterior|Fons anterior',
   next: 'Next wallpaper|Следующие обои|Fondo siguiente|Fons següent',
-  nextArt: 'Next work|Следующая работа|Obra siguiente|Obra següent',
-  prevArt: 'Previous work|Предыдущая работа|Obra anterior|Obra anterior',
+  nextArt: 'Preview next work|Посмотреть следующую работу|Ver obra siguiente|Mostra l’obra següent',
+  prevArt: 'Preview previous work|Посмотреть предыдущую работу|Ver obra anterior|Mostra l’obra anterior',
   pause: 'Pause rotation|Пауза автосмены|Pausar rotación|Pausa la rotació',
   play: 'Resume rotation|Включить автосмену|Activar rotación|Activa la rotació',
   rotation: 'Auto rotation|Автосмена|Cambio automático|Canvi automàtic',

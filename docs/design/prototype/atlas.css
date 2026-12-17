@@ -1067,15 +1067,184 @@ dialog.reading {
   gap: 16px;
   font-size: 14px;
 }
-#topic-filter {
-  background: var(--ivory);
-  border: 1px solid var(--line);
-  padding: 6px;
-  border-radius: 6px;
-  max-width: 42vw;
-}
 .credit,
 .copy {
   white-space: pre-line;
   overflow-wrap: anywhere;
+}
+
+.split-chip {
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  border-radius: 24px;
+  color: var(--ivory);
+  background: var(--wine);
+}
+.split-chip .chip {
+  border-radius: 24px 0 0 24px;
+  padding-right: 10px;
+}
+.split-chip .ico {
+  border-left: 1px solid #ffffff47;
+  width: 34px;
+  border-radius: 0 24px 24px 0;
+}
+.split-chip .ico:hover {
+  background: #4e202d;
+  color: white;
+}
+.split-chip svg,
+.chip svg {
+  width: 16px;
+  height: 16px;
+}
+.chip,
+.split-chip .chip {
+  overflow-wrap: anywhere;
+}
+.categories fieldset {
+  border: 0;
+  margin: 6px 0 6px 26px;
+  padding: 0;
+}
+.categories fieldset .control {
+  padding: 8px 0 14px;
+}
+.categories legend {
+  color: var(--wine);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0;
+}
+.art-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(22, 18, 16, 0.68);
+  color: white;
+  width: 40px;
+  height: 48px;
+  box-shadow: 0 1px 5px #261a1320;
+  border: 1px solid #ffffff50;
+}
+.art-arrow[data-action='prevArt'] {
+  left: 12px;
+}
+.art-arrow[data-action='nextArt'] {
+  right: 12px;
+}
+.art-arrow:focus-visible {
+  outline-color: white;
+  outline-offset: 1px;
+}
+.art-arrow svg {
+  width: 24px;
+  height: 24px;
+}
+.preview-hint {
+  margin: 11px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.change-now {
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.change-now svg {
+  width: 15px;
+}
+.installed {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--green);
+  font-weight: 600;
+  min-height: 44px;
+}
+.provenance {
+  margin-top: 17px;
+  font-size: 14px;
+}
+.provenance summary {
+  cursor: pointer;
+  color: var(--wine);
+  padding: 4px 0;
+}
+.provenance .credit,
+.reading .provenance .credit {
+  margin: 8px 0;
+  padding: 0;
+  border: 0;
+}
+.provenance .row {
+  gap: 16px;
+}
+dialog.about {
+  width: min(510px, 92vw);
+  padding: 28px;
+}
+.about h2 {
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.3;
+}
+.about .brand {
+  margin-top: 22px;
+}
+.about dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  border-block: 1px solid var(--line);
+  padding: 20px 0;
+  margin: 20px 0;
+  font-size: 14px;
+}
+.about dt {
+  color: var(--muted);
+}
+.about dd {
+  margin: 0;
+  text-align: right;
+}
+dialog.refiner {
+  width: min(530px, 92vw);
+}
+.refiner .topic-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(204px, 100%), 1fr));
+  gap: 5px;
+}
+.refiner .topic-choices button:only-child {
+  grid-column: 1/-1;
+}
+@media (max-width: 850px) {
+  .change-now {
+    font-size: 12px;
+    max-width: 108px;
+    padding-inline: 6px;
+  }
+  .change-now svg {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  .change-now span {
+    display: none;
+  }
+  .change-now {
+    min-width: 30px;
+    border: 0;
+  }
+  .change-now svg {
+    display: block;
+  }
+  .art-arrow {
+    width: 32px;
+    height: 38px;
+  }
 }

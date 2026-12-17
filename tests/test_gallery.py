@@ -85,6 +85,17 @@ class GalleryTests(TestCase):
         self.assertEqual(model.library.applied()["id"], 3)
         self.assertEqual(model.library.current()["id"], 3)
 
+    def test_pointer_preference_and_license_link_in_the_gallery(self):
+        model = self.gallery
+        for key in ("1", "0"):
+            model.library.set_preference("follow_pointer", key)
+            self.assertEqual(model.profile()["follow"], key == "1")
+        for work in model.works():
+            row = model.rows[int(work["id"])]
+            self.assertEqual(work["terms"], row["image"]["rights"]["terms_url"])
+            self.assertNotIn(work["terms"], work["credit"])
+            self.assertTrue(work["credit"].strip())
+
     def test_preview_text_and_thumbnail_lookup(self):
         model = self.gallery
         work = next(w for w in model.works() if w["id"] == "1")

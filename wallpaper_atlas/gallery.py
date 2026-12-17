@@ -144,6 +144,7 @@ class Gallery:
         return dict(language=self.language, current=str(self.current), previous=previous, keys=self.keys,
                     mode="mine" if self.manual else "bySection", mine=list(map(str, self.mine)),
                     excluded=list(map(str, self.excluded)), favorites=list(map(str, self.favorites)),
+                    follow=self.library.preference("follow_pointer") == "1",
                     minutes=self.minutes, active=self.auto, style=self.style, appliedStyle=self.applied_style,
                     weight=self.library.favorite_weight(), eligible=list(map(str, self.eligible())))
 
@@ -158,7 +159,9 @@ class Gallery:
             image = row["image"]
             yield dict(id=str(item), title=translated(row["title"]), caption=translated(row.get("description")),
                        artist=escape(record.creator or ""), date=escape(record.date or ""),
-                       section=row["domain"], source=escape(record.page_url), credit=escape(record.rights),
+                       section=row["domain"], source=escape(record.page_url),
+                       credit=escape(record.rights.rsplit(" · ", 1)[0].strip()),
+                       terms=escape(image["rights"]["terms_url"]),
                        tags=list(collection.classifications(row)), image=f"atlas://thumb/{item}",
                        ratio=max(0.55, min(2.4, image["width"] / image["height"])))
 

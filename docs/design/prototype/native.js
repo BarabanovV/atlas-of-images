@@ -29,13 +29,20 @@ function categoryControls() {
       <input type="checkbox" name="domain" value="${section}" aria-label="${t(section)}"
        ${entire || chosen.length ? 'checked' : ''} ${names.length ? '' : 'disabled'}>
       ${t(section)} <small>${names.length ? chosen.length + ' / ' + names.length : t('noSection')}</small></summary>
-      <div class="control">${names
-        .map(
-          (name) => `<label>
-        <input type="checkbox" name="topic" value="${section}/${name}" ${chosen.includes(name) ? 'checked' : ''}>
-        ${topics[name][language]}</label>`,
-        )
-        .join('')}</div></details>`;
+      ${[false, true]
+        .map((special) => {
+          const terms = names.filter((name) => curated(section, name) === special);
+          if (!terms.length) return '';
+          return `<fieldset><legend>${t(special ? 'thematic' : section === 'painting' ? 'genres' : 'subjects')}</legend><div class="control">
+          ${terms
+            .map(
+              (name) => `<label>
+          <input type="checkbox" name="topic" value="${section}/${name}" ${chosen.includes(name) ? 'checked' : ''}>
+          ${topics[name][language]}</label>`,
+            )
+            .join('')}</div></fieldset>`;
+        })
+        .join('')}</details>`;
     })
     .join('')}</div>`;
 }
@@ -75,18 +82,74 @@ function updateCategories(input) {
   main.scrollTop = top;
   main.querySelector(`[name="${input.name}"][value="${input.value}"]`)?.focus({ preventScroll: true });
 }
-function topicFilter() {
-  const names = groups[state.section];
-  if (!names?.length) return '';
-  return `<select id="topic-filter" aria-label="${t('filter')}"><option value="">${t('all')}</option>
-    ${names.map((n) => `<option value="${n}" ${n === topic ? 'selected' : ''}>${topics[n][language]}</option>`).join('')}</select>`;
+const featured = Object.entries(window.atlasClient.collections || {}).flatMap(([domain, terms]) =>
+  terms.filter((n) => groups[domain]?.includes(n)).map((name) => ({ domain, name })),
+);
+const curated = (domain, name) => featured.some((p) => p.domain === domain && p.name === name);
+const regularTopics = (domain) => (groups[domain] || []).filter((n) => !curated(domain, n));
+function sectionControls() {
+  const inCollection = curated(state.section, topic);
+  const tabs = ['all', ...sections]
+    .map((s) => {
+      const active = state.section === s && !inCollection;
+      const children = active && regularTopics(s).length;
+      const title = active && topic ? `${t(s)} · ${topics[topic][language]}` : t(s);
+      const chip = `<button data-action="section" data-id="${s}" class="chip${active ? ' selected' : ''}" ${pressed(active)}>${title}</button>`;
+      if (!children) return chip;
+      return `<span class="split-chip">${chip}${button('topics', s === 'painting' ? 'genres' : 'subjects', 'down', 'ico', 'aria-haspopup="dialog"')}</span>`;
+    })
+    .join('');
+  if (!featured.length) return tabs;
+  const title = inCollection ? topics[topic][language] : t('collections');
+  return (
+    tabs +
+    `<button data-action="collections" class="chip${inCollection ? ' selected' : ''}" aria-haspopup="dialog"
+    ${pressed(inCollection)}>${icon('catalog')}${title}${icon('down')}</button>`
+  );
 }
+function topicsPanel(kind, close) {
+  const isCollection = kind === 'collections';
+  const options = isCollection
+    ? featured
+    : ['', ...regularTopics(state.section)].map((name) => ({ domain: state.section, name }));
+  const entire =
+    state.section === 'painting'
+      ? 'wholePainting'
+      : state.section === 'space'
+        ? 'wholeSpace'
+        : 'wholeSection';
+  const heading = isCollection ? t('thematic') : t(state.section);
+  return `<div class="line"><h2 id="modal-heading">${heading}</h2>${close}</div>
+    <div class="topic-choices">${options
+      .map(({ domain, name }) => {
+        const active = state.section === domain && topic === name;
+        return `<button class="pick" data-action="pickTopic" data-id="${domain}/${name}" ${pressed(active)}>
+         ${name ? topics[name][language] : t(entire)}${active ? icon('check') : ''}</button>`;
+      })
+      .join('')}</div>`;
+}
+function shortcutControls() {
+  const key = profile.shortcut || 'Ctrl + Shift + I';
+  const subtitle = profile.pending ? 'waiting' : profile.shortcut ? 'global' : 'localOnly';
+  return `<div class="set" id="shortcut"><div>${t('info')}<br><small>${t(subtitle)}</small></div>
+    <div class="row"><kbd>${esc(key)}</kbd>${profile.shortcut || profile.pending ? '' : button('bind', 'bind', null, 'outline')}</div></div>
+    <label class="set">${t('follow')}<input type="checkbox" id="follow" ${profile.follow ? 'checked' : ''}></label>`;
+}
+
 function saveProfile() {
   const { style, minutes, weight, mode, active } = state;
   send('save', { keys, language, style, minutes, weight, mode, active, mine: [...state.mine] });
 }
 function liveAction(action, id) {
   switch (action) {
+    case 'bind':
+      send('bind');
+      return true;
+    case 'pickTopic':
+      [state.section, topic] = id.split('/');
+      sheet.close();
+      render();
+      return true;
     case 'apply':
     case 'retry':
       if (!applying && byId('large-image')?.naturalWidth) send('apply', { id: displayed() });
@@ -158,6 +221,19 @@ function receive(change) {
   const old = state.current;
   const { action, id } = change;
   const pos = main.scrollTop;
+  if (action === 'shortcut') {
+    profile.shortcut = change.trigger;
+    profile.pending = change.pending;
+    if (state.page === 'settings') {
+      const box = byId('shortcut');
+      if (box) {
+        const temp = document.createElement('div');
+        temp.innerHTML = shortcutControls();
+        box.replaceWith(temp.firstElementChild);
+      }
+    }
+    return;
+  }
   if (action === 'busy') {
     setBusy(true);
     return;

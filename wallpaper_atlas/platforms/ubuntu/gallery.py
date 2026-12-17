@@ -19,9 +19,10 @@ gi.require_version("Gdk", "3.0")
 gi.require_version("WebKit2", "4.1")
 from gi.repository import Gdk, Gio, GLib, Gtk, WebKit2
 
-from ... import APP_NAME, collection
+from ... import APP_NAME, REPOSITORY_URL, collection
 from ...gallery import Gallery, resize, thumbnail
 from ...localization import STRINGS
+from .gallery_session import card_display, center_card, register_shortcut_bus, target_monitor
 from .identity import set_process_name
 from .session import SnapSession
 from .tray import UbuntuTray
@@ -33,12 +34,22 @@ ICON = Path(__file__).resolve().parents[2] / "assets/atlas-icon.png"
 TITLE = f"{APP_NAME} · 0.4.0 dev"
 
 
+CREDIT_LABELS = {
+    "en": ("Source and license", "License terms"),
+    "ru": ("Источник и лицензия", "Условия использования"),
+    "es": ("Fuente y licencia", "Condiciones de uso"),
+    "ca": ("Font i llicència", "Condicions d’ús"),
+}
+
+
 def document(model):
     if any(not re.fullmatch(r"[a-z0-9_-]+", term) for terms in model.groups.values() for term in terms):
         raise ValueError("Invalid gallery category ID")
     topics = {key: {k: escape(v) for k, v in values.items()}
               for key, values in model.catalog["categories"].items()}
     payload = dict(works=list(model.works()), sections=["painting", "photography", "space"],
+                   version=model.catalog["data_version"],
+                   collections=model.catalog.get("thematic_collections", {}),
                    topics=topics, groups=model.groups, profile=model.profile())
     data = json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c")
     html = (UI / "index.html").read_text(encoding="utf-8")
@@ -71,6 +82,7 @@ class Client:
         self.window.connect("map-event", self.mapped)
         self.window.connect("destroy", self.quit)
         self.info = self.tray = self.shortcut = None
+        self.card_display = None
         self.busy = self.ready = self.closing = False
         self.stop = Event()
         self.timer = 0
@@ -117,6 +129,7 @@ class Client:
             self.quit()
         else:
             self.window.hide()
+            logging.info("Desktop window hidden in tray")
         return True
 
     def quit(self, *_):
@@ -130,6 +143,7 @@ class Client:
         self.stop.set()
         if self.shortcut:
             self.shortcut.close()
+            self.shortcut.bus.close_sync(None)
         if self.tray:
             self.tray.stop()
         if self.timer:
@@ -148,7 +162,8 @@ class Client:
         if uri == "about:blank":
             return False
         decision.ignore()
-        if action.is_user_gesture() and any(uri == r["record_url"] for r in self.model.rows.values()):
+        if action.is_user_gesture() and (uri == REPOSITORY_URL or any(
+                uri in (r["record_url"], r["image"]["rights"]["terms_url"]) for r in self.model.rows.values())):
             Gio.AppInfo.launch_default_for_uri(uri, None)
         return True
 
@@ -203,12 +218,20 @@ class Client:
         if action == "ready":
             self.ready = True
             self.schedule()
+            if self.shortcut:
+                self.shortcut_changed()
             logging.info("Gallery ready: %d works, %d eligible, interval %d, active %s",
                          len(self.model.rows), len(self.model.eligible()), self.model.minutes, self.auto)
+        elif action == "bind":
+            self.start_shortcut()
+        elif action == "follow":
+            self.model.library.set_preference("follow_pointer", "1" if data["enabled"] else "0")
         elif action == "info":
             self.toggle_info()
         elif action in ("apply", "previous"):
             item = int(data["id"])
+            if action == "apply" and item == self.applied_id and self.model.applied_style == self.model.style:
+                return
             if item in self.model.rows and (action != "previous" or item in self.model.eligible()):
                 self.change(item, previous=action == "previous")
         elif action == "skip":
@@ -219,10 +242,11 @@ class Client:
             self.mark(int(data["id"]), action == "favorite", data["enabled"])
         elif action == "save":
             old = self.model.minutes, self.auto
+            language = self.model.language
             self.model.save(data)
             if old != (self.model.minutes, self.auto):
                 self.schedule()
-            if self.info:
+            if self.info and self.model.language != language:
                 self.fill_info()
             self.send("save")
 
@@ -312,7 +336,6 @@ class Client:
         self.send("applied", id=str(item), style=style, manual=not automatic, previous=previous)
         logging.info("Wallpaper applied, automatic=%s", automatic)
 
-
     def toggle_info(self):
         if self.info:
             self.info.destroy()
@@ -326,22 +349,36 @@ class Client:
         self.heading.set_text(record.title)
         self.author.set_text(" · ".join(filter(None, (record.creator, record.date))))
         self.caption.set_text(record.description or "")
-        self.credit.set_text(record.rights)
+        heading, terms = CREDIT_LABELS[self.model.language]
+        self.provenance.set_label(heading)
+        self.provenance.set_expanded(False)
+        self.credit.set_text(record.rights.rsplit(" · ", 1)[0].strip())
+        self.source.set_label(self.strings["source"])
+        self.source.set_uri(record.page_url)
+        self.terms.set_label(terms)
+        self.terms.set_uri(row["image"]["rights"]["terms_url"])
+        if self.info.get_visible():
+            GLib.idle_add(self.fit_info)
 
     def show_wallpaper_info(self):
         if self.info:
             self.info.present()
             return
-        self.info = Gtk.Window()
+        if self.card_display is None:
+            self.card_display = card_display()
+        self.info = window = Gtk.Window()
+        window.set_screen(self.card_display.get_default_screen())
         self.info.set_icon_from_file(str(ICON))
         self.info.set_default_size(565, -1)
-        self.info.set_position(Gtk.WindowPosition.MOUSE)
-        self.info.connect("destroy", lambda *_: setattr(self, "info", None))
+
+        def closed(*_):
+            self.info = self.fit_info = None
+
+        window.connect("destroy", closed)
         self.info.connect("key-press-event", self.info_key)
         scroll = Gtk.ScrolledWindow()
         scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
         scroll.set_propagate_natural_height(True)
-        scroll.set_max_content_height(755)
         self.info.add(scroll)
         body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
         body.set_name("label-card")
@@ -353,30 +390,75 @@ class Client:
             #artist, #brand {color:#622d3b; font-size:17px;}
             #brand {font:22px 'Liberation Serif'; border-bottom:1px solid #ded7cd; padding-bottom:16px;}
             #title {font:36px 'Liberation Serif';}
-            #credit {font-size:14px; color:#66594f; border-top:1px solid #ded7cd; padding-top:16px;}
+            #credit {font-size:15px; color:#66594f;}
+            expander {border-top:1px solid #ded7cd; padding-top:14px;}
+            expander, button.link {font-size:15px; color:#622d3b;}
         """)
         body.get_style_context().add_provider(css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
 
-        def label(name):
+        def label(name, container=body):
             element = Gtk.Label(xalign=0)
             element.set_name(name)
             element.set_line_wrap(True)
             element.set_line_wrap_mode(2)
             element.set_max_width_chars(46)
-            element.set_selectable(True)
+            element.set_selectable(name != "brand")
+            element.set_can_focus(False)
             element.get_style_context().add_provider(css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
-            body.pack_start(element, False, False, 0)
+            container.pack_start(element, False, False, 0)
             return element
 
         label("brand").set_text(APP_NAME)
         self.heading = label("title")
         self.author = label("artist")
         self.caption = label("caption")
-        self.credit = label("credit")
+        self.provenance = Gtk.Expander()
+        self.provenance.get_style_context().add_provider(css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        body.pack_start(self.provenance, False, False, 0)
+        details = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_top=12)
+        self.provenance.add(details)
+        self.credit = label("credit", details)
+        links = Gtk.Box(spacing=10)
+        details.pack_start(links, False, False, 0)
+        self.source, self.terms = Gtk.LinkButton(), Gtk.LinkButton()
+        for link in (self.source, self.terms):
+            link.get_style_context().add_provider(css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+            links.pack_start(link, False, False, 0)
         self.fill_info()
-        self.info.show_all()
-        self.info.set_focus(None)
-        self.info.present()
+
+        def place(monitor):
+            if self.info is not window or self.closing:
+                return
+            area = monitor.get_workarea()
+            limit = min(755, int(area.height * 0.8))
+            scroll.set_max_content_height(limit)
+
+            def fit():
+                if self.info is window and not self.closing:
+                    width = window.get_size().width
+                    height = body.get_preferred_height_for_width(width).natural_height
+                    window.resize(width, min(height, limit))
+                    scroll.get_vadjustment().set_value(0)
+                return False
+
+            self.fit_info = fit
+            self.provenance.connect("notify::expanded", lambda *_: GLib.idle_add(fit))
+            window.show_all()
+            fit()
+            window.set_focus(self.provenance)
+            center_card(window, monitor)
+            window.present()
+
+            def settle():
+                if self.info is window and not self.closing:
+                    center_card(window, monitor)
+                    actual = self.card_display.get_monitor_at_window(window.get_window())
+                    logging.info("Image card target=%s actual=%s", monitor.get_model(), actual.get_model())
+                return False
+
+            GLib.timeout_add(130, settle)
+
+        target_monitor(self.card_display, self.model.library.preference("follow_pointer") == "1", place)
 
     def info_key(self, window, event):
         if event.keyval == Gdk.KEY_Escape or (event.keyval in (Gdk.KEY_i, Gdk.KEY_I)
@@ -390,10 +472,7 @@ class Client:
         self.tray = GalleryTray(self)
         self.tray.update()
         if shortcut and self.model.library.preference("portal_shortcut") == "1":
-            from .portal import PortalShortcut
-            self.shortcut = PortalShortcut(Gio.bus_get_sync(Gio.BusType.SESSION), self.toggle_info,
-                                           self.shortcut_changed)
-            self.shortcut.start(self.strings["tray_about"])
+            self.start_shortcut()
 
         def check():
             if session.take_activation():
@@ -402,8 +481,31 @@ class Client:
 
         GLib.timeout_add(500, check)
 
+    def start_shortcut(self):
+        from .portal import PortalShortcut
+
+        if self.shortcut is None:
+            try:
+                bus = register_shortcut_bus(self.directory)
+            except (OSError, GLib.Error):
+                logging.warning("Could not register the gallery shortcut", exc_info=True)
+                self.send("shortcut", trigger="", pending=False)
+                return
+            self.shortcut = PortalShortcut(bus, self.shortcut_activated, self.shortcut_changed)
+        self.shortcut.start(self.strings["tray_about"])
+
+    def shortcut_activated(self):
+        logging.info("Global shortcut, hidden=%s, opening=%s", not self.window.get_visible(), not self.info)
+        self.toggle_info()
+
     def shortcut_changed(self):
-        logging.info("Desktop shortcut active=%s pending=%s", bool(self.shortcut.trigger), self.shortcut.pending)
+        from .portal import trigger_label
+
+        trigger = self.shortcut.trigger
+        if trigger and self.model.library.preference("portal_shortcut") != "1":
+            self.model.library.set_preference("portal_shortcut", "1")
+        self.send("shortcut", trigger=trigger_label(trigger), pending=self.shortcut.pending)
+        logging.info("Desktop shortcut active=%s pending=%s", bool(trigger), self.shortcut.pending)
 
 
 class GalleryTray(UbuntuTray):
