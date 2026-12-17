@@ -120,9 +120,14 @@ def check(exe, folder, startup):
             assert user.IsIconic(hwnd)
             print("Verified one-minute rotation while minimized")
         finally:
+            children = []
             if process.poll() is None:
+                children = psutil.Process(process.pid).children(recursive=True)
                 process.terminate()
             process.wait(timeout=10)
+            # WebView2 can hold the disposable profile open after the host exits.
+            if children:
+                psutil.wait_procs(children, timeout=15)
 
 
 if __name__ == "__main__":
