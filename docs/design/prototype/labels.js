@@ -1,5 +1,10 @@
 const locales = ['en', 'ru', 'es', 'ca'];
 const labels = {
+  startup: 'Start at sign-in|Запускать при входе в систему|Iniciar al iniciar sesión|Inicia en iniciar la sessió',
+  managed: 'Managed by Windows|Управляется Windows|Administrado por Windows|Gestionat per Windows',
+  unbind: 'Disable|Отключить|Desactivar|Desactiva',
+  assign: 'Assign|Назначить|Asignar|Assigna',
+  chooseFirst: 'Choose your first wallpaper|Выбрать первые обои|Elige tu primer fondo|Tria el primer fons',
   installed: 'Wallpaper set|Обои установлены|Fondo aplicado|Fons aplicat',
   browseOnly:
     'Preview only · Wallpaper stays the same|Листайте без смены обоев|Explora sin cambiar el fondo|Explora sense canviar el fons',

@@ -1447,6 +1447,11 @@ def run(directory: Path, language: str | None = None, image_id: int | None = Non
 
     with single_instance(directory) as acquired:
         if acquired:
+            if getattr(sys, "frozen", False) and image_id is None and language is None:
+                from .platforms.windows.gallery import run as run_gallery
+
+                run_gallery(directory, startup)
+                return
             run_window(directory, language, image_id, startup=startup)
         elif not startup:
             messagebox.showinfo(APP_NAME, f"{APP_NAME} is already running. Open it from the tray.")

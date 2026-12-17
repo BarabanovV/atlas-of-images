@@ -40,6 +40,7 @@ jobs:
           sudo snap wait system seed.loaded
           sudo snap install core26
           sudo snap install gnome-core26
+          sudo snap install mesa-2604
           packaging/ubuntu/check.sh dist/*.snap
       - name: Install the local Snap and verify the desktop launcher
         run: |
@@ -51,10 +52,15 @@ jobs:
           export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
           systemctl --user start dbus.socket
           systemd-run --user --scope xvfb-run -a bash -eu -c '
-            snap run atlas-of-images &
+            snap run atlas-of-images >"/tmp/atlas-preview.log" 2>&1 &
             app=$!
             trap "kill $app 2>/dev/null || true" EXIT
             timeout 60 xdotool search --sync --onlyvisible --name "^Atlas of Images$"
+            for attempt in {1..30}; do
+              grep -q "Gallery ready:" "/tmp/atlas-preview.log" && break
+              sleep 1
+            done
+            grep "Gallery ready:" "/tmp/atlas-preview.log" || { tail -30 "/tmp/atlas-preview.log"; exit 1; }
             kill -0 "$app"
             ps -p "$app" -o pid,comm,rss
             grep -qx atlas-of-images "/proc/$app/comm"

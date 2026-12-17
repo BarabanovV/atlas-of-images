@@ -6,11 +6,13 @@ let keys = profile.keys;
 let topic = '';
 let applying = false;
 let retryToken = 0;
-const send = (action, data = {}) =>
-  window.webkit.messageHandlers.atlas.postMessage(JSON.stringify({ action, ...data }));
+const send = (action, data = {}) => {
+  const channel = profile.windows ? window.chrome.webview : window.webkit.messageHandlers.atlas;
+  channel.postMessage(JSON.stringify({ action, ...data }));
+};
 
 function initialProfile() {
-  const initial = { ...profile, preview: profile.current, deadline: Date.now() + profile.minutes * 60000 };
+  const initial = { ...profile, preview: profile.current || works[0].id, deadline: Date.now() + profile.minutes * 60000 };
   for (const key of ['mine', 'excluded', 'favorites', 'eligible']) initial[key] = new Set(profile[key]);
   return initial;
 }
@@ -131,9 +133,14 @@ function topicsPanel(kind, close) {
 function shortcutControls() {
   const key = profile.shortcut || 'Ctrl + Shift + I';
   const subtitle = profile.pending ? 'waiting' : profile.shortcut ? 'global' : 'localOnly';
-  return `<div class="set" id="shortcut"><div>${t('info')}<br><small>${t(subtitle)}</small></div>
-    <div class="row"><kbd>${esc(key)}</kbd>${profile.shortcut || profile.pending ? '' : button('bind', 'bind', null, 'outline')}</div></div>
-    <label class="set">${t('follow')}<input type="checkbox" id="follow" ${profile.follow ? 'checked' : ''}></label>`;
+  const controls = profile.windows
+    ? `<select id="modifier">${profile.modifiers.map((v) => `<option ${key.startsWith(v + '+') ? 'selected' : ''}>${v}</option>`).join('')}</select>
+       <select id="letter">${profile.letters.map((v) => `<option ${key.endsWith('+' + v) ? 'selected' : ''}>${v}</option>`).join('')}</select>${button('bind', 'assign', null, 'outline')}`
+    : `<kbd>${esc(key)}</kbd>${profile.shortcut || profile.pending ? '' : button('bind', 'bind', null, 'outline')}`;
+  return `<div id="shortcut"><div class="set"><div>${t('info')}<br><small>${t(subtitle)}</small></div>
+    <div class="row">${controls}${profile.shortcut ? button('unbind', 'unbind', null, 'outline') : ''}</div></div>
+    <label class="set">${t('follow')}<input type="checkbox" id="follow" ${profile.follow ? 'checked' : ''}></label>
+    <label class="set">${t('startup')}${profile.startup === null ? t('managed') : `<input type="checkbox" id="startup" ${profile.startup ? 'checked' : ''}>`}</label></div>`;
 }
 
 function saveProfile() {
@@ -143,7 +150,10 @@ function saveProfile() {
 function liveAction(action, id) {
   switch (action) {
     case 'bind':
-      send('bind');
+      send('bind', profile.windows ? {key: byId('modifier').value + '+' + byId('letter').value} : {});
+      return true;
+    case 'unbind':
+      send('unbind');
       return true;
     case 'pickTopic':
       [state.section, topic] = id.split('/');
@@ -221,9 +231,12 @@ function receive(change) {
   const old = state.current;
   const { action, id } = change;
   const pos = main.scrollTop;
-  if (action === 'shortcut') {
-    profile.shortcut = change.trigger;
-    profile.pending = change.pending;
+  if (action === 'shortcut' || action === 'startup') {
+    if (action === 'startup') profile.startup = change.enabled;
+    else {
+      profile.shortcut = change.trigger;
+      profile.pending = change.pending;
+    }
     if (state.page === 'settings') {
       const box = byId('shortcut');
       if (box) {
@@ -252,7 +265,7 @@ function receive(change) {
     if (change.previous) {
       const offset = state.previous.lastIndexOf(id);
       if (offset !== -1) state.previous.length = offset;
-    } else if (old !== id) state.previous.push(old);
+    } else if (old && old !== id) state.previous.push(old);
     state.previous = state.previous.slice(-100);
     state.current = id;
     state.appliedStyle = change.style;

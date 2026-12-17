@@ -96,12 +96,16 @@ jobs:
               $app.Refresh()
               if ($app.HasExited) { throw "Atlas exited with code $($app.ExitCode)." }
               if ($app.MainWindowTitle -eq 'Atlas of Images' -and $app.Responding) {
-                Write-Host 'Atlas of Images opened successfully.'
-                return
+                python -c "import sqlite3,sys; c=sqlite3.connect('file:profile/atlas.sqlite3?mode=ro', uri=True); sys.exit(0 if c.execute('SELECT value FROM preferences WHERE key=?', ('gallery_initialized',)).fetchone() else 1)"
+                if (!$LASTEXITCODE) {
+                  Write-Host 'Atlas of Images gallery initialized in WebView2.'
+                  return
+                }
               }
             } while ((Get-Date) -lt $deadline)
             throw "Atlas did not open its main window. Observed title: $($app.MainWindowTitle)"
           } finally {
+            if (Test-Path profile/atlas.log) { Get-Content profile/atlas.log -Tail 30 }
             if (!$app.HasExited) { $app.Kill($true) }
           }
       - name: Measure 100 accelerated hidden rotations with a simulated desktop
