@@ -6,7 +6,8 @@ from html import escape
 from io import BytesIO
 import json
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryFile
+from time import monotonic
 from urllib.parse import urlsplit, urlunsplit
 
 from PIL import Image, ImageOps
@@ -53,6 +54,20 @@ def resize(source, extent):
         return output.getvalue()
 
 
+def download_thumbnail(url):
+    # Some sources serve the full original even when asked for a web preview.
+    deadline = monotonic() + 12
+    with TemporaryFile() as staging, open_url(url, "image/*", timeout=7) as stream:
+        while chunk := stream.read1(65536):
+            if monotonic() > deadline:
+                raise TimeoutError("Preview download timed out")
+            if staging.tell() + len(chunk) > 48 * 1024 * 1024:
+                raise ValueError("Image exceeds download limit")
+            staging.write(chunk)
+        staging.seek(0)
+        return resize(staging, 600)
+
+
 def thumbnail(directory, item, row):
     folder = directory / "thumbnails"
     folder.mkdir(exist_ok=True)
@@ -67,12 +82,7 @@ def thumbnail(directory, item, row):
         original = row["image"]["url"]
         for url in dict.fromkeys((thumbnail_url(row), original)):
             try:
-                limit = 16 * 1024 * 1024
-                with open_url(url, "image/*", timeout=7) as stream:
-                    content = stream.read(limit + 1)
-                if len(content) > limit:
-                    raise ValueError("Thumbnail exceeds download limit")
-                data = resize(BytesIO(content), 600)
+                data = download_thumbnail(url)
                 break
             except (OSError, ValueError, Image.DecompressionBombError):
                 if url == original:

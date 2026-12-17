@@ -1,4 +1,5 @@
 from contextlib import closing
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
@@ -99,3 +100,16 @@ class GalleryTests(TestCase):
             data = thumbnail(self.directory, 1, row)
             original.unlink()
             self.assertEqual(thumbnail(self.directory, 1, row), data)
+
+
+    def test_large_original_served_instead_of_thumbnail(self):
+        image = BytesIO()
+        Image.new("RGB", (900, 600)).save(image, "JPEG")
+        image.seek(16 * 1024 * 1024)
+        image.write(b"x")
+        image.seek(0)
+        with patch("wallpaper_atlas.gallery.open_url", return_value=image) as opener:
+            data = thumbnail(self.directory, 1, self.gallery.rows[1])
+        opener.assert_called_once()
+        with Image.open(BytesIO(data)) as preview:
+            self.assertEqual(preview.size, (600, 400))
