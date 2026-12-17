@@ -1,5 +1,5 @@
 // A small exhibition for interaction tests. The institutions host the preview files.
-const sections = ['painting', 'space'];
+const sections = ['painting', 'photography', 'space'];
 const works = [];
 
 function exhibit(id, section, artist, date, ratio, title, caption, image, source, credit) {
@@ -48,6 +48,15 @@ exhibit(
   'https://www.metmuseum.org/art/collection/search/436535',
   'The Metropolitan Museum of Art · Public Domain',
 );
+museum(
+  '1990.133',
+  'photography',
+  'Eadweard J. Muybridge',
+  '1872',
+  1106 / 893,
+  'Valley of the Yosemite, from Rocky Ford|Долина Йосемити со стороны Роки-Форда|El valle de Yosemite desde Rocky Ford|La vall de Yosemite des de Rocky Ford',
+  'The river carries the morning light down the valley. In the distance, a slender waterfall catches the eye on the right cliff.|Утренний свет отражается в реке. Вдали, на правой стене долины, едва заметна тонкая нить водопада.|La luz de la mañana se refleja en el río. A lo lejos se dibuja una fina cascada en la pared derecha del valle.|La llum del matí es reflecteix al riu. Al fons es dibuixa una cascada prima a la paret dreta de la vall.',
+);
 space(
   'PIA24579',
   'godzilla-nebula-imaged-by-spitzer',
@@ -83,6 +92,15 @@ museum(
   'Water Lilies|Кувшинки|Nenúfares|Nenúfars',
   'The pond stretches beyond the canvas. Patches of light float among the lilies and their reflections.|Пруд уходит за края холста. Среди кувшинок и их отражений на воде плывут пятна света.|El estanque se extiende más allá del lienzo. Manchas de luz flotan entre los nenúfares.|L’estany s’estén més enllà de la tela. Taques de llum suren entre els nenúfars.',
 );
+museum(
+  '1974.47',
+  'photography',
+  'Eadweard J. Muybridge',
+  '1868',
+  603 / 893,
+  'Yosemite Falls|Йосемитский водопад|Cascadas de Yosemite|Cascades de Yosemite',
+  'A white column of water widens into mist before it reaches the rocks. The narrow print emphasizes the drop.|Белая струя превращается в облако брызг у подножия скалы. Узкий вертикальный кадр подчёркивает высоту водопада.|El agua se abre en una nube de gotas al pie de la roca. El encuadre vertical acentúa la altura de la caída.|L’aigua es converteix en un núvol de gotes al peu de la roca. L’enquadrament vertical accentua l’altura del salt.',
+);
 space(
   'PIA23647',
   'tarantula-nebula-spitzer-3-color-image',
@@ -109,6 +127,15 @@ museum(
   'Gardener’s House at Antibes|Дом садовника в Антибе|La casa del jardinero en Antibes|La casa del jardiner a Antíbol',
   'A pink roof peeks through the orchard. The hills beyond it dissolve into the blue sky.|Сквозь ветви цветущего сада видна розовая крыша. За ней голубые холмы сливаются с небом.|Un tejado rosa asoma entre las ramas. Las colinas se funden con el cielo.|Una teulada rosa treu el cap entre les branques. Els turons es fonen amb el cel.',
 );
+museum(
+  '2019.84',
+  'photography',
+  'Eugène Atget',
+  '1915–1919',
+  900 / 701,
+  'St. Cloud|Сен-Клу|Saint-Cloud|Saint-Cloud',
+  'The curved edge of the pool runs between the trees and their reflections. This print was made years after the photograph.|Дуга бортика отделяет деревья от их отражений в бассейне. Этот отпечаток сделали спустя годы после съёмки.|El borde curvo del estanque separa los árboles de sus reflejos. La copia se hizo años después de la toma.|La vora corba de l’estany separa els arbres dels reflexos. La còpia es va fer anys després de la presa.',
+);
 space(
   'PIA15658',
   'ngc-7293-the-helix-nebula',
@@ -125,6 +152,15 @@ museum(
   1263 / 889,
   'Mount Vesuvius at Midnight|Везувий в полночь|El Vesubio a medianoche|El Vesuvi a mitjanit',
   'A line of lava lights the slope. The moon appears through the smoke on the right.|Поток лавы освещает склон. Справа сквозь дым видна луна.|La lava ilumina la ladera. A la derecha asoma la luna entre el humo.|La lava il·lumina el vessant. A la dreta apareix la lluna entre el fum.',
+);
+museum(
+  '1991.35',
+  'photography',
+  'Édouard Baldus',
+  '1852–1853',
+  1263 / 839,
+  'Notre-Dame, Paris|Собор Парижской Богоматери|Notre-Dame de París|Notre-Dame de París',
+  'From across the Seine the two towers seem to touch. A row of arches leads the eye along the side of the cathedral.|С другого берега Сены две башни кажутся почти слитыми. Ряд арок уводит взгляд вдоль бокового фасада собора.|Desde la otra orilla del Sena las torres parecen tocarse. Una fila de arcos recorre el costado de la catedral.|Des de l’altra riba del Sena les torres semblen tocar-se. Una filera d’arcs recorre el lateral de la catedral.',
 );
 museum(
   '1978.74',

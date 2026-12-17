@@ -40,6 +40,12 @@ async function review(browser) {
 
   for (const lang of ['en', 'ru', 'es', 'ca']) {
     await open(lang);
+    await click('section', 'photography');
+    assert.equal(await text('#count'), '4');
+    assert.equal(
+      await control('section', 'photography').textContent(),
+      await page.evaluate(() => t('photography')),
+    );
     assert.equal(await page.locator('html').getAttribute('lang'), lang);
     assert.ok(
       await page.evaluate(() =>
@@ -149,6 +155,68 @@ async function review(browser) {
   await click('skip');
   assert.ok(await page.evaluate(() => !state.active && state.current !== state.selected));
   console.log('Pass: applied versus preview, one-shot failure, timer, pause, shortcut and history');
+
+  await open('ru');
+  await click('section', 'photography');
+  await page.fill('#query', 'мейбридж');
+  assert.equal(await text('#count'), '2');
+  await click('detail', '1974.47');
+  assert.match(await text('.caption .meta'), /Muybridge/);
+  assert.match(await text('.caption .credit'), /Cleveland Museum of Art · CC0/);
+  assert.equal(
+    await page.locator('.caption a').getAttribute('href'),
+    'https://www.clevelandart.org/art/1974.47',
+  );
+  await click('favorite', '1974.47');
+  await click('apply');
+  await click('info');
+  assert.equal(await text('#modal-heading'), await text('#work-title'));
+  assert.equal(await text('#sheet .credit'), await text('.caption .credit'));
+  assert.equal(await text('#sheet .meta'), await text('.caption .meta'));
+  await close();
+  await click('settings');
+  const category = (name) => page.locator(`[name=category][value="${name}"]`);
+  await category('photography').uncheck();
+  assert.ok(
+    await page.evaluate(
+      () => !pool().some((w) => w.section === 'photography') && state.favorites.has('1974.47'),
+    ),
+  );
+  await category('photography').check();
+  await category('painting').uncheck();
+  await category('space').uncheck();
+  await click('skip');
+  assert.ok(
+    await page.evaluate(() => work(state.current).section === 'photography' && state.current !== '1974.47'),
+  );
+  await click('catalog');
+  await click('section', 'space');
+  assert.equal(await text('#count'), '4');
+  assert.ok(
+    await page.evaluate(() => pool().length === 4 && pool().every((w) => w.section === 'photography')),
+  );
+  console.log('Pass: photography search, attribution, preferences and independent space section');
+
+  await open('en');
+  await page.evaluate(() => {
+    state.previous = ['1974.47'];
+    state.categories = new Set(['photography']);
+    works.splice(0, works.length, ...works.filter((w) => w.section !== 'photography'));
+    guard();
+    render();
+  });
+  assert.ok(
+    await page.evaluate(() => !state.active && !pool().length && state.categories.has('photography')),
+  );
+  assert.ok(await control('previous').isDisabled());
+  await click('section', 'photography');
+  assert.equal(await text('#count'), '0');
+  assert.equal(await text('#grid h2'), 'This section has no works yet');
+  await click('resetFilters');
+  assert.equal(await text('#count'), '12');
+  await click('toggle');
+  assert.ok(await page.evaluate(() => !state.active && !pool().length));
+  console.log('Pass: missing photographs keep an explicit selection paused');
 
   await open('es');
   await page.evaluate(() => (window.broken = true));

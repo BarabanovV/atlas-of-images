@@ -6,6 +6,7 @@ const labels = {
   settings: 'Settings|Настройки|Ajustes|Configuració',
   all: 'All works|Все работы|Todas las obras|Totes les obres',
   painting: 'Painting|Живопись|Pintura|Pintura',
+  photography: 'Photography|Фотография|Fotografía|Fotografia',
   space: 'Space|Космос|Espacio|Espai',
   search: 'Search by title or artist|Название или автор|Título o autor|Títol o autor',
   clear: 'Clear search|Очистить поиск|Borrar búsqueda|Esborra la cerca',

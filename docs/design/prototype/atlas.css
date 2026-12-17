@@ -366,11 +366,17 @@ kbd {
   padding-right: 30px;
 }
 .title {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
   font-size: 15px;
   font-weight: 600;
   margin: 13px 0 5px;
 }
 .by {
+  padding-right: 1px;
   font-size: 13px;
   color: var(--muted);
 }
@@ -379,7 +385,7 @@ kbd {
 }
 .tile .love {
   position: absolute;
-  bottom: 15px;
+  top: calc(var(--thumb) + 6px);
   right: -7px;
   min-height: 34px;
   width: 34px;
@@ -957,9 +963,6 @@ dialog.reading {
   .by {
     font-size: 12px;
     padding-right: 2px;
-  }
-  .tile .love {
-    bottom: 14px;
   }
   #toast {
     width: max-content;

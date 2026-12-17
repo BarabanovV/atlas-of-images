@@ -70,6 +70,9 @@ function initial() {
   };
 }
 const aliases = {
+  'Eadweard J. Muybridge': 'Эдвард Майбридж Мейбридж',
+  'Eugène Atget': 'Эжен Атже',
+  'Édouard Baldus': 'Эдуар Бальдюс Бальдус',
   'Claude Monet': 'Клод Моне',
   'Vincent van Gogh': 'Винсент Ван Гог Ван-Гог',
   'Pierre-Auguste Renoir': 'Пьер Огюст Ренуар',
@@ -109,6 +112,7 @@ function header() {
 }
 function allowed(item) {
   return (
+    Boolean(item) &&
     !state.excluded.has(item.id) &&
     (state.mode === 'mine' ? state.mine.has(item.id) : state.categories.has(item.section))
   );
@@ -142,7 +146,7 @@ function drawGrid() {
   byId('slash').hidden = Boolean(state.query);
   main.querySelector('[data-action=clear]').hidden = !state.query;
   if (!items.length) {
-    const noFav = state.page === 'favorites' && !state.favorites.size;
+    const noFav = state.page === 'favorites' && !works.some((w) => state.favorites.has(w.id));
     const none = state.section !== 'all' && !works.some((w) => w.section === state.section);
     grid.innerHTML = `<div class="empty">${icon(noFav ? 'heart' : 'search')}<h2>${t(noFav ? 'noFav' : none ? 'noSection' : 'empty')}</h2>
       ${noFav ? button('catalog', 'return', null, 'primary') : button('resetFilters', 'resetFilters', null, 'primary')}</div>`;
@@ -161,7 +165,7 @@ function drawGrid() {
       row.length < cols ? target * 0.82 : layoutWidth * 0.98,
     );
     const tiles = row.map(
-      (w) => `<article class="tile" style="width:${Math.floor(height * w.ratio)}px">
+      (w) => `<article class="tile" style="width:${Math.floor(height * w.ratio)}px;--thumb:${height}px">
       <button class="art-link" data-action="detail" data-id="${w.id}" title="${local(w.title)}">
         ${picture(w, true)}<span class="title">${local(w.title)}</span><span class="by">${w.artist}${w.date ? ' · ' + w.date : ''}</span>
       </button>${favorite(w.id)}</article>`,

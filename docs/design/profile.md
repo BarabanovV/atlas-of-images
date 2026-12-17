@@ -1,6 +1,6 @@
 # Atlas of Images · desktop design profile
 
-Design review for [#50](https://github.com/BarabanovV/atlas-of-images/issues/50) · target 0.4.0 · [Open the prototype](prototype/index.html) locally · [Review steps](prototype/README.md)
+[Photography section](photography.md) · Design review for [#50](https://github.com/BarabanovV/atlas-of-images/issues/50) · target 0.4.0 · [Open the prototype](prototype/index.html) locally · [Review steps](prototype/README.md)
 
 ## People and context
 
