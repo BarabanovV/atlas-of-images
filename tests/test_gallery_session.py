@@ -71,6 +71,9 @@ class GallerySessionTests(TestCase):
         surface = window.get_window.return_value
         with patch.object(GdkX11, "x11_get_server_time", return_value=12345) as timestamp:
             session.prepare_card(window)
+        window.set_skip_taskbar_hint.assert_called_once_with(True)
+        self.assertLess(window.mock_calls.index(call.set_skip_taskbar_hint(True)),
+                        window.mock_calls.index(call.realize()))
         window.realize.assert_called_once()
         timestamp.assert_called_once_with(surface)
         surface.set_user_time.assert_called_once_with(12345)

@@ -99,7 +99,9 @@ def target_monitor(display, follow, callback):
 
 
 def prepare_card(window):
-    """The portal callback carries no GTK input event for XWayland to timestamp."""
+    """Keep the reading card out of GNOME's task list and window-ready banners."""
+    window.set_skip_taskbar_hint(True)
+    # The portal callback carries no GTK input event for XWayland to timestamp.
     if not os.environ.get("DISPLAY"):
         return
     from gi.repository import GdkX11
