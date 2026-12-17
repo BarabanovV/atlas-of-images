@@ -68,13 +68,25 @@ def target_monitor(display, follow, callback):
     # As in monitors.compositor_position, let Mutter place an invisible splash.
     # XWayland pointer coordinates can be stale over other Wayland clients.
     probe = Gtk.Window()
-    probe.set_screen(display.get_default_screen())
+    screen = display.get_default_screen()
+    probe.set_screen(screen)
+    visual = screen.get_rgba_visual()
+    if visual:
+        probe.set_visual(visual)
     probe.set_type_hint(Gdk.WindowTypeHint.SPLASHSCREEN)
     probe.set_decorated(False)
     probe.set_accept_focus(False)
     probe.set_skip_taskbar_hint(True)
-    probe.set_opacity(0)
-    probe.set_default_size(16, 16)
+    probe.set_skip_pager_hint(True)
+    probe.set_default_size(1, 1)
+    # Make the first frame transparent too. The default RGB visual can
+    # briefly show a black square during the compositor's opening animation.
+    style = Gtk.CssProvider()
+    style.load_from_data(b"window, decoration {background: transparent; box-shadow: none; border: 0;}")
+    probe.get_style_context().add_provider(style, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+    probe.realize()
+    probe.get_window().set_pass_through(True)
+    probe.get_window().set_opacity(0)
 
     def finish():
         monitor = display.get_monitor_at_window(probe.get_window()) or primary
@@ -84,6 +96,19 @@ def target_monitor(display, follow, callback):
 
     probe.show()
     GLib.timeout_add(125, finish)
+
+
+def prepare_card(window):
+    """The portal callback carries no GTK input event for XWayland to timestamp."""
+    if not os.environ.get("DISPLAY"):
+        return
+    from gi.repository import GdkX11
+
+    if isinstance(window.get_display(), GdkX11.X11Display):
+        window.add_events(Gdk.EventMask.PROPERTY_CHANGE_MASK)
+        window.realize()
+        surface = window.get_window()
+        surface.set_user_time(GdkX11.x11_get_server_time(surface))
 
 
 def center_card(window, monitor):

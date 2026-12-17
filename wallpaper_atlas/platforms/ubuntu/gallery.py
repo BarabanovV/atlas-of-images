@@ -17,12 +17,12 @@ import gi
 gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
 gi.require_version("WebKit2", "4.1")
-from gi.repository import Gdk, Gio, GLib, Gtk, WebKit2
+from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, WebKit2
 
 from ... import APP_NAME, REPOSITORY_URL, collection
 from ...gallery import Gallery, resize, thumbnail
 from ...localization import STRINGS
-from .gallery_session import card_display, center_card, register_shortcut_bus, target_monitor
+from .gallery_session import card_display, center_card, prepare_card, register_shortcut_bus, target_monitor
 from .identity import set_process_name
 from .session import SnapSession
 from .tray import UbuntuTray
@@ -346,11 +346,13 @@ class Client:
         row = self.model.rows[self.applied_id]
         record = collection.as_image(row, self.model.language)
         self.info.set_title(self.strings["tray_about"])
+        self.close_card.set_tooltip_text(self.strings["close"])
+        self.close_card.get_accessible().set_name(self.strings["close"])
         self.heading.set_text(record.title)
         self.author.set_text(" · ".join(filter(None, (record.creator, record.date))))
         self.caption.set_text(record.description or "")
         heading, terms = CREDIT_LABELS[self.model.language]
-        self.provenance.set_label(heading)
+        self.provenance.get_label_widget().set_text(heading)
         self.provenance.set_expanded(False)
         self.credit.set_text(record.rights.rsplit(" · ", 1)[0].strip())
         self.source.set_label(self.strings["source"])
@@ -380,19 +382,24 @@ class Client:
         scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
         scroll.set_propagate_natural_height(True)
         self.info.add(scroll)
-        body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
+        body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         body.set_name("label-card")
         scroll.add(body)
         css = Gtk.CssProvider()
         css.load_from_data(b"""
-            #label-card {background:#fffcf6; padding:32px 38px;}
-            label {color:#302822; font-size:17px;}
-            #artist, #brand {color:#622d3b; font-size:17px;}
-            #brand {font:22px 'Liberation Serif'; border-bottom:1px solid #ded7cd; padding-bottom:16px;}
-            #title {font:36px 'Liberation Serif';}
-            #credit {font-size:15px; color:#66594f;}
-            expander {border-top:1px solid #ded7cd; padding-top:14px;}
-            expander, button.link {font-size:15px; color:#622d3b;}
+            #label-card {background:#fffcf6; padding:22px 30px 24px;}
+            #card-header {background:#f5f0e7; color:#622d3b; padding:5px 12px 5px 22px;
+                          min-height:36px; border-bottom:1px solid #ded7cd; box-shadow:none;}
+            #card-close {min-width:30px; min-height:30px; padding:0; color:#622d3b;
+                         border-radius:15px; border:0; background:none; box-shadow:none;}
+            #card-close:hover {background:#eae4db;}
+            label {color:#272320; font-size:16px; text-shadow:none;}
+            #brand {font:19px 'Liberation Serif'; color:#622d3b;}
+            #artist {color:#622d3b; font-size:15px;}
+            #title {font:28px 'Liberation Serif';}
+            #credit {font-size:14px; color:#66594f;}
+            expander {border-top:1px solid #ded7cd; padding-top:12px; margin-top:4px;}
+            #source-title, expander, button.link label {font-size:14px; color:#622d3b;}
         """)
         body.get_style_context().add_provider(css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
 
@@ -402,17 +409,37 @@ class Client:
             element.set_line_wrap(True)
             element.set_line_wrap_mode(2)
             element.set_max_width_chars(46)
-            element.set_selectable(name != "brand")
+            element.set_selectable(True)
             element.set_can_focus(False)
             element.get_style_context().add_provider(css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
             container.pack_start(element, False, False, 0)
             return element
 
-        label("brand").set_text(APP_NAME)
+        header = Gtk.HeaderBar()
+        header.set_name("card-header")
+        header.set_has_subtitle(False)
+        header.set_custom_title(Gtk.Box())
+        header.get_style_context().add_provider(css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        mark = GdkPixbuf.Pixbuf.new_from_file_at_scale(str(ICON), 30, 30, True)
+        header.pack_start(Gtk.Image.new_from_pixbuf(mark))
+        brand = Gtk.Label(label=APP_NAME, name="brand")
+        brand.get_style_context().add_provider(css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        header.pack_start(brand)
+        self.close_card = Gtk.Button.new_from_icon_name("window-close-symbolic", Gtk.IconSize.MENU)
+        self.close_card.set_name("card-close")
+        self.close_card.get_style_context().add_provider(css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        self.close_card.connect("clicked", lambda *_: window.close())
+        header.pack_end(self.close_card)
+        window.set_titlebar(header)
+        header.show_all()
+
         self.heading = label("title")
         self.author = label("artist")
         self.caption = label("caption")
         self.provenance = Gtk.Expander()
+        source_title = Gtk.Label(name="source-title")
+        source_title.get_style_context().add_provider(css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        self.provenance.set_label_widget(source_title)
         self.provenance.get_style_context().add_provider(css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         body.pack_start(self.provenance, False, False, 0)
         details = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_top=12)
@@ -422,9 +449,10 @@ class Client:
         details.pack_start(links, False, False, 0)
         self.source, self.terms = Gtk.LinkButton(), Gtk.LinkButton()
         for link in (self.source, self.terms):
-            link.get_style_context().add_provider(css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
             links.pack_start(link, False, False, 0)
         self.fill_info()
+        for link in (self.source, self.terms):
+            link.get_child().get_style_context().add_provider(css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
 
         def place(monitor):
             if self.info is not window or self.closing:
@@ -443,11 +471,11 @@ class Client:
 
             self.fit_info = fit
             self.provenance.connect("notify::expanded", lambda *_: GLib.idle_add(fit))
+            prepare_card(window)
             window.show_all()
             fit()
             window.set_focus(self.provenance)
             center_card(window, monitor)
-            window.present()
 
             def settle():
                 if self.info is window and not self.closing:
@@ -528,6 +556,7 @@ def main():
     logging.basicConfig(level=logging.INFO)
     GLib.set_prgname("atlas-of-images")
     GLib.set_application_name(TITLE)
+    Gdk.set_program_class(APP_NAME)
     set_process_name()
     session = SnapSession.register(args.data_dir, False)
     if session is None:

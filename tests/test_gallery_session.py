@@ -6,7 +6,7 @@ import sys
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest import TestCase, skipUnless
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
 
 session = None
 if sys.platform == "linux":
@@ -52,8 +52,29 @@ class GallerySessionTests(TestCase):
             callback.assert_not_called()
             self.assertFalse(timer.call_args.args[1]())
             callback.assert_called_once_with(monitor)
-        self.assertEqual(gtk.Window.return_value.destroy.call_count, 2)
+        probe = gtk.Window.return_value
+        probe.set_default_size.assert_called_with(1, 1)
+        probe.set_accept_focus.assert_called_with(False)
+        probe.get_window.return_value.set_pass_through.assert_called_with(True)
+        probe.get_window.return_value.set_opacity.assert_called_with(0)
+        calls = probe.mock_calls
+        self.assertLess(calls.index(call.get_window().set_opacity(0)), calls.index(call.show()))
+        self.assertEqual(probe.destroy.call_count, 2)
         display.get_default_seat.assert_not_called()
+
+    @patch.dict(os.environ, {"DISPLAY": ":1"})
+    def test_card_has_a_user_timestamp_before_requesting_focus_on_xwayland(self):
+        from gi.repository import GdkX11
+
+        window = Mock()
+        window.get_display.return_value = Mock(spec=GdkX11.X11Display)
+        surface = window.get_window.return_value
+        with patch.object(GdkX11, "x11_get_server_time", return_value=12345) as timestamp:
+            session.prepare_card(window)
+        window.realize.assert_called_once()
+        timestamp.assert_called_once_with(surface)
+        surface.set_user_time.assert_called_once_with(12345)
+        window.present.assert_not_called()
 
     def test_center_in_offset_workarea(self):
         window, monitor = Mock(), Mock()
