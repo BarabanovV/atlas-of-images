@@ -35,3 +35,5 @@ These are candidates for future integrations. Each needs sample downloads, a che
 - Check the rights on the individual image and preserve its credit in Atlas.
 - Keep a stable source ID, a link to the original record, and any supplied title, creator, date, and description.
 - Select images large enough for desktop use and preserve their proportions.
+
+[Photography, attribution and catalog compatibility](docs/photography.md)

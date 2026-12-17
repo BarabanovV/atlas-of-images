@@ -176,7 +176,7 @@ function drawGrid() {
     const tiles = row.map(
       (w) => `<article class="tile" style="width:${Math.floor(height * w.ratio)}px;--thumb:${height}px">
       <button class="art-link" data-action="detail" data-id="${w.id}" title="${local(w.title)}">
-        ${picture(w, true)}<span class="title">${local(w.title)}</span><span class="by">${w.artist}${w.date ? ' · ' + w.date : ''}</span>
+        ${picture(w, true)}<span class="title">${local(w.title)}</span><span class="by">${[w.artist, w.date, w.license].filter(Boolean).join(' · ')}</span>
       </button>${favorite(w.id)}</article>`,
     );
     parts.push(`<div class="strip">${tiles.join('')}</div>`);
@@ -211,7 +211,7 @@ function sourceBlock(w) {
       ? `<a target="_blank" rel="noopener noreferrer" href="${w.terms}">${t('terms')} ${icon('out')}</a>`
       : '');
   return `<details class="provenance"><summary>${t('rights')}</summary>
-    <p class="credit">${w.credit}</p><div class="row">${links}</div></details>`;
+    <p class="credit">${w.credits ? w.credits[language] : w.credit}</p><div class="row">${links}</div></details>`;
 }
 function aboutPanel(close) {
   const repository = 'https://github.com/BarabanovV/atlas-of-images';
@@ -228,7 +228,7 @@ function alreadySet() {
 }
 
 function intro(w) {
-  return `<p class="meta">${w.artist}${w.date ? ' · ' + w.date : ''}</p><p class="copy">${local(w.caption)}</p>${sourceBlock(w)}`;
+  return `<p class="meta">${[w.artist, w.date, w.license].filter(Boolean).join(' · ')}</p><p class="copy">${local(w.caption)}</p>${sourceBlock(w)}`;
 }
 function detail() {
   const single = state.page === 'detail',

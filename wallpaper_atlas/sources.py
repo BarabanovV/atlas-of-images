@@ -20,6 +20,7 @@ class ImageRecord:
     page_url: str
     image_url: str
     rights: str | None
+    sha256: str | None = None
 
 
 class PlainText(HTMLParser):
