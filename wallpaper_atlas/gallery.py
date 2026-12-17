@@ -1,0 +1,213 @@
+"""Library and image operations for the opt-in desktop gallery."""
+
+from contextlib import closing
+from hashlib import sha256
+from html import escape
+from io import BytesIO
+import json
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from urllib.parse import urlsplit, urlunsplit
+
+from PIL import Image, ImageOps
+
+from . import collection
+from .atlas import prepare_collection
+from .composition import BACKGROUND_STYLES, DEFAULT_STYLE
+from .library import Library
+from .sources import open_url
+
+
+LANGUAGES = ("en", "ru", "es", "ca")
+INTERVALS = (1, 5, 10, 15, 30, 60)
+
+
+def translated(field):
+    return "|".join(escape((collection.localized(field, lang) or "").replace("|", "｜"))
+                    for lang in LANGUAGES)
+
+
+def thumbnail_url(record):
+    url = record["image"]["url"]
+    parts = urlsplit(url)
+    path = parts.path
+    if record["source"] == "cma":
+        path = path.replace("_print.jpg", "_web.jpg")
+    elif record["source"] == "met":
+        path = path.replace("/original/", "/web-large/")
+    elif record["source"] == "mnac" and "/commons/" in path and "/thumb/" not in path:
+        path = path.replace("/commons/", "/commons/thumb/", 1) + "/500px-" + path.rsplit("/", 1)[1]
+    elif record["source"] == "nasa":
+        return urlunsplit(parts._replace(query="w=640"))
+    return urlunsplit(parts._replace(path=path))
+
+
+def resize(source, extent):
+    with Image.open(source) as image:
+        if image.width * image.height > 64_000_000:
+            raise ValueError("Image too large")
+        image.draft("RGB", (extent, extent))
+        image.thumbnail((extent, extent), Image.Resampling.LANCZOS)
+        output = BytesIO()
+        ImageOps.exif_transpose(image).convert("RGB").save(output, "JPEG", quality=86)
+        return output.getvalue()
+
+
+def thumbnail(directory, item, row):
+    folder = directory / "thumbnails"
+    folder.mkdir(exist_ok=True)
+    key = sha256(row["image"]["url"].encode()).hexdigest()
+    destination = folder / f"{key}.jpg"
+    if destination.exists():
+        return destination.read_bytes()
+    cached = directory / "images" / f"{item}.jpg"
+    if cached.is_file():
+        data = resize(cached, 600)
+    else:
+        original = row["image"]["url"]
+        for url in dict.fromkeys((thumbnail_url(row), original)):
+            try:
+                limit = 16 * 1024 * 1024
+                with open_url(url, "image/*", timeout=7) as stream:
+                    content = stream.read(limit + 1)
+                if len(content) > limit:
+                    raise ValueError("Thumbnail exceeds download limit")
+                data = resize(BytesIO(content), 600)
+                break
+            except (OSError, ValueError, Image.DecompressionBombError):
+                if url == original:
+                    raise
+    with NamedTemporaryFile(dir=folder, delete=False) as tmp:
+        tmp.write(data)
+    Path(tmp.name).replace(destination)
+    return data
+
+
+class Gallery:
+    def __init__(self, directory):
+        self.directory = directory
+        self.catalog = collection.load(directory)
+        if not self.catalog["records"]:
+            raise ValueError("A validated Atlas catalog is required")
+        self.groups = collection.category_groups(self.catalog)
+        self.library = db = Library(directory)
+        self.language = db.preference("language")
+        if self.language not in LANGUAGES:
+            self.language = "en"
+        db.import_records([collection.as_image(row, self.language) for row in self.catalog["records"]])
+        ids = {(r["source"], r["source_id"]): r["id"]
+               for r in db.db.execute("SELECT id,source,source_id FROM images")}
+        self.rows = {ids[r["source"], r["record_id"]]: r for r in self.catalog["records"]}
+        applied = db.applied()
+        self.current = applied["id"] if applied else None
+        if self.current not in self.rows:
+            raise ValueError("This trial needs an applied wallpaper from the active catalog")
+        self.keys = collection.saved_categories(db)
+        self.mine = {int(i) for i in json.loads(db.preference("gallery_set") or "[]") if int(i) in self.rows}
+        self.manual = db.preference("gallery_mode") == "mine"
+        self.excluded = {r["id"] for r in db.excluded()}
+        self.favorites = {r[0] for r in db.db.execute("SELECT image_id FROM favorites")}
+        self.style = db.preference("background_style")
+        if self.style not in BACKGROUND_STYLES:
+            self.style = DEFAULT_STYLE
+        self.applied_style = db.preference("gallery_applied_style") or self.style
+        if self.applied_style not in BACKGROUND_STYLES:
+            self.applied_style = DEFAULT_STYLE
+        db.set_preference("gallery_applied_style", self.applied_style)
+        interval = db.preference("rotation_interval")
+        self.minutes = int(interval) if interval in map(str, INTERVALS) else 5
+        self.auto = db.preference("rotation_enabled") == "1" and bool(self.eligible())
+
+    def eligible(self):
+        if self.manual:
+            return self.mine - self.excluded
+        if not collection.Selection(self.catalog, self.keys, self.language).available():
+            return set()
+        return {key for key, row in self.rows.items()
+                if key not in self.excluded and collection.selected(row, self.keys)}
+
+    def profile(self):
+        previous = [str(row[0]) for row in self.library.db.execute("SELECT image_id FROM history ORDER BY id")
+                    if row[0] in self.rows]
+        if previous and previous[-1] == str(self.current):
+            previous.pop()
+        return dict(language=self.language, current=str(self.current), previous=previous, keys=self.keys,
+                    mode="mine" if self.manual else "bySection", mine=list(map(str, self.mine)),
+                    excluded=list(map(str, self.excluded)), favorites=list(map(str, self.favorites)),
+                    minutes=self.minutes, active=self.auto, style=self.style, appliedStyle=self.applied_style,
+                    weight=self.library.favorite_weight(), eligible=list(map(str, self.eligible())))
+
+    def works(self):
+        cached = {p.stem for p in self.library.cache.glob("*.jpg")}
+        def order(key):
+            return key != self.current, str(key) not in cached, sha256(str(key).encode()).digest()
+
+        for item in sorted(self.rows, key=order):
+            row = self.rows[item]
+            record = collection.as_image(row, self.language)
+            image = row["image"]
+            yield dict(id=str(item), title=translated(row["title"]), caption=translated(row.get("description")),
+                       artist=escape(record.creator or ""), date=escape(record.date or ""),
+                       section=row["domain"], source=escape(record.page_url), credit=escape(record.rights),
+                       tags=list(collection.classifications(row)), image=f"atlas://thumb/{item}",
+                       ratio=max(0.55, min(2.4, image["width"] / image["height"])))
+
+    def save(self, data):
+        lang, style, minutes, weight = (data[key] for key in ("language", "style", "minutes", "weight"))
+        if lang not in LANGUAGES or style not in BACKGROUND_STYLES or minutes not in INTERVALS or weight not in (1, 2, 3, 5):
+            raise ValueError("Invalid preferences")
+        keys = tuple(data["keys"])
+        if not all(isinstance(key, str) for key in keys):
+            raise ValueError("Invalid category")
+        self.keys = keys
+        self.language, self.style, self.minutes = lang, style, minutes
+        self.manual = data["mode"] == "mine"
+        self.mine = {int(i) for i in data["mine"] if int(i) in self.rows}
+        self.auto = bool(data["active"]) and bool(self.eligible())
+        values = dict(language=lang, background_style=style, favorite_weight=str(weight),
+                      rotation_interval=str(minutes), rotation_enabled=str(int(self.auto)),
+                      collection_keys=json.dumps(keys), gallery_set=json.dumps(sorted(self.mine)),
+                      gallery_mode="mine" if self.manual else "bySection")
+        with self.library.db:
+            self.library.db.executemany("INSERT OR REPLACE INTO preferences VALUES (?,?)", values.items())
+
+    def mark(self, item, favorite, enabled):
+        if item not in self.rows:
+            raise ValueError("Unknown image")
+        if favorite:
+            if enabled and item in self.excluded:
+                return
+            self.library.set_favorite(item, enabled)
+            group = self.favorites
+        else:
+            (self.library.block if enabled else self.library.restore)(item)
+            group = self.excluded
+        (group.add if enabled else group.discard)(item)
+        if self.auto and not self.eligible():
+            self.auto = False
+            self.library.set_preference("rotation_enabled", "0")
+
+    def selection(self):
+        available = self.eligible()
+        if not available:
+            raise ValueError("Empty selection")
+        data = dict(self.catalog, records=[self.rows[key] for key in available])
+        return collection.Selection(data, "all", self.language)
+
+    def prepare(self, item, selection=None, stop=None):
+        with closing(Library(self.directory)) as db:
+            if item is None:
+                row, path = prepare_collection(db, selection, self.current, stop)
+                item = row["id"]
+            else:
+                if item not in self.rows:
+                    raise ValueError("Unknown image")
+                path = db.prepare(db.image(item), stop=stop)
+            db.trim_cache(protected=path)
+            return item, path
+
+    def commit(self, item, style):
+        self.library.select(item)
+        self.library.mark_applied(item)
+        self.library.set_preference("gallery_applied_style", style)
+        self.current, self.applied_style = item, style

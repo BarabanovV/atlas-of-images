@@ -1048,3 +1048,34 @@ dialog.reading {
     max-width: 90px;
   }
 }
+.categories {
+  width: 100%;
+}
+.categories summary {
+  cursor: pointer;
+  padding: 8px 0;
+}
+.categories summary input {
+  vertical-align: middle;
+  margin: 0 6px;
+}
+.categories summary small {
+  margin-left: 12px;
+}
+.categories .control {
+  padding: 12px 0 18px 28px;
+  gap: 16px;
+  font-size: 14px;
+}
+#topic-filter {
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  padding: 6px;
+  border-radius: 6px;
+  max-width: 42vw;
+}
+.credit,
+.copy {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

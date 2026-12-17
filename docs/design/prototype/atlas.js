@@ -35,12 +35,16 @@ const icon = (name) =>
   `<svg aria-hidden="true" fill="${['play', 'pause'].includes(name) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="${paths[name]}"/></svg>`;
 const esc = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 const work = (id) => works.find((w) => w.id === id);
-const lang = new URLSearchParams(location.search).get('lang') || 'en';
+const live = Boolean(window.atlasClient);
+const lang = live ? profile.language : new URLSearchParams(location.search).get('lang') || 'en';
 let language = locales.includes(lang) ? lang : 'en';
 const local = (str) => str.split('|')[locales.indexOf(language)];
 const t = (key) => local(labels[key]);
 const normalize = (str) => str.toLocaleLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
-const imageURL = (item) => (window.atlasMedia || {})[item.id] || item.image;
+const imageURL = (item, large = false) =>
+  live && large
+    ? `atlas://preview/${item.id}?v=${retryToken}`
+    : (window.atlasMedia || {})[item.id] || item.image;
 function initial() {
   return {
     page: 'catalog',
@@ -79,7 +83,7 @@ const aliases = {
   'Albert Bierstadt': 'Альберт Бирштадт',
   'George Inness': 'Джордж Иннесс',
 };
-let state = initial(),
+let state = { ...initial(), ...(live ? initialProfile() : {}) },
   dismiss,
   lastFocus,
   mode = '',
@@ -114,7 +118,11 @@ function allowed(item) {
   return (
     Boolean(item) &&
     !state.excluded.has(item.id) &&
-    (state.mode === 'mine' ? state.mine.has(item.id) : state.categories.has(item.section))
+    (live
+      ? state.eligible.has(item.id)
+      : state.mode === 'mine'
+        ? state.mine.has(item.id)
+        : state.categories.has(item.section))
   );
 }
 const pool = () => works.filter(allowed);
@@ -124,6 +132,7 @@ function matches() {
     (w) =>
       ((state.page !== 'favorites' && !(state.page === 'detail' && state.origin === 'favorites')) ||
         state.favorites.has(w.id)) &&
+      (!live || !topic || w.tags.includes(topic)) &&
       (state.section === 'all' || w.section === state.section) &&
       (state.filter === 'all' || (state.filter === 'active' ? allowed(w) : state[state.filter].has(w.id))) &&
       normalize(local(w.title) + ' ' + w.artist + ' ' + (aliases[w.artist] || '')).includes(q),
@@ -134,7 +143,7 @@ function catalog() {
     <div class="search">${icon('search')}<input id="query" aria-label="${t('search')}" placeholder="${t('search')}" value="${esc(state.query)}" autocomplete="off">
     <kbd id="slash">/</kbd>${button('clear', 'clear', 'close', 'ico')}</div></div>
     <div class="tools"><div class="tabs">${['all', ...sections].map((s) => button('section', s, null, 'chip' + (state.section === s ? ' selected' : ''), `data-id="${s}" ${pressed(state.section === s)}`)).join('')}</div>
-    <div class="group">${button('filter', state.filter === 'all' ? 'filter' : state.filter, 'filter', state.filter === 'all' ? '' : 'tinted', 'aria-haspopup="dialog"')}
+    <div class="group">${live ? topicFilter() : ''}${button('filter', state.filter === 'all' ? 'filter' : state.filter, 'filter', state.filter === 'all' ? '' : 'tinted', 'aria-haspopup="dialog"')}
     <span class="sep"></span>${button('size', 'size', 'size', 'ico', 'aria-haspopup="dialog"')}</div></div>
     <div id="grid"></div></div>`;
 }
@@ -210,7 +219,7 @@ function detail() {
     ${single ? button('back', state.origin, 'arrow') : `<h1>${t('desk')}</h1>`}
     ${!same ? button('returnCurrent', 'returnCurrent', 'desk', 'outline') : ''}</div>
     <div class="detail"><div class="art"><div class="wall ${state.style}" style="--surround:url('${imageURL(w)}')">
-      <img alt="${local(w.title)}" src="${imageURL(w)}" id="large-image"></div>
+      <img alt="${local(w.title)}" src="${imageURL(w, true)}" id="large-image"></div>
       <div class="line"><span class="row">${icon(same && !pending ? 'desk' : 'info')}${t(status)}</span>
       <div class="row">${button('prevArt', 'prevArt', 'prev', 'ico outline')}${button('nextArt', 'nextArt', 'next', 'ico outline')}</div></div></div>
     <section class="caption"><div class="kicker">${t(w.section)}</div><h1 id="work-title" tabindex="-1">${local(w.title)}</h1>
@@ -252,12 +261,14 @@ function settings() {
       .join('')}</div></div>
     <div class="set">${
       state.mode === 'bySection'
-        ? `<div class="control">${sections
-            .map(
-              (k) =>
-                `<label><input type="checkbox" name="category" value="${k}" ${state.categories.has(k) ? 'checked' : ''}> ${t(k)}</label>`,
-            )
-            .join('')}</div>`
+        ? live
+          ? categoryControls()
+          : `<div class="control">${sections
+              .map(
+                (k) =>
+                  `<label><input type="checkbox" name="category" value="${k}" ${state.categories.has(k) ? 'checked' : ''}> ${t(k)}</label>`,
+              )
+              .join('')}</div>`
         : `<p>${t('manualHint')}</p>${button('showMine', 'mine', 'catalog', 'outline')}`
     }
       <small id="eligible">${pool().length ? t('count') + ' · ' + pool().length : t('none')}</small></div>
@@ -273,8 +284,12 @@ function settings() {
       <p>${t('explain')}</p></div>
     ${select('lang', locales, language, (v) => ({ en: 'English', ru: 'Русский', es: 'Español', ca: 'Català' })[v])}
     <div class="set"><span>${t('info')}</span><kbd>Ctrl + Shift + I</kbd></div>
-    <div class="set"><small>${t('demo')}</small>${button('reset', 'reset', null, 'outline')}</div>
-    <label class="set">${t('fail')}<input id="fail" type="checkbox" ${state.fail ? 'checked' : ''}></label></div>`;
+    ${
+      live
+        ? ''
+        : `<div class="set"><small>${t('demo')}</small>${button('reset', 'reset', null, 'outline')}</div>
+    <label class="set">${t('fail')}<input id="fail" type="checkbox" ${state.fail ? 'checked' : ''}></label>`
+    }</div>`;
 }
 
 function message(key, undoId) {
@@ -329,6 +344,10 @@ sheet.addEventListener('close', () => {
   mode = '';
 });
 function shortcut() {
+  if (live) {
+    send('info');
+    return;
+  }
   if (sheet.open && mode === 'info') sheet.close();
   else if (!sheet.open) showPanel('info');
 }
@@ -408,6 +427,7 @@ function advance(previous = false) {
   if (sheet.open && mode === 'info') showPanel('info');
 }
 function resetFilters() {
+  if (live) topic = '';
   state.section = state.filter = 'all';
   state.query = '';
 }
@@ -432,6 +452,10 @@ function changeSet(set, id) {
   return set.has(id);
 }
 function run(action, id, el) {
+  if (live && liveAction(action, id)) {
+    if (['style', 'mode', 'mine'].includes(action)) redraw(el);
+    return;
+  }
   switch (action) {
     case 'catalog':
     case 'favorites':
@@ -596,6 +620,16 @@ document.addEventListener('input', (event) => {
 });
 document.addEventListener('change', (event) => {
   const el = event.target;
+  if (live && ['domain', 'topic'].includes(el.name)) {
+    updateCategories(el);
+    return;
+  }
+  if (live && el.id === 'topic-filter') {
+    topic = el.value;
+    drawGrid();
+    main.scrollTop = 0;
+    return;
+  }
   if (el.name === 'category') {
     changeSet(state.categories, el.value);
     guard();
@@ -608,6 +642,7 @@ document.addEventListener('change', (event) => {
     state.fail = el.checked;
     return;
   } else return;
+  if (live) saveProfile();
   redraw(el);
 });
 document.addEventListener('keydown', (event) => {
@@ -630,7 +665,7 @@ document.addEventListener(
   'load',
   (event) => {
     if (event.target.id === 'large-image' && event.target.isConnected) {
-      main.querySelector('[data-action=apply]').disabled = false;
+      main.querySelector('[data-action=apply]').disabled = live && applying;
       byId('apply-note').textContent = '';
     }
   },
@@ -657,7 +692,8 @@ window.addEventListener('resize', () => {
   }
 });
 render();
+if (live) send('ready');
 setInterval(() => {
-  if (state.active && Date.now() >= state.deadline) advance();
+  if (!live && state.active && Date.now() >= state.deadline) advance();
   else clock();
 }, 1000);
