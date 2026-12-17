@@ -1,0 +1,175 @@
+'use strict';
+const assert = require('node:assert/strict');
+const { join } = require('node:path');
+const { pathToFileURL } = require('node:url');
+const { chromium } = require('playwright');
+
+async function review(browser) {
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  page.setDefaultTimeout(4000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.context().setOffline(true);
+  await page.addInitScript(() => {
+    const svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="70"><rect width="100" height="70"/></svg>';
+    window.atlasMedia = new Proxy(
+      {},
+      { get: () => (window.broken ? 'data:,broken' : 'data:image/svg+xml,' + encodeURIComponent(svg)) },
+    );
+  });
+  const open = (lang) => page.goto(pathToFileURL(join(__dirname, 'index.html')).href + '?lang=' + lang);
+  const control = (key, id) =>
+    page.locator(`[data-action="${key}"]` + (id ? `[data-id="${id}"]` : '')).first();
+  const click = (key, id) => control(key, id).click();
+  const text = (selector) => page.locator(selector).textContent();
+  const keyboard = (key) => page.keyboard.press(key);
+  const checkWidth = async () =>
+    assert.deepEqual(
+      await page.evaluate(() =>
+        [...document.querySelectorAll('body,header,main,footer,dialog[open]')]
+          .filter((el) => el.scrollWidth > el.clientWidth + 1)
+          .map((el) => el.tagName),
+      ),
+      [],
+    );
+  const close = async () => {
+    await keyboard('Escape');
+    await page.waitForFunction(() => !sheet.open && !byId('desktop-preview'));
+  };
+
+  for (const lang of ['en', 'ru', 'es', 'ca']) {
+    await open(lang);
+    assert.equal(await page.locator('html').getAttribute('lang'), lang);
+    assert.ok(
+      await page.evaluate(() =>
+        [...Object.values(labels), ...works.flatMap((w) => [w.title, w.caption])].every(
+          (v) => v.split('|').length === 4 && v.split('|').every(Boolean),
+        ),
+      ),
+    );
+    for (const [width, height] of [
+      [1380, 910],
+      [720, 420],
+      [430, 680],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await click('catalog');
+      await checkWidth();
+      await click('detail', '436535');
+      await checkWidth();
+      await click('info');
+      assert.equal(await page.locator('dialog button,dialog a').count(), 1);
+      await checkWidth();
+      await close();
+      assert.equal(await page.evaluate(() => document.activeElement.dataset.action), 'info');
+      await click('settings');
+      await checkWidth();
+      assert.ok(!(await text('body')).includes('undefined'));
+    }
+  }
+  console.log('Pass: locales, compact and full layouts, reading controls and focus');
+  await page.setViewportSize({ width: 980, height: 600 });
+  await open('ru');
+  await keyboard('/');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'query');
+  await page.keyboard.type('zzzz');
+  assert.equal(await text('#count'), '0');
+  await click('resetFilters');
+  await page.fill('#query', 'моне');
+  assert.equal(await text('#count'), '3');
+  await click('detail', '1916.1044');
+  await keyboard('Escape');
+  assert.equal(await page.inputValue('#query'), 'моне');
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.id), '1916.1044');
+  await click('clear');
+  await click('size');
+  await click('pick', 'large');
+  await control('detail', 'PIA04921').scrollIntoViewIfNeeded();
+  const scroll = await page.evaluate(() => main.scrollTop);
+  assert.ok(scroll > 0);
+  await click('detail', 'PIA04921');
+  await click('back');
+  assert.ok(Math.abs((await page.evaluate(() => main.scrollTop)) - scroll) < 2);
+  await click('favorite', '436535');
+  await click('favorites');
+  assert.ok(await control('detail', '436535').isVisible());
+  await click('detail', '436535');
+  await click('exclude');
+  assert.ok(await page.evaluate(() => !allowed(work('436535')) && state.favorites.has('436535')));
+  await click('undo');
+  assert.ok(await page.evaluate(() => allowed(work('436535'))));
+  await click('mine');
+  await click('settings');
+  await click('mode', 'mine');
+  assert.deepEqual(await page.evaluate(() => pool().map((w) => w.id)), ['436535']);
+  await click('showMine');
+  await click('detail', '436535');
+  await click('mine');
+  assert.ok(await page.evaluate(() => !state.active && !pool().length));
+  await click('toggle');
+  assert.ok(await page.locator('#eligible').isVisible());
+  await click('mode', 'bySection');
+  assert.ok(await page.evaluate(() => !state.active));
+  await click('reset');
+  console.log('Pass: search, back, scroll, favorites, exclusions and empty manual selection');
+
+  await click('settings');
+  await click('style', 'gallery');
+  await page.check('#fail');
+  await click('desk');
+  assert.equal(await control('apply').getAttribute('aria-label'), 'Применить фон');
+  await click('catalog');
+  await click('detail', '1947.196');
+  await keyboard('Control+Shift+i');
+  assert.equal(await text('#modal-heading'), await text('#player b'));
+  assert.notEqual(await text('#work-title'), await text('#modal-heading'));
+  await keyboard('Control+Shift+i');
+  await page.waitForFunction(() => !byId('desktop-preview'));
+  await click('apply');
+  assert.ok(await page.evaluate(() => state.current === '436535' && state.appliedStyle === 'glow'));
+  await click('retry');
+  assert.ok(
+    await page.evaluate(
+      () =>
+        state.current === '1947.196' &&
+        state.appliedStyle === 'gallery' &&
+        state.deadline > Date.now() + 290000,
+    ),
+  );
+  await click('info');
+  await page.evaluate(() => (state.deadline = 0));
+  await page.waitForFunction(() => state.current !== '1947.196');
+  assert.equal(await text('#modal-heading'), await text('#player b'));
+  assert.notEqual(await text('#modal-heading'), await text('#work-title'));
+  await close();
+  await click('previous');
+  assert.equal(await text('#player b'), await text('#work-title'));
+  await click('toggle');
+  await click('skip');
+  assert.ok(await page.evaluate(() => !state.active && state.current !== state.selected));
+  console.log('Pass: applied versus preview, one-shot failure, timer, pause, shortcut and history');
+
+  await open('es');
+  await page.evaluate(() => (window.broken = true));
+  await click('detail', '436535');
+  await control('reload').waitFor();
+  assert.ok(await control('apply').isDisabled());
+  await page.evaluate(() => (window.broken = false));
+  await click('reload');
+  await click('apply');
+  assert.equal(await text('#player b'), await text('#work-title'));
+  assert.deepEqual(errors, []);
+  console.log('Pass: unavailable images and recovery');
+}
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
+  try {
+    await review(browser);
+  } finally {
+    await browser.close();
+  }
+})().catch((err) => {
+  console.error(err);
+  process.exitCode = 1;
+});
