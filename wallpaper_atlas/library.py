@@ -1,4 +1,5 @@
 from concurrent.futures import CancelledError
+from hashlib import sha256
 import os
 from pathlib import Path
 import sqlite3
@@ -36,6 +37,10 @@ class Library:
             );
             CREATE TABLE IF NOT EXISTS favorites (
                 image_id INTEGER PRIMARY KEY REFERENCES images(id) ON DELETE CASCADE
+            );
+            CREATE TABLE IF NOT EXISTS original_hashes (
+                image_id INTEGER PRIMARY KEY REFERENCES images(id) ON DELETE CASCADE,
+                digest TEXT NOT NULL
             );
             CREATE TABLE IF NOT EXISTS history (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -83,6 +88,20 @@ class Library:
                     description=excluded.description, page_url=excluded.page_url,
                     image_url=excluded.image_url, rights=excluded.rights
             """, [vars(record) for record in records])
+            for record in records:
+                if record.source != "commons":
+                    continue
+                if not record.sha256:
+                    raise ValueError("Missing photograph checksum")
+                item = self.db.execute("""
+                    SELECT images.id, digest FROM images
+                    LEFT JOIN original_hashes ON image_id=images.id
+                    WHERE source='commons' AND source_id=?
+                """, (record.source_id,)).fetchone()
+                if item["digest"] != record.sha256:
+                    (self.cache / f"{item['id']}.jpg").unlink(missing_ok=True)
+                    self.db.execute("INSERT OR REPLACE INTO original_hashes VALUES (?,?)",
+                                    (item["id"], record.sha256))
             if topic is not None:
                 self.db.executemany("""
                     INSERT OR IGNORE INTO topic_images (topic, image_id)
@@ -206,6 +225,7 @@ class Library:
             rendered = Path(staging) / "wallpaper.jpg"
             limit = 48 * 1024 * 1024
             deadline = monotonic() + timeout
+            digest = sha256() if "source" in row.keys() and row["source"] == "commons" else None
             with open_url(row["image_url"], "image/*", timeout=timeout) as response, original.open("wb") as file:
                 total = 0
                 while chunk := response.read1(64 * 1024):
@@ -217,6 +237,13 @@ class Library:
                     if total > limit:
                         raise ValueError("Source image exceeds the download size limit")
                     file.write(chunk)
+                    if digest:
+                        digest.update(chunk)
+            if digest:
+                expected = self.db.execute("SELECT digest FROM original_hashes WHERE image_id=?",
+                                           (row["id"],)).fetchone()
+                if not expected or expected[0] != digest.hexdigest():
+                    raise ValueError("Photograph changed since review")
             with Image.open(original) as image:
                 if image.width * image.height > 64_000_000:
                     raise ValueError("Source image exceeds the pixel limit")

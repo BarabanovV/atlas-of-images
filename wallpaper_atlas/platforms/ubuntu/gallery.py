@@ -22,6 +22,7 @@ from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, WebKit2
 from ... import APP_NAME, REPOSITORY_URL, collection
 from ...gallery import Gallery, resize, thumbnail
 from ...localization import STRINGS
+from ...photography import LICENSES
 from .gallery_session import card_display, center_card, prepare_card, register_shortcut_bus, target_monitor
 from .identity import set_process_name
 from .session import SnapSession
@@ -349,7 +350,8 @@ class Client:
         self.close_card.set_tooltip_text(self.strings["close"])
         self.close_card.get_accessible().set_name(self.strings["close"])
         self.heading.set_text(record.title)
-        self.author.set_text(" · ".join(filter(None, (record.creator, record.date))))
+        label = LICENSES[row["image"]["rights"]["status"]][0] if row["source"] == "commons" else ""
+        self.author.set_text(" · ".join(filter(None, (record.creator, record.date, label))))
         self.caption.set_text(record.description or "")
         heading, terms = CREDIT_LABELS[self.model.language]
         self.provenance.get_label_widget().set_text(heading)

@@ -9,6 +9,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
 
+from .photography import credit_text, eligible_photo
 from .sources import ImageRecord, https_url, open_url
 
 
@@ -27,6 +28,8 @@ def eligible(row):
     if not rights.get("checked_on"):
         return False
     date.fromisoformat(rights["checked_on"])
+    if row["source"] == "commons":
+        return eligible_photo(row)
     host = urlsplit(image["url"]).hostname
     page = urlsplit(row["record_url"]).hostname
     if row["source"] == "mnac":
@@ -69,11 +72,15 @@ def localized(field, language):
 def as_image(row, language):
     rights = row["image"]["rights"]
     credit = " · ".join(filter(None, (row.get("holding_institution"), row.get("credit_line"))))
-    terms = {"CC0-1.0":"CC0 1.0", "public-domain":"Public domain", "other":"NASA Media Guidelines"}[rights["status"]]
+    if row["source"] == "commons":
+        statement = credit_text(row, language)
+    else:
+        terms = {"CC0-1.0":"CC0 1.0", "public-domain":"Public domain", "other":"NASA Media Guidelines"}[rights["status"]]
+        statement = f"{credit}\n{terms} · {rights['terms_url']}"
     return ImageRecord(row["source"], row["record_id"], localized(row["title"], language),
                        ", ".join(row.get("creators", [])), row.get("creation_date"),
                        localized(row.get("description"), language), row["record_url"],
-                       row["image"]["url"], f"{credit}\n{terms} · {rights['terms_url']}")
+                       row["image"]["url"], statement, row["image"].get("sha256"))
 
 
 def space_topics(row):
@@ -100,6 +107,8 @@ def matches(row, key):
 
 
 def validate(data):
+    if "additional_sections" in data:
+        raise ValueError("Decode catalog sections before validation")
     if data["rules_version"] != 1 or not data["data_version"]:
         raise ValueError("Unsupported selection rules or missing data version")
     seen = set()
@@ -124,7 +133,8 @@ def validate(data):
             card = as_image(row, lang)
             if not card.title.strip() or (card.description is not None and not card.description.strip()):
                 raise ValueError("Empty catalog text")
-    if domains != {"painting", "space"} or len(genres) < 5 or genres & {"all", "legacy", *domains, *topics}:
+    if (not {"painting", "space"} <= domains <= {"painting", "space", "photography"}
+            or len(genres) < 5 or genres & {"all", "legacy", "photography", *domains, *topics}):
         raise ValueError("Incomplete collection or reserved genre ID")
     collections = data.get("thematic_collections", {})
     if not isinstance(collections, dict) or any(
@@ -153,8 +163,33 @@ def decode(content):
     data = envelope["catalog"]
     if digest(data) != envelope["sha256"]:
         raise ValueError("Catalog checksum mismatch")
+    sections = data.pop("additional_sections", {})
+    if not isinstance(sections, dict):
+        raise ValueError("Invalid catalog sections")
+    for domain, rows in sections.items():
+        if domain != "photography" or not isinstance(rows, list) or not rows or any(
+                not isinstance(row, dict) or row.get("domain") != domain for row in rows):
+            raise ValueError("Invalid additional section")
+        data["records"].extend(rows)
     validate(data)
     return data
+
+
+def portable(data):
+    """Keep the original v1 records readable by pre-gallery clients."""
+    photos = [row for row in data["records"] if row["domain"] == "photography"]
+    if not photos:
+        return data
+    base = [row for row in data["records"] if row["domain"] != "photography"]
+    return dict(data, records=base, additional_sections={"photography": photos})
+
+
+def check_manifest(data, manifest):
+    total = len(data["records"])
+    base = sum(row["domain"] != "photography" for row in data["records"])
+    if (data["data_version"] != manifest["data_version"] or base != manifest["records"]
+            or total != manifest.get("total_records", manifest["records"])):
+        raise ValueError("Unexpected catalog version or count")
 
 
 def version(value):
@@ -187,14 +222,14 @@ def refresh(directory, current):
     if sha256(content).hexdigest() != manifest["sha256"]:
         raise ValueError("Unexpected catalog checksum")
     data = decode(content)
-    if data["data_version"] != manifest["data_version"] or len(data["records"]) != manifest["records"]:
-        raise ValueError("Unexpected catalog version or count")
+    check_manifest(data, manifest)
     install(data, directory / "collection.json")
     return True
 
 
 def install(data, path):
     validate(data)
+    data = portable(data)
     path.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(dir=path.parent, delete=False) as stream:
         tmp = Path(stream.name)

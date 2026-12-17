@@ -27,8 +27,8 @@ function categoryControls() {
       );
       return `<details data-section="${section}"><summary>
       <input type="checkbox" name="domain" value="${section}" aria-label="${t(section)}"
-       ${entire || chosen.length ? 'checked' : ''} ${names.length ? '' : 'disabled'}>
-      ${t(section)} <small>${names.length ? chosen.length + ' / ' + names.length : t('noSection')}</small></summary>
+       ${entire || chosen.length ? 'checked' : ''} ${groups[section] ? '' : 'disabled'}>
+      ${t(section)} <small>${names.length ? chosen.length + ' / ' + names.length : groups[section] ? '' : t('noSection')}</small></summary>
       ${[false, true]
         .map((special) => {
           const terms = names.filter((name) => curated(section, name) === special);

@@ -15,6 +15,11 @@ def section_icon(domain, size):
         draw.ellipse((62, 8, 80, 26), fill="#F2CA85")
         draw.polygon([(0, 56), (32, 16), (76, 64), (0, 64)], fill="#C3846F")
         draw.polygon([(16, 64), (66, 30), (96, 50), (96, 64)], fill="#F5DABE")
+    elif domain == "photography":
+        draw.rounded_rectangle((13, 16, 83, 55), 7, fill="#F5DABE")
+        draw.rectangle((30, 9, 54, 18), fill="#F5DABE")
+        draw.ellipse((34, 20, 62, 48), fill="#622D3B")
+        draw.ellipse((40, 26, 56, 42), fill="#F2CA85")
     elif domain == "space":
         draw.ellipse((29, 13, 67, 51), fill="#F2CA85")
         draw.arc((6, 21, 90, 43), 340, 200, fill="white", width=4)

@@ -16,6 +16,7 @@ from . import collection
 from .atlas import prepare_collection
 from .composition import BACKGROUND_STYLES, DEFAULT_STYLE
 from .library import Library
+from .photography import LICENSES, credit_text
 from .sources import open_url
 
 
@@ -36,7 +37,7 @@ def thumbnail_url(record):
         path = path.replace("_print.jpg", "_web.jpg")
     elif record["source"] == "met":
         path = path.replace("/original/", "/web-large/")
-    elif record["source"] == "mnac" and "/commons/" in path and "/thumb/" not in path:
+    elif record["source"] in ("mnac", "commons") and "/commons/" in path and "/thumb/" not in path:
         path = path.replace("/commons/", "/commons/thumb/", 1) + "/500px-" + path.rsplit("/", 1)[1]
     elif record["source"] == "nasa":
         return urlunsplit(parts._replace(query="w=640"))
@@ -71,7 +72,7 @@ def download_thumbnail(url):
 def thumbnail(directory, item, row):
     folder = directory / "thumbnails"
     folder.mkdir(exist_ok=True)
-    key = sha256(row["image"]["url"].encode()).hexdigest()
+    key = row["image"].get("sha256") or sha256(row["image"]["url"].encode()).hexdigest()
     destination = folder / f"{key}.jpg"
     if destination.exists():
         return destination.read_bytes()
@@ -160,6 +161,9 @@ class Gallery:
             yield dict(id=str(item), title=translated(row["title"]), caption=translated(row.get("description")),
                        artist=escape(record.creator or ""), date=escape(record.date or ""),
                        section=row["domain"], source=escape(record.page_url),
+                       license=LICENSES[image["rights"]["status"]][0] if row["source"] == "commons" else "",
+                       credits={lang: escape(credit_text(row, lang).rsplit(" · ", 1)[0]) for lang in LANGUAGES}
+                       if row["source"] == "commons" else None,
                        credit=escape(record.rights.rsplit(" · ", 1)[0].strip()),
                        terms=escape(image["rights"]["terms_url"]),
                        tags=list(collection.classifications(row)), image=f"atlas://thumb/{item}",
