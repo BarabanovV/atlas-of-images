@@ -3,6 +3,7 @@
 import ctypes
 import json
 import logging
+from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from queue import Empty, SimpleQueue
 import sys
@@ -153,7 +154,15 @@ class WindowsGallery(GalleryController):
         core.WebMessageReceived += self.message
         core.NewWindowRequested += self.link
         core.NavigationStarting += self.navigation
-        self.reload()
+        core.NavigationCompleted += self.navigation_finished
+        logging.info("WebView2 initialized")
+        self.dispatch(self.reload)
+
+    def navigation_finished(self, sender, event):
+        if not event.IsSuccess:
+            logging.warning("Gallery navigation failed: %s", event.WebErrorStatus)
+        else:
+            logging.info("Gallery navigation complete")
 
     def navigation(self, sender, event):
         event.Cancel = event.Uri != ORIGIN
@@ -166,6 +175,13 @@ class WindowsGallery(GalleryController):
     def reload(self):
         if self.view.CoreWebView2:
             self.ready = False
+            logging.info("Opening gallery document")
+            self.view.CoreWebView2.Navigate(ORIGIN)
+            self.later(18000, self.recover_navigation)
+
+    def recover_navigation(self):
+        if not self.ready and not self.closing:
+            logging.warning("Gallery did not signal readiness, retrying navigation once")
             self.view.CoreWebView2.Navigate(ORIGIN)
 
     def evaluate(self, script):
@@ -195,8 +211,14 @@ class WindowsGallery(GalleryController):
                 hold.Complete()
 
         if url == ORIGIN:
-            html = document(self.model, windows=True, startup=self.startup_enabled(),
-                            modifiers=MODIFIERS, letters=KEYS)
+            try:
+                html = document(self.model, windows=True, startup=self.startup_enabled(),
+                                modifiers=MODIFIERS, letters=KEYS)
+            except Exception:
+                logging.exception("Could not build gallery document")
+                respond()
+                return
+            logging.info("Serving gallery document")
             respond(html.encode("utf-8"), "text/html; charset=utf-8")
         elif url.startswith(ORIGIN):
             parts = urlsplit(url).path.strip("/").split("/")
@@ -300,7 +322,8 @@ def run(directory, hidden):
     from ...desktop import enable_first_login, new_install
 
     directory.mkdir(parents=True, exist_ok=True)
-    logging.basicConfig(filename=directory / "atlas.log", encoding="utf-8", level=logging.WARNING)
+    log = RotatingFileHandler(directory / "atlas.log", maxBytes=256 * 1024, backupCount=1, encoding="utf-8")
+    logging.basicConfig(handlers=[log], level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     enable_dpi()
     set_app_identity()
     if ctypes.windll.ole32.OleInitialize(None) < 0:
@@ -322,5 +345,8 @@ def run(directory, hidden):
         else:
             client.later(3500, lambda: None if client.tray.ready.is_set() else client.show_window())
         Application.Run()
+    except Exception:
+        logging.exception("Windows gallery failed")
+        raise
     finally:
         ctypes.windll.ole32.OleUninitialize()

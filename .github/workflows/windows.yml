@@ -90,7 +90,7 @@ jobs:
           }
           $app = Start-Process .\AtlasOfImages.exe -ArgumentList '--data-dir profile gui' -PassThru
           try {
-            $deadline = (Get-Date).AddSeconds(45)
+            $deadline = (Get-Date).AddSeconds(75)
             do {
               Start-Sleep -Milliseconds 500
               $app.Refresh()
@@ -103,7 +103,7 @@ jobs:
                 }
               }
             } while ((Get-Date) -lt $deadline)
-            throw "Atlas did not open its main window. Observed title: $($app.MainWindowTitle)"
+            throw "The WebView2 gallery was not ready. Observed title: $($app.MainWindowTitle)"
           } finally {
             if (Test-Path profile/atlas.log) { Get-Content profile/atlas.log -Tail 30 }
             if (!$app.HasExited) { $app.Kill($true) }

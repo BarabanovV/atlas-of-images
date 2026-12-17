@@ -27,17 +27,32 @@ try {
     function State { (Get-ItemProperty -LiteralPath $key -ErrorAction SilentlyContinue).State }
     function Open-Preview {
         Start-Process explorer.exe -ArgumentList "shell:AppsFolder\$family!Atlas"
-        $deadline = (Get-Date).AddSeconds(30)
+        $deadline = (Get-Date).AddSeconds(60)
+        $roots = @("$env:LOCALAPPDATA\WallpaperAtlas", "$env:LOCALAPPDATA\Packages\$family\LocalCache\Local\WallpaperAtlas")
         do {
             Start-Sleep -Milliseconds 500
             $app = Get-Process -Name AtlasOfImages -ErrorAction SilentlyContinue |
                 Where-Object { $_.Path -eq (Join-Path $pkg.InstallLocation 'AtlasOfImages.exe') }
-            if ($app -and $app.MainWindowTitle -eq 'Atlas of Images' -and $app.Responding) { return $app }
+            if ($app -and $app.MainWindowTitle -eq 'Atlas of Images' -and $app.Responding) {
+                foreach ($root in $roots) {
+                    if (Test-Path "$root\atlas.log") {
+                        $ready = @(Select-String -SimpleMatch 'Gallery ready:' -Path "$root\atlas.log")
+                        if ($ready.Count -ge $launchNumber) {
+                            Write-Host "Installed gallery ready on launch $launchNumber"
+                            return $app
+                        }
+                    }
+                }
+            }
         } while ((Get-Date) -lt $deadline)
-        throw 'Installed app did not open'
+        foreach ($root in $roots) {
+            if (Test-Path "$root\atlas.log") { Get-Content "$root\atlas.log" -Tail 30 }
+        }
+        throw 'Installed gallery did not finish loading'
     }
     Write-Host "Installed $name $($pkg.Version), startup before launch: $(State)"
     if ((State) -eq 2) { throw 'Startup enabled before first launch' }
+    $launchNumber = 1
     $proc = Open-Preview
     $deadline = (Get-Date).AddSeconds(12)
     while ((State) -ne 2 -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 300 }
@@ -50,6 +65,7 @@ try {
     }
     $proc.Kill()
     $proc.WaitForExit()
+    $launchNumber = 2
     $proc = Open-Preview
     if ((State) -ne 2) { throw 'Startup setting lost on relaunch' }
     Write-Host 'PASS: installed MSIX opted in on first launch and retained startup on relaunch'
