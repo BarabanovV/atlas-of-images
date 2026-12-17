@@ -35,12 +35,16 @@ const icon = (name) =>
   `<svg aria-hidden="true" fill="${['play', 'pause'].includes(name) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="${paths[name]}"/></svg>`;
 const esc = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 const work = (id) => works.find((w) => w.id === id);
-const lang = new URLSearchParams(location.search).get('lang') || 'en';
+const live = Boolean(window.atlasClient);
+const lang = live ? profile.language : new URLSearchParams(location.search).get('lang') || 'en';
 let language = locales.includes(lang) ? lang : 'en';
 const local = (str) => str.split('|')[locales.indexOf(language)];
 const t = (key) => local(labels[key]);
 const normalize = (str) => str.toLocaleLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
-const imageURL = (item) => (window.atlasMedia || {})[item.id] || item.image;
+const imageURL = (item, large = false) =>
+  live && large
+    ? `atlas://preview/${item.id}?v=${retryToken}`
+    : (window.atlasMedia || {})[item.id] || item.image;
 function initial() {
   return {
     page: 'catalog',
@@ -79,7 +83,7 @@ const aliases = {
   'Albert Bierstadt': 'Альберт Бирштадт',
   'George Inness': 'Джордж Иннесс',
 };
-let state = initial(),
+let state = { ...initial(), ...(live ? initialProfile() : {}) },
   dismiss,
   lastFocus,
   mode = '',
@@ -114,7 +118,11 @@ function allowed(item) {
   return (
     Boolean(item) &&
     !state.excluded.has(item.id) &&
-    (state.mode === 'mine' ? state.mine.has(item.id) : state.categories.has(item.section))
+    (live
+      ? state.eligible.has(item.id)
+      : state.mode === 'mine'
+        ? state.mine.has(item.id)
+        : state.categories.has(item.section))
   );
 }
 const pool = () => works.filter(allowed);
@@ -124,6 +132,7 @@ function matches() {
     (w) =>
       ((state.page !== 'favorites' && !(state.page === 'detail' && state.origin === 'favorites')) ||
         state.favorites.has(w.id)) &&
+      (!live || !topic || w.tags.includes(topic)) &&
       (state.section === 'all' || w.section === state.section) &&
       (state.filter === 'all' || (state.filter === 'active' ? allowed(w) : state[state.filter].has(w.id))) &&
       normalize(local(w.title) + ' ' + w.artist + ' ' + (aliases[w.artist] || '')).includes(q),
@@ -133,8 +142,8 @@ function catalog() {
   return `<div class="wrap"><div class="line"><h1>${t(state.page)}<span id="count" aria-live="polite"></span></h1>
     <div class="search">${icon('search')}<input id="query" aria-label="${t('search')}" placeholder="${t('search')}" value="${esc(state.query)}" autocomplete="off">
     <kbd id="slash">/</kbd>${button('clear', 'clear', 'close', 'ico')}</div></div>
-    <div class="tools"><div class="tabs">${['all', ...sections].map((s) => button('section', s, null, 'chip' + (state.section === s ? ' selected' : ''), `data-id="${s}" ${pressed(state.section === s)}`)).join('')}</div>
-    <div class="group">${button('filter', state.filter === 'all' ? 'filter' : state.filter, 'filter', state.filter === 'all' ? '' : 'tinted', 'aria-haspopup="dialog"')}
+    <div class="tools"><div class="tabs">${live ? sectionControls() : ['all', ...sections].map((s) => button('section', s, null, 'chip' + (state.section === s ? ' selected' : ''), `data-id="${s}" ${pressed(state.section === s)}`)).join('')}</div>
+    <div class="group">${button('filter', state.filter === 'all' ? 'statusFilter' : state.filter, 'filter', state.filter === 'all' ? '' : 'tinted', 'aria-haspopup="dialog"')}
     <span class="sep"></span>${button('size', 'size', 'size', 'ico', 'aria-haspopup="dialog"')}</div></div>
     <div id="grid"></div></div>`;
 }
@@ -182,7 +191,7 @@ function player() {
     ${button('info', 'info', 'info', 'ico', 'aria-keyshortcuts="Control+Shift+I"')}</div>
     <div class="transport">${button('previous', 'prev', 'previous', 'ico', state.previous.some((id) => id !== state.current && allowed(work(id))) ? '' : 'disabled')}
     ${button('toggle', state.active ? 'pause' : 'play', state.active ? 'pause' : 'play', 'primary ico')}
-    ${button('skip', 'next', 'skip', 'ico', pool().length ? '' : 'disabled')}</div>
+    ${button('skip', 'changeNow', 'skip', 'change-now', pool().length ? '' : 'disabled')}</div>
     <button class="status" data-action="settings" title="${t('settings')}"><span>
     <span class="timer-name"><i class="dot ${state.active ? '' : 'off'}"></i>${t('rotation')} · ${state.minutes} ${t('minute')}</span>
     <small id="countdown"></small></span>${icon('next')}</button>`;
@@ -195,27 +204,55 @@ function clock() {
     ? `${t('in')} ${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`
     : t('paused');
 }
+function sourceBlock(w) {
+  const links =
+    `<a target="_blank" rel="noopener noreferrer" href="${w.source}">${t('source')} ${icon('out')}</a>` +
+    (w.terms
+      ? `<a target="_blank" rel="noopener noreferrer" href="${w.terms}">${t('terms')} ${icon('out')}</a>`
+      : '');
+  return `<details class="provenance"><summary>${t('rights')}</summary>
+    <p class="credit">${w.credit}</p><div class="row">${links}</div></details>`;
+}
+function aboutPanel(close) {
+  const repository = 'https://github.com/BarabanovV/atlas-of-images';
+  return `<div class="line"><h2 id="modal-heading">${t('about')}</h2>${close}</div>
+    ${mark}<p class="meta">${live ? '0.4.0 dev' : '0.4.0 · ' + t('preview')}</p>
+    <p class="copy">${t('description')}</p>
+    <dl><dt>${t('developer')}</dt><dd>Vladimir Barabanov</dd>
+    ${live ? `<dt>${t('catalogVersion')}</dt><dd>${esc(window.atlasClient.version)}</dd>` : ''}
+    <dt>${t('softwareLicense')}</dt><dd>MIT</dd></dl>
+    <a target="_blank" rel="noopener noreferrer" href="${repository}">${t('repository')} ${icon('out')}</a>`;
+}
+function alreadySet() {
+  return displayed() === state.current && state.style === state.appliedStyle;
+}
+
 function intro(w) {
-  return `<p class="meta">${w.artist}${w.date ? ' · ' + w.date : ''}</p><p class="copy">${local(w.caption)}</p><p class="credit">${w.credit}</p>`;
+  return `<p class="meta">${w.artist}${w.date ? ' · ' + w.date : ''}</p><p class="copy">${local(w.caption)}</p>${sourceBlock(w)}`;
 }
 function detail() {
   const single = state.page === 'detail',
     w = work(single ? state.selected : state.preview);
   const same = w.id === state.current,
     pending = same && state.appliedStyle !== state.style;
-  const status = pending ? 'pending' : same ? 'current' : 'preview';
+  const canBrowse = (single ? matches() : works).length > 1;
+  const noAction = same && !pending;
   const excluded = state.excluded.has(w.id),
     mine = state.mine.has(w.id);
   return `<div class="wrap"><div class="line">
     ${single ? button('back', state.origin, 'arrow') : `<h1>${t('desk')}</h1>`}
     ${!same ? button('returnCurrent', 'returnCurrent', 'desk', 'outline') : ''}</div>
     <div class="detail"><div class="art"><div class="wall ${state.style}" style="--surround:url('${imageURL(w)}')">
-      <img alt="${local(w.title)}" src="${imageURL(w)}" id="large-image"></div>
-      <div class="line"><span class="row">${icon(same && !pending ? 'desk' : 'info')}${t(status)}</span>
-      <div class="row">${button('prevArt', 'prevArt', 'prev', 'ico outline')}${button('nextArt', 'nextArt', 'next', 'ico outline')}</div></div></div>
+      <img alt="${local(w.title)}" src="${imageURL(w, true)}" id="large-image">
+      ${canBrowse ? button('prevArt', 'prevArt', 'prev', 'art-arrow ico', 'aria-keyshortcuts="ArrowLeft"') + button('nextArt', 'nextArt', 'next', 'art-arrow ico', 'aria-keyshortcuts="ArrowRight"') : ''}</div>
+      <div class="preview-hint">${canBrowse ? t('browseOnly') : ''}</div></div>
     <section class="caption"><div class="kicker">${t(w.section)}</div><h1 id="work-title" tabindex="-1">${local(w.title)}</h1>
-    ${intro(w)}<a target="_blank" rel="noopener noreferrer" href="${w.source}">${t('source')} ${icon('out')}</a>
-    <div class="buttons">${button('apply', pending ? 'applyNow' : 'apply', 'desk', 'primary', 'disabled')}${favorite(w.id)}</div>
+    ${intro(w)}
+    <div class="buttons">${
+      noAction
+        ? `<span class="installed" role="status">${icon('check')}${t('installed')}</span>`
+        : button('apply', pending ? 'applyNow' : 'apply', 'desk', 'primary', 'disabled')
+    }${favorite(w.id)}</div>
     <div class="row">${button('mine', mine ? 'unselect' : 'include', mine ? 'check' : 'plus', 'extra', pressed(mine))}
     ${button('exclude', excluded ? 'restore' : 'exclude', 'block', 'extra', pressed(excluded))}</div>
     <p id="apply-note" role="status" class="muted">${t('loading')}</p></section></div></div>`;
@@ -252,12 +289,14 @@ function settings() {
       .join('')}</div></div>
     <div class="set">${
       state.mode === 'bySection'
-        ? `<div class="control">${sections
-            .map(
-              (k) =>
-                `<label><input type="checkbox" name="category" value="${k}" ${state.categories.has(k) ? 'checked' : ''}> ${t(k)}</label>`,
-            )
-            .join('')}</div>`
+        ? live
+          ? categoryControls()
+          : `<div class="control">${sections
+              .map(
+                (k) =>
+                  `<label><input type="checkbox" name="category" value="${k}" ${state.categories.has(k) ? 'checked' : ''}> ${t(k)}</label>`,
+              )
+              .join('')}</div>`
         : `<p>${t('manualHint')}</p>${button('showMine', 'mine', 'catalog', 'outline')}`
     }
       <small id="eligible">${pool().length ? t('count') + ' · ' + pool().length : t('none')}</small></div>
@@ -272,9 +311,14 @@ function settings() {
       .join('')}</div>
       <p>${t('explain')}</p></div>
     ${select('lang', locales, language, (v) => ({ en: 'English', ru: 'Русский', es: 'Español', ca: 'Català' })[v])}
-    <div class="set"><span>${t('info')}</span><kbd>Ctrl + Shift + I</kbd></div>
-    <div class="set"><small>${t('demo')}</small>${button('reset', 'reset', null, 'outline')}</div>
-    <label class="set">${t('fail')}<input id="fail" type="checkbox" ${state.fail ? 'checked' : ''}></label></div>`;
+    ${live ? shortcutControls() : `<div class="set"><span>${t('info')}</span><kbd>Ctrl + Shift + I</kbd></div>`}
+    <div class="set">${button('about', 'about', 'info', 'outline', 'aria-haspopup="dialog"')}</div>
+    ${
+      live
+        ? ''
+        : `<div class="set"><small>${t('demo')}</small>${button('reset', 'reset', null, 'outline')}</div>
+    <label class="set">${t('fail')}<input id="fail" type="checkbox" ${state.fail ? 'checked' : ''}></label>`
+    }</div>`;
 }
 
 function message(key, undoId) {
@@ -283,14 +327,20 @@ function message(key, undoId) {
   toast.hidden = false;
   dismiss = setTimeout(() => (toast.hidden = true), undoId ? 6500 : 3000);
 }
-function showPanel(kind) {
+function showPanel(kind, opener = document.activeElement) {
   if (!sheet.open) {
-    lastFocus = document.activeElement;
+    lastFocus = opener;
     if (lastFocus === document.body) lastFocus = byId('player').querySelector('[data-action=info]');
   }
   mode = kind;
   const close = button('close', 'close', 'close', 'ico', 'autofocus');
-  if (kind === 'info') {
+  if (kind === 'about') {
+    sheet.className = 'about';
+    sheet.innerHTML = aboutPanel(close);
+  } else if (live && ['collections', 'topics'].includes(kind)) {
+    sheet.className = 'menu refiner';
+    sheet.innerHTML = topicsPanel(kind, close);
+  } else if (kind === 'info') {
     const w = work(state.current);
     sheet.className = 'reading';
     byId('desktop-preview')?.remove();
@@ -305,12 +355,12 @@ function showPanel(kind) {
     const options = kind === 'size' ? ['small', 'normal', 'large'] : ['all', 'active', 'mine', 'excluded'];
     sheet.className = 'menu';
     sheet.innerHTML =
-      `<div class="line"><h2 id="modal-heading">${t(kind === 'size' ? kind : 'show')}</h2>${close}</div>` +
+      `<div class="line"><h2 id="modal-heading">${t(kind === 'size' ? kind : 'statusFilter')}</h2>${close}</div>` +
       options
         .map((key) =>
           button(
             'pick',
-            key,
+            key === 'all' ? 'anyStatus' : key,
             state[kind] === key ? 'check' : null,
             'pick',
             `data-id="${key}" ${pressed(state[kind] === key)}`,
@@ -324,11 +374,17 @@ function showPanel(kind) {
 }
 sheet.addEventListener('close', () => {
   byId('desktop-preview')?.remove();
-  if (lastFocus?.isConnected) lastFocus.focus({ preventScroll: true });
+  if (lastFocus?.dataset.action === 'topics' || lastFocus?.dataset.action === 'collections') {
+    main.querySelector(`[data-action="${lastFocus.dataset.action}"]`)?.focus({ preventScroll: true });
+  } else if (lastFocus?.isConnected) lastFocus.focus({ preventScroll: true });
   else document.querySelector('#player [data-action=info]').focus({ preventScroll: true });
   mode = '';
 });
 function shortcut() {
+  if (live) {
+    send('info');
+    return;
+  }
   if (sheet.open && mode === 'info') sheet.close();
   else if (!sheet.open) showPanel('info');
 }
@@ -408,6 +464,7 @@ function advance(previous = false) {
   if (sheet.open && mode === 'info') showPanel('info');
 }
 function resetFilters() {
+  if (live) topic = '';
   state.section = state.filter = 'all';
   state.query = '';
 }
@@ -432,6 +489,11 @@ function changeSet(set, id) {
   return set.has(id);
 }
 function run(action, id, el) {
+  if (['apply', 'retry'].includes(action) && alreadySet()) return;
+  if (live && liveAction(action, id)) {
+    if (['style', 'mode', 'mine'].includes(action)) redraw(el);
+    return;
+  }
   switch (action) {
     case 'catalog':
     case 'favorites':
@@ -466,10 +528,13 @@ function run(action, id, el) {
         data[(Math.max(i, -1) + offset + data.length) % data.length].id;
       break;
     }
+    case 'about':
+    case 'collections':
+    case 'topics':
     case 'filter':
     case 'size':
     case 'info':
-      showPanel(action);
+      showPanel(action, el);
       return;
     case 'close':
       sheet.close();
@@ -481,7 +546,7 @@ function run(action, id, el) {
       main.scrollTop = 0;
       if (mode === 'filter') {
         const f = main.querySelector('[data-action=filter]');
-        f.querySelector('span').textContent = f.title = t(id === 'all' ? 'filter' : id);
+        f.querySelector('span').textContent = f.title = t(id === 'all' ? 'statusFilter' : id);
         f.setAttribute('aria-label', f.title);
         f.classList.toggle('tinted', id !== 'all');
       }
@@ -596,6 +661,15 @@ document.addEventListener('input', (event) => {
 });
 document.addEventListener('change', (event) => {
   const el = event.target;
+  if (live && ['domain', 'topic'].includes(el.name)) {
+    updateCategories(el);
+    return;
+  }
+  if (live && el.id === 'follow') {
+    profile.follow = el.checked;
+    send('follow', { enabled: el.checked });
+    return;
+  }
   if (el.name === 'category') {
     changeSet(state.categories, el.value);
     guard();
@@ -608,6 +682,7 @@ document.addEventListener('change', (event) => {
     state.fail = el.checked;
     return;
   } else return;
+  if (live) saveProfile();
   redraw(el);
 });
 document.addEventListener('keydown', (event) => {
@@ -617,6 +692,20 @@ document.addEventListener('keydown', (event) => {
     return;
   }
   if (sheet.open || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (
+    ['ArrowLeft', 'ArrowRight'].includes(event.key) &&
+    byId('large-image') &&
+    !event.target.matches('input,select,textarea,summary')
+  ) {
+    const next = main.querySelector(
+      event.key === 'ArrowRight' ? '[data-action=nextArt]' : '[data-action=prevArt]',
+    );
+    if (next) {
+      event.preventDefault();
+      next.click();
+    }
+    return;
+  }
   if (event.key === 'Escape') {
     if (state.page === 'detail') back();
     else if (byId('query') && state.query) run('clear');
@@ -630,7 +719,8 @@ document.addEventListener(
   'load',
   (event) => {
     if (event.target.id === 'large-image' && event.target.isConnected) {
-      main.querySelector('[data-action=apply]').disabled = false;
+      const apply = main.querySelector('[data-action=apply]');
+      if (apply) apply.disabled = live && applying;
       byId('apply-note').textContent = '';
     }
   },
@@ -657,7 +747,8 @@ window.addEventListener('resize', () => {
   }
 });
 render();
+if (live) send('ready');
 setInterval(() => {
-  if (state.active && Date.now() >= state.deadline) advance();
+  if (!live && state.active && Date.now() >= state.deadline) advance();
   else clock();
 }, 1000);
