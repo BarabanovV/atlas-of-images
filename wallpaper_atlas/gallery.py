@@ -1,4 +1,4 @@
-"""Library and image operations for the opt-in desktop gallery."""
+"""Library and image operations for the desktop gallery."""
 
 from contextlib import closing
 from hashlib import sha256
@@ -112,7 +112,7 @@ class Gallery:
         applied = db.applied()
         self.current = applied["id"] if applied else None
         if self.current not in self.rows:
-            raise ValueError("This trial needs an applied wallpaper from the active catalog")
+            self.current = None
         self.keys = collection.saved_categories(db)
         self.mine = {int(i) for i in json.loads(db.preference("gallery_set") or "[]") if int(i) in self.rows}
         self.manual = db.preference("gallery_mode") == "mine"
@@ -142,7 +142,7 @@ class Gallery:
                     if row[0] in self.rows]
         if previous and previous[-1] == str(self.current):
             previous.pop()
-        return dict(language=self.language, current=str(self.current), previous=previous, keys=self.keys,
+        return dict(language=self.language, current=str(self.current) if self.current else None, previous=previous, keys=self.keys,
                     mode="mine" if self.manual else "bySection", mine=list(map(str, self.mine)),
                     excluded=list(map(str, self.excluded)), favorites=list(map(str, self.favorites)),
                     follow=self.library.preference("follow_pointer") == "1",
@@ -167,7 +167,7 @@ class Gallery:
                        credit=escape(record.rights.rsplit(" · ", 1)[0].strip()),
                        terms=escape(image["rights"]["terms_url"]),
                        tags=list(collection.classifications(row)), image=f"atlas://thumb/{item}",
-                       ratio=max(0.55, min(2.4, image["width"] / image["height"])))
+                       ratio=max(0.55, min(2.4, image.get("width", 1) / image.get("height", 1))))
 
     def save(self, data):
         lang, style, minutes, weight = (data[key] for key in ("language", "style", "minutes", "weight"))

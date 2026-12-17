@@ -1,6 +1,6 @@
-# Ubuntu gallery trial
+# Ubuntu gallery development and verification
 
-The development entry point runs the gallery on GNOME with GTK 3, WebKitGTK 4.1, PyGObject, Ayatana AppIndicator and the existing Python environment. Run it from a source checkout with the design assets present. This path is separate from the packaged Tk entry point. The trial uses GNOME wallpaper settings for real.
+The development entry point runs the gallery on GNOME with GTK 3, WebKitGTK 4.1, PyGObject, Ayatana AppIndicator and the existing Python environment. Run it from a source checkout with the design assets present. The 0.4 Snap runs this gallery with its own profile, sign-in launcher and shortcut registration. Both launchers change real GNOME wallpaper settings.
 
 ## Profile and launch
 
@@ -31,4 +31,4 @@ The pointer setting uses the primary monitor when disabled. On GNOME Wayland, th
 5. With Atlas hidden in the tray, toggle the reading window twice on each monitor. Check the pointer setting both ways. Expand Source and license and compare both links with the original record.
 6. In Settings, open About to check the client version, catalog version, developer, software license and repository link.
 
-The client reads the validated catalog at launch. Photography remains empty until reviewed photographs and reader support are available. Live catalog refresh, thumbnail resource measurements, packaged shortcut registration, mixed-display placement, sign-in startup, Windows integration and packaging require separate validation before distribution. The browser-only design checks use synthetic data. Real GNOME wallpaper changes require a separate hands-on check.
+The client reads the validated catalog at launch and checks for updates in the background. Verify [photography credits](../photography.md) on the detail page and the information card. The browser-only design checks use synthetic data. Verify the installed Snap separately for launch at sign-in, portal permissions, mixed displays and actual wallpaper changes.

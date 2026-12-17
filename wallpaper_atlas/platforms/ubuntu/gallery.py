@@ -1,15 +1,10 @@
-"""Source-only GTK client for testing the desktop gallery on Ubuntu."""
+"""GTK gallery and reading card for Ubuntu."""
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor
-from html import escape
 import json
 import logging
-import re
 from pathlib import Path
 import signal
-from threading import Event
-from time import monotonic
 from urllib.parse import urlsplit
 
 import gi
@@ -19,9 +14,11 @@ gi.require_version("Gdk", "3.0")
 gi.require_version("WebKit2", "4.1")
 from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, WebKit2
 
-from ... import APP_NAME, REPOSITORY_URL, collection
-from ...gallery import Gallery, resize, thumbnail
-from ...localization import STRINGS
+from ... import APP_NAME, collection
+from ...branding import icon_image
+from ...gallery_controller import GalleryController, document
+from ...library import data_directory
+from .startup import is_snap, set_startup, startup_enabled
 from ...photography import LICENSES
 from .gallery_session import card_display, center_card, prepare_card, register_shortcut_bus, target_monitor
 from .identity import set_process_name
@@ -30,9 +27,7 @@ from .tray import UbuntuTray
 from .wallpaper import set_wallpaper
 
 
-UI = Path(__file__).resolve().parents[3] / "docs/design/prototype"
-ICON = Path(__file__).resolve().parents[2] / "assets/atlas-icon.png"
-TITLE = f"{APP_NAME} · 0.4.0 dev"
+TITLE = APP_NAME
 
 
 CREDIT_LABELS = {
@@ -43,26 +38,9 @@ CREDIT_LABELS = {
 }
 
 
-def document(model):
-    if any(not re.fullmatch(r"[a-z0-9_-]+", term) for terms in model.groups.values() for term in terms):
-        raise ValueError("Invalid gallery category ID")
-    topics = {key: {k: escape(v) for k, v in values.items()}
-              for key, values in model.catalog["categories"].items()}
-    payload = dict(works=list(model.works()), sections=["painting", "photography", "space"],
-                   version=model.catalog["data_version"],
-                   collections=model.catalog.get("thematic_collections", {}),
-                   topics=topics, groups=model.groups, profile=model.profile())
-    data = json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c")
-    html = (UI / "index.html").read_text(encoding="utf-8")
-    head = html[:html.index("<link ")]
-    body = html[html.index("<body>"):html.index("</body>")]
-    scripts = "\n".join((UI / name).read_text(encoding="utf-8")
-                        for name in ("labels.js", "native.js", "atlas.js"))
-    css = (UI / "atlas.css").read_text(encoding="utf-8")
-    policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src atlas:"
-    return (head + f'<meta http-equiv="Content-Security-Policy" content="{policy}">'
-            + f"<style>{css}</style></head>{body}<script>window.atlasClient={data};\n"
-            + scripts + "</script></body></html>")
+def icon(size):
+    pixels = GLib.Bytes.new(icon_image(size).convert("RGBA").tobytes())
+    return GdkPixbuf.Pixbuf.new_from_bytes(pixels, GdkPixbuf.Colorspace.RGB, True, 8, size, size, size * 4)
 
 
 def respond(request, data):
@@ -70,52 +48,50 @@ def respond(request, data):
     request.finish(stream, len(data), "image/jpeg")
 
 
-class Client:
+class Client(GalleryController):
+    dispatch = staticmethod(GLib.idle_add)
+    later = staticmethod(GLib.timeout_add)
+    cancel = staticmethod(GLib.source_remove)
+
+    def startup_enabled(self):
+        return startup_enabled(self.directory)
+
+    def change_startup(self, enabled):
+        set_startup(self.directory, enabled)
+
+    def reload(self):
+        self.ready = False
+        html = document(self.model, startup=self.startup_enabled())
+        self.view.load_html(html, "about:blank")
+
+    def evaluate(self, script):
+        self.view.evaluate_javascript(script, -1, None, None, None, None)
+
     def __init__(self, directory, *, apply=set_wallpaper):
-        self.directory = directory
-        self.model = Gallery(directory)
-        self.apply = apply
+        super().__init__(directory, apply)
         self.window = Gtk.Window(title=TITLE)
-        self.window.set_default_size(1440, 810)
-        self.window.set_icon_from_file(str(ICON))
+        display = Gdk.Display.get_default()
+        monitor = display.get_primary_monitor() or display.get_monitor(0)
+        area = monitor.get_workarea()
+        self.window.set_default_size(min(area.width, max(960, round(area.width * .75))),
+                                     min(area.height - 60, max(620, round(area.height * .75))))
+        self.window.set_icon(icon(64))
         self.window.set_position(Gtk.WindowPosition.CENTER)
         self.window.connect("delete-event", self.hide)
         self.window.connect("map-event", self.mapped)
         self.window.connect("destroy", self.quit)
-        self.info = self.tray = self.shortcut = None
-        self.card_display = None
-        self.busy = self.ready = self.closing = False
-        self.stop = Event()
-        self.timer = 0
-        self.deadline = 0
-        self.remaining = self.model.minutes * 60
-        self.worker = ThreadPoolExecutor(1)
-        self.images = ThreadPoolExecutor(3)
-        self.pending = {}
         context = WebKit2.WebContext.new_ephemeral()
-        context.register_uri_scheme("atlas", self.image_request)
+        context.register_uri_scheme("atlas", self.request)
         self.view = WebKit2.WebView.new_with_context(context)
+        if is_snap():
+            self.view.get_settings().set_hardware_acceleration_policy(WebKit2.HardwareAccelerationPolicy.NEVER)
         manager = self.view.get_user_content_manager()
         manager.connect("script-message-received::atlas", self.message)
         manager.register_script_message_handler("atlas")
         self.view.connect("decide-policy", self.policy)
         self.window.add(self.view)
-        self.view.load_html(document(self.model), "about:blank")
-
-    @property
-    def strings(self):
-        return STRINGS[self.model.language]
-
-    @property
-    def auto(self):
-        return self.model.auto
-
-    @property
-    def applied_id(self):
-        return self.model.current
-
-    def favorite_label(self, item):
-        return self.strings["favorite_remove" if item in self.model.favorites else "favorite_add"]
+        self.reload()
+        self.initialize()
 
     def mapped(self, *_):
         logging.info("Desktop window mapped at %dx%d", *self.window.get_size())
@@ -140,18 +116,11 @@ class Client:
             self.stop.set()
             GLib.timeout_add(200, self.quit)
             return
-        self.closing = True
-        self.stop.set()
         if self.shortcut:
             self.shortcut.close()
-            self.shortcut.bus.close_sync(None)
-        if self.tray:
-            self.tray.stop()
-        if self.timer:
-            GLib.source_remove(self.timer)
-        self.images.shutdown(wait=False, cancel_futures=True)
-        self.worker.shutdown(wait=False, cancel_futures=True)
-        self.model.library.close()
+            if not is_snap():
+                self.shortcut.bus.close_sync(None)
+        self.shutdown()
         Gtk.main_quit()
 
     def policy(self, view, decision, kind):
@@ -163,49 +132,14 @@ class Client:
         if uri == "about:blank":
             return False
         decision.ignore()
-        if action.is_user_gesture() and (uri == REPOSITORY_URL or any(
-                uri in (r["record_url"], r["image"]["rights"]["terms_url"]) for r in self.model.rows.values())):
+        if action.is_user_gesture() and self.external(uri):
             Gio.AppInfo.launch_default_for_uri(uri, None)
         return True
 
-    def image_request(self, request):
+    def request(self, request):
         url = urlsplit(request.get_uri())
         key = url.path.strip("/")
-        if not key.isdecimal() or int(key) not in self.model.rows or url.netloc not in ("preview", "thumb"):
-            respond(request, b"")
-            return
-        item = int(key)
-        cache_key = (url.netloc, item)
-        if cache_key in self.pending:
-            self.pending[cache_key].append(request)
-            return
-        self.pending[cache_key] = [request]
-        if url.netloc == "preview":
-            future = self.worker.submit(self.preview, item)
-        else:
-            future = self.images.submit(thumbnail, self.directory, item, self.model.rows[item])
-        future.add_done_callback(lambda f: GLib.idle_add(self.image_ready, cache_key, f))
-
-    def preview(self, item):
-        _, path = self.model.prepare(item, stop=self.stop)
-        return resize(path, 1600)
-
-    def image_ready(self, key, future):
-        try:
-            data = future.result()
-        except Exception as error:
-            logging.warning("Image %s failed (%s)", key, type(error).__name__)
-            data = b""
-        for request in self.pending.pop(key):
-            respond(request, data)
-
-    def send(self, action, **data):
-        if self.tray:
-            self.tray.update()
-        if self.ready and not self.closing:
-            payload = dict(action=action, active=self.auto, seconds=max(0, self.deadline-monotonic()),
-                           eligible=list(map(str, self.model.eligible())), **data)
-            self.view.evaluate_javascript(f"receive({json.dumps(payload)})", -1, None, None, None, None)
+        super().image_request(url.netloc, int(key) if key.isdecimal() else -1, lambda data: respond(request, data))
 
     def message(self, manager, result):
         try:
@@ -213,129 +147,6 @@ class Client:
         except Exception:
             logging.exception("Gallery command failed")
             self.send("error")
-
-    def handle(self, data):
-        action = data["action"]
-        if action == "ready":
-            self.ready = True
-            self.schedule()
-            if self.shortcut:
-                self.shortcut_changed()
-            logging.info("Gallery ready: %d works, %d eligible, interval %d, active %s",
-                         len(self.model.rows), len(self.model.eligible()), self.model.minutes, self.auto)
-        elif action == "bind":
-            self.start_shortcut()
-        elif action == "follow":
-            self.model.library.set_preference("follow_pointer", "1" if data["enabled"] else "0")
-        elif action == "info":
-            self.toggle_info()
-        elif action in ("apply", "previous"):
-            item = int(data["id"])
-            if action == "apply" and item == self.applied_id and self.model.applied_style == self.model.style:
-                return
-            if item in self.model.rows and (action != "previous" or item in self.model.eligible()):
-                self.change(item, previous=action == "previous")
-        elif action == "skip":
-            self.next_wallpaper()
-        elif action == "toggle":
-            self.toggle_rotation()
-        elif action in ("favorite", "exclude"):
-            self.mark(int(data["id"]), action == "favorite", data["enabled"])
-        elif action == "save":
-            old = self.model.minutes, self.auto
-            language = self.model.language
-            self.model.save(data)
-            if old != (self.model.minutes, self.auto):
-                self.schedule()
-            if self.info and self.model.language != language:
-                self.fill_info()
-            self.send("save")
-
-    def mark(self, item, favorite, enabled):
-        self.model.mark(item, favorite, enabled)
-        if not self.auto:
-            self.schedule()
-        actual = item in (self.model.favorites if favorite else self.model.excluded)
-        self.send("favorite" if favorite else "exclude", id=str(item), enabled=actual)
-
-    def favorite_wallpaper(self):
-        self.mark(self.applied_id, True, self.applied_id not in self.model.favorites)
-
-    def exclude_wallpaper(self):
-        self.mark(self.applied_id, False, True)
-
-    def schedule(self, seconds=None):
-        if self.timer:
-            GLib.source_remove(self.timer)
-            self.timer = 0
-        if self.auto:
-            delay = self.model.minutes * 60 if seconds is None else seconds
-            self.deadline = monotonic() + delay
-            self.timer = GLib.timeout_add(max(1, round(delay * 1000)), self.automatic)
-
-    def automatic(self):
-        self.timer = 0
-        if not self.busy and self.auto:
-            self.change(automatic=True)
-        return False
-
-    def toggle_rotation(self):
-        if self.auto:
-            self.remaining = max(1, self.deadline - monotonic())
-        self.model.auto = not self.auto and bool(self.model.eligible())
-        self.model.library.set_preference("rotation_enabled", str(int(self.auto)))
-        self.schedule(self.remaining)
-        self.send("toggle")
-
-    def next_wallpaper(self):
-        self.change()
-
-    def change(self, item=None, *, automatic=False, previous=False):
-        if self.busy or (item is None and not self.model.eligible()):
-            return
-        self.busy = True
-        self.send("busy")
-        selection = self.model.selection() if item is None else None
-        style = self.model.style
-        future = self.worker.submit(self.model.prepare, item, selection, self.stop)
-        future.add_done_callback(lambda f: GLib.idle_add(
-            self.prepared, f, item, automatic, previous, style))
-
-    def prepared(self, future, requested, automatic, previous, style):
-        try:
-            item, path = future.result()
-        except Exception:
-            self.failed(requested)
-            return
-        if self.stop.is_set() or (automatic and not self.auto) or ((requested is None or previous) and item not in self.model.eligible()):
-            self.busy = False
-            self.schedule()
-            self.send("cancel")
-            return
-        future = self.worker.submit(self.apply, path, style)
-        future.add_done_callback(lambda f: GLib.idle_add(self.finished, f, item, style, automatic, previous))
-
-    def failed(self, item):
-        logging.warning("Wallpaper unchanged", exc_info=True)
-        self.busy = False
-        if not self.timer:
-            self.schedule()
-        self.send("error", id=str(item))
-
-    def finished(self, future, item, style, automatic, previous):
-        try:
-            future.result()
-            self.model.commit(item, style)
-        except Exception:
-            self.failed(item)
-            return
-        self.busy = False
-        self.remaining = self.model.minutes * 60
-        self.schedule()
-        if self.info:
-            self.fill_info()
-        self.send("applied", id=str(item), style=style, manual=not automatic, previous=previous)
-        logging.info("Wallpaper applied, automatic=%s", automatic)
 
     def toggle_info(self):
         if self.info:
@@ -365,6 +176,8 @@ class Client:
             GLib.idle_add(self.fit_info)
 
     def show_wallpaper_info(self):
+        if self.applied_id is None:
+            return
         if self.info:
             self.info.present()
             return
@@ -372,7 +185,7 @@ class Client:
             self.card_display = card_display()
         self.info = window = Gtk.Window()
         window.set_screen(self.card_display.get_default_screen())
-        self.info.set_icon_from_file(str(ICON))
+        self.info.set_icon(icon(64))
         self.info.set_default_size(565, -1)
 
         def closed(*_):
@@ -422,7 +235,7 @@ class Client:
         header.set_has_subtitle(False)
         header.set_custom_title(Gtk.Box())
         header.get_style_context().add_provider(css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
-        mark = GdkPixbuf.Pixbuf.new_from_file_at_scale(str(ICON), 30, 30, True)
+        mark = icon(30)
         header.pack_start(Gtk.Image.new_from_pixbuf(mark))
         brand = Gtk.Label(label=APP_NAME, name="brand")
         brand.get_style_context().add_provider(css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
@@ -511,12 +324,17 @@ class Client:
 
         GLib.timeout_add(500, check)
 
-    def start_shortcut(self):
+    def unbind(self):
+        if self.shortcut:
+            self.shortcut.stop()
+        self.model.library.set_preference("portal_shortcut", "0")
+
+    def start_shortcut(self, key=None):
         from .portal import PortalShortcut
 
         if self.shortcut is None:
             try:
-                bus = register_shortcut_bus(self.directory)
+                bus = Gio.bus_get_sync(Gio.BusType.SESSION) if is_snap() else register_shortcut_bus(self.directory)
             except (OSError, GLib.Error):
                 logging.warning("Could not register the gallery shortcut", exc_info=True)
                 self.send("shortcut", trigger="", pending=False)
@@ -551,21 +369,37 @@ class GalleryTray(UbuntuTray):
 
 
 def main():
+    from ...desktop import enable_first_login, new_install
+
     parser = argparse.ArgumentParser(description=TITLE)
-    parser.add_argument("--data-dir", type=Path, required=True)
+    parser.add_argument("--data-dir", type=Path, default=data_directory() if is_snap() else None, required=not is_snap())
     parser.add_argument("--shortcut", action="store_true")
+    parser.add_argument("--startup", action="store_true")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO)
     GLib.set_prgname("atlas-of-images")
     GLib.set_application_name(TITLE)
     Gdk.set_program_class(APP_NAME)
     set_process_name()
-    session = SnapSession.register(args.data_dir, False)
+    session = SnapSession.register(args.data_dir, args.startup)
     if session is None:
         return
+    fresh = new_install(args.data_dir, args.startup)
+    if fresh and is_snap():
+        try:
+            enable_first_login(args.data_dir, ubuntu_session=session)
+        except OSError:
+            logging.warning("Could not enable sign-in launch", exc_info=True)
     client = Client(args.data_dir)
-    client.attach(session, args.shortcut)
-    client.show_window()
+    client.attach(session, args.shortcut or is_snap())
+    if args.startup:
+        def ensure_access():
+            if not client.tray.ready.is_set():
+                client.show_window()
+            return False
+        GLib.timeout_add(3500, ensure_access)
+    else:
+        client.show_window()
     GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, signal.SIGTERM, client.quit)
     Gtk.main()
 

@@ -26,9 +26,9 @@ try {
 
     if ($IdentityName -or $Publisher -or $PublisherDisplayName) {
         if (!$IdentityName -or !$Publisher -or !$PublisherDisplayName) { throw 'Incomplete Store identity.' }
-        & $Python -c "from wallpaper_atlas import collection as c; c.refresh(c.BUNDLED.parent, None); print('Verified catalog records:', len(c.read(c.BUNDLED)['records']))"
-        if ($LASTEXITCODE) { throw 'Could not verify the public catalog.' }
     }
+    & $Python -c "from wallpaper_atlas import collection as c; c.refresh(c.BUNDLED.parent, None); print('Verified catalog records:', len(c.read(c.BUNDLED)['records']))"
+    if ($LASTEXITCODE) { throw 'Could not verify the public catalog.' }
 
     $build = New-Item -ItemType Directory -Force -Path 'build\windows'
     $dist = New-Item -ItemType Directory -Force -Path 'dist'
@@ -67,6 +67,26 @@ VSVersionInfo(
     if ($LASTEXITCODE -ne 0) { throw 'PyInstaller failed.' }
 
     $layout = Join-Path $stage.FullName 'AtlasOfImages'
+    $runtime = Join-Path $layout '_internal'
+    $assets = New-Item -ItemType Directory -Force -Path (Join-Path $runtime 'wallpaper_atlas/assets/gallery')
+    foreach ($asset in 'atlas.js','native.js','labels.js','atlas.css','index.html') {
+        Copy-Item -LiteralPath "docs/design/prototype/$asset" -Destination $assets.FullName
+    }
+    $sdk = Join-Path $stage.FullName 'WebView2.zip'
+    $version = '1.0.4402.50'
+    Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/$version/microsoft.web.webview2.$version.nupkg" -OutFile $sdk
+    if ((Get-FileHash $sdk -Algorithm SHA256).Hash -ne 'ce932a5fc2e49a050839434eec3d31f8ff0b7cb8e2ffcc79cb541b256f4b1f2b') {
+        throw 'Unexpected WebView2 SDK digest.'
+    }
+    $unpacked = Join-Path $stage.FullName 'WebView2'
+    Expand-Archive -LiteralPath $sdk -DestinationPath $unpacked
+    foreach ($dll in 'Core','WinForms') {
+        Copy-Item "$unpacked/lib/net462/Microsoft.Web.WebView2.$dll.dll" -Destination $runtime
+    }
+    Copy-Item "$unpacked/runtimes/win-x64/native/WebView2Loader.dll" -Destination $runtime
+    foreach ($name in 'LICENSE','NOTICE') {
+        Copy-Item "$unpacked/$name.txt" -Destination "$layout/WebView2-$name.txt"
+    }
     if ($IdentityName -and !(Test-Path (Join-Path $layout '_internal/wallpaper_atlas/assets/collection.json'))) {
         throw 'The Store layout is missing its catalog.'
     }

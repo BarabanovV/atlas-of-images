@@ -62,7 +62,8 @@ class UbuntuTray:
                            else self.desktop.strings[label])
         self.items["favorite"].set_sensitive(self.desktop.applied_id is not None and not self.desktop.busy)
         self.items["tray_next"].set_sensitive(not self.desktop.busy)
-        self.items["exclude"].set_sensitive(not self.desktop.busy)
+        self.items["exclude"].set_sensitive(self.desktop.applied_id is not None and not self.desktop.busy)
+        self.items["tray_about"].set_sensitive(self.desktop.applied_id is not None)
 
     def stop(self):
         self.ready.clear()

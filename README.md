@@ -1,13 +1,19 @@
 # Atlas of Images
 
-Explore a growing collection of paintings from around the world and images of space on your desktop. Choose a theme, browse the catalog or let Atlas change the wallpaper on a timer. Open the image card to learn about the work and visit its source.
+Explore paintings, photography and space imagery on your desktop. Browse the catalog at your own pace or let Atlas change the wallpaper on a timer. Open the image card to learn about the work and visit its source.
 
 ## Install Atlas of Images
 
 - **Windows x64:** Open [Atlas of Images in Microsoft Store](https://apps.microsoft.com/detail/9P7H7DM38NGN), select **Install**, then open Atlas from Start.
 - **Ubuntu GNOME amd64:** Install [Atlas of Images from the Snap Store](https://snapcraft.io/atlas-of-images) or run `sudo snap install atlas-of-images`.
 
-Open **Settings → Categories** to choose what you see. Pick an interval in **Settings**, then start rotation in the main window. To change the interface language, use **Settings → Language**. For development, see the [Windows](#windows-source-preview) and [Ubuntu](#run-on-ubuntu-gnome) source instructions below.
+## Getting started with 0.4
+
+- Open **Catalog** to browse thumbnails, filter by section or explore a thematic collection. Select a work to see its details and choose **Set wallpaper**.
+- Open **Auto rotation** to choose categories or build a personal list with **Add to my selection**. Pick an interval and start rotation. Favorites can appear more often. Excluded works stay out of rotation.
+- Open **Settings** to choose a language, a background treatment and a shortcut for the information window.
+
+The 0.3 series uses **Settings → Categories**. Store updates can arrive at different times. Both versions use [one catalog](docs/photography.md#one-catalog). Photography appears in 0.4.
 
 ## What’s on my desktop?
 
@@ -15,13 +21,13 @@ The card shows the title, creator, date, and explanation where the source provid
 
 Browsing leaves the timer running. The countdown shows when the next change is due. While you browse, automatic changes leave your preview in place. Choose **Show current wallpaper** to return to the desktop image. **Set wallpaper** applies the visible preview and starts a full interval.
 
-In **Categories**, the entire collection turns on all sections and topics. A partially selected section stays on and shows how many topics are enabled. Turning off a topic within a whole section also excludes images tagged with that topic and others.
+The catalog filters only affect browsing. You can explore another section without changing what plays next. Open **Source and license** in a work's details to check the credit, source and reuse terms.
 
 On Ubuntu, the window opens centered on the primary display at 75% of its width and height. In Settings you can choose the display under the pointer instead.
 
 ## A bounded cache
 
-Atlas prepares up to two upcoming images while browsing and one during background rotation. The disk cache is limited to eight images and 250 MiB, with active files protected. It retains up to 100 browsing history entries separately from image files. If the connection drops, matching cached images can still be selected.
+Atlas keeps gallery thumbnails separate from the full-size image cache. The full-size cache is limited to eight images and 250 MiB, with active files protected. Atlas retains up to 100 browsing history entries separately from image files. If the connection drops, matching cached images can still be selected.
 
 Atlas keeps the full image in its original proportions on Windows and Ubuntu. In **Settings**, choose how to fill the space around it. **Glow** (the default) fades colors from the edges, **Gallery** adds a dark neutral surround, and **Blur** softly reflects the image. When the image fits the screen exactly, all three look the same.
 
@@ -35,11 +41,11 @@ The image cache caps the longest edge at 3840 pixels, without upscaling during c
 
 ## Image sources
 
-Atlas currently supports the Cleveland Museum of Art, a curated Museu Nacional d’Art de Catalunya selection via Wikimedia Commons, The Metropolitan Museum of Art, reviewed NASA Science images, and NASA Astronomy Picture of the Day. See [supported sources and planned additions](SOURCES.md) for available themes, credits, and reuse information.
+Atlas includes paintings from museums and Wikimedia Commons, reviewed NASA imagery and [photography from Wikimedia Commons](docs/photography.md) under CC BY 4.0 or CC0 1.0. See [supported sources](SOURCES.md) for available themes, credits and reuse information.
 
 ## Project structure
 
-- `wallpaper_atlas/` contains the shared catalog, network sources, SQLite library, image composition, CLI, and Tk interface.
+- `wallpaper_atlas/` contains the shared catalog, network sources, SQLite library, image composition, CLI, gallery controller and legacy Tk interface. Store builds use WebView2 on Windows and WebKitGTK on Ubuntu. The packaged gallery assets live under `docs/design/prototype/`. The source GUI command still opens Tk. See the [Ubuntu gallery guide](docs/design/ubuntu-gallery.md) for the development launcher.
 - `wallpaper_atlas/platforms/` selects the wallpaper backend. `windows/` contains Windows wallpaper, tray, and sign-in integration. `ubuntu/` contains the GNOME equivalents.
 - `packaging/windows/` contains Windows packaging. [BRAND.md](BRAND.md) documents the visual style.
 

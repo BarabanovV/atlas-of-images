@@ -41,10 +41,10 @@ let language = locales.includes(lang) ? lang : 'en';
 const local = (str) => str.split('|')[locales.indexOf(language)];
 const t = (key) => local(labels[key]);
 const normalize = (str) => str.toLocaleLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
-const imageURL = (item, large = false) =>
-  live && large
-    ? `atlas://preview/${item.id}?v=${retryToken}`
-    : (window.atlasMedia || {})[item.id] || item.image;
+const imageURL = (item, large = false) => {
+  if (live && profile.windows) return `https://atlas.invalid/${large ? 'preview' : 'thumb'}/${item.id}?v=${retryToken}`;
+  return live && large ? `atlas://preview/${item.id}?v=${retryToken}` : (window.atlasMedia || {})[item.id] || item.image;
+};
 function initial() {
   return {
     page: 'catalog',
@@ -185,11 +185,13 @@ function drawGrid() {
 }
 function player() {
   const item = work(state.current);
-  byId('player').innerHTML =
-    `<div class="now"><button data-action="desk" class="current-link" title="${t('returnCurrent')}">${picture(item)}
+  const now = item
+    ? `<div class="now"><button data-action="desk" class="current-link" title="${t('returnCurrent')}">${picture(item)}
     <span><small>${t('current')}</small><b>${local(item.title)}</b></span></button>
-    ${button('info', 'info', 'info', 'ico', 'aria-keyshortcuts="Control+Shift+I"')}</div>
-    <div class="transport">${button('previous', 'prev', 'previous', 'ico', state.previous.some((id) => id !== state.current && allowed(work(id))) ? '' : 'disabled')}
+    ${button('info', 'info', 'info', 'ico', 'aria-keyshortcuts="Control+Shift+I"')}</div>`
+    : `<div class="now">${button('catalog', 'chooseFirst', 'catalog')}</div>`;
+  byId('player').innerHTML = now +
+    `<div class="transport">${button('previous', 'prev', 'previous', 'ico', state.previous.some((id) => id !== state.current && allowed(work(id))) ? '' : 'disabled')}
     ${button('toggle', state.active ? 'pause' : 'play', state.active ? 'pause' : 'play', 'primary ico')}
     ${button('skip', 'changeNow', 'skip', 'change-now', pool().length ? '' : 'disabled')}</div>
     <button class="status" data-action="settings" title="${t('settings')}"><span>
@@ -216,7 +218,7 @@ function sourceBlock(w) {
 function aboutPanel(close) {
   const repository = 'https://github.com/BarabanovV/atlas-of-images';
   return `<div class="line"><h2 id="modal-heading">${t('about')}</h2>${close}</div>
-    ${mark}<p class="meta">${live ? '0.4.0 dev' : '0.4.0 · ' + t('preview')}</p>
+    ${mark}<p class="meta">${live ? esc(window.atlasClient.appVersion || '0.4.0 dev') : '0.4.0 · ' + t('preview')}</p>
     <p class="copy">${t('description')}</p>
     <dl><dt>${t('developer')}</dt><dd>Vladimir Barabanov</dd>
     ${live ? `<dt>${t('catalogVersion')}</dt><dd>${esc(window.atlasClient.version)}</dd>` : ''}
@@ -241,7 +243,7 @@ function detail() {
     mine = state.mine.has(w.id);
   return `<div class="wrap"><div class="line">
     ${single ? button('back', state.origin, 'arrow') : `<h1>${t('desk')}</h1>`}
-    ${!same ? button('returnCurrent', 'returnCurrent', 'desk', 'outline') : ''}</div>
+    ${!same && state.current ? button('returnCurrent', 'returnCurrent', 'desk', 'outline') : ''}</div>
     <div class="detail"><div class="art"><div class="wall ${state.style}" style="--surround:url('${imageURL(w)}')">
       <img alt="${local(w.title)}" src="${imageURL(w, true)}" id="large-image">
       ${canBrowse ? button('prevArt', 'prevArt', 'prev', 'art-arrow ico', 'aria-keyshortcuts="ArrowLeft"') + button('nextArt', 'nextArt', 'next', 'art-arrow ico', 'aria-keyshortcuts="ArrowRight"') : ''}</div>
@@ -274,7 +276,7 @@ function settings() {
     `<label class="set">${t(key)}<select id="${key}">${values
       .map((v) => `<option value="${v}" ${selected === v ? 'selected' : ''}>${format(v)}</option>`)
       .join('')}</select></label>`;
-  const w = work(state.current);
+  const w = work(state.current) || works[0];
   return `<div class="wrap settings"><h1>${t('settings')}</h1>
     <div class="set"><span>${t('from')}</span><div class="tabs">${['bySection', 'mine']
       .map((k) =>
@@ -469,7 +471,7 @@ function resetFilters() {
   state.query = '';
 }
 function navigate(page) {
-  if (page === 'desk') state.preview = state.current;
+  if (page === 'desk') state.preview = state.current || works[0].id;
   if (['catalog', 'favorites'].includes(page)) resetFilters();
   state.page = page;
   render();
@@ -663,6 +665,10 @@ document.addEventListener('change', (event) => {
   const el = event.target;
   if (live && ['domain', 'topic'].includes(el.name)) {
     updateCategories(el);
+    return;
+  }
+  if (live && el.id === 'startup') {
+    send('startup', { enabled: el.checked });
     return;
   }
   if (live && el.id === 'follow') {

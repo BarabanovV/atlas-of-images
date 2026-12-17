@@ -6,4 +6,4 @@ export PYTHONPATH="$SNAP/app:$SNAP/usr/lib/python3.14:$SNAP/usr/lib/python3.14/l
 export TCL_LIBRARY="$SNAP/usr/share/tcltk/tcl8.6" TK_LIBRARY="$SNAP/usr/share/tcltk/tk8.6"
 export XDG_DATA_HOME="$SNAP_USER_COMMON/data"
 export ATLAS_SNAP=1
-exec "$SNAP_DESKTOP_RUNTIME/usr/bin/python3" -P -m wallpaper_atlas gui "$@"
+exec "$SNAP_DESKTOP_RUNTIME/usr/bin/python3" -P -m wallpaper_atlas.platforms.ubuntu.gallery "$@"

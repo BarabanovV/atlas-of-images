@@ -1,9 +1,9 @@
 name: atlas-of-images
 version: '@VERSION@'
 title: Atlas of Images
-summary: Explore paintings from around the world and images of space
+summary: Browse art, photography and space and set desktop wallpapers
 description: |
-  Discover paintings from around the world and images of space on your
+  Browse paintings, photographs and space images in a gallery on your
   Ubuntu GNOME desktop. The catalog keeps growing as new works are added.
 
   Choose your favorite themes, save favorites and hide images you prefer
@@ -19,11 +19,22 @@ base: core26
 architectures: [amd64]
 grade: stable
 confinement: strict
+layout:
+  /usr/libexec/glycin-loaders:
+    bind: $SNAP/gnome-platform/usr/libexec/glycin-loaders
+  /usr/lib/x86_64-linux-gnu/webkit2gtk-4.1:
+    bind: $SNAP/gnome-platform/usr/lib/x86_64-linux-gnu/webkit2gtk-4.1
 environment:
+  WEBKIT_DISABLE_DMABUF_RENDERER: '1'
+  WEBKIT_DISABLE_COMPOSITING_MODE: '1'
   SNAP_DESKTOP_RUNTIME: $SNAP/gnome-platform
   GTK_USE_PORTAL: '1'
   LD_LIBRARY_PATH: $SNAP/usr/lib/x86_64-linux-gnu
 plugs:
+  gpu-2604:
+    interface: content
+    target: $SNAP/gpu-2604
+    default-provider: mesa-2604
   gnome-core26:
     interface: content
     target: $SNAP/gnome-platform
@@ -32,4 +43,4 @@ apps:
   atlas-of-images:
     command: bin/atlas
     autostart: atlas-of-images.desktop
-    plugs: [desktop, desktop-legacy, x11, wayland, network, gsettings, unity7, gnome-core26]
+    plugs: [desktop, desktop-legacy, x11, wayland, network, gsettings, unity7, gnome-core26, opengl, gpu-2604]
