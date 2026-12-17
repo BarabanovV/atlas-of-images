@@ -3,13 +3,14 @@ from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from PIL import Image
 
 from test_collection import sample
 from wallpaper_atlas import collection
 from wallpaper_atlas.gallery import Gallery, thumbnail, thumbnail_url
+from wallpaper_atlas.gallery_controller import GalleryController
 from wallpaper_atlas.library import Library
 
 
@@ -35,6 +36,32 @@ class GalleryTests(TestCase):
         self.addCleanup(loader.stop)
         self.gallery = Gallery(self.directory)
         self.addCleanup(self.gallery.library.close)
+
+    def test_first_launch_and_restored_timer(self):
+        fresh = self.directory / "fresh"
+        fresh.mkdir()
+        client = GalleryController(fresh, Mock())
+        self.addCleanup(client.shutdown)
+        client.later = Mock(return_value=0)
+        client.change = Mock()
+        self.assertIsNone(client.model.profile()["current"])
+        client.initialize()
+        client.change.assert_not_called()
+        client.model.auto = True
+        client.initialize()
+        client.change.assert_called_once_with(automatic=True)
+
+        restored = GalleryController(self.directory, Mock())
+        self.addCleanup(restored.shutdown)
+        restored.later = Mock(return_value=0)
+        restored.change = Mock()
+        restored.initialize()
+        restored.later.assert_any_call(300000, restored.automatic)
+        restored.change.assert_not_called()
+        restored.handle({"action": "apply", "id": "2"})
+        restored.change.assert_not_called()
+        restored.handle({"action": "apply", "id": "1"})
+        restored.change.assert_called_once_with(1, previous=False)
 
     def test_existing_profile_does_not_expand_on_open(self):
         model = self.gallery
