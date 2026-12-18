@@ -1,8 +1,8 @@
 {
-  "sha256": "441b2bf4160d2e9ec9a10b619014744ff076b26369b0fc5a6d2083605177d227",
+  "sha256": "742dcd53e2d3a5445bf32f6504d8b71f960919fbaee1555dded48c747a728d2e",
   "catalog": {
     "rules_version": 1,
-    "data_version": "2026-12-17.1",
+    "data_version": "2026-12-18.1",
     "categories": {
       "all": {
         "en": "All",
@@ -73017,6 +73017,9 @@
     "thematic_collections": {
       "painting": [
         "christmas"
+      ],
+      "photography": [
+        "christmas"
       ]
     },
     "additional_sections": {
@@ -90677,6 +90680,4641 @@
                 "id": "photo-landscape"
               }
             ]
+          }
+        },
+        {
+          "creation_date": "2022",
+          "creators": [
+            "Pekka Vyhtinen"
+          ],
+          "credit_line": "Pekka Vyhtinen / Helsingin kaupunginmuseo",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Festive lights illuminate the snowy tram tracks on Aleksanterinkatu in Helsinki."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Les garlandes il·luminen les vies nevades del tramvia a Aleksanterinkatu, Hèlsinki.",
+                "translation_source_hash": "a6f44383be19827e0164362308a5a516f645db7384909c2c4ad9c776aad7c0e7"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Las guirnaldas iluminan las vías nevadas del tranvía en Aleksanterinkatu, Helsinki.",
+                "translation_source_hash": "a6f44383be19827e0164362308a5a516f645db7384909c2c4ad9c776aad7c0e7"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Гирлянды освещают заснеженные трамвайные пути на улице Алексантеринкату в Хельсинки.",
+                "translation_source_hash": "a6f44383be19827e0164362308a5a516f645db7384909c2c4ad9c776aad7c0e7"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3280,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Loskaa_joulukadulla_2022_(202311;%2BG71854).jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "Helsinki City Museum · 202311; G71854",
+                "https://www.wikidata.org/wiki/Q126048156",
+                "https://finna.fi/Record/hkm.1c674cee-693b-4231-b7cb-bd17eb48334e",
+                "CC BY 4.0 -merkinnällä varustetut kuvat ovat vapaasti ladattavissa ja käytettävissä, kunhan mainitset kuvaajan/tekijän nimen (jos tiedossa) ja Helsingin kaupunginmuseon.\n\nKuvan käyttäjällä on vastuu tekijänoikeuksien ja yksityisyyden suojan kunnioittamisesta. Esimerkiksi henkilökuvien käyttö markkinoinnissa ja/tai mainonnassa on kielletty ilman kuvassa olevan henkilön suostumusta. Tarkemmat lisenssiehdot löytyvät Creative Commons -lisenssisivulta."
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "86ba8e067d836f776348b075000f0c4d95f870f66ef9bf157e033de4ff0e4af3",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Loskaa_joulukadulla_2022_%28202311%3B%2BG71854%29.jpg",
+            "width": 4928
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "185376678",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Loskaa_joulukadulla_2022_(202311;%2BG71854).jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Snow on Christmas Street"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Neu al carrer de Nadal",
+                "translation_source_hash": "69530db9c237bfad06bde4c888af518d0f5763d344299712d7e771a0e83c392b"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Nieve en la calle de la Navidad",
+                "translation_source_hash": "69530db9c237bfad06bde4c888af518d0f5763d344299712d7e771a0e83c392b"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Снег на рождественской улице",
+                "translation_source_hash": "69530db9c237bfad06bde4c888af518d0f5763d344299712d7e771a0e83c392b"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2025",
+          "creators": [
+            "Donald Olszewski"
+          ],
+          "credit_line": "Donald Olszewski",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "The patterned cap of a Christmas bauble comes into focus against blurred lights."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "El casquet gravat d’una bola de Nadal destaca sobre els llums desenfocats.",
+                "translation_source_hash": "54fa220be44f39d122f66205c56f7bd57c35fdcc19fdb02ca419d626e84f1fc4"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "El remate labrado de una bola de Navidad destaca sobre las luces desenfocadas.",
+                "translation_source_hash": "54fa220be44f39d122f66205c56f7bd57c35fdcc19fdb02ca419d626e84f1fc4"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "На переднем плане виден узор на колпачке ёлочного шара. Позади мерцает гирлянда.",
+                "translation_source_hash": "54fa220be44f39d122f66205c56f7bd57c35fdcc19fdb02ca419d626e84f1fc4"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-macro"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 4919,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Christmas_Ball_Ornament.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "Donald A Olszewski",
+                "DAO",
+                "https://www.flickr.com/photos/186499581@N05/54992122014/"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "e5aeb8535b6d85692f28fb45c649dca2600008842a85ac2558d1ba653663a73d",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Christmas_Ball_Ornament.jpg",
+            "width": 7375
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "182040334",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Christmas_Ball_Ornament.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Silver bauble"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Bola de plata",
+                "translation_source_hash": "50e3e8d94bfb1dbe41e098b39ea979152c263b1dca834b19bea868fea1a3fb05"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Bola de plata",
+                "translation_source_hash": "50e3e8d94bfb1dbe41e098b39ea979152c263b1dca834b19bea868fea1a3fb05"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Серебряный шар",
+                "translation_source_hash": "50e3e8d94bfb1dbe41e098b39ea979152c263b1dca834b19bea868fea1a3fb05"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2025",
+          "creators": [
+            "MichalPL"
+          ],
+          "credit_line": "MichalPL",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Pink fireworks lit up the clock tower in the first minutes of 2025."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Esclats de color rosa van il·luminar la torre del rellotge els primers minuts del 2025.",
+                "translation_source_hash": "69f4fc1c246fe7bfdf2fd5d68bd4d2b27c0b1690a94fb372327147ed80399407"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Destellos rosados iluminaron la torre del reloj en los primeros minutos de 2025.",
+                "translation_source_hash": "69f4fc1c246fe7bfdf2fd5d68bd4d2b27c0b1690a94fb372327147ed80399407"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Розовые вспышки осветили башню с часами вскоре после наступления 2025 года.",
+                "translation_source_hash": "69f4fc1c246fe7bfdf2fd5d68bd4d2b27c0b1690a94fb372327147ed80399407"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3000,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:New_Year%27s_fireworks_in_Gliwice,_Silesian_Voivodeship,_Poland,_December_2024_January_2025_(9).jpg",
+              "license_id": "CC0-1.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/Special:Contributions/MichalPL"
+              ],
+              "status": "CC0-1.0",
+              "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "sha256": "b2a41fb129613e15af1a19df06dd55725d2d893492e573859795b63980497f7f",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/New_Year%27s_fireworks_in_Gliwice%2C_Silesian_Voivodeship%2C_Poland%2C_December_2024_January_2025_%289%29.jpg",
+            "width": 4000
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "157475371",
+          "record_url": "https://commons.wikimedia.org/wiki/File:New_Year%27s_fireworks_in_Gliwice,_Silesian_Voivodeship,_Poland,_December_2024_January_2025_(9).jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            },
+            {
+              "id": "new-year"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Midnight in Gliwice"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Mitjanit a Gliwice",
+                "translation_source_hash": "98fd09952f3e068f0b8b3fd19b9bb03e8ef8b4960bce8763df88b7d88dbf530e"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Medianoche en Gliwice",
+                "translation_source_hash": "98fd09952f3e068f0b8b3fd19b9bb03e8ef8b4960bce8763df88b7d88dbf530e"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Полночь в Гливице",
+                "translation_source_hash": "98fd09952f3e068f0b8b3fd19b9bb03e8ef8b4960bce8763df88b7d88dbf530e"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2024",
+          "creators": [
+            "KaiBorgeest"
+          ],
+          "credit_line": "KaiBorgeest",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Tree branches frame a Christmas market in southern Hamburg."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Les branques emmarquen un mercat de Nadal al sud d’Hamburg.",
+                "translation_source_hash": "5e52f9a9b6a74ab18d89aa095807fda1989f2a4391165032a1e69af4ae3f9194"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Las ramas enmarcan un mercado navideño del sur de Hamburgo.",
+                "translation_source_hash": "5e52f9a9b6a74ab18d89aa095807fda1989f2a4391165032a1e69af4ae3f9194"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Ветви деревьев обрамляют рождественскую ярмарку на юге Гамбурга.",
+                "translation_source_hash": "5e52f9a9b6a74ab18d89aa095807fda1989f2a4391165032a1e69af4ae3f9194"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 4000,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Hamburg_Harburg_Town_Hall_Christmas.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "K. Borgeest",
+                "https://commons.wikimedia.org/wiki/User:KaiBorgeest"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "0e58fb8bb373026394a6d54209628e1b8fb38cef55ead61b1cfe56e298eecf96",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Hamburg_Harburg_Town_Hall_Christmas.jpg",
+            "width": 6000
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "175391703",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Hamburg_Harburg_Town_Hall_Christmas.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "At Harburg Town Hall"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Vora l’ajuntament de Harburg",
+                "translation_source_hash": "2b7c1ac6360cf54843780927edb62d9df237d5a577b7839aaa3882c2dc909abd"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Junto al ayuntamiento de Harburg",
+                "translation_source_hash": "2b7c1ac6360cf54843780927edb62d9df237d5a577b7839aaa3882c2dc909abd"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "У ратуши Харбурга",
+                "translation_source_hash": "2b7c1ac6360cf54843780927edb62d9df237d5a577b7839aaa3882c2dc909abd"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2021",
+          "creators": [
+            "Mikael Häggström, M.D."
+          ],
+          "credit_line": "Mikael Häggström, M.D.",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "A tabby cat nestles among the branches of an artificial Christmas tree."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Un gat tigrat s’arrauleix entre les branques d’un arbre de Nadal artificial.",
+                "translation_source_hash": "3c8657c6cc49ad71161017ae6cc094dbe123307355448d07c03b5a11c9e3a4d7"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Un gato atigrado se acomoda entre las ramas de un árbol de Navidad artificial.",
+                "translation_source_hash": "3c8657c6cc49ad71161017ae6cc094dbe123307355448d07c03b5a11c9e3a4d7"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Полосатый кот устроился среди ветвей искусственной ёлки.",
+                "translation_source_hash": "3c8657c6cc49ad71161017ae6cc094dbe123307355448d07c03b5a11c9e3a4d7"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-wildlife"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3024,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Tabby_cat_in_Christmas_tree.jpg",
+              "license_id": "CC0-1.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:Mikael_H%C3%A4ggstr%C3%B6m"
+              ],
+              "status": "CC0-1.0",
+              "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "sha256": "697d8fb5b8c0f50c27f19e007decd8c01bbbb46bd2e7c9d175fd8084f4e3dce3",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Tabby_cat_in_Christmas_tree.jpg",
+            "width": 4032
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "121721840",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Tabby_cat_in_Christmas_tree.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            },
+            {
+              "id": "christmas-at-home"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Gizmo in the Christmas tree"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Gizmo a l’arbre de Nadal",
+                "translation_source_hash": "a8aa23953cf4a3447fb297cf8776e32a8b37cfecc2acb68424bb9ba2e0d966ac"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Gizmo en el árbol de Navidad",
+                "translation_source_hash": "a8aa23953cf4a3447fb297cf8776e32a8b37cfecc2acb68424bb9ba2e0d966ac"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Гизмо на ёлке",
+                "translation_source_hash": "a8aa23953cf4a3447fb297cf8776e32a8b37cfecc2acb68424bb9ba2e0d966ac"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2023",
+          "creators": [
+            "Flocci Nivis"
+          ],
+          "credit_line": "Flocci Nivis",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "In Nuremberg, golden lights trace bare branches beside St Lawrence’s Church."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "A Nuremberg, els llums daurats dibuixen les branques nues vora l’església de Sant Llorenç.",
+                "translation_source_hash": "bc0cef035061871b87ed48cdddff3c4444dcf4aa728209331a40baecfe14311e"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "En Núremberg, las luces doradas dibujan las ramas desnudas junto a la iglesia de San Lorenzo.",
+                "translation_source_hash": "bc0cef035061871b87ed48cdddff3c4444dcf4aa728209331a40baecfe14311e"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "В Нюрнберге золотистые огни повторяют рисунок голых ветвей у церкви Святого Лаврентия.",
+                "translation_source_hash": "bc0cef035061871b87ed48cdddff3c4444dcf4aa728209331a40baecfe14311e"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 4016,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:20230106_Lorenzer_Platz_Nuremberg.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "Livia Rasp",
+                "https://commons.wikimedia.org/wiki/User:FlocciNivis"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "b1755daa9b04852f49b373401de3c041d64823e31c496e8d342ae9b5ddc0fab2",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/20230106_Lorenzer_Platz_Nuremberg.jpg",
+            "width": 6016
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "128319123",
+          "record_url": "https://commons.wikimedia.org/wiki/File:20230106_Lorenzer_Platz_Nuremberg.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Lights on Lorenzer Platz"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Llums a Lorenzer Platz",
+                "translation_source_hash": "96e5b948b38096f4ea3db986eb27fd567ca4fbfeb2f539ffafd6d48706ec02a8"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Luces en Lorenzer Platz",
+                "translation_source_hash": "96e5b948b38096f4ea3db986eb27fd567ca4fbfeb2f539ffafd6d48706ec02a8"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Огни на Лоренцер-Плац",
+                "translation_source_hash": "96e5b948b38096f4ea3db986eb27fd567ca4fbfeb2f539ffafd6d48706ec02a8"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2023",
+          "creators": [
+            "Silar"
+          ],
+          "credit_line": "Silar",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Street musicians play at the Christmas market in the old town of Bielsko-Biała."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Músics de carrer toquen al mercat de Nadal del nucli antic de Bielsko-Biała.",
+                "translation_source_hash": "2544aaa31f9d9b0d528c55ef8cb988f5eabaad2df0fe1a2c5ff65f959615cac9"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Músicos callejeros tocan en el mercado navideño del casco antiguo de Bielsko-Biała.",
+                "translation_source_hash": "2544aaa31f9d9b0d528c55ef8cb988f5eabaad2df0fe1a2c5ff65f959615cac9"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Уличные музыканты на рождественской ярмарке в старом городе Бельско-Бялы.",
+                "translation_source_hash": "2544aaa31f9d9b0d528c55ef8cb988f5eabaad2df0fe1a2c5ff65f959615cac9"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-life"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 2809,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:02023_0345_Old_Town_Square_Christmas_Market_2023_in_Bielsko-Bia%C5%82a.jpg",
+              "license_id": "CC0-1.0",
+              "notices": [],
+              "status": "CC0-1.0",
+              "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "sha256": "f3dcc8f89fff6b066b8cc8e198b549d64164ab58c525e190970de43afb68ad28",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/02023_0345_Old_Town_Square_Christmas_Market_2023_in_Bielsko-Bia%C5%82a.jpg",
+            "width": 4213
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "142197927",
+          "record_url": "https://commons.wikimedia.org/wiki/File:02023_0345_Old_Town_Square_Christmas_Market_2023_in_Bielsko-Bia%C5%82a.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Musicians at the winter market"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Músics al mercat d’hivern",
+                "translation_source_hash": "99fef96c7452b5847f9586f0079a9fe83a37bf4daeafc5d05a8473970a286d7a"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Músicos en el mercado de invierno",
+                "translation_source_hash": "99fef96c7452b5847f9586f0079a9fe83a37bf4daeafc5d05a8473970a286d7a"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Музыканты на зимней ярмарке",
+                "translation_source_hash": "99fef96c7452b5847f9586f0079a9fe83a37bf4daeafc5d05a8473970a286d7a"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2023",
+          "creators": [
+            "Simon Radchenko"
+          ],
+          "credit_line": "Simon Radchenko",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "A garland spans snow-covered Bergmannsgata in Norway."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Una garlanda travessa el carrer nevat de Bergmannsgata a Noruega.",
+                "translation_source_hash": "95dd4c0cf348367fb71f40b17e6761c96fb2f09dcac644118380832f82e99a05"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Una guirnalda cruza la calle nevada de Bergmannsgata en Noruega.",
+                "translation_source_hash": "95dd4c0cf348367fb71f40b17e6761c96fb2f09dcac644118380832f82e99a05"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Гирлянда над заснеженной улицей Бергманнсгата в Норвегии.",
+                "translation_source_hash": "95dd4c0cf348367fb71f40b17e6761c96fb2f09dcac644118380832f82e99a05"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 5792,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Christmas_in_R%C3%B8ros.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/Special:Contributions/Simon_Radchenko"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "5ad12cda18c42f65fd89b543a25492e0aca86de809a78425752d6aff26d8ef09",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Christmas_in_R%C3%B8ros.jpg",
+            "width": 8688
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "175262511",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Christmas_in_R%C3%B8ros.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Christmas evening in Røros"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Vespre de Nadal a Røros",
+                "translation_source_hash": "9821e566cd7d2def7aec80981ea162d0b79e4f9508b19cad4f4708f220d5b2bf"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Tarde de Navidad en Røros",
+                "translation_source_hash": "9821e566cd7d2def7aec80981ea162d0b79e4f9508b19cad4f4708f220d5b2bf"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Рождественский вечер в Рёрусе",
+                "translation_source_hash": "9821e566cd7d2def7aec80981ea162d0b79e4f9508b19cad4f4708f220d5b2bf"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2017",
+          "creators": [
+            "HG-Fotografie"
+          ],
+          "credit_line": "HG-Fotografie",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Two of four white candles burn on an evergreen wreath with pine cones."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Dues de les quatre espelmes blanques cremen en una corona de branques i pinyes.",
+                "translation_source_hash": "f69857fa4633c15e41b6415f1b1c26976979726e1e06580f393a268a268c07d6"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Dos de las cuatro velas blancas arden en una corona de ramas y piñas.",
+                "translation_source_hash": "f69857fa4633c15e41b6415f1b1c26976979726e1e06580f393a268a268c07d6"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Две из четырёх белых свечей горят на хвойном венке с шишками.",
+                "translation_source_hash": "f69857fa4633c15e41b6415f1b1c26976979726e1e06580f393a268a268c07d6"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-form"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3423,
+            "rights": {
+              "changes": [
+                "Original file, quality & actual resolution"
+              ],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Advent-3009556_1920.jpg",
+              "license_id": "CC0-1.0",
+              "notices": [
+                "https://pixabay.com/de/advent-2-kerzen-kerzenlicht-3009556/"
+              ],
+              "status": "CC0-1.0",
+              "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "sha256": "d32813ea5c1bdf113f4bd7b25a4774515923a9b9ef4012e7d23273c474933825",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Advent-3009556_1920.jpg",
+            "width": 5135
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "74555263",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Advent-3009556_1920.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "The second Advent candle"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "La segona espelma d’Advent",
+                "translation_source_hash": "48f2cd03353bc22b602bd80bd931bfa306a0bcc7c15d0a5458e8e4fc7c54cb53"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "La segunda vela de Adviento",
+                "translation_source_hash": "48f2cd03353bc22b602bd80bd931bfa306a0bcc7c15d0a5458e8e4fc7c54cb53"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Вторая свеча Адвента",
+                "translation_source_hash": "48f2cd03353bc22b602bd80bd931bfa306a0bcc7c15d0a5458e8e4fc7c54cb53"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2020",
+          "creators": [
+            "Leonhard Lenz"
+          ],
+          "credit_line": "Leonhard Lenz",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "New Year fireworks are reflected in the river in Berlin’s Spandau district on 1 January 2020."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Els focs de Cap d’Any es reflecteixen al riu al barri berlinès de Spandau l’1 de gener del 2020.",
+                "translation_source_hash": "351cc00fa72b5a58769f5bda3c6abe1523ef0f08ab4abbc5fd48fde735195e0a"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Los fuegos de Año Nuevo se reflejan en el río en el barrio berlinés de Spandau el 1 de enero de 2020.",
+                "translation_source_hash": "351cc00fa72b5a58769f5bda3c6abe1523ef0f08ab4abbc5fd48fde735195e0a"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "В берлинском Шпандау вспышки новогоднего салюта 2020 года отражаются в реке.",
+                "translation_source_hash": "351cc00fa72b5a58769f5bda3c6abe1523ef0f08ab4abbc5fd48fde735195e0a"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-landscape"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3896,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:New_Year_celebration_in_Berlin-Spandau_around_Havel_06.jpg",
+              "license_id": "CC0-1.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:GPSLeo"
+              ],
+              "status": "CC0-1.0",
+              "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "sha256": "28e26b33937f9fd2170c0bf43d0a086bee6cd054124dd6d068ea72181e95e863",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/3/31/New_Year_celebration_in_Berlin-Spandau_around_Havel_06.jpg",
+            "width": 5200
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "85533976",
+          "record_url": "https://commons.wikimedia.org/wiki/File:New_Year_celebration_in_Berlin-Spandau_around_Havel_06.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            },
+            {
+              "id": "new-year"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Fireworks over the Havel"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Focs artificials sobre el Havel",
+                "translation_source_hash": "4943985735af28d0dd40e901ebf9a4caf8cc876008555fb478d8c62592d29e9a"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Fuegos artificiales sobre el Havel",
+                "translation_source_hash": "4943985735af28d0dd40e901ebf9a4caf8cc876008555fb478d8c62592d29e9a"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Салют над Хафелем",
+                "translation_source_hash": "4943985735af28d0dd40e901ebf9a4caf8cc876008555fb478d8c62592d29e9a"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2025",
+          "creators": [
+            "Jorge Franganillo"
+          ],
+          "credit_line": "Jorge Franganillo",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Christmas market visitors stop at a hot food stall."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Els visitants del mercat de Nadal s’aturen en una parada de menjar calent.",
+                "translation_source_hash": "e0bb16fa1da76584266907aef9b5adb9bd1c67c03967a7815e856f7dddfbb3dc"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Los visitantes del mercado navideño se detienen en un puesto de comida caliente.",
+                "translation_source_hash": "e0bb16fa1da76584266907aef9b5adb9bd1c67c03967a7815e856f7dddfbb3dc"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Посетители рождественской ярмарки остановились у прилавка с горячей едой.",
+                "translation_source_hash": "e0bb16fa1da76584266907aef9b5adb9bd1c67c03967a7815e856f7dddfbb3dc"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-life"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3801,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Heidelberg_Weihnachtsmarkt_(55058224651).jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://www.flickr.com/people/46191841@N00",
+                "https://www.flickr.com/photos/franganillo/55058224651/"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "e3d9c51eadf53e03fdb85a1e734462a71da349e80638912d211be9b16578eaef",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Heidelberg_Weihnachtsmarkt_%2855058224651%29.jpg",
+            "width": 5701
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "182415816",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Heidelberg_Weihnachtsmarkt_(55058224651).jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "At a stall in Heidelberg"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "En una parada de Heidelberg",
+                "translation_source_hash": "43f9bd3bedc3e2d66ac98c6a7473b3ec91ddfbb98b344c4bdc0404f9466c7595"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "En un puesto de Heidelberg",
+                "translation_source_hash": "43f9bd3bedc3e2d66ac98c6a7473b3ec91ddfbb98b344c4bdc0404f9466c7595"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "У прилавка в Гейдельберге",
+                "translation_source_hash": "43f9bd3bedc3e2d66ac98c6a7473b3ec91ddfbb98b344c4bdc0404f9466c7595"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2026",
+          "creators": [
+            "B81161625"
+          ],
+          "credit_line": "B81161625",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "A long exposure turns the lights on a Christmas tree into crossing trails of colour."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Una exposició llarga converteix els llums de l’arbre en traços de colors que s’encreuen.",
+                "translation_source_hash": "3820f0719d7c7ca96663d40ac617ca2f24326f1711d2effadc3f1405bcf086e8"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Una exposición larga convierte las luces del árbol en trazos de colores que se cruzan.",
+                "translation_source_hash": "3820f0719d7c7ca96663d40ac617ca2f24326f1711d2effadc3f1405bcf086e8"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "При длинной выдержке огоньки ёлки превратились в пересекающиеся цветные линии.",
+                "translation_source_hash": "3820f0719d7c7ca96663d40ac617ca2f24326f1711d2effadc3f1405bcf086e8"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-form"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3456,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Long_Exposure_%22Neon_Nexus%22.jpg",
+              "license_id": "CC0-1.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:B81161625"
+              ],
+              "status": "CC0-1.0",
+              "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "sha256": "776d12de597a105bfaf0b2c7320a24d8d2b8904b8baf842e78401f91572d72dd",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Long_Exposure_%22Neon_Nexus%22.jpg",
+            "width": 4608
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "203385784",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Long_Exposure_%22Neon_Nexus%22.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Christmas tree light trails"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Rastres de llum de l’arbre de Nadal",
+                "translation_source_hash": "78c794f7203dbbd0929e714af1b94ff0adafe6b4afcdc135b9908e070f3b8475"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Estelas de luz del árbol de Navidad",
+                "translation_source_hash": "78c794f7203dbbd0929e714af1b94ff0adafe6b4afcdc135b9908e070f3b8475"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Как светится ёлка",
+                "translation_source_hash": "78c794f7203dbbd0929e714af1b94ff0adafe6b4afcdc135b9908e070f3b8475"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2024",
+          "creators": [
+            "Nheyob"
+          ],
+          "credit_line": "Nheyob",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Christmas decorations in Saint Rose Church in Perrysburg, Ohio, seen from the choir loft."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Vista des del cor de la decoració nadalenca de l’església de Santa Rosa a Perrysburg, Ohio.",
+                "translation_source_hash": "592cc72181e8494313996ce8d875832bf81b2d7df3baf9b945aea295dd24b138"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Vista desde el coro de la decoración navideña de la iglesia de Santa Rosa en Perrysburg, Ohio.",
+                "translation_source_hash": "592cc72181e8494313996ce8d875832bf81b2d7df3baf9b945aea295dd24b138"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Вид с хоров на рождественское убранство церкви Святой Розы в Перрисберге, штат Огайо.",
+                "translation_source_hash": "592cc72181e8494313996ce8d875832bf81b2d7df3baf9b945aea295dd24b138"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3881,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Saint_Rose_Church_(Perrysburg,_Ohio)_-_nave_with_Christmas_decoration_viewed_from_the_loft.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "0c291582c6dc9089684ea66d3ddfebcd5c5bc19a89115ea9f1b99549124695b9",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Saint_Rose_Church_%28Perrysburg%2C_Ohio%29_-_nave_with_Christmas_decoration_viewed_from_the_loft.jpg",
+            "width": 5819
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "143571916",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Saint_Rose_Church_(Perrysburg,_Ohio)_-_nave_with_Christmas_decoration_viewed_from_the_loft.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Christmas trees by the altar"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Arbres de Nadal vora l’altar",
+                "translation_source_hash": "b8c014f9a17e6cdaee83f8876d865f507c04fd2371180135da6011dc6df70e6d"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Árboles de Navidad junto al altar",
+                "translation_source_hash": "b8c014f9a17e6cdaee83f8876d865f507c04fd2371180135da6011dc6df70e6d"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Ёлки по сторонам алтаря",
+                "translation_source_hash": "b8c014f9a17e6cdaee83f8876d865f507c04fd2371180135da6011dc6df70e6d"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2023",
+          "creators": [
+            "Enric"
+          ],
+          "credit_line": "Enric",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Visitors can walk through a giant bauble at Barcelona’s Christmas market."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Els visitants del mercat de Nadal de Barcelona poden travessar una bola gegant.",
+                "translation_source_hash": "f78940d422ea16b2fbedf4568c36b70b7a7b110f7f36a33d8f2dd0f420fa4d54"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Los visitantes del mercado de Navidad de Barcelona pueden atravesar una bola gigante.",
+                "translation_source_hash": "f78940d422ea16b2fbedf4568c36b70b7a7b110f7f36a33d8f2dd0f420fa4d54"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "На рождественской ярмарке Барселоны можно пройти сквозь гигантский ёлочный шар.",
+                "translation_source_hash": "f78940d422ea16b2fbedf4568c36b70b7a7b110f7f36a33d8f2dd0f420fa4d54"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 2784,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:601_Mercat_de_Nadal_al_Port_Vell,_moll_de_la_Fusta_(Barcelona),_bola_de_llum.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:Enric"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "56de29d855b58341695f747e22e1903c8a7c19a557c119b131aaaba66a4a02a7",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/601_Mercat_de_Nadal_al_Port_Vell%2C_moll_de_la_Fusta_%28Barcelona%29%2C_bola_de_llum.jpg",
+            "width": 4160
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "159039478",
+          "record_url": "https://commons.wikimedia.org/wiki/File:601_Mercat_de_Nadal_al_Port_Vell,_moll_de_la_Fusta_(Barcelona),_bola_de_llum.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "A glowing bauble at Port Vell"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Una bola de llum al Port Vell",
+                "translation_source_hash": "3cbfcf6555d926b0922dec63070cee3ebcef79c2c1c671a0c8cca2f82e28221e"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Una bola de luz en el Port Vell",
+                "translation_source_hash": "3cbfcf6555d926b0922dec63070cee3ebcef79c2c1c671a0c8cca2f82e28221e"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Светящийся шар в Старом порту",
+                "translation_source_hash": "3cbfcf6555d926b0922dec63070cee3ebcef79c2c1c671a0c8cca2f82e28221e"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2023",
+          "creators": [
+            "Sunny365days"
+          ],
+          "credit_line": "Sunny365days",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Shaped cookies coated in white icing lie on a baking tray."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Galetes de diverses formes cobertes de glaça blanca en una safata de forn.",
+                "translation_source_hash": "e01e5988ec0d1fa1d8a421af3901eed1d922ab6fd3bde9819629b27d7b47ea17"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Galletas de distintas formas cubiertas de glaseado blanco sobre una bandeja de horno.",
+                "translation_source_hash": "e01e5988ec0d1fa1d8a421af3901eed1d922ab6fd3bde9819629b27d7b47ea17"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Фигурное печенье в белой глазури разложено на противне.",
+                "translation_source_hash": "e01e5988ec0d1fa1d8a421af3901eed1d922ab6fd3bde9819629b27d7b47ea17"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-life"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 4000,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Christmas_Cookies_IMG_0325_01.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:Sunny365days"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "db1fca37f1c14207be08f627da426b6789e914d32645802dcfda29b9dd65b6df",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Christmas_Cookies_IMG_0325_01.jpg",
+            "width": 6000
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "157249017",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Christmas_Cookies_IMG_0325_01.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            },
+            {
+              "id": "christmas-at-home"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Christmas cookies with sprinkles"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Galetes de Nadal amb fideus de colors",
+                "translation_source_hash": "0686651d50e7da7dcdc011b114f569a68d3ed81f0e517614aaeceb2111abb662"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Galletas de Navidad con virutas de colores",
+                "translation_source_hash": "0686651d50e7da7dcdc011b114f569a68d3ed81f0e517614aaeceb2111abb662"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Печенье с цветной посыпкой",
+                "translation_source_hash": "0686651d50e7da7dcdc011b114f569a68d3ed81f0e517614aaeceb2111abb662"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2023",
+          "creators": [
+            "Krzysztof Popławski"
+          ],
+          "credit_line": "Krzysztof Popławski",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Snowflake lights reflect on the wet square outside Sosnowiec Główny station."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Llums en forma de flocs de neu es reflecteixen a la plaça mullada davant de l’estació de Sosnowiec Główny.",
+                "translation_source_hash": "0577359db3ffeb6bf0adfd68b40a7b7de8de15507396e4f3e5ddee772e75178a"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Luces en forma de copos de nieve se reflejan en la plaza mojada frente a la estación de Sosnowiec Główny.",
+                "translation_source_hash": "0577359db3ffeb6bf0adfd68b40a7b7de8de15507396e4f3e5ddee772e75178a"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Огни в форме снежинок отражаются на мокрой площади перед вокзалом Сосновец-Главный.",
+                "translation_source_hash": "0577359db3ffeb6bf0adfd68b40a7b7de8de15507396e4f3e5ddee772e75178a"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 4672,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:January_Uprising_Square_and_Sosnowiec_G%C5%82%C3%B3wny_Train_Station_at_night_with_winter_illumination.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "© Krzysztof Popławski",
+                "https://commons.wikimedia.org/wiki/User:KrzysztofPoplawski",
+                "I, the copyright holder of this work, hereby publish it under the following license:"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "9c14829dfc1cbcacd94d1dbadd00752090eb6567810bb043794cc8b05e92c5f1",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/January_Uprising_Square_and_Sosnowiec_G%C5%82%C3%B3wny_Train_Station_at_night_with_winter_illumination.jpg",
+            "width": 7008
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "145914303",
+          "record_url": "https://commons.wikimedia.org/wiki/File:January_Uprising_Square_and_Sosnowiec_G%C5%82%C3%B3wny_Train_Station_at_night_with_winter_illumination.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Christmas in the station square"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Nadal a la plaça de l’estació",
+                "translation_source_hash": "e38ba24cbb34cbf8fe7a7d04c2ad17caf4dfc49d7c14f3b8e251c09c6a90ab9a"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Navidad en la plaza de la estación",
+                "translation_source_hash": "e38ba24cbb34cbf8fe7a7d04c2ad17caf4dfc49d7c14f3b8e251c09c6a90ab9a"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Рождество на вокзальной площади",
+                "translation_source_hash": "e38ba24cbb34cbf8fe7a7d04c2ad17caf4dfc49d7c14f3b8e251c09c6a90ab9a"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2026",
+          "creators": [
+            "Liilia Moroz"
+          ],
+          "credit_line": "Liilia Moroz",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Fireworks in Tallinn’s Lasnamäe district ten minutes into 2026."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Focs artificials al barri de Lasnamäe de Tallinn deu minuts després de començar el 2026.",
+                "translation_source_hash": "68916fd47fa62315fb93d41d398ac600fbb9d3332fe9d8cd366c5756ac779f83"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Fuegos artificiales en el barrio de Lasnamäe de Tallin a los diez minutos de empezar 2026.",
+                "translation_source_hash": "68916fd47fa62315fb93d41d398ac600fbb9d3332fe9d8cd366c5756ac779f83"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Салют в таллинском районе Ласнамяэ через десять минут после наступления 2026 года.",
+                "translation_source_hash": "68916fd47fa62315fb93d41d398ac600fbb9d3332fe9d8cd366c5756ac779f83"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3366,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Fireworks_in_Tallinn_January_1,_2026_(2).jpg",
+              "license_id": "CC0-1.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:Liilia_Moroz"
+              ],
+              "status": "CC0-1.0",
+              "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "sha256": "d16acdaab44c09d793190c0f1605dbea2d0c2fc584729f3105c410865e7dc687",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Fireworks_in_Tallinn_January_1%2C_2026_%282%29.jpg",
+            "width": 4488
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "181059908",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Fireworks_in_Tallinn_January_1,_2026_(2).jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            },
+            {
+              "id": "new-year"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "The first minutes of January in Tallinn"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Primers minuts de gener a Tallinn",
+                "translation_source_hash": "fc02f23c43cf319150babd2d0ba587388aab46f839f6ce9727a5ea45e9fbf2e0"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Primeros minutos de enero en Tallin",
+                "translation_source_hash": "fc02f23c43cf319150babd2d0ba587388aab46f839f6ce9727a5ea45e9fbf2e0"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Первые минуты января в Таллине",
+                "translation_source_hash": "fc02f23c43cf319150babd2d0ba587388aab46f839f6ce9727a5ea45e9fbf2e0"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2022",
+          "creators": [
+            "Aagnverglaser"
+          ],
+          "credit_line": "Aagnverglaser",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "A many-pointed Moravian star lights a passage at Klaffenbach Castle."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Una estrella de Moràvia de moltes puntes il·lumina un passatge del castell de Klaffenbach.",
+                "translation_source_hash": "66d846f32b248b53d0eca6f42fbd1ed404f2d9c1884d3b7998428ffd40ea701d"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Una estrella de Moravia de múltiples puntas ilumina un pasaje del castillo de Klaffenbach.",
+                "translation_source_hash": "66d846f32b248b53d0eca6f42fbd1ed404f2d9c1884d3b7998428ffd40ea701d"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Многолучевая гернгутская звезда освещает проход у замка Клаффенбах.",
+                "translation_source_hash": "66d846f32b248b53d0eca6f42fbd1ed404f2d9c1884d3b7998428ffd40ea701d"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-form"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3000,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Herrnhuter_Stern_im_Durchgang_des_Schlosshotels_Klaffenbach.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:Aagnverglaser"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "674dbe63eb132ae51778949f459c3af5d7538200407ebf32486d9ec2d3b11591",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Herrnhuter_Stern_im_Durchgang_des_Schlosshotels_Klaffenbach.jpg",
+            "width": 4000
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "141957668",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Herrnhuter_Stern_im_Durchgang_des_Schlosshotels_Klaffenbach.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Star in the Klaffenbach archway"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Estrella a l’arc de Klaffenbach",
+                "translation_source_hash": "d9f45c3b988a78aafde32fc96c5a5f561cec0e4eaef173717395a7f183884c48"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Estrella en el arco de Klaffenbach",
+                "translation_source_hash": "d9f45c3b988a78aafde32fc96c5a5f561cec0e4eaef173717395a7f183884c48"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Звезда в арке Клаффенбаха",
+                "translation_source_hash": "d9f45c3b988a78aafde32fc96c5a5f561cec0e4eaef173717395a7f183884c48"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2025",
+          "creators": [
+            "Elekes Andor"
+          ],
+          "credit_line": "Elekes Andor",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Green lights stand out against the warm glow of the market stalls in Budapest."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Els llums verds destaquen entre la claror càlida de les parades de Budapest.",
+                "translation_source_hash": "c75c3deda22b7b34dc4ff3a723c0df87bde9f76928af06c722ec01a4f7a2ac50"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Las luces verdes destacan entre el resplandor cálido de los puestos de Budapest.",
+                "translation_source_hash": "c75c3deda22b7b34dc4ff3a723c0df87bde9f76928af06c722ec01a4f7a2ac50"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "На ярмарке в Будапеште зелёные огни выделяются среди тёплого света киосков.",
+                "translation_source_hash": "c75c3deda22b7b34dc4ff3a723c0df87bde9f76928af06c722ec01a4f7a2ac50"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3072,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:V%C3%B6r%C3%B6smarty_Christmas_Fair_2025_(10).jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:Elekes_Andor"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "85ff6a185bb7a3a060509d363bb54b4d5a202bd4b0c3c81d12d2d2315c062aa6",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/V%C3%B6r%C3%B6smarty_Christmas_Fair_2025_%2810%29.jpg",
+            "width": 4096
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "179720917",
+          "record_url": "https://commons.wikimedia.org/wiki/File:V%C3%B6r%C3%B6smarty_Christmas_Fair_2025_(10).jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Green Christmas tree on Vörösmarty Square"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Arbre verd a la plaça Vörösmarty",
+                "translation_source_hash": "507c9f918e742b9062fa1bd73161a9b9936f3146c71040f6794dea921e3481bb"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Árbol verde en la plaza Vörösmarty",
+                "translation_source_hash": "507c9f918e742b9062fa1bd73161a9b9936f3146c71040f6794dea921e3481bb"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Зелёная ёлка на площади Вёрёшмарти",
+                "translation_source_hash": "507c9f918e742b9062fa1bd73161a9b9936f3146c71040f6794dea921e3481bb"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2025",
+          "creators": [
+            "Steve Knight"
+          ],
+          "credit_line": "Steve Knight",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Two decorated trees flank the staircase of the London gallery."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Dos avets guarnits flanquegen l’escala de la galeria londinenca.",
+                "translation_source_hash": "dc3511b1dd072cdaf16cfddba06004a5632eb211fe64c54f15fef9e2fde67f55"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Dos abetos adornados flanquean la escalera de la galería londinense.",
+                "translation_source_hash": "dc3511b1dd072cdaf16cfddba06004a5632eb211fe64c54f15fef9e2fde67f55"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Две украшенные ели стоят по сторонам лестницы лондонской галереи.",
+                "translation_source_hash": "dc3511b1dd072cdaf16cfddba06004a5632eb211fe64c54f15fef9e2fde67f55"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3378,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:National_Gallery_Christmas_trees.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://www.flickr.com/photos/kitmasterbloke/54977535672/"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "be630763e5f63150d5eb2c2cb372c9049eba0764f2ba969d43f7c69bd22f173b",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/National_Gallery_Christmas_trees.jpg",
+            "width": 5934
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "179774375",
+          "record_url": "https://commons.wikimedia.org/wiki/File:National_Gallery_Christmas_trees.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Christmas at the National Gallery"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Nadal a la National Gallery",
+                "translation_source_hash": "de58cc97abcc2d1695642c07ad6181e3e104df811b6b23abbaf1317d878cad9f"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Navidad en la National Gallery",
+                "translation_source_hash": "de58cc97abcc2d1695642c07ad6181e3e104df811b6b23abbaf1317d878cad9f"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Рождество в Национальной галерее",
+                "translation_source_hash": "de58cc97abcc2d1695642c07ad6181e3e104df811b6b23abbaf1317d878cad9f"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2019",
+          "creators": [
+            "Chursaev13"
+          ],
+          "credit_line": "Chursaev13",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "New Year lights in Novy Urengoy form a glowing ring around the night sky."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Els llums de Cap d’Any de Novi Urengoi dibuixen un anell al voltant del cel nocturn.",
+                "translation_source_hash": "abb0a31eee9e11a8b9885f09ad4835ac3901e41ffabcd957f22fabbb97f7fcdd"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Las luces de Año Nuevo de Novi Urengói dibujan un anillo alrededor del cielo nocturno.",
+                "translation_source_hash": "abb0a31eee9e11a8b9885f09ad4835ac3901e41ffabcd957f22fabbb97f7fcdd"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Новогодняя иллюминация в Новом Уренгое образует светящееся кольцо вокруг ночного неба.",
+                "translation_source_hash": "abb0a31eee9e11a8b9885f09ad4835ac3901e41ffabcd957f22fabbb97f7fcdd"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-form"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 2976,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Space_carousel._New_Urengoy_2019._New_Year_(%D0%9A%D0%BE%D1%81%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D0%BA%D0%B0%D1%80%D1%83%D1%81%D0%B5%D0%BB%D1%8C._%D0%9D%D0%BE%D0%B2%D1%8B%D0%B9_%D0%A3%D1%80%D0%B5%D0%BD%D0%B3%D0%BE%D0%B9_2019._%D0%9D%D0%BE%D0%B2%D1%8B%D0%B9_%D0%93%D0%BE%D0%B4).jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/Special:Contributions/Chursaev13"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "5f722dee376a5815965b5153d3ba339df0b049469e84ae1e2c69e20b616dff17",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Space_carousel._New_Urengoy_2019._New_Year_%28%D0%9A%D0%BE%D1%81%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D0%BA%D0%B0%D1%80%D1%83%D1%81%D0%B5%D0%BB%D1%8C._%D0%9D%D0%BE%D0%B2%D1%8B%D0%B9_%D0%A3%D1%80%D0%B5%D0%BD%D0%B3%D0%BE%D0%B9_2019._%D0%9D%D0%BE%D0%B2%D1%8B%D0%B9_%D0%93%D0%BE%D0%B4%29.jpg",
+            "width": 3968
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "104637067",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Space_carousel._New_Urengoy_2019._New_Year_(%D0%9A%D0%BE%D1%81%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D0%BA%D0%B0%D1%80%D1%83%D1%81%D0%B5%D0%BB%D1%8C._%D0%9D%D0%BE%D0%B2%D1%8B%D0%B9_%D0%A3%D1%80%D0%B5%D0%BD%D0%B3%D0%BE%D0%B9_2019._%D0%9D%D0%BE%D0%B2%D1%8B%D0%B9_%D0%93%D0%BE%D0%B4).jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            },
+            {
+              "id": "new-year"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Space carousel"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Carrusel espacial",
+                "translation_source_hash": "bb423d211a8159182d5832df25549b56cf55f34a67567b4cf354b327bea1a46f"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Carrusel espacial",
+                "translation_source_hash": "bb423d211a8159182d5832df25549b56cf55f34a67567b4cf354b327bea1a46f"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Космическая карусель",
+                "translation_source_hash": "bb423d211a8159182d5832df25549b56cf55f34a67567b4cf354b327bea1a46f"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2019",
+          "creators": [
+            "Flocci Nivis"
+          ],
+          "credit_line": "Flocci Nivis",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Visitors gather around a forge at a medieval Christmas market in Alsace."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Els visitants envolten una fornal en un mercat de Nadal medieval d’Alsàcia.",
+                "translation_source_hash": "87ab1c974d3d341850387d55ebdc7b398c96f24ed7fa1c89675bfe82452651eb"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Los visitantes rodean una fragua en un mercado navideño medieval de Alsacia.",
+                "translation_source_hash": "87ab1c974d3d341850387d55ebdc7b398c96f24ed7fa1c89675bfe82452651eb"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "На средневековой рождественской ярмарке в Эльзасе зрители обступили кузнечный горн.",
+                "translation_source_hash": "87ab1c974d3d341850387d55ebdc7b398c96f24ed7fa1c89675bfe82452651eb"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-life"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 2646,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Christmas_Ribeauvill%C3%A9_Blacksmith_03.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "David Rasp",
+                "https://commons.wikimedia.org/wiki/User:FlocciNivis"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "ab5b283fcd329b0f3a16989299b2a44afe8b26c8cfa7955bf28ce20a7c670c20",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Christmas_Ribeauvill%C3%A9_Blacksmith_03.jpg",
+            "width": 3957
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "103458393",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Christmas_Ribeauvill%C3%A9_Blacksmith_03.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "The blacksmith of Ribeauvillé"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "El ferrer de Ribeauvillé",
+                "translation_source_hash": "e9ce8106543c18744c3ca0a2f83194bb1a3a83ab813a96405839dc5a2d412a1d"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "El herrero de Ribeauvillé",
+                "translation_source_hash": "e9ce8106543c18744c3ca0a2f83194bb1a3a83ab813a96405839dc5a2d412a1d"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Кузнец из Рибовилле",
+                "translation_source_hash": "e9ce8106543c18744c3ca0a2f83194bb1a3a83ab813a96405839dc5a2d412a1d"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2011",
+          "creators": [
+            "Dguendel"
+          ],
+          "credit_line": "Dguendel",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Red and white stars shine over miniature houses at the Christmas market."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Estrelles vermelles i blanques brillen sobre casetes en miniatura al mercat de Nadal.",
+                "translation_source_hash": "04ac4dec0fcaa7960f07312b8d9303ea061d86a7f9c07e9062bacdd57e62a828"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Estrellas rojas y blancas brillan sobre casitas en miniatura en el mercado navideño.",
+                "translation_source_hash": "04ac4dec0fcaa7960f07312b8d9303ea061d86a7f9c07e9062bacdd57e62a828"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Красные и белые звёзды светятся над миниатюрными домиками на рождественском базаре.",
+                "translation_source_hash": "04ac4dec0fcaa7960f07312b8d9303ea061d86a7f9c07e9062bacdd57e62a828"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-form"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 2694,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Hannover,_Weihnachtsmarkt-4.JPG",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/Special:Contributions/Dguendel"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "272123c9946b43c18e1f22e6570755ba1354f31101359d5a4355100c04806350",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Hannover%2C_Weihnachtsmarkt-4.JPG",
+            "width": 4161
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "84228460",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Hannover,_Weihnachtsmarkt-4.JPG",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Christmas stars in Hanover"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Estrelles de Nadal a Hannover",
+                "translation_source_hash": "8fafa7daeb3ae5b3738aa8aefc9ba4687128d3c92a4aef5098a3f1482cd878d9"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Estrellas de Navidad en Hannover",
+                "translation_source_hash": "8fafa7daeb3ae5b3738aa8aefc9ba4687128d3c92a4aef5098a3f1482cd878d9"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Рождественские звёзды Ганновера",
+                "translation_source_hash": "8fafa7daeb3ae5b3738aa8aefc9ba4687128d3c92a4aef5098a3f1482cd878d9"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2023",
+          "creators": [
+            "Richard Avery"
+          ],
+          "credit_line": "Richard Avery",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Christmas lights are mirrored in the millstream of the River Avon."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Els llums de Nadal es reflecteixen al canal del molí del riu Avon.",
+                "translation_source_hash": "37c529e8a8eccc3a839ba86655efb32104d23adeca4b1932f7c23ede54761b5b"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Las luces navideñas se reflejan en el canal del molino del río Avon.",
+                "translation_source_hash": "37c529e8a8eccc3a839ba86655efb32104d23adeca4b1932f7c23ede54761b5b"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Рождественские гирлянды отражаются в мельничном канале реки Эйвон.",
+                "translation_source_hash": "37c529e8a8eccc3a839ba86655efb32104d23adeca4b1932f7c23ede54761b5b"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3000,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Salisbury_at_Christmas,_2023_01.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "a30d5c39ef08ca82ef80f7adec88050e94c352590386c84adfedc0a1c6942e0e",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Salisbury_at_Christmas%2C_2023_01.jpg",
+            "width": 4000
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "142653546",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Salisbury_at_Christmas,_2023_01.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Salisbury lights on the water"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Llums de Salisbury sobre l’aigua",
+                "translation_source_hash": "e2e8837b870b0c53f1beb86600058f6c65ac569e83f893d3393c3c0c9ab458c3"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Luces de Salisbury sobre el agua",
+                "translation_source_hash": "e2e8837b870b0c53f1beb86600058f6c65ac569e83f893d3393c3c0c9ab458c3"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Огни Солсбери на воде",
+                "translation_source_hash": "e2e8837b870b0c53f1beb86600058f6c65ac569e83f893d3393c3c0c9ab458c3"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2024",
+          "creators": [
+            "Aagnverglaser"
+          ],
+          "credit_line": "Aagnverglaser",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "A yellow star hangs above the altar of St Pancras Church on the first Sunday of Advent."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Una estrella groga penja sobre l’altar de l’església de Sant Pancraç el primer diumenge d’Advent.",
+                "translation_source_hash": "99313a39a37b0ad9f88f81c79ad1f6d91199caf66b3f09a44cb1bab73332028c"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Una estrella amarilla cuelga sobre el altar de la iglesia de San Pancracio el primer domingo de Adviento.",
+                "translation_source_hash": "99313a39a37b0ad9f88f81c79ad1f6d91199caf66b3f09a44cb1bab73332028c"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "В первое воскресенье Адвента жёлтая звезда висит над алтарём церкви Святого Панкратия.",
+                "translation_source_hash": "99313a39a37b0ad9f88f81c79ad1f6d91199caf66b3f09a44cb1bab73332028c"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 2921,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:St.-Pankratius-Kirche_Wiederau,_Altarraum_im_Advent.jpg",
+              "license_id": "CC0-1.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:Aagnverglaser"
+              ],
+              "status": "CC0-1.0",
+              "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "sha256": "a8bb22f8c3c7e19b324347baef2c697c3a60df15c2241844a7fa440c4afe26c3",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/St.-Pankratius-Kirche_Wiederau%2C_Altarraum_im_Advent.jpg",
+            "width": 4000
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "157897742",
+          "record_url": "https://commons.wikimedia.org/wiki/File:St.-Pankratius-Kirche_Wiederau,_Altarraum_im_Advent.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Morning star in Wiederau"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Estrella del matí a Wiederau",
+                "translation_source_hash": "be9aea0f131aee4348c6bf4d88f4b9fcabdeb6fbf1af4169782cd27b742b9569"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Estrella matutina en Wiederau",
+                "translation_source_hash": "be9aea0f131aee4348c6bf4d88f4b9fcabdeb6fbf1af4169782cd27b742b9569"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Утренняя звезда в Видерау",
+                "translation_source_hash": "be9aea0f131aee4348c6bf4d88f4b9fcabdeb6fbf1af4169782cd27b742b9569"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2025",
+          "creators": [
+            "Jorge Franganillo"
+          ],
+          "credit_line": "Jorge Franganillo",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Fir branches and red bows trim the roofs of the wooden Christmas stalls."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Branques d’avet i llaços vermells guarneixen les teulades de les casetes de Nadal de fusta.",
+                "translation_source_hash": "fbd225d5cacdd14040cf995938e9660d0e62f7132bdcc5827d9b1bf2387568bf"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Ramas de abeto y lazos rojos adornan los tejados de las casetas navideñas de madera.",
+                "translation_source_hash": "fbd225d5cacdd14040cf995938e9660d0e62f7132bdcc5827d9b1bf2387568bf"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Еловые ветви и красные банты украшают крыши деревянных киосков.",
+                "translation_source_hash": "fbd225d5cacdd14040cf995938e9660d0e62f7132bdcc5827d9b1bf2387568bf"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3724,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Heidelberg_Weihnachtsmarkt_(55061486293).jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://www.flickr.com/people/46191841@N00",
+                "https://www.flickr.com/photos/franganillo/55061486293/"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "63251ce71766e9d5b4c16ad11d5fcdd933b3a2644ef8230e8318945cfbfd1d2d",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Heidelberg_Weihnachtsmarkt_%2855061486293%29.jpg",
+            "width": 5587
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "182567755",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Heidelberg_Weihnachtsmarkt_(55061486293).jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Market huts in Heidelberg"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Casetes del mercat de Heidelberg",
+                "translation_source_hash": "6f088a80f9c59165e92ad5f81fd355920091f3ff067a65033518d9b3669d17b4"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Casetas del mercado de Heidelberg",
+                "translation_source_hash": "6f088a80f9c59165e92ad5f81fd355920091f3ff067a65033518d9b3669d17b4"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Домики на ярмарке в Гейдельберге",
+                "translation_source_hash": "6f088a80f9c59165e92ad5f81fd355920091f3ff067a65033518d9b3669d17b4"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2023",
+          "creators": [
+            "Leonhard Lenz"
+          ],
+          "credit_line": "Leonhard Lenz",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Fireworks over Wilmersdorf and Schöneberg seen from the Drachenberg hill."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Focs artificials sobre Wilmersdorf i Schöneberg vistos des del turó de Drachenberg.",
+                "translation_source_hash": "2b57b195a0247045830f155013bdc51020868fd31cc9cfb6a86eb8e88483085e"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Fuegos artificiales sobre Wilmersdorf y Schöneberg vistos desde la colina de Drachenberg.",
+                "translation_source_hash": "2b57b195a0247045830f155013bdc51020868fd31cc9cfb6a86eb8e88483085e"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Вид с холма Драхенберг на фейерверки над Вильмерсдорфом и Шёнебергом.",
+                "translation_source_hash": "2b57b195a0247045830f155013bdc51020868fd31cc9cfb6a86eb8e88483085e"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 5612,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Berlin-Wilmersdorf_and_Sch%C3%B6neberg_from_Drachenberg_during_new_year_celebration_2023_08.jpg",
+              "license_id": "CC0-1.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:GPSLeo"
+              ],
+              "status": "CC0-1.0",
+              "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "sha256": "b5f616fdfc3f29c6f2721712c2804a8b777076e11378bd78a7dd8b83ebd310bc",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Berlin-Wilmersdorf_and_Sch%C3%B6neberg_from_Drachenberg_during_new_year_celebration_2023_08.jpg",
+            "width": 8384
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "127266165",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Berlin-Wilmersdorf_and_Sch%C3%B6neberg_from_Drachenberg_during_new_year_celebration_2023_08.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            },
+            {
+              "id": "new-year"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Berlin welcomes 2023"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Berlín rep el 2023",
+                "translation_source_hash": "ae0fbc82c975ffa1b23617ee4ddde83509193ecfb9184470abc5bd79de612483"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Berlín recibe el 2023",
+                "translation_source_hash": "ae0fbc82c975ffa1b23617ee4ddde83509193ecfb9184470abc5bd79de612483"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Берлин встречает 2023 год",
+                "translation_source_hash": "ae0fbc82c975ffa1b23617ee4ddde83509193ecfb9184470abc5bd79de612483"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2025",
+          "creators": [
+            "UeArtemis"
+          ],
+          "credit_line": "UeArtemis",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Turquoise and yellow icing decorates a Ukrainian Christmas gingerbread horse."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "La glaça turquesa i groga guarneix una galeta de Nadal ucraïnesa en forma de cavall.",
+                "translation_source_hash": "ef9f0bd6ccab51f41f0107e0478ac37d8bb9aa58880c79501ee0711750ea6daa"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Un glaseado turquesa y amarillo adorna una galleta navideña ucraniana en forma de caballo.",
+                "translation_source_hash": "ef9f0bd6ccab51f41f0107e0478ac37d8bb9aa58880c79501ee0711750ea6daa"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Украинский рождественский пряник расписан бирюзовой и жёлтой глазурью.",
+                "translation_source_hash": "ef9f0bd6ccab51f41f0107e0478ac37d8bb9aa58880c79501ee0711750ea6daa"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-form"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3840,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Ukrainian_Christmas_pink_gingerbread_Horse.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:UeArtemis"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "e3f87147ee90a6108787fd3572f0a8e8f59b0c6f554477cfc5a6b7629d83d469",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Ukrainian_Christmas_pink_gingerbread_Horse.jpg",
+            "width": 5120
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "179910005",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Ukrainian_Christmas_pink_gingerbread_Horse.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Pink gingerbread horse"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Cavall de pa de gingebre rosa",
+                "translation_source_hash": "91bb8c15bcafd925f4ff5210eb67bc0672ade79920b4e8dbcaa86e42725ab903"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Caballo de pan de jengibre rosa",
+                "translation_source_hash": "91bb8c15bcafd925f4ff5210eb67bc0672ade79920b4e8dbcaa86e42725ab903"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Розовый пряничный конь",
+                "translation_source_hash": "91bb8c15bcafd925f4ff5210eb67bc0672ade79920b4e8dbcaa86e42725ab903"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2025",
+          "creators": [
+            "TorbeyCharbel"
+          ],
+          "credit_line": "TorbeyCharbel",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "A cyclist passes the glowing Christmas windows of a Paris shop."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Un ciclista passa davant dels aparadors nadalencs d’una botiga de París.",
+                "translation_source_hash": "d2b0ad28a58240966ecd9ea63722915163e46b99fedc5c45a987a9281fc8381f"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Un ciclista pasa frente a los escaparates navideños de una tienda de París.",
+                "translation_source_hash": "d2b0ad28a58240966ecd9ea63722915163e46b99fedc5c45a987a9281fc8381f"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Силуэт велосипедиста на фоне праздничных витрин Парижа.",
+                "translation_source_hash": "d2b0ad28a58240966ecd9ea63722915163e46b99fedc5c45a987a9281fc8381f"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-life"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3000,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Christmas_decorations_Paris.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:TorbeyCharbel"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "a8c76f4f12283278ad13b8a7104e7da7a840c230b33ae190b908f4103b48110f",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Christmas_decorations_Paris.jpg",
+            "width": 4000
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "179269475",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Christmas_decorations_Paris.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Cyclist beneath the lights"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Ciclista sota les garlandes",
+                "translation_source_hash": "4a5a72bfd0b79c2bb9310fa95268b9be634a6579a9b37c88312af26cb8bac802"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Ciclista bajo las guirnaldas",
+                "translation_source_hash": "4a5a72bfd0b79c2bb9310fa95268b9be634a6579a9b37c88312af26cb8bac802"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Велосипедист под гирляндами",
+                "translation_source_hash": "4a5a72bfd0b79c2bb9310fa95268b9be634a6579a9b37c88312af26cb8bac802"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2024",
+          "creators": [
+            "Bärwinkel,Klaus"
+          ],
+          "credit_line": "Bärwinkel,Klaus",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Musicians play in front of half-timbered houses at the open-air museum’s Christmas market."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Els músics toquen davant de cases amb entramat de fusta al mercat de Nadal del museu a l’aire lliure.",
+                "translation_source_hash": "6f83604e0f4f239b8e058bbb504ca78c59128fabb7aee82fb6a34e9ddbc008f9"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Los músicos tocan ante casas con entramado de madera en el mercado navideño del museo al aire libre.",
+                "translation_source_hash": "6f83604e0f4f239b8e058bbb504ca78c59128fabb7aee82fb6a34e9ddbc008f9"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Музыканты играют перед фахверковыми домами на ярмарке музея под открытым небом.",
+                "translation_source_hash": "6f83604e0f4f239b8e058bbb504ca78c59128fabb7aee82fb6a34e9ddbc008f9"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-life"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3648,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_Freilichtmuseum_Hagen_7.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:B%C3%A4rwinkel,Klaus"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "b346a040d3ffff1c326513b8b5a1a7678ae30a81552d60cb14432a612ba6ac21",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Weihnachtsmarkt_Freilichtmuseum_Hagen_7.jpg",
+            "width": 5472
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "156014618",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_Freilichtmuseum_Hagen_7.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Brass band in Hagen"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Banda de metalls a Hagen",
+                "translation_source_hash": "4e74ea49ee2213bafc4f25e05054996cc58a9793cbe521b947d2d051b3c9b308"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Banda de metales en Hagen",
+                "translation_source_hash": "4e74ea49ee2213bafc4f25e05054996cc58a9793cbe521b947d2d051b3c9b308"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Духовой оркестр в Хагене",
+                "translation_source_hash": "4e74ea49ee2213bafc4f25e05054996cc58a9793cbe521b947d2d051b3c9b308"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2023",
+          "creators": [
+            "Robert von Oliva (naruciakk)"
+          ],
+          "credit_line": "Robert von Oliva (naruciakk)",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Lights spell out 2023 in St Giles Square in Slovakia."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Els llums formen el número 2023 a la plaça de Sant Gil, a Eslovàquia.",
+                "translation_source_hash": "52006b5074f762bb4ec1ca368174dbd7d818d0bc0d8ee885810b28140d2920d9"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Las luces forman el número 2023 en la plaza de San Gil, en Eslovaquia.",
+                "translation_source_hash": "52006b5074f762bb4ec1ca368174dbd7d818d0bc0d8ee885810b28140d2920d9"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "На площади Святого Эгидия в Словакии огни складываются в число 2023.",
+                "translation_source_hash": "52006b5074f762bb4ec1ca368174dbd7d818d0bc0d8ee885810b28140d2920d9"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-form"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3632,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Christmas_illuminations_in_Poprad,_2023,_N%C3%A1mestie_sv%C3%A4t%C3%A9ho_Eg%C3%ADdia_in_its_central_part.jpg",
+              "license_id": "CC0-1.0",
+              "notices": [
+                "Public domain",
+                "https://commons.wikimedia.org/wiki/Special:Contributions/Naruciakk"
+              ],
+              "status": "CC0-1.0",
+              "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "sha256": "b1fb72e3f3cb9665f3fb4ffbb609ada5addf6831afc9b0ac9c6563e06b42a7f4",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Christmas_illuminations_in_Poprad%2C_2023%2C_N%C3%A1mestie_sv%C3%A4t%C3%A9ho_Eg%C3%ADdia_in_its_central_part.jpg",
+            "width": 5456
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "130409057",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Christmas_illuminations_in_Poprad,_2023,_N%C3%A1mestie_sv%C3%A4t%C3%A9ho_Eg%C3%ADdia_in_its_central_part.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            },
+            {
+              "id": "new-year"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Glowing numbers in Poprad"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Xifres lluminoses a Poprad",
+                "translation_source_hash": "8f6b9aa5740cf60ffc8fa1d536c6fec0bc4ccab5427f4e502b7ded08524fe33a"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Cifras luminosas en Poprad",
+                "translation_source_hash": "8f6b9aa5740cf60ffc8fa1d536c6fec0bc4ccab5427f4e502b7ded08524fe33a"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Светящиеся цифры в Попраде",
+                "translation_source_hash": "8f6b9aa5740cf60ffc8fa1d536c6fec0bc4ccab5427f4e502b7ded08524fe33a"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2023",
+          "creators": [
+            "Sunny365days"
+          ],
+          "credit_line": "Sunny365days",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "A two-tier carousel with red curtains stands behind evergreen branches."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Darrere les branques d’avet es veu un carrusel de dos pisos amb cortines vermelles.",
+                "translation_source_hash": "d278b401b493409fe76795004c8fccf7db2bee37db512e52c7571bde4e3024c7"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Tras las ramas de abeto se ve un carrusel de dos pisos con cortinas rojas.",
+                "translation_source_hash": "d278b401b493409fe76795004c8fccf7db2bee37db512e52c7571bde4e3024c7"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "За еловыми ветвями видна двухъярусная карусель с красными шторами.",
+                "translation_source_hash": "d278b401b493409fe76795004c8fccf7db2bee37db512e52c7571bde4e3024c7"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-life"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 4000,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Christmas_markets_in_Moscow_IMG_0017_11.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:Sunny365days"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "493e42ddd1a6a2fc83c4cd7c077ef8acec92b0be3d6ccfd3cfe666a0f856dd17",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Christmas_markets_in_Moscow_IMG_0017_11.jpg",
+            "width": 6000
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "203664347",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Christmas_markets_in_Moscow_IMG_0017_11.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Christmas carousel in Moscow"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Carrusel de Nadal a Moscou",
+                "translation_source_hash": "755f1ad1358140c0c5e8a465d46d6882a24be18dc7b48df79601d59353fe2c12"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Carrusel navideño en Moscú",
+                "translation_source_hash": "755f1ad1358140c0c5e8a465d46d6882a24be18dc7b48df79601d59353fe2c12"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Рождественская карусель в Москве",
+                "translation_source_hash": "755f1ad1358140c0c5e8a465d46d6882a24be18dc7b48df79601d59353fe2c12"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2023",
+          "creators": [
+            "Bernt Fransson"
+          ],
+          "credit_line": "Bernt Fransson",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "A red candleholder with heart-shaped cutouts marks the third week of Advent in Sweden."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Un canelobre vermell amb cors retallats marca la tercera setmana d’Advent a Suècia.",
+                "translation_source_hash": "77d1e33390c3b32eae54423a611f1dcefdef7c63de161192f4b863a0340b8210"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Un candelabro rojo con corazones recortados marca la tercera semana de Adviento en Suecia.",
+                "translation_source_hash": "77d1e33390c3b32eae54423a611f1dcefdef7c63de161192f4b863a0340b8210"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Три свечи горят в красном подсвечнике с прорезями в форме сердечек. Швеция.",
+                "translation_source_hash": "77d1e33390c3b32eae54423a611f1dcefdef7c63de161192f4b863a0340b8210"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-form"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3907,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:3_S%C3%B6nd_i_Advent_002.jpg",
+              "license_id": "CC0-1.0",
+              "notices": [],
+              "status": "CC0-1.0",
+              "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "sha256": "687f7ef8f73a813bf250431a42ba283c4300ba57e55e80834df2b59dfb2c2811",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/3_S%C3%B6nd_i_Advent_002.jpg",
+            "width": 5861
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "142246938",
+          "record_url": "https://commons.wikimedia.org/wiki/File:3_S%C3%B6nd_i_Advent_002.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Three candles and a poinsettia"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Tres espelmes i una ponsètia",
+                "translation_source_hash": "8b68816fdc6a63794573c45865d028671cab57b063638151a8e830d0b0874e1e"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Tres velas y una flor de Pascua",
+                "translation_source_hash": "8b68816fdc6a63794573c45865d028671cab57b063638151a8e830d0b0874e1e"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Три свечи и пуансеттия",
+                "translation_source_hash": "8b68816fdc6a63794573c45865d028671cab57b063638151a8e830d0b0874e1e"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2024",
+          "creators": [
+            "Enric"
+          ],
+          "credit_line": "Enric",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Strings of lights converge on a golden star above Plaça Vella."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Les garlandes de llums convergeixen en una estrella daurada sobre la plaça Vella.",
+                "translation_source_hash": "a31c1b6789e8c6ddeadb5a56b79a10deedd89116c15b410438718f54e8f2be6b"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Hileras de luces convergen en una estrella dorada sobre la Plaça Vella.",
+                "translation_source_hash": "a31c1b6789e8c6ddeadb5a56b79a10deedd89116c15b410438718f54e8f2be6b"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Нити огней сходятся к золотой звезде над площадью Пласа-Велья.",
+                "translation_source_hash": "a31c1b6789e8c6ddeadb5a56b79a10deedd89116c15b410438718f54e8f2be6b"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-form"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3120,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:58_Pla%C3%A7a_Vella_(Terrassa),_il%C2%B7luminaci%C3%B3_nadalenca_2024.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:Enric"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "ee9ff27aa851daa3f8fe92d0f5647b8e8174cfe118ccadcfbbfc0f50f1206391",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/58_Pla%C3%A7a_Vella_%28Terrassa%29%2C_il%C2%B7luminaci%C3%B3_nadalenca_2024.jpg",
+            "width": 4160
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "177027553",
+          "record_url": "https://commons.wikimedia.org/wiki/File:58_Pla%C3%A7a_Vella_(Terrassa),_il%C2%B7luminaci%C3%B3_nadalenca_2024.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "A star above Terrassa"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Una estrella sobre Terrassa",
+                "translation_source_hash": "d37a421c250912ad1b1861794720731d1fa678e61fa7d9f03f725f9cb52b6d50"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Una estrella sobre Terrassa",
+                "translation_source_hash": "d37a421c250912ad1b1861794720731d1fa678e61fa7d9f03f725f9cb52b6d50"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Звезда над площадью в Террассе",
+                "translation_source_hash": "d37a421c250912ad1b1861794720731d1fa678e61fa7d9f03f725f9cb52b6d50"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2022",
+          "creators": [
+            "Aagnverglaser"
+          ],
+          "credit_line": "Aagnverglaser",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Snow covers the roof of a children’s craft workshop at the Christmas market."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "La neu cobreix la teulada d’un taller infantil de manualitats al mercat de Nadal.",
+                "translation_source_hash": "6154e0ab1c5017648c501f6cb3191148a2d963a336d19cf106b18712fe9e42b3"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "La nieve cubre el tejado de un taller infantil de manualidades en el mercado navideño.",
+                "translation_source_hash": "6154e0ab1c5017648c501f6cb3191148a2d963a336d19cf106b18712fe9e42b3"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Снег покрыл крышу детской мастерской на рождественской ярмарке.",
+                "translation_source_hash": "6154e0ab1c5017648c501f6cb3191148a2d963a336d19cf106b18712fe9e42b3"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3000,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Wichtelwerkstatt_(Kinderbasteln)_auf_dem_Annaberger_Weihnachtsmarkt_(1).jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "649d49f556b07f92a6b135d2ecde5ab26cb1d99296728f6934496c56721f4454",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Wichtelwerkstatt_%28Kinderbasteln%29_auf_dem_Annaberger_Weihnachtsmarkt_%281%29.jpg",
+            "width": 4000
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "142721647",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Wichtelwerkstatt_(Kinderbasteln)_auf_dem_Annaberger_Weihnachtsmarkt_(1).jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "The elves’ workshop in Annaberg"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "El taller dels elfs a Annaberg",
+                "translation_source_hash": "84160e410074cb284be4fb1940cc098de1d05985f44ade85536227c75611842c"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "El taller de los elfos en Annaberg",
+                "translation_source_hash": "84160e410074cb284be4fb1940cc098de1d05985f44ade85536227c75611842c"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Мастерская гномов в Аннаберге",
+                "translation_source_hash": "84160e410074cb284be4fb1940cc098de1d05985f44ade85536227c75611842c"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2026",
+          "creators": [
+            "Mati10justin"
+          ],
+          "credit_line": "Mati10justin",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Red candles burn behind two oranges, with a Christmas tree glowing in the background."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Darrere de dues taronges cremen espelmes vermelles i al fons brilla l’arbre de Nadal.",
+                "translation_source_hash": "e01053af18e4e2793aad730f2af385afa30b384103362e5c9053148c0e88d774"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Detrás de dos naranjas arden velas rojas y al fondo brilla el árbol de Navidad.",
+                "translation_source_hash": "e01053af18e4e2793aad730f2af385afa30b384103362e5c9053148c0e88d774"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "За двумя апельсинами горят красные свечи, вдали светится ёлка.",
+                "translation_source_hash": "e01053af18e4e2793aad730f2af385afa30b384103362e5c9053148c0e88d774"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-form"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3000,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Christmas_oranges.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:Mati10justin"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "310000218a62d59215e958f51e7e8df94ad917fae249dab6fe4b6fd7f7e7e7c0",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Christmas_oranges.jpg",
+            "width": 4000
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "204760937",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Christmas_oranges.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            },
+            {
+              "id": "christmas-at-home"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Oranges by candlelight"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Taronges a la llum de les espelmes",
+                "translation_source_hash": "9588df7000d865530a663e1dac41b75cde34548ae0fb79a617a659d2dabb8709"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Naranjas a la luz de las velas",
+                "translation_source_hash": "9588df7000d865530a663e1dac41b75cde34548ae0fb79a617a659d2dabb8709"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Апельсины при свечах",
+                "translation_source_hash": "9588df7000d865530a663e1dac41b75cde34548ae0fb79a617a659d2dabb8709"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2024",
+          "creators": [
+            "MJ200506"
+          ],
+          "credit_line": "MJ200506",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Visitors to the Christmas market walk past the entrance to the abbey church."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Els visitants del mercat de Nadal passen per davant de l’entrada de l’església abacial.",
+                "translation_source_hash": "1f2a5c89326d0f46c8e1889a5791ccd35a19fcf726b0bdf20994863b16dd15cb"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Los visitantes del mercado navideño pasan ante la entrada de la iglesia abacial.",
+                "translation_source_hash": "1f2a5c89326d0f46c8e1889a5791ccd35a19fcf726b0bdf20994863b16dd15cb"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Посетители рождественской ярмарки проходят у входа в монастырскую церковь.",
+                "translation_source_hash": "1f2a5c89326d0f46c8e1889a5791ccd35a19fcf726b0bdf20994863b16dd15cb"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3024,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:2024-12-08_Kloster_Bronnbach,_Bronnbacher_Weihnachtsmarkt_02.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/Special:Contributions/MJ200506"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "dceeaed91898221cfe7efc331651fbd1e74187ec371c7da48434be29120bbee2",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/2024-12-08_Kloster_Bronnbach%2C_Bronnbacher_Weihnachtsmarkt_02.jpg",
+            "width": 4032
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "177827551",
+          "record_url": "https://commons.wikimedia.org/wiki/File:2024-12-08_Kloster_Bronnbach,_Bronnbacher_Weihnachtsmarkt_02.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Advent in Bronnbach"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Advent a Bronnbach",
+                "translation_source_hash": "97d978b27fbb15d519c6071b93a2c8be558e07a4ef3f67d0d99d066353362388"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Adviento en Bronnbach",
+                "translation_source_hash": "97d978b27fbb15d519c6071b93a2c8be558e07a4ef3f67d0d99d066353362388"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Адвент в Броннбахе",
+                "translation_source_hash": "97d978b27fbb15d519c6071b93a2c8be558e07a4ef3f67d0d99d066353362388"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2023",
+          "creators": [
+            "Enric"
+          ],
+          "credit_line": "Enric",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "A holiday greeting in Catalan shines above La Rambla."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Una felicitació en català brilla sobre la Rambla.",
+                "translation_source_hash": "11435cf701097b0d13d659f9436703a8af395468d44f064dd67a6cd8b7fe0e91"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Una felicitación en catalán brilla sobre la Rambla.",
+                "translation_source_hash": "11435cf701097b0d13d659f9436703a8af395468d44f064dd67a6cd8b7fe0e91"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Над Рамблой сияет поздравление на каталанском языке.",
+                "translation_source_hash": "11435cf701097b0d13d659f9436703a8af395468d44f064dd67a6cd8b7fe0e91"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3120,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:573_La_Rambla_(Barcelona),_il%C2%B7luminaci%C3%B3_nadalenca,_des_del_Portal_de_la_Pau.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:Enric"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "59e0878cdc7ba0790bdeaa92a15047e65421765605a52a814543b08cd2cb1b0d",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/573_La_Rambla_%28Barcelona%29%2C_il%C2%B7luminaci%C3%B3_nadalenca%2C_des_del_Portal_de_la_Pau.jpg",
+            "width": 4160
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "158819015",
+          "record_url": "https://commons.wikimedia.org/wiki/File:573_La_Rambla_(Barcelona),_il%C2%B7luminaci%C3%B3_nadalenca,_des_del_Portal_de_la_Pau.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Happy holidays, Barcelona!"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Bones festes, Barcelona!",
+                "translation_source_hash": "ec5d5f1959b68cae42dcaf295cf141f29509bc55e09c9462efe7de01716f5716"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "¡Felices fiestas, Barcelona!",
+                "translation_source_hash": "ec5d5f1959b68cae42dcaf295cf141f29509bc55e09c9462efe7de01716f5716"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "С праздниками, Барселона!",
+                "translation_source_hash": "ec5d5f1959b68cae42dcaf295cf141f29509bc55e09c9462efe7de01716f5716"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2008",
+          "creators": [
+            "I.Sáček, senior"
+          ],
+          "credit_line": "I.Sáček, senior",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Ribbons, berries and dried orange slices decorate an Advent wreath."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Cintes, baies i rodanxes de taronja seca guarneixen una corona d’Advent.",
+                "translation_source_hash": "27ae23b54c55677c9278275c4536982a1fe0ac86e07f3be2c6621087feb26e37"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Cintas, bayas y rodajas de naranja seca adornan una corona de Adviento.",
+                "translation_source_hash": "27ae23b54c55677c9278275c4536982a1fe0ac86e07f3be2c6621087feb26e37"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Ленты, ягоды и сушёные апельсины украшают венок Адвента.",
+                "translation_source_hash": "27ae23b54c55677c9278275c4536982a1fe0ac86e07f3be2c6621087feb26e37"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-form"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 2848,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Advent_floristry3865.JPG",
+              "license_id": "CC0-1.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:I.S%C3%A1%C4%8Dek,_senior"
+              ],
+              "status": "CC0-1.0",
+              "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "sha256": "221a637ce89580e67b67bcbba06e4fffc3f06cde8e0917f0002f8f5135173a44",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Advent_floristry3865.JPG",
+            "width": 4272
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "36853471",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Advent_floristry3865.JPG",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Wreath with orange slices"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Corona amb rodanxes de taronja",
+                "translation_source_hash": "f904eb343d5f33f96dd42f9a93ccabf8bbb3872b8953890d3e876089403eb013"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Corona con rodajas de naranja",
+                "translation_source_hash": "f904eb343d5f33f96dd42f9a93ccabf8bbb3872b8953890d3e876089403eb013"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Венок с дольками апельсина",
+                "translation_source_hash": "f904eb343d5f33f96dd42f9a93ccabf8bbb3872b8953890d3e876089403eb013"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2026",
+          "creators": [
+            "Abraham"
+          ],
+          "credit_line": "Abraham",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "An outdoor ice rink at the Christmas market in the centre of the Polish city."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Pista de gel a l’aire lliure al mercat de Nadal del centre de la ciutat polonesa.",
+                "translation_source_hash": "d1a60bbff6fd64077d6a2e49abde45c5aa6d1a7149d59fb11ad1e20b4f02fc2f"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Pista de hielo al aire libre en el mercado navideño del centro de la ciudad polaca.",
+                "translation_source_hash": "d1a60bbff6fd64077d6a2e49abde45c5aa6d1a7149d59fb11ad1e20b4f02fc2f"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Открытый каток на рождественской ярмарке в центре польского города.",
+                "translation_source_hash": "d1a60bbff6fd64077d6a2e49abde45c5aa6d1a7149d59fb11ad1e20b4f02fc2f"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-life"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3000,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:20261127_Christmas_Market_Square_Katowice_ice_rink.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:Abraham"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "3fabe9ac4ddbe437a67fa68ea6f077d409fd6ea75614b3f41ff0361e9a1b1e82",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/20261127_Christmas_Market_Square_Katowice_ice_rink.jpg",
+            "width": 4000
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "204152512",
+          "record_url": "https://commons.wikimedia.org/wiki/File:20261127_Christmas_Market_Square_Katowice_ice_rink.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Skating in Katowice"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Patinatge a Katowice",
+                "translation_source_hash": "866c1f6f068d2673db5c86c8a4027ff7b1dfaf23d1aa0f3e8427c091d01429eb"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Patinaje en Katowice",
+                "translation_source_hash": "866c1f6f068d2673db5c86c8a4027ff7b1dfaf23d1aa0f3e8427c091d01429eb"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "На катке в Катовице",
+                "translation_source_hash": "866c1f6f068d2673db5c86c8a4027ff7b1dfaf23d1aa0f3e8427c091d01429eb"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2024",
+          "creators": [
+            "Gerda Arendt"
+          ],
+          "credit_line": "Gerda Arendt",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "The top floor of La Samaritaine department store in Paris is decorated for Christmas."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "L’última planta dels grans magatzems La Samaritaine de París es guarneix per Nadal.",
+                "translation_source_hash": "f4faa723d92a1d333bf676443007b56a9000cb8b9fb9a5e5345fd106551170b7"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "La última planta de los grandes almacenes La Samaritaine de París se viste de Navidad.",
+                "translation_source_hash": "f4faa723d92a1d333bf676443007b56a9000cb8b9fb9a5e5345fd106551170b7"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Верхний этаж парижского универмага «Самаритен» украшен к Рождеству.",
+                "translation_source_hash": "f4faa723d92a1d333bf676443007b56a9000cb8b9fb9a5e5345fd106551170b7"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3000,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:La_Samaritaine,_top_floor,_Christmas_tree.jpg",
+              "license_id": "CC0-1.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:Gerda_Arendt"
+              ],
+              "status": "CC0-1.0",
+              "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "sha256": "e8782adccf2388f8958efdbbe96fc058cc255119ee4a6f0a06cd8677b239068f",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/La_Samaritaine%2C_top_floor%2C_Christmas_tree.jpg",
+            "width": 4000
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "157013893",
+          "record_url": "https://commons.wikimedia.org/wiki/File:La_Samaritaine,_top_floor,_Christmas_tree.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Christmas tree under a glass roof"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Arbre de Nadal sota un sostre de vidre",
+                "translation_source_hash": "f5e57063731e3b9bde7f6fe36515ba540674d592c98851fbf912761543ef4f5c"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Árbol de Navidad bajo un techo de cristal",
+                "translation_source_hash": "f5e57063731e3b9bde7f6fe36515ba540674d592c98851fbf912761543ef4f5c"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Ёлка под стеклянной крышей",
+                "translation_source_hash": "f5e57063731e3b9bde7f6fe36515ba540674d592c98851fbf912761543ef4f5c"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2015",
+          "creators": [
+            "Dguendel"
+          ],
+          "credit_line": "Dguendel",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Crates of citrus fruit glow under the lamps of a Christmas market stall."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Les caixes de cítrics brillen sota els llums d’una parada de Nadal.",
+                "translation_source_hash": "9e7e1c16d7d195416b0a4300aaa134d59d7f5f26e373925b275edc3078ff6214"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Las cajas de cítricos brillan bajo las lámparas de un puesto navideño.",
+                "translation_source_hash": "9e7e1c16d7d195416b0a4300aaa134d59d7f5f26e373925b275edc3078ff6214"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Под лампами рождественского киоска светятся ящики с цитрусовыми.",
+                "translation_source_hash": "9e7e1c16d7d195416b0a4300aaa134d59d7f5f26e373925b275edc3078ff6214"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-life"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 2846,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Lutherstadt_Eisleben,_Weihnachtsmarkt_2015,_Bild_11.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/Special:Contributions/Dguendel"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "fab6fffe36bbc60aab16fb13fa97a701cea7a2adfd66fca35804186bf955348d",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Lutherstadt_Eisleben%2C_Weihnachtsmarkt_2015%2C_Bild_11.jpg",
+            "width": 3882
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "149701459",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Lutherstadt_Eisleben,_Weihnachtsmarkt_2015,_Bild_11.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Citrus fruit at the Eisleben market"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Cítrics al mercat d’Eisleben",
+                "translation_source_hash": "c7765039175fd66d9c0053617a652d417cb1edc6900558eecc2416189f7eef79"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Cítricos en el mercado de Eisleben",
+                "translation_source_hash": "c7765039175fd66d9c0053617a652d417cb1edc6900558eecc2416189f7eef79"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Цитрусы на ярмарке в Айслебене",
+                "translation_source_hash": "c7765039175fd66d9c0053617a652d417cb1edc6900558eecc2416189f7eef79"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2025",
+          "creators": [
+            "Sardaka"
+          ],
+          "credit_line": "Sardaka",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Nativity figures in the Church of Our Lady of the Sacred Heart in Randwick."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Figures del pessebre a l’església de Nostra Senyora del Sagrat Cor de Randwick.",
+                "translation_source_hash": "c374509d0d4b2a186c487000a0fb2b3078e3fe6f753b8108de4c9c8f52d503e5"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Figuras del belén en la iglesia de Nuestra Señora del Sagrado Corazón de Randwick.",
+                "translation_source_hash": "c374509d0d4b2a186c487000a0fb2b3078e3fe6f753b8108de4c9c8f52d503e5"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Фигуры рождественского вертепа в церкви Богоматери Святого Сердца в Рэндвике.",
+                "translation_source_hash": "c374509d0d4b2a186c487000a0fb2b3078e3fe6f753b8108de4c9c8f52d503e5"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-life"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 5399,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Our_Lady_of_the_Sacred_Heart_Church_christmas_009.jpg",
+              "license_id": "CC0-1.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:Sardaka"
+              ],
+              "status": "CC0-1.0",
+              "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "sha256": "908d2dad3d818f27fa90ed1ecacc82dc57a271a27da3a0c7bc0102c9c10ba70f",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Our_Lady_of_the_Sacred_Heart_Church_christmas_009.jpg",
+            "width": 8099
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "180587366",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Our_Lady_of_the_Sacred_Heart_Church_christmas_009.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Nativity scene in Sydney"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Pessebre a Sydney",
+                "translation_source_hash": "1e3f517050ac0755d7b2ce2031b1e771bf7dda550caeb7f877d0cc89185bf572"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Belén en Sídney",
+                "translation_source_hash": "1e3f517050ac0755d7b2ce2031b1e771bf7dda550caeb7f877d0cc89185bf572"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Вертеп в Сиднее",
+                "translation_source_hash": "1e3f517050ac0755d7b2ce2031b1e771bf7dda550caeb7f877d0cc89185bf572"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2026",
+          "creators": [
+            "NutzerAusBerlin"
+          ],
+          "credit_line": "NutzerAusBerlin",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Blue lights illuminate the trees above the Christmas market stalls in Berlin."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Llums blaus il·luminen els arbres damunt de les parades de Nadal de Berlín.",
+                "translation_source_hash": "e7ce78e78a4231e8ea30140b3b5cd3c7ef2a2dc74e71fdd0f2a3e8dca3b23051"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Luces azules iluminan los árboles sobre los puestos navideños de Berlín.",
+                "translation_source_hash": "e7ce78e78a4231e8ea30140b3b5cd3c7ef2a2dc74e71fdd0f2a3e8dca3b23051"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Голубая подсветка деревьев над рядами рождественских киосков в Берлине.",
+                "translation_source_hash": "e7ce78e78a4231e8ea30140b3b5cd3c7ef2a2dc74e71fdd0f2a3e8dca3b23051"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 4284,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Berlin_Breitscheidplatz_christmas_market_20261130_15.jpg",
+              "license_id": "CC0-1.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/Special:Contributions/NutzerAusBerlin"
+              ],
+              "status": "CC0-1.0",
+              "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "sha256": "3ddc4b9b10aef0aa56737ff872378381897877a923e24925d4bf9e3363dcafc1",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Berlin_Breitscheidplatz_christmas_market_20261130_15.jpg",
+            "width": 5712
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "204328368",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Berlin_Breitscheidplatz_christmas_market_20261130_15.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Evening on Breitscheidplatz"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Capvespre a Breitscheidplatz",
+                "translation_source_hash": "a3be659d96c14dbaffe1057c579c83d65e180727e3917fe6ac2215d86a8b15c1"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Atardecer en Breitscheidplatz",
+                "translation_source_hash": "a3be659d96c14dbaffe1057c579c83d65e180727e3917fe6ac2215d86a8b15c1"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Вечер на Брайтшайдплац",
+                "translation_source_hash": "a3be659d96c14dbaffe1057c579c83d65e180727e3917fe6ac2215d86a8b15c1"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2024",
+          "creators": [
+            "Enric"
+          ],
+          "credit_line": "Enric",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Glowing stars hang from long strings of lights on the Passeig de la Plaça Major."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Estrelles lluminoses pengen de llargues garlandes al passeig de la Plaça Major.",
+                "translation_source_hash": "98f86f9e719b7ce6e9ed7b8c7604a6fa17ca1833700181296fc3d721d7f5e799"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Estrellas luminosas cuelgan de largas guirnaldas en el Passeig de la Plaça Major.",
+                "translation_source_hash": "98f86f9e719b7ce6e9ed7b8c7604a6fa17ca1833700181296fc3d721d7f5e799"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "С длинных гирлянд над бульваром у главной площади свисают светящиеся звёзды.",
+                "translation_source_hash": "98f86f9e719b7ce6e9ed7b8c7604a6fa17ca1833700181296fc3d721d7f5e799"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-form"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3120,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:07_Passeig_de_la_Pla%C3%A7a_Major_(Sabadell),_il%C2%B7luminaci%C3%B3_nadalenca.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:Enric"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "9752e36598ebe9aa7faf126f3f2c749a0e4e65a88b3c1fcaaf88989718629467",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/07_Passeig_de_la_Pla%C3%A7a_Major_%28Sabadell%29%2C_il%C2%B7luminaci%C3%B3_nadalenca.jpg",
+            "width": 4160
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "176944947",
+          "record_url": "https://commons.wikimedia.org/wiki/File:07_Passeig_de_la_Pla%C3%A7a_Major_(Sabadell),_il%C2%B7luminaci%C3%B3_nadalenca.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Stars above Sabadell"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Estrelles sobre Sabadell",
+                "translation_source_hash": "f1d845d88eb01727448edc73dd0ea311f0153acb0aa59f2e65f1eba04f995eca"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Estrellas sobre Sabadell",
+                "translation_source_hash": "f1d845d88eb01727448edc73dd0ea311f0153acb0aa59f2e65f1eba04f995eca"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Звёзды Сабаделя",
+                "translation_source_hash": "f1d845d88eb01727448edc73dd0ea311f0153acb0aa59f2e65f1eba04f995eca"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2024",
+          "creators": [
+            "Bärwinkel,Klaus"
+          ],
+          "credit_line": "Bärwinkel,Klaus",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "The Christmas lights of the open-air museum shine through branches on the hillside."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Els llums de Nadal del museu a l’aire lliure brillen entre les branques del vessant.",
+                "translation_source_hash": "446db8f154d4e8f5abb0e0e2b9182cc9dd88ecf083456ed3695c1c597847af05"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Las luces navideñas del museo al aire libre brillan entre las ramas de la ladera.",
+                "translation_source_hash": "446db8f154d4e8f5abb0e0e2b9182cc9dd88ecf083456ed3695c1c597847af05"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Сквозь ветви на склоне видны праздничные огни музея под открытым небом.",
+                "translation_source_hash": "446db8f154d4e8f5abb0e0e2b9182cc9dd88ecf083456ed3695c1c597847af05"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3648,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_Freilichtmuseum_Hagen_6.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:B%C3%A4rwinkel,Klaus"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "b53abb5d498ed74efb56c8e5d6736d00f1609f468b68af990d818a3e260c1e97",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Weihnachtsmarkt_Freilichtmuseum_Hagen_6.jpg",
+            "width": 5472
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "156014479",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_Freilichtmuseum_Hagen_6.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Path to the market in Hagen"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Camí del mercat de Hagen",
+                "translation_source_hash": "ddd24e985c6e13226ae579c7d2388e742dd6b2f07db4be746432228f46998b09"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Camino al mercado de Hagen",
+                "translation_source_hash": "ddd24e985c6e13226ae579c7d2388e742dd6b2f07db4be746432228f46998b09"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Тропинка к ярмарке в Хагене",
+                "translation_source_hash": "ddd24e985c6e13226ae579c7d2388e742dd6b2f07db4be746432228f46998b09"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2017",
+          "creators": [
+            "Albinfo"
+          ],
+          "credit_line": "Albinfo",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "The lights of a tall tree reflect on the wet paving in central Tirana."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Els llums d’un gran arbre es reflecteixen al paviment moll del centre de Tirana.",
+                "translation_source_hash": "b5fcb34c1b874132954924faba5d7139b1f8e4c3af339ed02ba50c7a8840aa7a"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Las luces de un gran árbol se reflejan en el pavimento mojado del centro de Tirana.",
+                "translation_source_hash": "b5fcb34c1b874132954924faba5d7139b1f8e4c3af339ed02ba50c7a8840aa7a"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Огни большой ёлки отражаются на мокрой мостовой в центре Тираны.",
+                "translation_source_hash": "b5fcb34c1b874132954924faba5d7139b1f8e4c3af339ed02ba50c7a8840aa7a"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3024,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Christmas_market_on_Skanderbeg_square_2_(WPWTR17).jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:Albinfo"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "c67048291c58e3596b0952cc36b561b62dcd15faf87f65e779adfcc423c6dea1",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Christmas_market_on_Skanderbeg_square_2_%28WPWTR17%29.jpg",
+            "width": 4032
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "65135142",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Christmas_market_on_Skanderbeg_square_2_(WPWTR17).jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Christmas tree on Skanderbeg Square"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Arbre de Nadal a la plaça de Skanderbeg",
+                "translation_source_hash": "bb90055f54baf03a298d0d90d96647a7fd9e5fe47ffde458f9e446e965e4d0d9"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Árbol de Navidad en la plaza Skanderbeg",
+                "translation_source_hash": "bb90055f54baf03a298d0d90d96647a7fd9e5fe47ffde458f9e446e965e4d0d9"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Ёлка на площади Скандербега",
+                "translation_source_hash": "bb90055f54baf03a298d0d90d96647a7fd9e5fe47ffde458f9e446e965e4d0d9"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2024",
+          "creators": [
+            "MJ200506"
+          ],
+          "credit_line": "MJ200506",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Umbrellas open over visitors to the Christmas market."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Els visitants del mercat de Nadal obren els paraigües.",
+                "translation_source_hash": "3e6a89d54ae5db3548dde6d7bd0cf6738af89ab8de145fe01933e87657aa67b4"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Los visitantes del mercado de Navidad abren sus paraguas.",
+                "translation_source_hash": "3e6a89d54ae5db3548dde6d7bd0cf6738af89ab8de145fe01933e87657aa67b4"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Над посетителями рождественской ярмарки раскрылись зонты.",
+                "translation_source_hash": "3e6a89d54ae5db3548dde6d7bd0cf6738af89ab8de145fe01933e87657aa67b4"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-life"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 3024,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:2024-12-01_St._Alban_(Hardheim),_Hardheimer_Weihnachtsmarkt_10.jpg",
+              "license_id": "CC-BY-4.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/Special:Contributions/MJ200506"
+              ],
+              "status": "CC-BY-4.0",
+              "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "sha256": "b02a1cd1e5865c3917929dcf9acb20124b4f96d6d4a36157444d748b51309b8e",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/2024-12-01_St._Alban_%28Hardheim%29%2C_Hardheimer_Weihnachtsmarkt_10.jpg",
+            "width": 4032
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "177827757",
+          "record_url": "https://commons.wikimedia.org/wiki/File:2024-12-01_St._Alban_(Hardheim),_Hardheimer_Weihnachtsmarkt_10.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "Rain in Hardheim"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Pluja a Hardheim",
+                "translation_source_hash": "03fa2d24694f25fc7841bdc13f2fa317c9e21ca3cc9bafc817602718c599a38f"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Lluvia en Hardheim",
+                "translation_source_hash": "03fa2d24694f25fc7841bdc13f2fa317c9e21ca3cc9bafc817602718c599a38f"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Под дождём в Хардхайме",
+                "translation_source_hash": "03fa2d24694f25fc7841bdc13f2fa317c9e21ca3cc9bafc817602718c599a38f"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2025",
+          "creators": [
+            "Leonhard Lenz"
+          ],
+          "credit_line": "Leonhard Lenz",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Lights still glow on the shuttered Christmas stalls at Taschenberg in Dresden."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Els llums encara brillen a les parades de Nadal ja tancades de Taschenberg, a Dresden.",
+                "translation_source_hash": "6a7c28d6c562da9218edcd21f31189877694eace70f35324b287570e2e937549"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Las luces siguen encendidas en los puestos navideños ya cerrados de Taschenberg, en Dresde.",
+                "translation_source_hash": "6a7c28d6c562da9218edcd21f31189877694eace70f35324b287570e2e937549"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "На площади Ташенберг в Дрездене ещё горят огни закрытых рождественских киосков.",
+                "translation_source_hash": "6a7c28d6c562da9218edcd21f31189877694eace70f35324b287570e2e937549"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-city"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 5424,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:Christmas_market_Taschenberg_Dresden_2025-12-04_03.jpg",
+              "license_id": "CC0-1.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:GPSLeo"
+              ],
+              "status": "CC0-1.0",
+              "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "sha256": "474e3434eb36ef00c4e94aa9ff8cbba39bfa794aa9d65d4b17a891eb0963ec62",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Christmas_market_Taschenberg_Dresden_2025-12-04_03.jpg",
+            "width": 8144
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "184685503",
+          "record_url": "https://commons.wikimedia.org/wiki/File:Christmas_market_Taschenberg_Dresden_2025-12-04_03.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "After the market closes"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Després del tancament del mercat",
+                "translation_source_hash": "15e516758d4575f99f21ad13e9814f5f883f257fea4d8ac08b08d93ef3f0c745"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Tras el cierre del mercado",
+                "translation_source_hash": "15e516758d4575f99f21ad13e9814f5f883f257fea4d8ac08b08d93ef3f0c745"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "После закрытия ярмарки",
+                "translation_source_hash": "15e516758d4575f99f21ad13e9814f5f883f257fea4d8ac08b08d93ef3f0c745"
+              }
+            }
+          }
+        },
+        {
+          "creation_date": "2023",
+          "creators": [
+            "Leonhard Lenz"
+          ],
+          "credit_line": "Leonhard Lenz",
+          "description": {
+            "original": {
+              "language": "en",
+              "text": "Spectators on the hill watch New Year fireworks spread across the Berlin skyline."
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Des del turó, el públic contempla els focs de Cap d’Any sobre Berlín.",
+                "translation_source_hash": "5e438f4d7861c5c7b86d26522dabecdf6c297b5314ffe62a2cd2a480a317d7ed"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Desde la colina, el público contempla los fuegos de Año Nuevo sobre Berlín.",
+                "translation_source_hash": "5e438f4d7861c5c7b86d26522dabecdf6c297b5314ffe62a2cd2a480a317d7ed"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Зрители смотрят с холма, как над Берлином разгорается новогодний салют.",
+                "translation_source_hash": "5e438f4d7861c5c7b86d26522dabecdf6c297b5314ffe62a2cd2a480a317d7ed"
+              }
+            }
+          },
+          "domain": "photography",
+          "facets": {
+            "photo-genre": [
+              {
+                "id": "photo-life"
+              }
+            ]
+          },
+          "holding_institution": "Wikimedia Commons",
+          "image": {
+            "height": 5612,
+            "rights": {
+              "changes": [],
+              "checked_on": "2026-12-18",
+              "evidence_field": "LicenseUrl",
+              "evidence_url": "https://commons.wikimedia.org/wiki/File:New_year_celebration_2023_on_Drachenberg_Berlin_03.jpg",
+              "license_id": "CC0-1.0",
+              "notices": [
+                "https://commons.wikimedia.org/wiki/User:GPSLeo"
+              ],
+              "status": "CC0-1.0",
+              "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "sha256": "40ffaf38444fdc0bb11ae3d33037d4de4f2cd85d644465d2a06f611b12f38368",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/New_year_celebration_2023_on_Drachenberg_Berlin_03.jpg",
+            "width": 8384
+          },
+          "profiles": [
+            "photography"
+          ],
+          "record_id": "127266497",
+          "record_url": "https://commons.wikimedia.org/wiki/File:New_year_celebration_2023_on_Drachenberg_Berlin_03.jpg",
+          "schema_version": 1,
+          "source": "commons",
+          "themes": [
+            {
+              "id": "christmas"
+            },
+            {
+              "id": "new-year"
+            }
+          ],
+          "title": {
+            "original": {
+              "language": "en",
+              "text": "New Year on the Drachenberg"
+            },
+            "translations": {
+              "ca": {
+                "origin": "machine",
+                "text": "Cap d’Any al Drachenberg",
+                "translation_source_hash": "c114911db51122ec1e1c9d1485bfadd2859eb7120aaec5a67d75f72877e3a4f8"
+              },
+              "es": {
+                "origin": "machine",
+                "text": "Año Nuevo en el Drachenberg",
+                "translation_source_hash": "c114911db51122ec1e1c9d1485bfadd2859eb7120aaec5a67d75f72877e3a4f8"
+              },
+              "ru": {
+                "origin": "machine",
+                "text": "Новый год на Драхенберге",
+                "translation_source_hash": "c114911db51122ec1e1c9d1485bfadd2859eb7120aaec5a67d75f72877e3a4f8"
+              }
+            }
           }
         }
       ]
