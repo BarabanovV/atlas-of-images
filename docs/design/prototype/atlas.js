@@ -207,13 +207,16 @@ function clock() {
     : t('paused');
 }
 function sourceBlock(w) {
+  const credit = w.attribution
+    ? `<details><summary>${t('attribution')}</summary><textarea readonly rows="6" aria-label="${t('attribution')}">${w.attribution[language]}</textarea></details>`
+    : '';
   const links =
     `<a target="_blank" rel="noopener noreferrer" href="${w.source}">${t('source')} ${icon('out')}</a>` +
     (w.terms
       ? `<a target="_blank" rel="noopener noreferrer" href="${w.terms}">${t('terms')} ${icon('out')}</a>`
       : '');
   return `<details class="provenance"><summary>${t('rights')}</summary>
-    <p class="credit">${w.credits ? w.credits[language] : w.credit}</p><div class="row">${links}</div></details>`;
+    <p class="credit">${w.credits ? w.credits[language] : w.credit}</p><div class="row">${links}</div>${credit}</details>`;
 }
 function aboutPanel(close) {
   const repository = 'https://github.com/BarabanovV/atlas-of-images';

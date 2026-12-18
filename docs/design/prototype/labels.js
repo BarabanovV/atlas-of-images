@@ -10,6 +10,7 @@ const labels = {
     'Preview only · Wallpaper stays the same|Листайте без смены обоев|Explora sin cambiar el fondo|Explora sense canviar el fons',
   changeNow: 'Change wallpaper|Сменить обои|Cambiar fondo|Canvia el fons',
   rights: 'Source and license|Источник и лицензия|Fuente y licencia|Font i llicència',
+  attribution: 'Original photo credit to copy|Подпись к оригиналу для копирования|Créditos del original para copiar|Crèdits de l’original per copiar',
   terms: 'License terms|Условия использования|Condiciones de uso|Condicions d’ús',
   collections: 'Collections|Подборки|Colecciones|Col·leccions',
   thematic: 'Thematic collections|Тематические подборки|Colecciones temáticas|Col·leccions temàtiques',

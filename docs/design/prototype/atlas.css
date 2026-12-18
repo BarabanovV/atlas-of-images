@@ -1184,6 +1184,15 @@ dialog.reading {
 .provenance .row {
   gap: 16px;
 }
+.provenance textarea {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  padding: 8px;
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
 dialog.about {
   width: min(510px, 92vw);
   padding: 28px;

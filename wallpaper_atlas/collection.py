@@ -1,4 +1,5 @@
 """Reviewed selections. Legacy provider preferences remain independent."""
+from collections import Counter
 from dataclasses import dataclass
 from datetime import date
 from hashlib import sha256
@@ -9,7 +10,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
 
-from .photography import credit_text, eligible_photo
+from .photography import GALLERY_040, credit_text, eligible_photo
 from .sources import ImageRecord, https_url, open_url
 
 
@@ -17,6 +18,7 @@ BUNDLED = Path(__file__).with_name("assets") / "collection.json"
 LEGACY = "legacy"
 NASA_TERMS = "https://www.nasa.gov/nasa-brand-center/images-and-media/"
 CATALOG_URL = "https://barabanovv.github.io/atlas-of-images/catalog/v1/"
+CATALOG_LIMIT = 16 * 1024 * 1024
 
 
 def eligible(row):
@@ -107,7 +109,7 @@ def matches(row, key):
 
 
 def validate(data):
-    if "additional_sections" in data:
+    if "additional_sections" in data or "extended_photography" in data:
         raise ValueError("Decode catalog sections before validation")
     if data["rules_version"] != 1 or not data["data_version"]:
         raise ValueError("Unsupported selection rules or missing data version")
@@ -164,31 +166,62 @@ def decode(content):
     if digest(data) != envelope["sha256"]:
         raise ValueError("Catalog checksum mismatch")
     sections = data.pop("additional_sections", {})
-    if not isinstance(sections, dict):
+    if (not isinstance(sections, dict) or set(sections) - {"photography"}
+            or any(row["domain"] == "photography" for row in data["records"])):
         raise ValueError("Invalid catalog sections")
-    for domain, rows in sections.items():
-        if domain != "photography" or not isinstance(rows, list) or not rows or any(
-                not isinstance(row, dict) or row.get("domain") != domain for row in rows):
-            raise ValueError("Invalid additional section")
+    for container, key in ((sections, "photography"), (data, "extended_photography")):
+        if key not in container:
+            continue
+        rows = container.pop(key)
+        if not isinstance(rows, list) or not rows or any(
+                not isinstance(row, dict) or row.get("domain") != "photography"
+                or extended_photo(row) != (key == "extended_photography") for row in rows):
+            raise ValueError("Invalid photography section")
         data["records"].extend(rows)
     validate(data)
     return data
 
 
+def extended_photo(row):
+    return row["domain"] == "photography" and row["image"]["rights"]["status"] not in GALLERY_040
+
+
 def portable(data):
-    """Keep the original v1 records readable by pre-gallery clients."""
-    photos = [row for row in data["records"] if row["domain"] == "photography"]
-    if not photos:
-        return data
-    base = [row for row in data["records"] if row["domain"] != "photography"]
-    return dict(data, records=base, additional_sections={"photography": photos})
+    """0.4.0 retains unknown catalog fields but rejects new additional_sections keys."""
+    base, photos, extra = [], [], []
+    for row in data["records"]:
+        if extended_photo(row):
+            extra.append(row)
+        elif row["domain"] == "photography":
+            photos.append(row)
+        else:
+            base.append(row)
+    wire = dict(data, records=base)
+    if extra:
+        wire["extended_photography"] = extra
+    if photos:
+        wire["additional_sections"] = {"photography": photos}
+    return wire
+
+
+def manifest_counts(data):
+    rows = data["records"]
+    counts = Counter(row["domain"] for row in rows)
+    extra = sum(map(extended_photo, rows))
+    result = dict(records=len(rows) - counts["photography"], counts=counts)
+    if counts["photography"]:
+        result["total_records"] = len(rows) - extra  # Exactly what 0.4.0 validates.
+    if extra:
+        result["all_records"] = len(rows)
+    return result
 
 
 def check_manifest(data, manifest):
-    total = len(data["records"])
-    base = sum(row["domain"] != "photography" for row in data["records"])
-    if (data["data_version"] != manifest["data_version"] or base != manifest["records"]
-            or total != manifest.get("total_records", manifest["records"])):
+    expected = manifest_counts(data)
+    if (data["data_version"] != manifest["data_version"] or expected["records"] != manifest["records"]
+            or expected.get("total_records", expected["records"]) != manifest.get("total_records", manifest["records"])
+            or expected.get("all_records") != manifest.get("all_records")
+            or ("counts" in manifest and dict(expected["counts"]) != manifest["counts"])):
         raise ValueError("Unexpected catalog version or count")
 
 
@@ -218,7 +251,7 @@ def refresh(directory, current):
     remote_version = version(manifest["data_version"])
     if current and remote_version <= version(current):
         return False
-    content = download("collection.json", 16 * 1024 * 1024)
+    content = download("collection.json", CATALOG_LIMIT)
     if sha256(content).hexdigest() != manifest["sha256"]:
         raise ValueError("Unexpected catalog checksum")
     data = decode(content)
@@ -235,7 +268,9 @@ def install(data, path):
         tmp = Path(stream.name)
     try:
         tmp.write_text(json.dumps({"sha256": digest(data), "catalog": data},
-                                  indent=2, ensure_ascii=False) + "\n", encoding="utf8")
+                                  indent=2, ensure_ascii=False) + "\n", encoding="utf8", newline="\n")
+        if tmp.stat().st_size > CATALOG_LIMIT:
+            raise ValueError("Catalog exceeds size limit")
         read(tmp)
         tmp.replace(path)
     finally:

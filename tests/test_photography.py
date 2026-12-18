@@ -1,4 +1,5 @@
 from contextlib import closing
+from copy import deepcopy
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
@@ -11,8 +12,9 @@ from PIL import Image
 from test_collection import sample
 from wallpaper_atlas import collection as c
 from wallpaper_atlas.gallery import Gallery
+from wallpaper_atlas.gallery_controller import document
 from wallpaper_atlas.library import Library
-from wallpaper_atlas.photography import LICENSES
+from wallpaper_atlas.photography import LICENSES, source_credit
 
 
 def photo(key="CC-BY-4.0"):
@@ -20,6 +22,8 @@ def photo(key="CC-BY-4.0"):
     rights = dict(status=key, license_id=key, terms_url=LICENSES[key][1], evidence_url=page,
                   evidence_field="LicenseUrl", checked_on="2026-01-01",
                   notices=["© <Author>", "No warranty"], changes=["Rotation"])
+    if key.startswith("CC-BY-") and not key.endswith("-4.0"):
+        rights["original_title"] = "La neu"
     return dict(schema_version=1, domain="photography", source="commons", record_id="42",
                 record_url=page, creators=["Photographer"], credit_line="Requested credit",
                 holding_institution="Wikimedia Commons", title={"original": {"text": "Snow"}},
@@ -28,6 +32,94 @@ def photo(key="CC-BY-4.0"):
 
 
 class PhotographyTests(TestCase):
+    def test_exact_versions_and_original_credit(self):
+        for key, (label, url) in LICENSES.items():
+            with self.subTest(key=key):
+                row = photo(key)
+                self.assertTrue(c.eligible(row))
+                credit = source_credit(row, "en")
+                for part in (label, url, "Photographer", "Requested credit", row["record_url"],
+                             "No warranty", "© <Author>", "Rotation"):
+                    self.assertIn(part, credit)
+                for lang, word in dict(en="ShareAlike", ru="ShareAlike", es="CompartirIgual",
+                                       ca="CompartirIgual").items():
+                    card = c.as_image(row, lang)
+                    self.assertEqual(word in card.rights, key.startswith("CC-BY-SA-"))
+                    self.assertTrue(card.rights.endswith(f"{label} · {url}"))
+                if key.startswith("CC-BY-") and not key.endswith("-4.0"):
+                    self.assertIn("La neu", credit)
+                    self.assertIn("La neu", card.rights)
+                    del row["image"]["rights"]["original_title"]
+                    self.assertFalse(c.eligible(row))
+        for key in ("CC-BY-SA-3.0-DE", "CC-BY-ND-4.0", "CC-BY-NC-4.0", "CC-BY-SA-5.0", "public-domain"):
+            row = photo("CC-BY-SA-4.0")
+            row["image"]["rights"].update(status=key, license_id=key)
+            self.assertFalse(c.eligible(row))
+
+    def test_sharealike_credits_in_both_gallery_hosts(self):
+        data = sample()
+        row = photo("CC-BY-SA-4.0")
+        row["image"]["rights"]["notices"].append("</textarea><b>Example</b>")
+        data["records"].append(row)
+        data["categories"]["photography"] = data["categories"]["painting"]
+        with TemporaryDirectory() as tmp, patch.object(c, "load", return_value=data):
+            gallery = Gallery(Path(tmp))
+            with closing(gallery.library):
+                work = next(w for w in gallery.works() if w["section"] == "photography")
+                self.assertEqual(work["license"], "CC BY-SA 4.0")
+                self.assertIn("© &lt;Author&gt;", work["attribution"]["ru"])
+                self.assertIn(row["record_url"], work["attribution"]["ru"])
+                self.assertIn("ShareAlike", work["credits"]["ru"])
+                self.assertIn("CompartirIgual", work["credits"]["ca"])
+                for windows in (True, False):
+                    page = document(gallery, windows=windows)
+                    self.assertIn("https://creativecommons.org/licenses/by-sa/4.0/", page)
+                    self.assertIn("&lt;/textarea&gt;&lt;b&gt;Example", page)
+                    self.assertNotIn("</textarea><b>Example", page)
+
+    def test_extended_photos_do_not_change_old_readers_counts(self):
+        data = dict(sample(), data_version="2026-12-01.2")
+        data["categories"]["photography"] = data["categories"]["painting"]
+        extra = dict(photo("CC-BY-SA-4.0"), record_id="99")
+        data["records"].append(extra)
+        self.assertNotIn("additional_sections", c.portable(data))
+        self.assertEqual(c.manifest_counts(data)["total_records"], 6)
+        data["records"].insert(-1, photo())
+        meta = dict(data_version=data["data_version"], records=6, total_records=7, all_records=8)
+        c.check_manifest(data, meta)
+        for field in ("records", "total_records", "all_records", "counts"):
+            with self.assertRaises(ValueError):
+                c.check_manifest(data, {**meta, field: 999})
+        with self.assertRaises(ValueError):
+            c.check_manifest(data, {k:v for k,v in meta.items() if k != "all_records"})
+        wire = c.portable(data)
+        self.assertEqual(wire["extended_photography"], [extra])
+        self.assertEqual(wire["additional_sections"]["photography"], [photo()])
+        def encode(w):
+            return c.json.dumps(dict(catalog=w, sha256=c.digest(w))).encode()
+        self.assertEqual(c.decode(encode(wire)), data)
+        for invalid in (None, {}, [], [photo()], [dict(extra, record_id="42")], [dict(extra, domain="painting")]):
+            with self.assertRaises(ValueError):
+                c.decode(encode(dict(wire, extended_photography=invalid)))
+        misplaced = deepcopy(wire)
+        misplaced["additional_sections"]["photography"].extend(misplaced.pop("extended_photography"))
+        with self.assertRaises(ValueError):
+            c.decode(encode(misplaced))
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "collection.json"
+            c.install(data, path)
+            original = path.read_bytes()
+            with patch.object(c, "CATALOG_LIMIT", len(original) - 1), self.assertRaises(ValueError):
+                c.install(data, path)
+            self.assertEqual(path.read_bytes(), original)
+            invalid = deepcopy(wire)
+            invalid["extended_photography"][0]["image"]["rights"]["terms_url"] = LICENSES["CC-BY-4.0"][1]
+            body = encode(invalid)
+            meta.update(schema_version=1, file=path.name, sha256=sha256(body).hexdigest())
+            with patch.object(c, "download", side_effect=[c.json.dumps(meta), body]), self.assertRaises(ValueError):
+                c.refresh(path.parent, None)
+            self.assertEqual(path.read_bytes(), original)
+
     def test_exact_terms_and_evidence(self):
         for key in LICENSES:
             self.assertTrue(c.eligible(photo(key)))

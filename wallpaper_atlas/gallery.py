@@ -16,7 +16,7 @@ from . import collection
 from .atlas import prepare_collection
 from .composition import BACKGROUND_STYLES, DEFAULT_STYLE
 from .library import Library
-from .photography import LICENSES, credit_text
+from .photography import LICENSES, credit_text, source_credit
 from .sources import open_url
 
 
@@ -162,6 +162,8 @@ class Gallery:
                        artist=escape(record.creator or ""), date=escape(record.date or ""),
                        section=row["domain"], source=escape(record.page_url),
                        license=LICENSES[image["rights"]["status"]][0] if row["source"] == "commons" else "",
+                       attribution={lang: escape(source_credit(row, lang)) for lang in LANGUAGES}
+                       if row["source"] == "commons" else None,
                        credits={lang: escape(credit_text(row, lang).rsplit(" · ", 1)[0]) for lang in LANGUAGES}
                        if row["source"] == "commons" else None,
                        credit=escape(record.rights.rsplit(" · ", 1)[0].strip()),

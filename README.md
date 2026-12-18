@@ -41,7 +41,7 @@ The image cache caps the longest edge at 3840 pixels, without upscaling during c
 
 ## Image sources
 
-Atlas includes paintings from museums and Wikimedia Commons, reviewed NASA imagery and [photography from Wikimedia Commons](docs/photography.md) under CC BY 4.0 or CC0 1.0. See [supported sources](SOURCES.md) for available themes, credits and reuse information.
+Atlas includes paintings from museums and Wikimedia Commons, reviewed NASA imagery and [photography from Wikimedia Commons](docs/photography.md) under CC0 1.0 or selected versions of CC BY and CC BY-SA. See [supported sources](SOURCES.md) for available themes, credits and reuse information.
 
 ## Project structure
 
