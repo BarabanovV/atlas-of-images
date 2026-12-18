@@ -41,7 +41,7 @@ The image cache caps the longest edge at 3840 pixels, without upscaling during c
 
 ## Image sources
 
-Atlas includes paintings from museums and Wikimedia Commons, reviewed NASA imagery and [photography from Wikimedia Commons](docs/photography.md) under CC BY 4.0 or CC0 1.0. See [supported sources](SOURCES.md) for available themes, credits and reuse information.
+Atlas includes paintings from museums and Wikimedia Commons, reviewed NASA imagery and [photography from Wikimedia Commons](docs/photography.md) under CC0 1.0 or selected versions of CC BY and CC BY-SA. See [supported sources](SOURCES.md) for available themes, credits and reuse information.
 
 ## Project structure
 
@@ -91,7 +91,7 @@ On Windows, choose and save a combination under **Settings → Shortcut for Abou
 
 Atlas works with Windows' native virtual desktop controls and needs no hotkey remapper. During automatic rotation, Atlas restores the last rendered wallpaper when Explorer reports a virtual desktop switch. This keeps the timer and history intact. If Explorer does not expose the active desktop or the screen sizes have changed, the next rotation applies the artwork normally. On Windows 11 build 26300, the source build can also share the largest canvas across virtual desktops when all displays have the same aspect ratio.
 
-The interface defaults to English. Choose English, Russian, Spanish, or Catalan in Settings. The choice is saved locally. You can also pass `gui --language en|ru|es|ca` with a single language code. Each field falls back to its original language if a translation is unavailable. **Settings → About Atlas of Images** shows the app version, author, and license.
+The interface defaults to English. Choose English, Russian, Spanish, or Catalan in Settings. The choice is saved locally. You can also pass `gui --language en|ru|es|ca` with a single language code. Each field falls back to its original language if a translation is unavailable. **Settings → About Atlas of Images** shows the app version, author, software license and supported photography licenses. Expand the photo license list to check supported versions.
 
 The installed `atlas-of-images` command accepts the same arguments as `python -m wallpaper_atlas`. Use the CLI to fetch metadata or download images without changing the desktop:
 

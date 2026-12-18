@@ -207,22 +207,28 @@ function clock() {
     : t('paused');
 }
 function sourceBlock(w) {
+  const credit = w.attribution
+    ? `<details><summary>${t('attribution')}</summary><textarea readonly rows="6" aria-label="${t('attribution')}">${w.attribution[language]}</textarea></details>`
+    : '';
   const links =
     `<a target="_blank" rel="noopener noreferrer" href="${w.source}">${t('source')} ${icon('out')}</a>` +
     (w.terms
       ? `<a target="_blank" rel="noopener noreferrer" href="${w.terms}">${t('terms')} ${icon('out')}</a>`
       : '');
   return `<details class="provenance"><summary>${t('rights')}</summary>
-    <p class="credit">${w.credits ? w.credits[language] : w.credit}</p><div class="row">${links}</div></details>`;
+    <p class="credit">${w.credits ? w.credits[language] : w.credit}</p><div class="row">${links}</div>${credit}</details>`;
 }
 function aboutPanel(close) {
   const repository = 'https://github.com/BarabanovV/atlas-of-images';
+  const licenses = window.atlasClient?.photoLicenses;
   return `<div class="line"><h2 id="modal-heading">${t('about')}</h2>${close}</div>
-    ${mark}<p class="meta">${live ? esc(window.atlasClient.appVersion || '0.4.0 dev') : '0.4.0 · ' + t('preview')}</p>
+    ${mark}<p class="meta">${live ? esc(window.atlasClient.appVersion || '0.4.1 dev') : '0.4.1 · ' + t('preview')}</p>
     <p class="copy">${t('description')}</p>
     <dl><dt>${t('developer')}</dt><dd>Vladimir Barabanov</dd>
     ${live ? `<dt>${t('catalogVersion')}</dt><dd>${esc(window.atlasClient.version)}</dd>` : ''}
     <dt>${t('softwareLicense')}</dt><dd>MIT</dd></dl>
+    ${licenses?.length ? `<details class="provenance photo-licenses"><summary>${t('photoLicenses')}</summary>
+      <ul>${licenses.map((name) => `<li>${esc(name)}</li>`).join('')}</ul><p class="credit">${t('photoTerms')}</p></details>` : ''}
     <a target="_blank" rel="noopener noreferrer" href="${repository}">${t('repository')} ${icon('out')}</a>`;
 }
 function alreadySet() {

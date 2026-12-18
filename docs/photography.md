@@ -1,23 +1,33 @@
 # Photography and reuse terms
 
-Atlas 0.4 adds a Photography section for individually reviewed original JPEGs on Wikimedia Commons. A digital reproduction of a painting remains in Painting. A telescope observation stays in Space. The source of a file and its subject are independent.
+Atlas uses individually reviewed original JPEGs on Wikimedia Commons. Reproductions of paintings stay in Painting. Telescope observations stay in Space. The source of a file and its subject are independent.
 
-## What readers can use
+## Supported terms for photographs
 
-| Image terms | Atlas support |
+| Terms | What Atlas shows |
 | --- | --- |
-| [CC BY 4.0 International](https://creativecommons.org/licenses/by/4.0/legalcode.en#s3) | Reviewed photographs with the supplied author names, requested credit, source, license link, notices and modification history. |
-| [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Reviewed photographs with provenance and a link to the dedication. Atlas still credits the photographer. Existing museum checks are unchanged. |
-| [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/legalcode.en) | Deferred. Earlier versions and jurisdiction-specific licenses need separate review, including the original title and credit requirements. |
-| [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en) | Deferred until distribution of adaptations under compatible terms is handled. |
-| [NC or ND variants](https://creativecommons.org/cc-licenses/) | Excluded. Atlas does not rely on noncommercial status or assume that every wallpaper composition can be shared unchanged. |
+| [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Photographer, source and link to the public domain dedication. |
+| [CC BY](https://creativecommons.org/licenses/by/4.0/legalcode.en#s3) | Photographer, requested credit, source, applicable license and URL, notices and previous modifications. |
+| [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en#s3) | The same attribution and guidance for sharing an adaptation. |
 
-Review the license of the specific file, including requested attribution, copyright and warranty notices, previous changes and third-party rights. The license of a site's metadata does not establish permission to reuse a photograph. A Commons listing, price, or photographer's popularity alone does not determine eligibility. No endorsement is implied. Check the original before redistributing any work.
+The supported BY and BY-SA versions are 1.0, 2.0 and 2.5 Generic, 3.0 Unported and 4.0 International. The linked examples refer to 4.0. Follow the specific terms on each card. For earlier versions Atlas requires a separately verified original title to preserve it across translations. A jurisdiction-specific license, a public domain label, NC, ND or free download alone does not qualify a photograph. Existing museum and NASA policies are unchanged.
 
-The detail view and the wallpaper information window show the photographer and license. Expand **Source and license** for the supplied notices, history, record and terms links. Atlas resizes previews and fits the full image to the display with a background when needed. The source file stays with the provider. The client checks the original against its reviewed SHA-256 before creating a wallpaper. The catalog contains no original images.
+## Viewing and sharing
+
+Expand **Source and license** in the gallery or the wallpaper information window for the credit, notices, changes, original page and license. The gallery also provides selectable attribution text for the original. Check supplied names, pseudonyms, author links, notices and prior changes. Preserve them with any required attribution when sharing. Consider separate rights such as privacy and publicity. A photographer's license does not imply endorsement.
+
+Atlas resizes previews and fits the full photo to the display, adding a background if needed. The client verifies the original against its reviewed SHA-256 before creating a wallpaper. Images stay with the provider. The catalog contains no original images.
+
+Setting a personal wallpaper does not publish it. If you share a modified wallpaper, add a description of the actual changes and the appropriate terms for your contribution. For a public adaptation under BY-SA, the simplest choice is the same license and version with its URL. Only use an alternative if the original terms permit it. Technical resizing alone does not create an adaptation under [section 2(a)(4) of BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en#s2). Other edits can depend on applicable law. See the [Creative Commons FAQ](https://creativecommons.org/faq/) and [compatibility list](https://creativecommons.org/compatible-licenses/). Atlas does not publish wallpapers or assign a license to your work.
 
 ## One catalog
 
-All clients use the same [manifest](https://barabanovv.github.io/atlas-of-images/catalog/v1/manifest.json), version and checksummed file. Each work occurs once. The existing `records` array keeps paintings and space images. The optional `additional_sections.photography` array holds photographs. The manifest's `records` counts the original array. When photographs are present `total_records` counts all works. The reader verifies both counts and the file checksum before replacing the local copy.
+All clients use the same [manifest](https://barabanovv.github.io/atlas-of-images/catalog/v1/manifest.json), version and checksummed collection. Each work occurs once. The exporter places rows according to the licenses readers understand.
 
-The app and editor use one flat list after decoding. Old clients can save the whole file even when they only display the original sections. A later upgrade can read the photographs offline. Selection keys for photo subjects are domain-specific, such as `photography/photo-landscape`. A saved selection of paintings stays limited to paintings.
+| Field in the catalog | Contents | Cumulative manifest count |
+| --- | --- | --- |
+| `records` | Paintings and space | `records` |
+| `additional_sections.photography` | CC0 1.0 and CC BY 4.0, readable by 0.4.0 | `total_records` |
+| `extended_photography` | Other supported photo licenses | `all_records` |
+
+The extension and its count are omitted when empty. Domain counts cover the full catalog. Atlas 0.4.0 rejects new keys inside `additional_sections` but retains unknown fields at the catalog level. It can therefore keep receiving compatible photos and preserve the extension offline for an upgrade. Readers verify the file checksum and applicable counts before replacing the local copy. Editors and current clients operate on one flat list. Filters such as `photography/photo-landscape` work across all supported licenses.

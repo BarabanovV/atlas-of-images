@@ -223,6 +223,26 @@ async function review(browser) {
   );
   console.log('Pass: photography search, attribution, preferences and independent space section');
 
+  await page.evaluate(() => {
+    const example = document.createElement('section');
+    example.id = 'sample';
+    example.innerHTML = sourceBlock({
+      source: 'https://commons.wikimedia.org/wiki/File:Example.jpg',
+      terms: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      credits: { ru: 'Укажите автора. ShareAlike' },
+      attribution: { ru: '© Example\n&lt;/textarea&gt;\nCC BY-SA 4.0' },
+    });
+    document.body.append(example);
+  });
+  const field = page.locator('#sample textarea');
+  assert.equal(await field.isVisible(), false);
+  await page.locator('#sample .provenance > summary').click();
+  await page.locator('#sample details details > summary').click();
+  assert.equal(await field.inputValue(), '© Example\n</textarea>\nCC BY-SA 4.0');
+  assert.ok(await field.evaluate((node) => node.readOnly));
+  assert.match(await text('#sample .credit'), /ShareAlike/);
+  console.log('Pass: copyable original credit and ShareAlike guidance');
+
   await open('en');
   await page.evaluate(() => {
     state.previous = ['1974.47'];
