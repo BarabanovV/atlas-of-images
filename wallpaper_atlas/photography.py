@@ -30,6 +30,14 @@ SHARING = {
 }
 
 
+def supported_terms():
+    families = {}
+    for label, _ in LICENSES.values():
+        name, version = label.rsplit(" ", 1)
+        families.setdefault(name, []).append(version)
+    return [f"{name} {', '.join(versions)}" for name, versions in families.items()]
+
+
 def text(value):
     return isinstance(value, str) and bool(value.strip()) and "\x00" not in value
 

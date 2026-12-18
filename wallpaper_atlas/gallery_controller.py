@@ -12,6 +12,7 @@ from time import monotonic
 from . import __version__, REPOSITORY_URL, collection
 from .gallery import Gallery, resize, thumbnail
 from .localization import STRINGS
+from .photography import supported_terms
 
 
 UI = Path(__file__).resolve().parent / "assets/gallery"
@@ -25,7 +26,7 @@ def document(model, **preferences):
     topics = {key: {k: escape(v) for k, v in values.items()}
               for key, values in model.catalog["categories"].items()}
     payload = dict(works=list(model.works()), sections=["painting", "photography", "space"],
-                   version=model.catalog["data_version"],
+                   version=model.catalog["data_version"], photoLicenses=supported_terms(),
                    collections=model.catalog.get("thematic_collections", {}),
                    topics=topics, groups=model.groups, profile={**model.profile(), **preferences}, appVersion=__version__)
     data = json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c")

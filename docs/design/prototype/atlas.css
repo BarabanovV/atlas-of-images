@@ -1222,6 +1222,18 @@ dialog.about {
   margin: 0;
   text-align: right;
 }
+.about .photo-licenses {
+  border: 0;
+  padding: 0;
+  margin: 0 0 16px;
+  font-size: 14px;
+}
+.photo-licenses ul {
+  padding: 0;
+  margin: 8px 0;
+  list-style: none;
+  line-height: 1.6;
+}
 dialog.refiner {
   width: min(530px, 92vw);
 }

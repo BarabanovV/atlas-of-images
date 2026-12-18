@@ -28,6 +28,8 @@ const labels = {
     'Discover art and space, choose wallpapers and learn about each image.|Коллекция произведений искусства и снимков космоса для рабочего стола. Выбирайте обои, настраивайте автосмену и узнавайте историю работ.|Descubre obras de arte e imágenes del espacio, elige fondos y conoce la historia de cada imagen.|Descobreix obres d’art i imatges de l’espai, tria fons i coneix la història de cada imatge.',
   catalogVersion: 'Catalog version|Версия каталога|Versión del catálogo|Versió del catàleg',
   softwareLicense: 'Software license|Лицензия программы|Licencia de la aplicación|Llicència de l’aplicació',
+  photoLicenses: 'Supported photo licenses|Поддерживаемые лицензии фотографий|Licencias de fotografía admitidas|Llicències de fotografia admeses',
+  photoTerms: 'Excludes country-specific versions. See each photo for its exact terms.|Без национальных версий. Точные условия указаны в карточке снимка.|Se excluyen las versiones nacionales. Consulta las condiciones en la ficha de cada foto.|Se n’exclouen les versions nacionals. Consulta les condicions a la fitxa de cada foto.',
   follow:
     'Open the image card on the display under the pointer|Открывать карточку на экране с курсором|Abrir la ficha en la pantalla del puntero|Obre la fitxa a la pantalla del punter',
   localOnly:

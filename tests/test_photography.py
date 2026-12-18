@@ -73,6 +73,8 @@ class PhotographyTests(TestCase):
                 self.assertIn("CompartirIgual", work["credits"]["ca"])
                 for windows in (True, False):
                     page = document(gallery, windows=windows)
+                    self.assertIn('"photoLicenses": ["CC0 1.0", "CC BY 1.0, 2.0, 2.5, 3.0, 4.0", '
+                                  '"CC BY-SA 1.0, 2.0, 2.5, 3.0, 4.0"]', page)
                     self.assertIn("https://creativecommons.org/licenses/by-sa/4.0/", page)
                     self.assertIn("&lt;/textarea&gt;&lt;b&gt;Example", page)
                     self.assertNotIn("</textarea><b>Example", page)

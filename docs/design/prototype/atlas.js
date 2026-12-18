@@ -220,12 +220,15 @@ function sourceBlock(w) {
 }
 function aboutPanel(close) {
   const repository = 'https://github.com/BarabanovV/atlas-of-images';
+  const licenses = window.atlasClient?.photoLicenses;
   return `<div class="line"><h2 id="modal-heading">${t('about')}</h2>${close}</div>
-    ${mark}<p class="meta">${live ? esc(window.atlasClient.appVersion || '0.4.0 dev') : '0.4.0 · ' + t('preview')}</p>
+    ${mark}<p class="meta">${live ? esc(window.atlasClient.appVersion || '0.4.1 dev') : '0.4.1 · ' + t('preview')}</p>
     <p class="copy">${t('description')}</p>
     <dl><dt>${t('developer')}</dt><dd>Vladimir Barabanov</dd>
     ${live ? `<dt>${t('catalogVersion')}</dt><dd>${esc(window.atlasClient.version)}</dd>` : ''}
     <dt>${t('softwareLicense')}</dt><dd>MIT</dd></dl>
+    ${licenses?.length ? `<details class="provenance photo-licenses"><summary>${t('photoLicenses')}</summary>
+      <ul>${licenses.map((name) => `<li>${esc(name)}</li>`).join('')}</ul><p class="credit">${t('photoTerms')}</p></details>` : ''}
     <a target="_blank" rel="noopener noreferrer" href="${repository}">${t('repository')} ${icon('out')}</a>`;
 }
 function alreadySet() {
