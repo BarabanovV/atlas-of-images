@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "data_version": "2026-12-22.1",
+  "data_version": "2026-12-22.2",
   "file": "collection.json",
-  "sha256": "1c59ff26bfd9db8e1e4a09cfbade380e137aae8a5a3a6a01c217fa473c76c85f",
-  "records": 1348,
+  "sha256": "6512e64576911f83ae61cce1e2997c2bd3b038b5225b4597f73f4d1304662423",
+  "records": 1400,
   "counts": {
-    "painting": 1048,
+    "painting": 1100,
     "space": 300,
-    "photography": 600
+    "photography": 627
   },
-  "total_records": 1623,
-  "all_records": 1948
+  "total_records": 1676,
+  "all_records": 2027
 }
