@@ -112,6 +112,7 @@ def js(code):
 
 def capture(name, action, page):
     js(f"""document.querySelector('{action}').click()""")
+    js("document.activeElement?.blur()")
     wait(1)
     for _ in range(25):
         stats = js("""({page:state.page, viewport:[innerWidth,innerHeight],
