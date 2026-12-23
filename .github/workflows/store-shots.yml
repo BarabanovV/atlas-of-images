@@ -1,0 +1,46 @@
+name: Store screenshots
+on:
+  push:
+    branches: [atlas-44]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install runtime dependencies and WebView2 bindings
+        run: |
+          python -m pip install .
+          $sdk = Join-Path $env:RUNNER_TEMP 'WebView2.zip'
+          $runtime = New-Item -ItemType Directory bindings
+          $version = '1.0.4402.50'
+          Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/$version/microsoft.web.webview2.$version.nupkg" -OutFile $sdk
+          if ((Get-FileHash $sdk -Algorithm SHA256).Hash -ne 'ce932a5fc2e49a050839434eec3d31f8ff0b7cb8e2ffcc79cb541b256f4b1f2b') {
+              throw 'Unexpected WebView2 SDK digest.'
+          }
+          $unpacked = Join-Path $env:RUNNER_TEMP 'WebView2'
+          Expand-Archive -LiteralPath $sdk -DestinationPath $unpacked
+          foreach ($dll in 'Core','WinForms') {
+              Copy-Item "$unpacked/lib/net462/Microsoft.Web.WebView2.$dll.dll" -Destination $runtime
+          }
+          Copy-Item "$unpacked/runtimes/win-x64/native/WebView2Loader.dll" -Destination $runtime
+      - name: Capture the 0.4.1 desktop client
+        run: |
+          $env:PYTHONPATH = $PWD.Path
+          python -u .github/capture.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: windows-gallery
+          path: screenshots/*/*.png
+          retention-days: 5
+          if-no-files-found: error
