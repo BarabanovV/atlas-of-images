@@ -12,7 +12,20 @@ from time import monotonic
 from . import __version__, REPOSITORY_URL, collection
 from .gallery import Gallery, resize, thumbnail
 from .localization import STRINGS
-from .photography import supported_terms
+from .photography import LICENSES, supported_terms
+
+
+CREDIT_LABELS = {
+    "en": ("Source and license", "License terms"),
+    "ru": ("Источник и лицензия", "Условия использования"),
+    "es": ("Fuente y licencia", "Condiciones de uso"),
+    "ca": ("Font i llicència", "Condicions d’ús"),
+}
+
+
+def card_byline(row, record):
+    label = LICENSES[row["image"]["rights"]["status"]][0] if row["source"] == "commons" else ""
+    return " · ".join(filter(None, (record.creator, record.date, label)))
 
 
 UI = Path(__file__).resolve().parent / "assets/gallery"
