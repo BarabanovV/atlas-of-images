@@ -10,7 +10,7 @@ import sys
 import webbrowser
 from urllib.parse import urlsplit
 
-from ... import APP_NAME, collection
+from ... import APP_NAME
 from ...gallery_controller import GalleryController, document
 from ..shortcut import KEYS, MODIFIERS, Shortcut
 from . import startup
@@ -258,50 +258,19 @@ class WindowsGallery(GalleryController):
         if self.info:
             self.info.Activate()
             return
-        from System.Windows.Forms import Form, RichTextBox, DockStyle, FormStartPosition, BorderStyle
-        from System.Drawing import Color, Font, Point, Size
-        self.info = form = Form()
-        form.Icon = self.window.Icon
-        form.ShowInTaskbar = False
-        form.FormClosed += self.clear_card
-        self.article = RichTextBox()
-        self.article.Dock = DockStyle.Fill
-        self.article.ReadOnly = True
-        self.article.BorderStyle = getattr(BorderStyle, "None")
-        self.article.BackColor = Color.FromArgb(255, 252, 246)
-        self.article.Font = Font("Segoe UI", 11.0)
-        self.article.LinkClicked += self.open_card_link
-        form.Controls.Add(self.article)
-        self.fill_info()
+        from .card import ReadingCard
         area = foreground_work_area(self.model.library.preference("follow_pointer") == "1")
-        if area:
-            x, y, w, h = area
-            factor = self.window.DeviceDpi / 96
-            form.StartPosition = FormStartPosition.Manual
-            form.Size = Size(round(min(.85*w, 560*factor)), round(min(.8*h, 385*factor)))
-            form.Location = Point(x + (w-form.Width)//2, y + (h-form.Height)//2)
-        form.Show()
-        form.Activate()
-
-    def open_card_link(self, sender, event):
-        if self.external(event.LinkText):
-            webbrowser.open(event.LinkText)
+        self.card = ReadingCard(self.window.Icon, area, self.external)
+        self.info = self.card.form
+        self.info.FormClosed += self.clear_card
+        self.fill_info()
+        self.card.show()
 
     def clear_card(self, *_):
-        self.info = None
+        self.info = self.card = None
 
     def fill_info(self):
-        from System.Drawing import Color, Font
-        work = collection.as_image(self.model.rows[self.applied_id], self.model.language)
-        self.info.Text = self.strings["tray_about"]
-        article = self.article
-        article.Text = "\n\n".join(filter(None, (work.title, " · ".join(filter(None, (work.creator, work.date))),
-                                                    work.description, work.rights, work.page_url)))
-        article.Select(0, len(work.title))
-        article.SelectionFont = Font("Georgia", 17.0)
-        article.SelectionColor = Color.FromArgb(98, 45, 59)
-        article.Select(0, 0)
-        article.ScrollToCaret()
+        self.card.update(self.model.rows[self.applied_id], self.model.language, self.strings)
 
     def quit(self):
         if self.closing:

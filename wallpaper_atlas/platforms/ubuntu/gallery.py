@@ -16,10 +16,9 @@ from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, WebKit2
 
 from ... import APP_NAME, collection
 from ...branding import icon_image
-from ...gallery_controller import GalleryController, document
+from ...gallery_controller import CREDIT_LABELS, GalleryController, card_byline, document
 from ...library import data_directory
 from .startup import is_snap, set_startup, startup_enabled
-from ...photography import LICENSES
 from .gallery_session import card_display, center_card, prepare_card, register_shortcut_bus, target_monitor
 from .identity import set_process_name
 from .session import SnapSession
@@ -28,14 +27,6 @@ from .wallpaper import set_wallpaper
 
 
 TITLE = APP_NAME
-
-
-CREDIT_LABELS = {
-    "en": ("Source and license", "License terms"),
-    "ru": ("Источник и лицензия", "Условия использования"),
-    "es": ("Fuente y licencia", "Condiciones de uso"),
-    "ca": ("Font i llicència", "Condicions d’ús"),
-}
 
 
 def icon(size):
@@ -161,8 +152,7 @@ class Client(GalleryController):
         self.close_card.set_tooltip_text(self.strings["close"])
         self.close_card.get_accessible().set_name(self.strings["close"])
         self.heading.set_text(record.title)
-        label = LICENSES[row["image"]["rights"]["status"]][0] if row["source"] == "commons" else ""
-        self.author.set_text(" · ".join(filter(None, (record.creator, record.date, label))))
+        self.author.set_text(card_byline(row, record))
         self.caption.set_text(record.description or "")
         heading, terms = CREDIT_LABELS[self.model.language]
         self.provenance.get_label_widget().set_text(heading)
