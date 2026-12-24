@@ -71,8 +71,7 @@ class Rotation:
                 try:
                     self.apply(path)
                     with closing(Library(self.directory)) as db:
-                        db.select(record["id"])
-                        db.mark_applied(record["id"])
+                        db.mark_applied(record["id"], turn=record.get("turn"), remember=True)
                     self.exclude = record["id"]
                 except Exception as error:
                     logger.warning("Rotation application failed (%s)", type(error).__name__)

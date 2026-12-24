@@ -5,26 +5,30 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from test_collection import sample
-from wallpaper_atlas.atlas import AllExcluded, prepare_collection, rotation_order
+from wallpaper_atlas.atlas import AllExcluded, prepare_collection
 from wallpaper_atlas.collection import Selection
 from wallpaper_atlas.library import Library
 
 
 class FavoriteTests(TestCase):
-    def test_weighted_groups_keep_history_and_avoid_repeats(self):
-        rows = [{"id": i, "favorite": i in (1, 3)} for i in range(5)]
-        for weight in (2, 3, 5):
-            first = []
-            with patch("wallpaper_atlas.atlas.random.randrange", side_effect=range(weight + 3)) as roll:
-                for _ in range(weight + 3):
-                    draw = rotation_order(rows, 3, weight)
-                    self.assertNotIn(3, [r["id"] for r in draw])
-                    first.append(draw[0]["id"])
-                roll.assert_called_with(weight + 3)
-            self.assertEqual(first.count(1), weight)
-            self.assertEqual(first.count(0), 3)
-        self.assertEqual(rotation_order(rows, None, 1), rows)
-        self.assertEqual(rotation_order(rows[:1], 0, 5), rows[:1])
+    def test_weighted_turns_cover_the_selection_in_every_cycle(self):
+        for weight in (1, 2, 3, 5):
+            with self.subTest(weight=weight), TemporaryDirectory() as tmp, closing(Library(Path(tmp))) as db:
+                selection = Selection(sample(), "all", "en")
+                db.import_records(selection.records())
+                db.set_favorite(1, True)
+                db.set_preference("favorite_weight", str(weight))
+                current = None
+                with patch.object(db, "prepare", return_value=Path("offline.jpg")):
+                    for _ in range(3):
+                        cycle = []
+                        for _ in range(weight + 5):
+                            row, _ = prepare_collection(db, selection, current, None)
+                            self.assertNotEqual(row["id"], current)
+                            current = row["id"]
+                            db.mark_applied(current, turn=row["turn"], remember=True)
+                            cycle.append(current)
+                        self.assertCountEqual(cycle, [1] * weight + [2, 3, 4, 5, 6])
 
     def test_profile_restart_refresh_exclusion_and_restore(self):
         data = sample()

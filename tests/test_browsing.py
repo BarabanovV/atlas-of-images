@@ -171,7 +171,7 @@ class BrowsingTests(TestCase):
                 self.ready()
                 clock = app.rotation
                 self.wait(lambda: len(app.upcoming) == 2 and all(f.done() for f, _ in app.upcoming))
-                first, second = [f.result() for f, _ in app.upcoming]
+                first, second = [f.result()["id"] for f, _ in app.upcoming]
                 self.assertEqual(len({first, second, app.applied_id}), 3)
                 app.buttons["next"].invoke()
                 self.ready()

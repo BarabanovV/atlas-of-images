@@ -218,15 +218,16 @@ class Gallery:
             if item is None:
                 row, path = prepare_collection(db, selection, self.current, stop)
                 item = row["id"]
+                turn = row["turn"]
             else:
+                turn = None
                 if item not in self.rows:
                     raise ValueError("Unknown image")
                 path = db.prepare(db.image(item), stop=stop)
             db.trim_cache(protected=path)
-            return item, path
+            return item, path, turn
 
-    def commit(self, item, style):
-        self.library.select(item)
-        self.library.mark_applied(item)
+    def commit(self, item, style, turn=None):
+        self.library.mark_applied(item, turn=turn, remember=True)
         self.library.set_preference("gallery_applied_style", style)
         self.current, self.applied_style = item, style

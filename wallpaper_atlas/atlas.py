@@ -10,6 +10,7 @@ from .catalog import SOURCE_TOPICS
 from .collection import Selection
 from .library import Library
 from .mnac import PAINTINGS, mnac_page
+from .shuffle import rotation_order, subject
 from .sources import museum_page, space_page
 
 
@@ -90,23 +91,6 @@ class AllExcluded(ValueError):
     pass
 
 
-def rotation_order(rows, exclude, weight):
-    if len(rows) > 1:
-        excluded = exclude if isinstance(exclude, tuple) else (exclude,)
-        rows = [row for row in rows if row["id"] not in excluded] or [
-            row for row in rows if row["id"] != excluded[-1]]
-    if weight == 1:
-        return rows
-    favorites = [row for row in rows if row["favorite"]]
-    if not favorites or len(favorites) == len(rows):
-        return rows
-    others = [row for row in rows if not row["favorite"]]
-    # Choose a pool by total weight, then keep the least-recently-seen order within it.
-    if random.randrange(weight * len(favorites) + len(others)) < weight * len(favorites):
-        return favorites + others
-    return others + favorites
-
-
 def prepare_collection(library, selection, exclude, stop):
     records = selection.records()
     if not records:
@@ -115,22 +99,32 @@ def prepare_collection(library, selection, exclude, stop):
     pairs = ", ".join("(?, ?)" for _ in records)
     params = [v for record in records for v in (record.source, record.source_id)]
     rows = library.db.execute(f"""
-        SELECT images.*, favorites.image_id IS NOT NULL AS favorite
+        SELECT images.*, favorites.image_id IS NOT NULL AS favorite,
+               coalesce(rotation_progress.plays, 0) AS plays
         FROM images LEFT JOIN favorites ON favorites.image_id=images.id
+        LEFT JOIN rotation_progress ON rotation_progress.image_id=images.id
         WHERE blocked=0 AND (source, source_id) IN (VALUES {pairs})
-        ORDER BY coalesce((SELECT max(id) FROM history WHERE image_id=images.id), 0), random()
     """, params).fetchall()
     if not rows:
         raise AllExcluded("All matching images are excluded")
+    recent = library.db.execute("""
+        SELECT images.id, creator, title FROM history JOIN images ON images.id=history.image_id
+        ORDER BY history.id DESC LIMIT 100
+    """).fetchall()
+    collections = selection.data.get("thematic_collections", {})
+    topics = {(r["source"], r["record_id"]): subject(r, collections) for r in selection.data["records"]}
+    subjects = {r["id"]: topics[r["source"], r["source_id"]] for r in rows}
+    ordered, turn = rotation_order(rows, exclude, library.favorite_weight(), recent, subjects)
     deadline = monotonic() + 16
-    for row in rotation_order(rows, exclude, library.favorite_weight()):
+    for row in ordered:
         if stop is not None and stop.is_set():
             raise CancelledError()
         try:
             remaining = deadline - monotonic()
             if remaining <= 0 and not (library.cache / f"{row['id']}.jpg").is_file():
                 continue
-            return row, library.prepare(row, timeout=min(8, max(.1, remaining)), stop=stop)
+            path = library.prepare(row, timeout=min(8, max(.1, remaining)), stop=stop)
+            return dict(row, turn=turn), path
         except (OSError, ValueError, Image.DecompressionBombError):
             continue
     raise ValueError("No available images in this collection")

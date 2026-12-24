@@ -221,7 +221,7 @@ class CategoryTests(TestCase):
         db.import_records(selection.records())
         first, second = db.list_images()
         future = Future()
-        future.set_result(first["id"])
+        future.set_result(dict(first))
         db.block(first["id"])
         Image.new("RGB", (24, 16)).save(db.cache / f"{second['id']}.jpg")
         import inspect

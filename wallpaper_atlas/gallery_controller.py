@@ -162,7 +162,7 @@ class GalleryController:
         future.add_done_callback(lambda f: self.dispatch(self.image_ready, cache_key, f))
 
     def preview(self, item):
-        _, path = self.model.prepare(item, stop=self.stop)
+        _, path, _ = self.model.prepare(item, stop=self.stop)
         return resize(path, 1600)
 
     def image_ready(self, key, future):
@@ -286,7 +286,7 @@ class GalleryController:
 
     def prepared(self, future, requested, automatic, previous, style):
         try:
-            item, path = future.result()
+            item, path, turn = future.result()
         except Exception:
             self.failed(requested)
             return
@@ -296,7 +296,7 @@ class GalleryController:
             self.send("cancel")
             return
         future = self.worker.submit(self.apply, path, style)
-        future.add_done_callback(lambda f: self.dispatch(self.finished, f, item, style, automatic, previous))
+        future.add_done_callback(lambda f: self.dispatch(self.finished, f, item, style, automatic, previous, turn))
 
     def failed(self, item):
         logging.warning("Wallpaper unchanged", exc_info=True)
@@ -305,10 +305,10 @@ class GalleryController:
             self.schedule()
         self.send("error", id=str(item))
 
-    def finished(self, future, item, style, automatic, previous):
+    def finished(self, future, item, style, automatic, previous, turn):
         try:
             future.result()
-            self.model.commit(item, style)
+            self.model.commit(item, style, turn)
         except Exception:
             self.failed(item)
             return

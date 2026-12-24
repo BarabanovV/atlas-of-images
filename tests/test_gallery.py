@@ -102,7 +102,7 @@ class GalleryTests(TestCase):
         model = self.gallery
         path = model.library.cache / "3.jpg"
         Image.new("RGB", (240, 160)).save(path)
-        self.assertEqual(model.prepare(3), (3, path))
+        self.assertEqual(model.prepare(3), (3, path, None))
         self.assertEqual(model.library.applied()["id"], 2)
         with patch.object(Library, "prepare", side_effect=TimeoutError), self.assertRaises(TimeoutError):
             model.prepare(4)
