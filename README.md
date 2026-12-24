@@ -25,6 +25,16 @@ The catalog filters only affect browsing. You can explore another section withou
 
 On Ubuntu, the window opens centered on the primary display at 75% of its width and height. In Settings you can choose the display under the pointer instead.
 
+## How rotation chooses your next wallpaper
+
+The timer and **Change wallpaper** draw from the same shuffled selection. At 1×, every available work gets one turn before the next cycle starts. A work in two selected collections still has one place. New works can join the current cycle. Restarting Atlas keeps your progress.
+
+In **Settings**, choose how often favorites appear. At 2×, for example, a mixed selection of 10 works with two favorites takes 12 changes to complete. Atlas spaces out similar titles, creators and subjects when it can. It avoids consecutive repeats when there is another choice, so a lone favorite in a small selection may appear fewer times. If every work is a favorite, each gets an equal turn.
+
+Previewing an image leaves the cycle alone. Setting a wallpaper yourself counts it once. Going back to the same image does not spend extra favorite turns. If an image cannot load, Atlas tries another and can reuse an earlier wallpaper from the cache. The missed image stays eligible.
+
+Progress is local to your device and separate from the last 100 history entries. On upgrade, Atlas counts each distinct work in that history once toward the first cycle.
+
 ## A bounded cache
 
 Atlas keeps gallery thumbnails separate from the full-size image cache. The full-size cache is limited to eight images and 250 MiB, with active files protected. Atlas retains up to 100 browsing history entries separately from image files. If the connection drops, matching cached images can still be selected.

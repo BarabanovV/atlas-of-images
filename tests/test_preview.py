@@ -116,7 +116,7 @@ class PreviewTests(TestCase):
                 "wallpaper_atlas.desktop.Library") as library:
             app.apply_current()
             wallpaper.assert_called_once_with(visible[1], "gallery")
-            library.return_value.mark_applied.assert_called_once_with(3)
+            library.return_value.mark_applied.assert_called_once_with(3, turn=None)
         self.assertEqual((app.current, app.applied_id, app.ids[app.cursor]), (visible, 3, 3))
         self.assertEqual(app.ids, [3, 4])
         app.schedule_rotation.assert_called_once()

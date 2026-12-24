@@ -8,6 +8,7 @@ from time import monotonic
 
 from PIL import Image, ImageOps
 
+from .shuffle import Turn
 from .sources import ImageRecord, open_url
 
 
@@ -61,6 +62,19 @@ class Library:
                 PRIMARY KEY(topic, image_id)
             );
         """)
+
+        # Seed old profiles once. An empty table on a later open must stay empty
+        # even if a preview has since been added to the navigation history.
+        if not self.db.execute("SELECT 1 FROM sqlite_master WHERE name='rotation_progress'").fetchone():
+            self.db.executescript("""
+                BEGIN IMMEDIATE;
+                CREATE TABLE IF NOT EXISTS rotation_progress (
+                    image_id INTEGER PRIMARY KEY REFERENCES images(id) ON DELETE CASCADE,
+                    plays INTEGER NOT NULL
+                );
+                INSERT OR IGNORE INTO rotation_progress SELECT DISTINCT image_id, 1 FROM history;
+                COMMIT;
+            """)
 
     def close(self):
         self.db.close()
@@ -201,14 +215,26 @@ class Library:
             return row, path
         raise ValueError(f"No downloadable images in this batch: {last_error}")
 
+    def _append_history(self, image_id):
+        self.db.execute("INSERT INTO history (image_id) VALUES (?)", (image_id,))
+        self.db.execute("DELETE FROM history WHERE id NOT IN (SELECT id FROM history ORDER BY id DESC LIMIT 100)")
+
     def select(self, image_id: int):
         with self.db:
-            self.db.execute("INSERT INTO history (image_id) VALUES (?)", (image_id,))
-            self.db.execute("DELETE FROM history WHERE id NOT IN (SELECT id FROM history ORDER BY id DESC LIMIT 100)")
+            self._append_history(image_id)
 
-    def mark_applied(self, image_id: int):
+    def mark_applied(self, image_id: int, *, turn: Turn | None = None, remember=False):
+        """Commit a successful desktop change. Direct choices never spend extra favorite turns."""
         with self.db:
+            if remember:
+                self._append_history(image_id)
             self.db.execute("INSERT OR REPLACE INTO desktop (slot, image_id) VALUES (1, ?)", (image_id,))
+            if turn and turn.reset:
+                self.db.executemany("DELETE FROM rotation_progress WHERE image_id=?", ((i,) for i in turn.reset))
+            self.db.execute("""
+                INSERT INTO rotation_progress VALUES (?, 1)
+                ON CONFLICT(image_id) DO UPDATE SET plays=plays+1 WHERE ?
+            """, (image_id, turn is not None))
 
     def applied(self):
         return self.db.execute("""

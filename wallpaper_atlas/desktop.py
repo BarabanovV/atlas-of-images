@@ -50,13 +50,13 @@ def set_window_icon(root: tk.Tk):
 
 def preload_next(directory: Path, selection, exclude, stop: Event, previous=None):
     if previous is not None:
-        exclude = (*exclude, previous.result())
+        exclude = (*exclude, previous.result()["id"])
     if stop.is_set():
         raise CancelledError()
     library = Library(directory)
     try:
         row, _ = prepare_discovery(library, selection, exclude, stop=stop)
-        return row["id"]
+        return dict(row)
     finally:
         library.close()
 
@@ -66,11 +66,13 @@ def load_card(directory: Path, selection, selected_id: int | None, exclude: int 
     library = Library(directory)
     try:
         new_image = selected_id is None
+        turn = None
         if preload is not None:
             try:
-                selected_id = preload.result()
-                if selected_id == exclude:
-                    selected_id = None
+                prepared = preload.result()
+                if prepared["id"] != exclude:
+                    selected_id = prepared["id"]
+                    turn = prepared.get("turn")
             except (OSError, ValueError, CancelledError):
                 logger.debug("Background image loading failed; retrying discovery", exc_info=True)
         if selected_id is None:
@@ -83,6 +85,7 @@ def load_card(directory: Path, selection, selected_id: int | None, exclude: int 
                 row, path = prepare_discovery(library, selection, exclude, stop=stop)
             else:
                 path = library.prepare(row)
+                row = dict(row, turn=turn)
         if new_image and stop is None:
             library.select(row["id"])
         library.trim_cache(protected=path, preview=preview)
@@ -1045,7 +1048,7 @@ class Desktop:
                 if show_id is not None:
                     self.browsing = record["id"] != self.applied_id
                 if apply_now or (automatic and self.auto):
-                    self.apply()
+                    self.apply(turn=record.get("turn"))
                 self.offer_preload()
                 self.queue_preload()
             except AllExcluded:
@@ -1390,13 +1393,13 @@ class Desktop:
     def apply_wallpaper(self, path):
         set_wallpaper(path, self.background_style)
 
-    def apply(self):
+    def apply(self, *, turn=None):
         record, path = self.current
         try:
             self.apply_wallpaper(path)
             library = Library(self.directory)
             try:
-                library.mark_applied(record["id"])
+                library.mark_applied(record["id"], turn=turn)
             finally:
                 library.close()
         except (OSError, NotImplementedError, sqlite3.Error):
