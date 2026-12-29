@@ -1,16 +1,19 @@
 """Library and image operations for the desktop gallery."""
 
 from contextlib import closing
+from email.utils import parsedate_to_datetime
 from hashlib import sha256
 from html import escape
 from io import BytesIO
 import json
 from pathlib import Path
 from tempfile import NamedTemporaryFile, TemporaryFile
-from time import monotonic
+from threading import Lock
+from time import monotonic, time
+from urllib.error import HTTPError
 from urllib.parse import urlsplit, urlunsplit
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, UnidentifiedImageError
 
 from . import collection
 from .atlas import prepare_collection
@@ -22,6 +25,7 @@ from .sources import open_url
 
 LANGUAGES = ("en", "ru", "es", "ca")
 INTERVALS = (1, 5, 10, 15, 30, 60)
+GALLERY_VIEWS = ("small", "normal", "large", "pair", "solo")
 
 
 def translated(field):
@@ -69,25 +73,73 @@ def download_thumbnail(url):
         return resize(staging, 600)
 
 
-def thumbnail(directory, item, row):
+class ThumbnailDeferred(Exception):
+    """Tell the gallery when this source accepts another request."""
+
+    def __init__(self, seconds):
+        super().__init__(seconds)
+        self.seconds = seconds
+
+
+def retry_after(value):
+    try:
+        seconds = int(value) if value.isdecimal() else parsedate_to_datetime(value).timestamp() - time()
+        return min(2_000_000, max(1, seconds))  # Keep the delay within a WebView timer.
+    except (ValueError, TypeError, OverflowError, OSError):
+        return 10
+
+
+class ThumbnailDownloads:
+    """Share server cooldowns across workers without sleeping in the pool."""
+
+    def __init__(self):
+        self.until = {}
+        self.lock = Lock()
+
+    def fetch(self, url):
+        host = urlsplit(url).hostname
+        with self.lock:
+            remaining = self.until.get(host, 0) - monotonic()
+        if remaining > 0:
+            raise ThumbnailDeferred(remaining)
+        try:
+            return download_thumbnail(url)
+        except HTTPError as error:
+            error.close()
+            if error.code not in (429, 503):
+                raise
+            delay = retry_after((error.headers or {}).get("Retry-After", "").strip())
+            with self.lock:
+                now = monotonic()
+                self.until[host] = max(self.until.get(host, 0), now + delay)
+                remaining = self.until[host] - now
+            raise ThumbnailDeferred(remaining) from error
+
+
+def thumbnail(directory, item, row, downloads=None):
     folder = directory / "thumbnails"
     folder.mkdir(exist_ok=True)
     key = row["image"].get("sha256") or sha256(row["image"]["url"].encode()).hexdigest()
     destination = folder / f"{key}.jpg"
-    if destination.exists():
-        return destination.read_bytes()
+    if destination.is_file():
+        data = destination.read_bytes()
+        if data.startswith(b"\xff\xd8") and data.endswith(b"\xff\xd9"):
+            return data
     cached = directory / "images" / f"{item}.jpg"
     if cached.is_file():
         data = resize(cached, 600)
     else:
         original = row["image"]["url"]
-        for url in dict.fromkeys((thumbnail_url(row), original)):
-            try:
-                data = download_thumbnail(url)
-                break
-            except (OSError, ValueError, Image.DecompressionBombError):
-                if url == original:
-                    raise
+        preview = thumbnail_url(row)
+        downloads = downloads or ThumbnailDownloads()
+        try:
+            data = downloads.fetch(preview)
+        except (HTTPError, UnidentifiedImageError) as error:
+            # A missing rendition can use the original. Don't escalate a
+            # timeout or server overload into a much larger download.
+            if preview == original or (isinstance(error, HTTPError) and error.code not in (400, 403, 404, 410)):
+                raise
+            data = downloads.fetch(original)
     with NamedTemporaryFile(dir=folder, delete=False) as tmp:
         tmp.write(data)
     Path(tmp.name).replace(destination)
@@ -137,12 +189,19 @@ class Gallery:
         return {key for key, row in self.rows.items()
                 if key not in self.excluded and collection.selected(row, self.keys)}
 
+    def set_view(self, size):
+        if size not in GALLERY_VIEWS:
+            raise ValueError("Invalid gallery view")
+        self.library.set_preference("gallery_size", size)
+
     def profile(self):
+        size = self.library.preference("gallery_size")
         previous = [str(row[0]) for row in self.library.db.execute("SELECT image_id FROM history ORDER BY id")
                     if row[0] in self.rows]
         if previous and previous[-1] == str(self.current):
             previous.pop()
-        return dict(language=self.language, current=str(self.current) if self.current else None, previous=previous, keys=self.keys,
+        return dict(size=size if size in GALLERY_VIEWS else "pair",
+                    language=self.language, current=str(self.current) if self.current else None, previous=previous, keys=self.keys,
                     mode="mine" if self.manual else "bySection", mine=list(map(str, self.mine)),
                     excluded=list(map(str, self.excluded)), favorites=list(map(str, self.favorites)),
                     follow=self.library.preference("follow_pointer") == "1",

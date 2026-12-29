@@ -4,13 +4,14 @@ from concurrent.futures import ThreadPoolExecutor
 from html import escape
 import json
 import logging
+from math import ceil
 from pathlib import Path
 import re
 from threading import Event
 from time import monotonic
 
 from . import __version__, REPOSITORY_URL, collection
-from .gallery import Gallery, resize, thumbnail
+from .gallery import Gallery, ThumbnailDeferred, ThumbnailDownloads, resize, thumbnail
 from .localization import STRINGS
 from .photography import LICENSES, supported_terms
 
@@ -71,6 +72,7 @@ class GalleryController:
         self.remaining = self.model.minutes * 60
         self.worker = ThreadPoolExecutor(1)
         self.images = ThreadPoolExecutor(3)
+        self.downloads = ThumbnailDownloads()
         self.pending = {}
         self.refreshing = False
 
@@ -158,7 +160,7 @@ class GalleryController:
         if kind == "preview":
             future = self.worker.submit(self.preview, item)
         else:
-            future = self.images.submit(thumbnail, self.directory, item, self.model.rows[item])
+            future = self.images.submit(thumbnail, self.directory, item, self.model.rows[item], self.downloads)
         future.add_done_callback(lambda f: self.dispatch(self.image_ready, cache_key, f))
 
     def preview(self, item):
@@ -168,6 +170,13 @@ class GalleryController:
     def image_ready(self, key, future):
         try:
             data = future.result()
+        except ThumbnailDeferred as deferred:
+            data = b""
+            if self.ready and not self.closing:
+                try:
+                    self.evaluate(f"deferThumbnail('{key[1]}', {ceil(deferred.seconds * 1000)})")
+                except Exception:
+                    logging.warning("Could not notify the gallery of a cooldown", exc_info=True)
         except Exception as error:
             logging.warning("Image %s failed (%s)", key, type(error).__name__)
             data = b""
@@ -204,6 +213,8 @@ class GalleryController:
             except OSError:
                 logging.warning("Startup unavailable", exc_info=True)
             self.send("startup", enabled=self.startup_enabled())
+        elif action == "view":
+            self.model.set_view(data["size"])
         elif action == "follow":
             self.model.library.set_preference("follow_pointer", "1" if data["enabled"] else "0")
         elif action == "info":

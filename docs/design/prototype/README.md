@@ -4,7 +4,7 @@ Open [index.html](index.html) directly in a modern desktop browser. The preview 
 
 ## Walkthrough
 
-1. Press **/**, search for Monet, open a work and compare its title with the footer. Press **Escape** to return. Clear the query, try a section and change thumbnail size.
+1. Press **/**, search for Monet, open a work and compare its title with the footer. Press **Escape** to return. Clear the query, try a section and switch **View** between two works, one work and a compact grid.
 2. Add a work to **My selection**, mark another as a favorite and exclude one from rotation. Try **Undo**. The catalog filter shows excluded works for later restoration.
 3. In **Settings**, switch to **My selection**. Remove the last item and check that rotation pauses. Choose categories to return to a broader pool, then press play.
 4. Choose a background treatment. Open **Desktop** to see a pending change. Check **Simulate a failed apply** in Settings, open another work and set it. Check the footer before and after **Retry**.

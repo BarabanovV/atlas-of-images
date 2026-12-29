@@ -9,6 +9,7 @@ const paths = {
   heart: 'M12 21C9 18 2 14 2 8.5A5.5 5.5 0 0 1 12 5.5A5.5 5.5 0 0 1 22 8.5C22 14 15 18 12 21Z',
   settings:
     'M10 2H14L14.7 4.5L17 5.8L19.6 5L21.6 8.5L19.8 10.4V13.6L21.6 15.5L19.6 19L17 18.2L14.7 19.5L14 22H10L9.3 19.5L7 18.2L4.4 19L2.4 15.5L4.2 13.6V10.4L2.4 8.5L4.4 5L7 5.8L9.3 4.5ZM15.6 12A3.6 3.6 0 1 1 8.4 12A3.6 3.6 0 1 1 15.6 12',
+  refresh: 'M20 5V11H14M20 11A8 8 0 1 0 19 16',
   search: 'M18 10.5A7.5 7.5 0 1 1 3 10.5A7.5 7.5 0 1 1 18 10.5M16 16L21 21',
   filter:
     'M3 7H7M11 7H21M3 17H13M17 17H21M11 7A2 2 0 1 0 7 7A2 2 0 1 0 11 7M17 17A2 2 0 1 0 13 17A2 2 0 1 0 17 17',
@@ -52,7 +53,7 @@ function initial() {
     section: 'all',
     filter: 'all',
     query: '',
-    size: 'normal',
+    size: 'pair',
     current: works[0].id,
     preview: works[0].id,
     previous: [],
@@ -100,11 +101,119 @@ const favorite = (id) =>
     'love ico',
     `data-id="${id}" ${pressed(state.favorites.has(id))}`,
   );
-function picture(item, badge = false) {
-  const hint = state.excluded.has(item.id) ? 'blocked' : state.current === item.id ? 'current' : null;
-  return `<span class="media" style="aspect-ratio:${item.ratio}" data-failed="${t('unavailable')}">
-    <img loading="lazy" decoding="async" alt="" src="${imageURL(item)}">
-    ${badge && hint ? `<span class="badge">${icon(hint === 'blocked' ? 'block' : 'desk')}${t(hint)}</span>` : ''}</span>`;
+function badge(id) {
+  const hint = state.excluded.has(id) ? 'blocked' : state.current === id ? 'current' : null;
+  return hint ? `<span class="badge">${icon(hint === 'blocked' ? 'block' : 'desk')}${t(hint)}</span>` : '';
+}
+function updateBadges(old, current) {
+  for (const id of [old, current]) {
+    const media = main.querySelector(`[data-action=detail][data-id="${id}"] .media`);
+    if (!media) continue;
+    media.querySelector('.badge')?.remove();
+    media.insertAdjacentHTML('beforeend', badge(id));
+  }
+}
+function picture(item, showBadge = false) {
+  return `<span class="media" style="aspect-ratio:${item.ratio}" data-thumb="${item.id}" aria-busy="true">
+    ${showBadge ? badge(item.id) : ''}</span>`;
+}
+
+// Keep the backlog in the viewport, before either desktop bridge queues work.
+const nearby = new Set();
+const delays = new Map();
+const retryDelays = [1000, 4000];
+const thumbnailLimit = 3; // Match the native image pool.
+let inFlight = 0, thumbFrame = 0, wakeUp = 0, requestNumber = 0;
+const rows = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    if (!target.isConnected) continue;
+    if (isIntersecting) nearby.add(target);
+    else nearby.delete(target);
+    target.classList.toggle('nearby', isIntersecting);
+  }
+  scheduleThumbnails();
+}, { root: main, rootMargin: '260px 0px' });
+
+function resetThumbnails() {
+  rows.disconnect();
+  nearby.clear();
+  clearTimeout(wakeUp);
+}
+
+function scheduleThumbnails() {
+  if (!thumbFrame && !document.hidden) thumbFrame = requestAnimationFrame(loadThumbnails);
+}
+document.addEventListener('visibilitychange', scheduleThumbnails);
+
+// A host can ask us to wait longer than the ordinary network retry interval.
+function deferThumbnail(id, ms) {
+  delays.set(id, performance.now() + ms);
+}
+
+function loadThumbnails() {
+  thumbFrame = 0;
+  clearTimeout(wakeUp);
+  if (document.hidden || inFlight >= thumbnailLimit) return;
+  const bounds = main.getBoundingClientRect();
+  const candidates = [];
+  const current = document.querySelector('#player [data-thumb]');
+  if (current?.offsetWidth) candidates.push(current);
+  const ahead = [];
+  for (const row of nearby) {
+    const rect = row.getBoundingClientRect();
+    const list = rect.bottom > bounds.top && rect.top < bounds.bottom ? candidates : ahead;
+    list.push(...row.querySelectorAll('[data-thumb]'));
+  }
+  let wait = Infinity;
+  for (const media of candidates.concat(ahead)) {
+    const id = media.dataset.thumb;
+    const remaining = Math.max(Number(media.dataset.retryAt || 0), delays.get(id) || 0) - performance.now();
+    if (remaining > 0) {
+      wait = Math.min(wait, remaining);
+      continue;
+    }
+    delays.delete(id);
+    fetchThumbnail(media, id);
+    if (inFlight >= thumbnailLimit) return;
+  }
+  if (wait < Infinity) wakeUp = setTimeout(scheduleThumbnails, Math.ceil(wait));
+}
+
+function fetchThumbnail(media, id) {
+  delete media.dataset.thumb;
+  inFlight++;
+  const img = new Image();
+  img.alt = '';
+  img.decoding = 'async';
+  img.onload = img.onerror = (event) => {
+    img.onload = img.onerror = null;
+    inFlight--;
+    scheduleThumbnails();
+    if (!media.isConnected) return;
+    if (event.type === 'load') {
+      media.prepend(img);
+      media.removeAttribute('aria-busy');
+      return;
+    }
+    const attempt = Number(media.dataset.attempt || 0);
+    if (attempt < retryDelays.length) {
+      media.dataset.attempt = attempt + 1;
+      media.dataset.retryAt = performance.now() + retryDelays[attempt];
+      media.dataset.thumb = id;
+      return;
+    }
+    media.removeAttribute('aria-busy');
+    const tile = media.closest('.tile');
+    if (tile) {
+      tile.insertAdjacentHTML(
+        'beforeend',
+        button('retryThumb', 'retryThumb', 'refresh', 'retry-thumb', `data-id="${id}"`),
+      );
+    }
+  };
+  const url = imageURL(work(id));
+  // WebKit can reuse an empty scheme response. Give each new attempt its own URL.
+  img.src = live && !url.startsWith('data:') ? url + (url.includes('?') ? '&' : '?') + 'n=' + ++requestNumber : url;
 }
 function header() {
   document.documentElement.lang = language;
@@ -144,16 +253,33 @@ function catalog() {
     <kbd id="slash">/</kbd>${button('clear', 'clear', 'close', 'ico')}</div></div>
     <div class="tools"><div class="tabs">${live ? sectionControls() : ['all', ...sections].map((s) => button('section', s, null, 'chip' + (state.section === s ? ' selected' : ''), `data-id="${s}" ${pressed(state.section === s)}`)).join('')}</div>
     <div class="group">${button('filter', state.filter === 'all' ? 'statusFilter' : state.filter, 'filter', state.filter === 'all' ? '' : 'tinted', 'aria-haspopup="dialog"')}
-    <span class="sep"></span>${button('size', 'size', 'size', 'ico', 'aria-haspopup="dialog"')}</div></div>
+    <span class="sep"></span>${button('size', 'size', 'size', '', 'aria-haspopup="dialog"')}</div></div>
     <div id="grid"></div></div>`;
 }
+function tile(item, height) {
+  const title = local(item.title);
+  const byline = [item.artist, item.date, item.license].filter(Boolean).join(' · ');
+  const dimensions = height ? ` style="width:${Math.floor(height * item.ratio)}px;--thumb:${height}px"` : '';
+  return `<article class="tile"${dimensions}>
+    <button class="art-link" data-action="detail" data-id="${item.id}" title="${title}">
+      ${picture(item, true)}<span class="legend"><span class="title">${title}</span><span class="by">${byline}</span>
+      ${!height && item.caption ? `<span class="story">${local(item.caption)}</span>` : ''}</span>
+    </button>${favorite(item.id)}</article>`;
+}
+function fitStories(grid) {
+  const top = grid.getBoundingClientRect().top + main.scrollTop - main.getBoundingClientRect().top;
+  grid.style.setProperty('--room', Math.round(main.clientHeight - top) + 'px');
+}
 function drawGrid() {
+  resetThumbnails();
   const items = matches(),
     grid = byId('grid');
   layoutWidth = grid.clientWidth;
   byId('count').textContent = items.length;
   byId('slash').hidden = Boolean(state.query);
   main.querySelector('[data-action=clear]').hidden = !state.query;
+  const stories = ['solo', 'pair'].includes(state.size);
+  grid.className = stories ? state.size : '';
   if (!items.length) {
     const noFav = state.page === 'favorites' && !works.some((w) => state.favorites.has(w.id));
     const none = state.section !== 'all' && !works.some((w) => w.section === state.section);
@@ -163,25 +289,28 @@ function drawGrid() {
   }
   const gap = layoutWidth < 640 ? 14 : 22,
     target = { large: 390, normal: 284, small: 200 }[state.size];
-  const cols = Math.max(1, Math.min(6, Math.round((layoutWidth + gap) / (target + gap))));
+  const cols = stories
+    ? (state.size === 'pair' && layoutWidth >= 700 ? 2 : 1)
+    : Math.max(1, Math.min(6, Math.round((layoutWidth + gap) / (target + gap))));
+  if (stories) fitStories(grid);
   grid.style.setProperty('--gap', gap + 'px');
   let parts = [];
   for (let i = 0; i < items.length; i += cols) {
     const row = items.slice(i, i + cols);
+    if (stories) {
+      parts.push(`<div class="strip">${row.map((w) => tile(w)).join('')}</div>`);
+      continue;
+    }
     const total = row.reduce((n, w) => n + w.ratio, 0);
     const height = Math.min(
       (layoutWidth - (row.length - 1) * gap) / total,
       row.length < cols ? target * 0.82 : layoutWidth * 0.98,
     );
-    const tiles = row.map(
-      (w) => `<article class="tile" style="width:${Math.floor(height * w.ratio)}px;--thumb:${height}px">
-      <button class="art-link" data-action="detail" data-id="${w.id}" title="${local(w.title)}">
-        ${picture(w, true)}<span class="title">${local(w.title)}</span><span class="by">${[w.artist, w.date, w.license].filter(Boolean).join(' · ')}</span>
-      </button>${favorite(w.id)}</article>`,
-    );
+    const tiles = row.map((w) => tile(w, height));
     parts.push(`<div class="strip">${tiles.join('')}</div>`);
   }
   grid.innerHTML = parts.join('');
+  for (const row of grid.children) rows.observe(row);
 }
 function player() {
   const item = work(state.current);
@@ -197,6 +326,7 @@ function player() {
     <button class="status" data-action="settings" title="${t('settings')}"><span>
     <span class="timer-name"><i class="dot ${state.active ? '' : 'off'}"></i>${t('rotation')} · ${state.minutes} ${t('minute')}</span>
     <small id="countdown"></small></span>${icon('next')}</button>`;
+  scheduleThumbnails();
   clock();
 }
 function clock() {
@@ -274,6 +404,7 @@ function render(reset = true) {
         ? catalog()
         : detail();
   if (byId('grid')) drawGrid();
+  else resetThumbnails();
   if (reset) main.scrollTop = 0;
   player();
 }
@@ -360,7 +491,7 @@ function showPanel(kind, opener = document.activeElement) {
     sheet.innerHTML = `${close}<div class="headnote">${mark}</div>
       <h2 id="modal-heading">${local(w.title)}</h2>${intro(w)}`;
   } else {
-    const options = kind === 'size' ? ['small', 'normal', 'large'] : ['all', 'active', 'mine', 'excluded'];
+    const options = kind === 'size' ? ['solo', 'pair', 'large', 'normal', 'small'] : ['all', 'active', 'mine', 'excluded'];
     sheet.className = 'menu';
     sheet.innerHTML =
       `<div class="line"><h2 id="modal-heading">${t(kind === 'size' ? kind : 'statusFilter')}</h2>${close}</div>` +
@@ -454,10 +585,7 @@ function advance(previous = false) {
   if (state.page === 'desk' && state.preview === old) state.preview = w.id;
   apply(w.id, !previous);
   if (byId('grid')) {
-    for (const id of [old, w.id]) {
-      const media = main.querySelector(`[data-action=detail][data-id="${id}"] .media`);
-      if (media) media.outerHTML = picture(work(id), true);
-    }
+    updateBadges(old, w.id);
   } else if (byId('work-title')) {
     const pos = main.scrollTop;
     if (focused.closest('main') && focused.matches('button,[id]')) redraw(focused);
@@ -515,6 +643,18 @@ function run(action, id, el) {
     case 'back':
       back();
       return;
+    case 'retryThumb': {
+      const link = el.closest('.tile').querySelector('.art-link');
+      const media = link.querySelector('.media');
+      media.dataset.thumb = id;
+      delete media.dataset.attempt;
+      delete media.dataset.retryAt;
+      media.setAttribute('aria-busy', 'true');
+      link.focus({ preventScroll: true });
+      el.remove();
+      scheduleThumbnails();
+      return;
+    }
     case 'detail':
       state.savedScroll = main.scrollTop;
       state.origin = state.page;
@@ -550,14 +690,15 @@ function run(action, id, el) {
     case 'pick':
       state[mode] = id;
       sheet.close();
-      drawGrid();
-      main.scrollTop = 0;
+      if (mode === 'size' && live) send('view', { size: id });
       if (mode === 'filter') {
         const f = main.querySelector('[data-action=filter]');
         f.querySelector('span').textContent = f.title = t(id === 'all' ? 'statusFilter' : id);
         f.setAttribute('aria-label', f.title);
         f.classList.toggle('tinted', id !== 'all');
       }
+      main.scrollTop = 0;
+      drawGrid();
       return;
     case 'clear':
       state.query = byId('query').value = '';
@@ -742,17 +883,18 @@ document.addEventListener(
   'error',
   (event) => {
     const img = event.target;
-    if (img instanceof HTMLImageElement) {
-      img.closest('.media')?.classList.add('failed');
-      if (img.id === 'large-image' && img.isConnected) {
-        byId('apply-note').innerHTML = t('unavailable') + ' ' + button('reload', 'retry', null, 'outline');
-      }
+    if (img.id === 'large-image' && img.isConnected) {
+      byId('apply-note').innerHTML = t('unavailable') + ' ' + button('reload', 'retry', null, 'outline');
     }
   },
   true,
 );
 window.addEventListener('resize', () => {
-  if (byId('grid') && byId('grid').clientWidth !== layoutWidth) {
+  const grid = byId('grid');
+  if (!grid) return;
+  if (grid.clientWidth === layoutWidth) {
+    if (grid.className) fitStories(grid);
+  } else {
     const focus = document.activeElement;
     if (focus.closest('#grid')) redraw(focus);
     else drawGrid();

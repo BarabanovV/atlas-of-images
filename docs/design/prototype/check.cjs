@@ -63,6 +63,12 @@ async function review(browser) {
       await page.setViewportSize({ width, height });
       await click('catalog');
       await checkWidth();
+      const columns = width >= 1000 ? 2 : 1;
+      await page.waitForFunction((n) => document.querySelectorAll('#grid .strip:first-child .tile').length === n, columns);
+      assert.equal(await page.locator('#grid .strip:first-child .story').count(), columns);
+      assert.ok(await page.evaluate(() =>
+        document.querySelector('#grid .strip:nth-child(2)').getBoundingClientRect().top >= main.getBoundingClientRect().bottom
+      ));
       await click('detail', '436535');
       await checkWidth();
       await click('info');
@@ -276,6 +282,32 @@ async function review(browser) {
   assert.deepEqual(errors, []);
   console.log('Pass: unavailable images and recovery');
 
+  await open('ru');
+  const firstTile = page.locator('.tile').first();
+  const top = await page.evaluate(() => {
+    window.broken = true;
+    drawGrid();
+    return [main.scrollHeight, state.current];
+  });
+  await page.waitForFunction(() => document.querySelector('.tile .media').dataset.attempt === '1');
+  assert.equal(await firstTile.locator('.media').getAttribute('aria-busy'), 'true');
+  assert.equal(await page.locator('.retry-thumb').count(), 0);
+  assert.equal(await firstTile.locator('.media').evaluate((m) => getComputedStyle(m, '::before').animationName), 'none');
+  const retry = firstTile.locator('.retry-thumb');
+  await retry.waitFor({ timeout: 9000 });
+  assert.equal(await retry.getAttribute('aria-label'), 'Загрузить снова');
+  assert.equal(await firstTile.locator('.media').getAttribute('data-attempt'), '2');
+  await page.evaluate(() => (window.broken = false));
+  await retry.focus();
+  await keyboard('Enter');
+  await page.waitForFunction(() => document.querySelector('.tile .media img')?.naturalWidth);
+  assert.ok(await firstTile.locator('.art-link').evaluate((link) => document.activeElement === link));
+  assert.deepEqual(await page.evaluate(() => [main.scrollHeight, state.current]), top);
+  assert.equal(await retry.count(), 0);
+  assert.equal(await firstTile.locator('.media').getAttribute('aria-busy'), null);
+  assert.deepEqual(errors, []);
+  console.log('Pass: bounded retries, reduced motion and keyboard recovery without moving the grid');
+
   // Exercise the same bridge as the source gallery, with no system permissions or network.
   const fixture = await page.evaluate(() => ({
     works: works
@@ -326,6 +358,24 @@ async function review(browser) {
   await click('pickTopic', 'painting/winter');
   assert.equal(await text('#count'), '1');
   assert.deepEqual(await page.evaluate(() => sent), [{ action: 'ready' }]);
+  const first = await page.evaluate(() => matches()[0].id);
+  await page.fill('#query', await page.evaluate(() => local(matches()[0].title)));
+  await click('filter');
+  await click('pick', 'active');
+  for (const size of ['solo', 'small', 'normal', 'large', 'pair']) {
+    await click('size');
+    await click('pick', size);
+    assert.deepEqual(await page.evaluate(() => sent.at(-1)), { action: 'view', size });
+    assert.equal(await text('#count'), '1');
+    assert.equal(await page.locator('.art-link').getAttribute('data-id'), first);
+    assert.ok(await page.evaluate(() => state.query && state.filter === 'active' && topic === 'winter' && state.section === 'painting'));
+    await checkWidth();
+  }
+  await click('detail', first);
+  await keyboard('Escape');
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.id), first);
+  assert.equal(await text('#count'), '1');
+  console.log('Pass: gallery views preserve search, status, collection, selection and keyboard focus');
   await click('settings');
   assert.equal(await page.locator('[data-section=painting] legend').count(), 2);
   assert.ok(await page.isChecked('#follow'));
