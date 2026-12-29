@@ -63,6 +63,12 @@ async function review(browser) {
       await page.setViewportSize({ width, height });
       await click('catalog');
       await checkWidth();
+      const columns = width >= 1000 ? 2 : 1;
+      await page.waitForFunction((n) => document.querySelectorAll('#grid .strip:first-child .tile').length === n, columns);
+      assert.equal(await page.locator('#grid .strip:first-child .story').count(), columns);
+      assert.ok(await page.evaluate(() =>
+        document.querySelector('#grid .strip:nth-child(2)').getBoundingClientRect().top >= main.getBoundingClientRect().bottom
+      ));
       await click('detail', '436535');
       await checkWidth();
       await click('info');
@@ -352,6 +358,24 @@ async function review(browser) {
   await click('pickTopic', 'painting/winter');
   assert.equal(await text('#count'), '1');
   assert.deepEqual(await page.evaluate(() => sent), [{ action: 'ready' }]);
+  const first = await page.evaluate(() => matches()[0].id);
+  await page.fill('#query', await page.evaluate(() => local(matches()[0].title)));
+  await click('filter');
+  await click('pick', 'active');
+  for (const size of ['solo', 'small', 'normal', 'large', 'pair']) {
+    await click('size');
+    await click('pick', size);
+    assert.deepEqual(await page.evaluate(() => sent.at(-1)), { action: 'view', size });
+    assert.equal(await text('#count'), '1');
+    assert.equal(await page.locator('.art-link').getAttribute('data-id'), first);
+    assert.ok(await page.evaluate(() => state.query && state.filter === 'active' && topic === 'winter' && state.section === 'painting'));
+    await checkWidth();
+  }
+  await click('detail', first);
+  await keyboard('Escape');
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.id), first);
+  assert.equal(await text('#count'), '1');
+  console.log('Pass: gallery views preserve search, status, collection, selection and keyboard focus');
   await click('settings');
   assert.equal(await page.locator('[data-section=painting] legend').count(), 2);
   assert.ok(await page.isChecked('#follow'));

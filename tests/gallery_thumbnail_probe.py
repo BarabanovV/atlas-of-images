@@ -21,12 +21,15 @@ SCROLL = """
   const tiles = document.querySelectorAll('#grid .media');
   const first = tiles[0], last = tiles[tiles.length - 1];
   const height = main.scrollHeight;
+  const grid = document.getElementById('grid');
+  const columns = grid.firstElementChild.childElementCount;
+  const paired = grid.classList.contains('pair') && columns === (grid.clientWidth >= 700 ? 2 : 1);
   const check = setInterval(() => {
     if (!first.querySelector('img')?.naturalWidth) return;
     main.scrollTop = main.scrollHeight;
     if (!last.querySelector('img')?.naturalWidth) return;
     clearInterval(check);
-    send('result', { stable: height === main.scrollHeight, bottom: main.scrollTop > 0 });
+    send('result', { paired, columns, stable: height === main.scrollHeight, bottom: main.scrollTop > 0 });
   }, 100);
 })();
 """
@@ -82,10 +85,11 @@ def exercise(host, run):
         client.show_window()
         client.later(25000, client.quit)
         run()
-        assert result.get("bottom") and result["stable"], result
+        assert result.get("bottom") and result["stable"] and result["paired"], result
         assert [attempts[url] for url in client.edges] == [2, 2], attempts
         assert 0 < client.peak <= 3 and len(attempts) < 100, (client.peak, len(attempts))
-        print(f"Recovered first and last thumbnail, stable scroll height, peak {client.peak} pending")
+        print(f"Recovered first and last thumbnail, {result['columns']} per row, "
+              f"stable scroll height, peak {client.peak} pending")
 
 
 def windows(runtime):

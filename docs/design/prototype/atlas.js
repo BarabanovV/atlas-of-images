@@ -53,7 +53,7 @@ function initial() {
     section: 'all',
     filter: 'all',
     query: '',
-    size: 'normal',
+    size: 'pair',
     current: works[0].id,
     preview: works[0].id,
     previous: [],
@@ -253,8 +253,22 @@ function catalog() {
     <kbd id="slash">/</kbd>${button('clear', 'clear', 'close', 'ico')}</div></div>
     <div class="tools"><div class="tabs">${live ? sectionControls() : ['all', ...sections].map((s) => button('section', s, null, 'chip' + (state.section === s ? ' selected' : ''), `data-id="${s}" ${pressed(state.section === s)}`)).join('')}</div>
     <div class="group">${button('filter', state.filter === 'all' ? 'statusFilter' : state.filter, 'filter', state.filter === 'all' ? '' : 'tinted', 'aria-haspopup="dialog"')}
-    <span class="sep"></span>${button('size', 'size', 'size', 'ico', 'aria-haspopup="dialog"')}</div></div>
+    <span class="sep"></span>${button('size', 'size', 'size', '', 'aria-haspopup="dialog"')}</div></div>
     <div id="grid"></div></div>`;
+}
+function tile(item, height) {
+  const title = local(item.title);
+  const byline = [item.artist, item.date, item.license].filter(Boolean).join(' · ');
+  const dimensions = height ? ` style="width:${Math.floor(height * item.ratio)}px;--thumb:${height}px"` : '';
+  return `<article class="tile"${dimensions}>
+    <button class="art-link" data-action="detail" data-id="${item.id}" title="${title}">
+      ${picture(item, true)}<span class="legend"><span class="title">${title}</span><span class="by">${byline}</span>
+      ${!height && item.caption ? `<span class="story">${local(item.caption)}</span>` : ''}</span>
+    </button>${favorite(item.id)}</article>`;
+}
+function fitStories(grid) {
+  const top = grid.getBoundingClientRect().top + main.scrollTop - main.getBoundingClientRect().top;
+  grid.style.setProperty('--room', Math.round(main.clientHeight - top) + 'px');
 }
 function drawGrid() {
   resetThumbnails();
@@ -264,6 +278,8 @@ function drawGrid() {
   byId('count').textContent = items.length;
   byId('slash').hidden = Boolean(state.query);
   main.querySelector('[data-action=clear]').hidden = !state.query;
+  const stories = ['solo', 'pair'].includes(state.size);
+  grid.className = stories ? state.size : '';
   if (!items.length) {
     const noFav = state.page === 'favorites' && !works.some((w) => state.favorites.has(w.id));
     const none = state.section !== 'all' && !works.some((w) => w.section === state.section);
@@ -273,22 +289,24 @@ function drawGrid() {
   }
   const gap = layoutWidth < 640 ? 14 : 22,
     target = { large: 390, normal: 284, small: 200 }[state.size];
-  const cols = Math.max(1, Math.min(6, Math.round((layoutWidth + gap) / (target + gap))));
+  const cols = stories
+    ? (state.size === 'pair' && layoutWidth >= 700 ? 2 : 1)
+    : Math.max(1, Math.min(6, Math.round((layoutWidth + gap) / (target + gap))));
+  if (stories) fitStories(grid);
   grid.style.setProperty('--gap', gap + 'px');
   let parts = [];
   for (let i = 0; i < items.length; i += cols) {
     const row = items.slice(i, i + cols);
+    if (stories) {
+      parts.push(`<div class="strip">${row.map((w) => tile(w)).join('')}</div>`);
+      continue;
+    }
     const total = row.reduce((n, w) => n + w.ratio, 0);
     const height = Math.min(
       (layoutWidth - (row.length - 1) * gap) / total,
       row.length < cols ? target * 0.82 : layoutWidth * 0.98,
     );
-    const tiles = row.map(
-      (w) => `<article class="tile" style="width:${Math.floor(height * w.ratio)}px;--thumb:${height}px">
-      <button class="art-link" data-action="detail" data-id="${w.id}" title="${local(w.title)}">
-        ${picture(w, true)}<span class="title">${local(w.title)}</span><span class="by">${[w.artist, w.date, w.license].filter(Boolean).join(' · ')}</span>
-      </button>${favorite(w.id)}</article>`,
-    );
+    const tiles = row.map((w) => tile(w, height));
     parts.push(`<div class="strip">${tiles.join('')}</div>`);
   }
   grid.innerHTML = parts.join('');
@@ -473,7 +491,7 @@ function showPanel(kind, opener = document.activeElement) {
     sheet.innerHTML = `${close}<div class="headnote">${mark}</div>
       <h2 id="modal-heading">${local(w.title)}</h2>${intro(w)}`;
   } else {
-    const options = kind === 'size' ? ['small', 'normal', 'large'] : ['all', 'active', 'mine', 'excluded'];
+    const options = kind === 'size' ? ['solo', 'pair', 'large', 'normal', 'small'] : ['all', 'active', 'mine', 'excluded'];
     sheet.className = 'menu';
     sheet.innerHTML =
       `<div class="line"><h2 id="modal-heading">${t(kind === 'size' ? kind : 'statusFilter')}</h2>${close}</div>` +
@@ -672,14 +690,15 @@ function run(action, id, el) {
     case 'pick':
       state[mode] = id;
       sheet.close();
-      drawGrid();
-      main.scrollTop = 0;
+      if (mode === 'size' && live) send('view', { size: id });
       if (mode === 'filter') {
         const f = main.querySelector('[data-action=filter]');
         f.querySelector('span').textContent = f.title = t(id === 'all' ? 'statusFilter' : id);
         f.setAttribute('aria-label', f.title);
         f.classList.toggle('tinted', id !== 'all');
       }
+      main.scrollTop = 0;
+      drawGrid();
       return;
     case 'clear':
       state.query = byId('query').value = '';
@@ -871,7 +890,11 @@ document.addEventListener(
   true,
 );
 window.addEventListener('resize', () => {
-  if (byId('grid') && byId('grid').clientWidth !== layoutWidth) {
+  const grid = byId('grid');
+  if (!grid) return;
+  if (grid.clientWidth === layoutWidth) {
+    if (grid.className) fitStories(grid);
+  } else {
     const focus = document.activeElement;
     if (focus.closest('#grid')) redraw(focus);
     else drawGrid();

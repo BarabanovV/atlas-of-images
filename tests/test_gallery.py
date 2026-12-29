@@ -65,6 +65,22 @@ class GalleryTests(TestCase):
         restored.handle({"action": "apply", "id": "1"})
         restored.change.assert_called_once_with(1, previous=False)
 
+    def test_catalog_view_is_remembered_separately_from_wallpaper_preferences(self):
+        client = GalleryController(self.directory, Mock())
+        self.addCleanup(client.shutdown)
+        profile = client.model.profile()
+        self.assertEqual(profile["size"], "pair")
+        for size in ("solo", "small", "normal", "large", "pair", "solo"):
+            client.handle({"action": "view", "size": size})
+            self.assertEqual(client.model.profile(), dict(profile, size=size))
+        with self.assertRaises(ValueError):
+            client.handle({"action": "view", "size": "unknown"})
+        reopened = Gallery(self.directory)
+        self.addCleanup(reopened.library.close)
+        self.assertEqual(reopened.profile(), dict(profile, size="solo"))
+        reopened.library.set_preference("gallery_size", "unknown")
+        self.assertEqual(client.model.profile(), profile)
+
     def test_existing_profile_does_not_expand_on_open(self):
         model = self.gallery
         self.assertEqual(len(list(model.works())), 6)

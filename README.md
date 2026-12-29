@@ -9,7 +9,7 @@ Explore paintings, photography and space imagery on your desktop. Browse the cat
 
 ## Getting started
 
-- Open **Catalog** to browse thumbnails, filter by section or explore a thematic collection. Select a work to see its details and choose **Set wallpaper**.
+- Open **Catalog** to browse thumbnails, filter by section or explore a thematic collection. Atlas shows two works per row, or one in a narrow window. Use **View** for a single work with its story or a denser grid. Atlas remembers your choice. Select a work to see its details and choose **Set wallpaper**.
 - Open **Auto rotation** to choose categories or build a personal list with **Add to my selection**. Pick an interval and start rotation. Favorites can appear more often. Excluded works stay out of rotation.
 - Open **Settings** to choose a language, a background treatment and a shortcut for the information window.
 

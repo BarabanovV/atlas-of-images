@@ -25,6 +25,7 @@ from .sources import open_url
 
 LANGUAGES = ("en", "ru", "es", "ca")
 INTERVALS = (1, 5, 10, 15, 30, 60)
+GALLERY_VIEWS = ("small", "normal", "large", "pair", "solo")
 
 
 def translated(field):
@@ -188,12 +189,19 @@ class Gallery:
         return {key for key, row in self.rows.items()
                 if key not in self.excluded and collection.selected(row, self.keys)}
 
+    def set_view(self, size):
+        if size not in GALLERY_VIEWS:
+            raise ValueError("Invalid gallery view")
+        self.library.set_preference("gallery_size", size)
+
     def profile(self):
+        size = self.library.preference("gallery_size")
         previous = [str(row[0]) for row in self.library.db.execute("SELECT image_id FROM history ORDER BY id")
                     if row[0] in self.rows]
         if previous and previous[-1] == str(self.current):
             previous.pop()
-        return dict(language=self.language, current=str(self.current) if self.current else None, previous=previous, keys=self.keys,
+        return dict(size=size if size in GALLERY_VIEWS else "pair",
+                    language=self.language, current=str(self.current) if self.current else None, previous=previous, keys=self.keys,
                     mode="mine" if self.manual else "bySection", mine=list(map(str, self.mine)),
                     excluded=list(map(str, self.excluded)), favorites=list(map(str, self.favorites)),
                     follow=self.library.preference("follow_pointer") == "1",

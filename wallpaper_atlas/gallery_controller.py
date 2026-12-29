@@ -213,6 +213,8 @@ class GalleryController:
             except OSError:
                 logging.warning("Startup unavailable", exc_info=True)
             self.send("startup", enabled=self.startup_enabled())
+        elif action == "view":
+            self.model.set_view(data["size"])
         elif action == "follow":
             self.model.library.set_preference("follow_pointer", "1" if data["enabled"] else "0")
         elif action == "info":
