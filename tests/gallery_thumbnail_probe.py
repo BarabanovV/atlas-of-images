@@ -106,7 +106,7 @@ def windows(runtime):
             from System.Windows.Forms import Application
             for name in ("WindowsTray", "WallpaperHotkey", "WorkspaceWatcher"):
                 stack.enter_context(patch.object(gallery, name))
-            gallery_controller.UI = runtime / "wallpaper_atlas/gallery"
+            gallery_controller.UI = runtime / "wallpaper_atlas/assets/gallery"
             exercise(gallery.WindowsGallery, Application.Run)
     finally:
         ctypes.windll.ole32.OleUninitialize()
