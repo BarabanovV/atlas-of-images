@@ -294,10 +294,7 @@ function receive(change) {
     return;
   }
   if (action === 'applied' && byId('grid')) {
-    for (const key of [old, id]) {
-      const media = main.querySelector(`[data-action="detail"][data-id="${key}"] .media`);
-      if (media) media.outerHTML = picture(work(key), true);
-    }
+    updateBadges(old, id);
     player();
   } else if (action === 'applied' && state.page === 'detail' && displayed() !== old && displayed() !== id) {
     player();

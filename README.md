@@ -7,7 +7,7 @@ Explore paintings, photography and space imagery on your desktop. Browse the cat
 - **Windows x64:** Open [Atlas of Images in Microsoft Store](https://apps.microsoft.com/detail/9P7H7DM38NGN), select **Install**, then open Atlas from Start.
 - **Ubuntu GNOME amd64:** Install [Atlas of Images from the Snap Store](https://snapcraft.io/atlas-of-images) or run `sudo snap install atlas-of-images`.
 
-## Getting started with 0.4
+## Getting started
 
 - Open **Catalog** to browse thumbnails, filter by section or explore a thematic collection. Select a work to see its details and choose **Set wallpaper**.
 - Open **Auto rotation** to choose categories or build a personal list with **Add to my selection**. Pick an interval and start rotation. Favorites can appear more often. Excluded works stay out of rotation.
@@ -36,6 +36,8 @@ Previewing an image leaves the cycle alone. Setting a wallpaper yourself counts 
 Progress is local to your device and separate from the last 100 history entries. On upgrade, Atlas counts each distinct work in that history once toward the first cycle.
 
 ## A bounded cache
+
+Starting with 0.5.1, the gallery loads visible thumbnails first. A small progress ring stays in place while Atlas retries a failed request up to twice. If a source asks Atlas to wait, other sources can still load. Choose **Retry thumbnail** on a tile to try again without leaving the catalog.
 
 Atlas keeps gallery thumbnails separate from the full-size image cache. The full-size cache is limited to eight images and 250 MiB, with active files protected. Atlas retains up to 100 browsing history entries separately from image files. If the connection drops, matching cached images can still be selected.
 

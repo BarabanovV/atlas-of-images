@@ -1,15 +1,17 @@
+from concurrent.futures import Future
 from contextlib import closing
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
+from urllib.error import HTTPError
 
 from PIL import Image
 
 from test_collection import sample
 from wallpaper_atlas import collection
-from wallpaper_atlas.gallery import Gallery, thumbnail, thumbnail_url
+from wallpaper_atlas.gallery import Gallery, ThumbnailDeferred, ThumbnailDownloads, retry_after, thumbnail, thumbnail_url
 from wallpaper_atlas.gallery_controller import GalleryController
 from wallpaper_atlas.library import Library
 
@@ -139,6 +141,76 @@ class GalleryTests(TestCase):
             original.unlink()
             self.assertEqual(thumbnail(self.directory, 1, row), data)
 
+    def test_interrupted_thumbnail_is_rebuilt_from_the_local_image(self):
+        target = self.gallery.library.cache / "1.jpg"
+        Image.new("RGB", (240, 160)).save(target)
+        data = thumbnail(self.directory, 1, self.gallery.rows[1])
+        cached = next((self.directory / "thumbnails").iterdir())
+        cached.write_bytes(data[:-5])
+        with patch("wallpaper_atlas.gallery.open_url", side_effect=AssertionError):
+            self.assertEqual(thumbnail(self.directory, 1, self.gallery.rows[1]), data)
+        self.assertEqual(cached.read_bytes(), data)
+
+    def test_missing_rendition_uses_original_but_timeouts_do_not(self):
+        row = self.gallery.rows[1]
+        url = row["image"]["url"] = "https://openaccess-cdn.clevelandart.org/1/1_print.jpg"
+        preview = thumbnail_url(row)
+        with patch("wallpaper_atlas.gallery.download_thumbnail", side_effect=TimeoutError) as get:
+            with self.assertRaises(TimeoutError):
+                thumbnail(self.directory, 1, row)
+            get.assert_called_once_with(preview)
+        missing = HTTPError(preview, 404, "Not found", {}, None)
+        with patch("wallpaper_atlas.gallery.download_thumbnail", side_effect=[missing, b"jpeg"]) as get:
+            self.assertEqual(thumbnail(self.directory, 1, row), b"jpeg")
+            self.assertEqual(get.call_args_list, [call(preview), call(url)])
+
+    def test_source_backoff_leaves_other_hosts_and_local_files_available(self):
+        row = self.gallery.rows[1]
+        row["image"]["url"] = "https://openaccess-cdn.clevelandart.org/1/1_print.jpg"
+        downloads = ThumbnailDownloads()
+        failure = HTTPError(thumbnail_url(row), 429, "Busy", {"Retry-After": "15"}, None)
+        with patch("wallpaper_atlas.gallery.monotonic", return_value=100) as clock, \
+                patch("wallpaper_atlas.gallery.download_thumbnail", side_effect=[failure, b"other", b"ok"]) as get:
+            with self.assertRaises(ThumbnailDeferred) as raised:
+                thumbnail(self.directory, 1, row, downloads)
+            self.assertEqual(raised.exception.seconds, 15)
+            clock.return_value += 6
+            with self.assertRaises(ThumbnailDeferred) as raised:
+                downloads.fetch("https://openaccess-cdn.clevelandart.org/2/2_web.jpg")
+            self.assertEqual(raised.exception.seconds, 9)
+            self.assertEqual(get.call_count, 1)
+            self.assertEqual(downloads.fetch("https://assets.science.nasa.gov/other.jpg"), b"other")
+            Image.new("RGB", (20, 10)).save(self.gallery.library.cache / "1.jpg")
+            self.assertTrue(thumbnail(self.directory, 1, row, downloads))
+            clock.return_value += 9
+            self.assertEqual(downloads.fetch(thumbnail_url(row)), b"ok")
+            self.assertEqual(get.call_count, 3)
+
+    def test_retry_after_accepts_http_date_and_has_a_bounded_default(self):
+        with patch("wallpaper_atlas.gallery.time", return_value=60):
+            self.assertEqual(retry_after("Thu, 01 Jan 1970 00:01:47 GMT"), 47)
+        self.assertEqual(retry_after("invalid"), 10)
+        self.assertEqual(retry_after("0"), 1)
+
+    def test_same_tile_shares_one_request_and_can_retry_after_cooldown(self):
+        client = GalleryController(self.directory, Mock())
+        self.addCleanup(client.shutdown)
+        client.dispatch = lambda fn, *args: fn(*args)
+        client.ready = True
+        client.evaluate = Mock()
+        responses = []
+        first, retry = Future(), Future()
+        with patch.object(client.images, "submit", side_effect=[first, retry]) as submit:
+            for _ in range(2):
+                client.image_request("thumb", 1, responses.append)
+            self.assertEqual(submit.call_count, 1)
+            first.set_exception(ThumbnailDeferred(4.5))
+            client.evaluate.assert_called_once_with("deferThumbnail('1', 4500)")
+            self.assertEqual(responses, [b"", b""])
+            client.image_request("thumb", 1, responses.append)
+            retry.set_result(b"ok")
+            self.assertEqual(responses[-1], b"ok")
+            self.assertFalse(client.pending)
 
     def test_large_original_served_instead_of_thumbnail(self):
         image = BytesIO()

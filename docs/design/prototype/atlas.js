@@ -9,6 +9,7 @@ const paths = {
   heart: 'M12 21C9 18 2 14 2 8.5A5.5 5.5 0 0 1 12 5.5A5.5 5.5 0 0 1 22 8.5C22 14 15 18 12 21Z',
   settings:
     'M10 2H14L14.7 4.5L17 5.8L19.6 5L21.6 8.5L19.8 10.4V13.6L21.6 15.5L19.6 19L17 18.2L14.7 19.5L14 22H10L9.3 19.5L7 18.2L4.4 19L2.4 15.5L4.2 13.6V10.4L2.4 8.5L4.4 5L7 5.8L9.3 4.5ZM15.6 12A3.6 3.6 0 1 1 8.4 12A3.6 3.6 0 1 1 15.6 12',
+  refresh: 'M20 5V11H14M20 11A8 8 0 1 0 19 16',
   search: 'M18 10.5A7.5 7.5 0 1 1 3 10.5A7.5 7.5 0 1 1 18 10.5M16 16L21 21',
   filter:
     'M3 7H7M11 7H21M3 17H13M17 17H21M11 7A2 2 0 1 0 7 7A2 2 0 1 0 11 7M17 17A2 2 0 1 0 13 17A2 2 0 1 0 17 17',
@@ -100,11 +101,119 @@ const favorite = (id) =>
     'love ico',
     `data-id="${id}" ${pressed(state.favorites.has(id))}`,
   );
-function picture(item, badge = false) {
-  const hint = state.excluded.has(item.id) ? 'blocked' : state.current === item.id ? 'current' : null;
-  return `<span class="media" style="aspect-ratio:${item.ratio}" data-failed="${t('unavailable')}">
-    <img loading="lazy" decoding="async" alt="" src="${imageURL(item)}">
-    ${badge && hint ? `<span class="badge">${icon(hint === 'blocked' ? 'block' : 'desk')}${t(hint)}</span>` : ''}</span>`;
+function badge(id) {
+  const hint = state.excluded.has(id) ? 'blocked' : state.current === id ? 'current' : null;
+  return hint ? `<span class="badge">${icon(hint === 'blocked' ? 'block' : 'desk')}${t(hint)}</span>` : '';
+}
+function updateBadges(old, current) {
+  for (const id of [old, current]) {
+    const media = main.querySelector(`[data-action=detail][data-id="${id}"] .media`);
+    if (!media) continue;
+    media.querySelector('.badge')?.remove();
+    media.insertAdjacentHTML('beforeend', badge(id));
+  }
+}
+function picture(item, showBadge = false) {
+  return `<span class="media" style="aspect-ratio:${item.ratio}" data-thumb="${item.id}" aria-busy="true">
+    ${showBadge ? badge(item.id) : ''}</span>`;
+}
+
+// Keep the backlog in the viewport, before either desktop bridge queues work.
+const nearby = new Set();
+const delays = new Map();
+const retryDelays = [1000, 4000];
+const thumbnailLimit = 3; // Match the native image pool.
+let inFlight = 0, thumbFrame = 0, wakeUp = 0, requestNumber = 0;
+const rows = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    if (!target.isConnected) continue;
+    if (isIntersecting) nearby.add(target);
+    else nearby.delete(target);
+    target.classList.toggle('nearby', isIntersecting);
+  }
+  scheduleThumbnails();
+}, { root: main, rootMargin: '260px 0px' });
+
+function resetThumbnails() {
+  rows.disconnect();
+  nearby.clear();
+  clearTimeout(wakeUp);
+}
+
+function scheduleThumbnails() {
+  if (!thumbFrame && !document.hidden) thumbFrame = requestAnimationFrame(loadThumbnails);
+}
+document.addEventListener('visibilitychange', scheduleThumbnails);
+
+// A host can ask us to wait longer than the ordinary network retry interval.
+function deferThumbnail(id, ms) {
+  delays.set(id, performance.now() + ms);
+}
+
+function loadThumbnails() {
+  thumbFrame = 0;
+  clearTimeout(wakeUp);
+  if (document.hidden || inFlight >= thumbnailLimit) return;
+  const bounds = main.getBoundingClientRect();
+  const candidates = [];
+  const current = document.querySelector('#player [data-thumb]');
+  if (current?.offsetWidth) candidates.push(current);
+  const ahead = [];
+  for (const row of nearby) {
+    const rect = row.getBoundingClientRect();
+    const list = rect.bottom > bounds.top && rect.top < bounds.bottom ? candidates : ahead;
+    list.push(...row.querySelectorAll('[data-thumb]'));
+  }
+  let wait = Infinity;
+  for (const media of candidates.concat(ahead)) {
+    const id = media.dataset.thumb;
+    const remaining = Math.max(Number(media.dataset.retryAt || 0), delays.get(id) || 0) - performance.now();
+    if (remaining > 0) {
+      wait = Math.min(wait, remaining);
+      continue;
+    }
+    delays.delete(id);
+    fetchThumbnail(media, id);
+    if (inFlight >= thumbnailLimit) return;
+  }
+  if (wait < Infinity) wakeUp = setTimeout(scheduleThumbnails, Math.ceil(wait));
+}
+
+function fetchThumbnail(media, id) {
+  delete media.dataset.thumb;
+  inFlight++;
+  const img = new Image();
+  img.alt = '';
+  img.decoding = 'async';
+  img.onload = img.onerror = (event) => {
+    img.onload = img.onerror = null;
+    inFlight--;
+    scheduleThumbnails();
+    if (!media.isConnected) return;
+    if (event.type === 'load') {
+      media.prepend(img);
+      media.removeAttribute('aria-busy');
+      return;
+    }
+    const attempt = Number(media.dataset.attempt || 0);
+    if (attempt < retryDelays.length) {
+      media.dataset.attempt = attempt + 1;
+      media.dataset.retryAt = performance.now() + retryDelays[attempt];
+      media.dataset.thumb = id;
+      return;
+    }
+    media.removeAttribute('aria-busy');
+    const tile = media.closest('.tile');
+    if (tile) {
+      tile.insertAdjacentHTML(
+        'beforeend',
+        button('retryThumb', 'retryThumb', 'refresh', 'retry-thumb', `data-id="${id}"`),
+      );
+    }
+  };
+  const url = imageURL(work(id));
+  // WebKit can reuse an empty scheme response. Give each new attempt its own URL.
+  img.src = live && !url.startsWith('data:') ? url + (url.includes('?') ? '&' : '?') + 'n=' + ++requestNumber : url;
 }
 function header() {
   document.documentElement.lang = language;
@@ -148,6 +257,7 @@ function catalog() {
     <div id="grid"></div></div>`;
 }
 function drawGrid() {
+  resetThumbnails();
   const items = matches(),
     grid = byId('grid');
   layoutWidth = grid.clientWidth;
@@ -182,6 +292,7 @@ function drawGrid() {
     parts.push(`<div class="strip">${tiles.join('')}</div>`);
   }
   grid.innerHTML = parts.join('');
+  for (const row of grid.children) rows.observe(row);
 }
 function player() {
   const item = work(state.current);
@@ -197,6 +308,7 @@ function player() {
     <button class="status" data-action="settings" title="${t('settings')}"><span>
     <span class="timer-name"><i class="dot ${state.active ? '' : 'off'}"></i>${t('rotation')} · ${state.minutes} ${t('minute')}</span>
     <small id="countdown"></small></span>${icon('next')}</button>`;
+  scheduleThumbnails();
   clock();
 }
 function clock() {
@@ -274,6 +386,7 @@ function render(reset = true) {
         ? catalog()
         : detail();
   if (byId('grid')) drawGrid();
+  else resetThumbnails();
   if (reset) main.scrollTop = 0;
   player();
 }
@@ -454,10 +567,7 @@ function advance(previous = false) {
   if (state.page === 'desk' && state.preview === old) state.preview = w.id;
   apply(w.id, !previous);
   if (byId('grid')) {
-    for (const id of [old, w.id]) {
-      const media = main.querySelector(`[data-action=detail][data-id="${id}"] .media`);
-      if (media) media.outerHTML = picture(work(id), true);
-    }
+    updateBadges(old, w.id);
   } else if (byId('work-title')) {
     const pos = main.scrollTop;
     if (focused.closest('main') && focused.matches('button,[id]')) redraw(focused);
@@ -515,6 +625,18 @@ function run(action, id, el) {
     case 'back':
       back();
       return;
+    case 'retryThumb': {
+      const link = el.closest('.tile').querySelector('.art-link');
+      const media = link.querySelector('.media');
+      media.dataset.thumb = id;
+      delete media.dataset.attempt;
+      delete media.dataset.retryAt;
+      media.setAttribute('aria-busy', 'true');
+      link.focus({ preventScroll: true });
+      el.remove();
+      scheduleThumbnails();
+      return;
+    }
     case 'detail':
       state.savedScroll = main.scrollTop;
       state.origin = state.page;
@@ -742,11 +864,8 @@ document.addEventListener(
   'error',
   (event) => {
     const img = event.target;
-    if (img instanceof HTMLImageElement) {
-      img.closest('.media')?.classList.add('failed');
-      if (img.id === 'large-image' && img.isConnected) {
-        byId('apply-note').innerHTML = t('unavailable') + ' ' + button('reload', 'retry', null, 'outline');
-      }
+    if (img.id === 'large-image' && img.isConnected) {
+      byId('apply-note').innerHTML = t('unavailable') + ' ' + button('reload', 'retry', null, 'outline');
     }
   },
   true,

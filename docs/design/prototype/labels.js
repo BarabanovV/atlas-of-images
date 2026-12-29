@@ -108,6 +108,7 @@ const labels = {
   demo: 'Design preview · No desktop changes|Демо · Системные обои не изменятся|Demo · Sin cambios en el escritorio|Demo · Sense canvis a l’escriptori',
   fail: 'Simulate a failed apply|Имитировать ошибку установки|Simular un fallo al aplicar|Simula un error en aplicar',
   err: 'Wallpaper unchanged|Обои не изменились|El fondo no cambió|El fons no ha canviat',
+  retryThumb: 'Retry thumbnail|Загрузить снова|Reintentar miniatura|Torna a carregar la miniatura',
   retry: 'Retry|Повторить|Reintentar|Torna-ho a provar',
   unavailable: 'Preview unavailable|Превью недоступно|Vista previa no disponible|Vista prèvia no disponible',
   loading: 'Loading…|Загрузка…|Cargando…|Carregant…',

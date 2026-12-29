@@ -276,6 +276,32 @@ async function review(browser) {
   assert.deepEqual(errors, []);
   console.log('Pass: unavailable images and recovery');
 
+  await open('ru');
+  const firstTile = page.locator('.tile').first();
+  const top = await page.evaluate(() => {
+    window.broken = true;
+    drawGrid();
+    return [main.scrollHeight, state.current];
+  });
+  await page.waitForFunction(() => document.querySelector('.tile .media').dataset.attempt === '1');
+  assert.equal(await firstTile.locator('.media').getAttribute('aria-busy'), 'true');
+  assert.equal(await page.locator('.retry-thumb').count(), 0);
+  assert.equal(await firstTile.locator('.media').evaluate((m) => getComputedStyle(m, '::before').animationName), 'none');
+  const retry = firstTile.locator('.retry-thumb');
+  await retry.waitFor({ timeout: 9000 });
+  assert.equal(await retry.getAttribute('aria-label'), 'Загрузить снова');
+  assert.equal(await firstTile.locator('.media').getAttribute('data-attempt'), '2');
+  await page.evaluate(() => (window.broken = false));
+  await retry.focus();
+  await keyboard('Enter');
+  await page.waitForFunction(() => document.querySelector('.tile .media img')?.naturalWidth);
+  assert.ok(await firstTile.locator('.art-link').evaluate((link) => document.activeElement === link));
+  assert.deepEqual(await page.evaluate(() => [main.scrollHeight, state.current]), top);
+  assert.equal(await retry.count(), 0);
+  assert.equal(await firstTile.locator('.media').getAttribute('aria-busy'), null);
+  assert.deepEqual(errors, []);
+  console.log('Pass: bounded retries, reduced motion and keyboard recovery without moving the grid');
+
   // Exercise the same bridge as the source gallery, with no system permissions or network.
   const fixture = await page.evaluate(() => ({
     works: works

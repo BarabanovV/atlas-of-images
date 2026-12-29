@@ -130,7 +130,7 @@ class Client(GalleryController):
     def request(self, request):
         url = urlsplit(request.get_uri())
         key = url.path.strip("/")
-        super().image_request(url.netloc, int(key) if key.isdecimal() else -1, lambda data: respond(request, data))
+        self.image_request(url.netloc, int(key) if key.isdecimal() else -1, lambda data: respond(request, data))
 
     def message(self, manager, result):
         try:

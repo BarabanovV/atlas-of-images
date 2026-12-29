@@ -1,0 +1,120 @@
+"""Exercise the real gallery bridge with synthetic images in a disposable profile."""
+
+from collections import Counter
+from contextlib import ExitStack
+from io import BytesIO
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+from time import sleep
+from unittest.mock import patch
+
+from PIL import Image
+
+from test_collection import sample
+from wallpaper_atlas import gallery_controller
+from wallpaper_atlas.gallery import thumbnail_url
+
+
+SCROLL = """
+(() => {
+  const tiles = document.querySelectorAll('#grid .media');
+  const first = tiles[0], last = tiles[tiles.length - 1];
+  const height = main.scrollHeight;
+  const check = setInterval(() => {
+    if (!first.querySelector('img')?.naturalWidth) return;
+    main.scrollTop = main.scrollHeight;
+    if (!last.querySelector('img')?.naturalWidth) return;
+    clearInterval(check);
+    send('result', { stable: height === main.scrollHeight, bottom: main.scrollTop > 0 });
+  }, 100);
+})();
+"""
+
+
+def exercise(host, run):
+    catalog = sample()
+    row = catalog["records"][0]
+    catalog["records"] = [
+        dict(row, record_id=str(i), image=dict(
+            row["image"], url=f"https://openaccess-cdn.clevelandart.org/{i}_print.jpg"))
+        for i in range(500)
+    ]
+    jpeg = BytesIO()
+    Image.new("RGB", (240, 160), "teal").save(jpeg, "JPEG")
+    attempts = Counter()
+    result = {}
+
+    class Probe(host):
+        peak = 0
+
+        def initialize(self):
+            # Leave rotation, catalog refresh and the user's desktop alone.
+            works = list(self.model.works())
+            self.edges = [thumbnail_url(self.model.rows[int(w["id"])]) for w in (works[0], works[-1])]
+
+        def startup_enabled(self):
+            return False
+
+        def image_request(self, *args):
+            super().image_request(*args)
+            self.peak = max(self.peak, len(self.pending))
+
+        def handle(self, data):
+            if data["action"] == "ready":
+                self.ready = True
+                self.evaluate(SCROLL)
+            elif data["action"] == "result":
+                result.update(data)
+                self.later(1, self.quit)
+
+    def download(url):
+        attempts[url] += 1
+        sleep(0.06)
+        if url in client.edges and attempts[url] == 1:
+            raise TimeoutError("Simulated first attempt")
+        return jpeg.getvalue()
+
+    with TemporaryDirectory(ignore_cleanup_errors=True) as folder, \
+            patch("wallpaper_atlas.gallery.collection.load", return_value=catalog), \
+            patch("wallpaper_atlas.gallery.download_thumbnail", download):
+        client = Probe(Path(folder))
+        client.show_window()
+        client.later(25000, client.quit)
+        run()
+        assert result.get("bottom") and result["stable"], result
+        assert [attempts[url] for url in client.edges] == [2, 2], attempts
+        assert 0 < client.peak <= 3 and len(attempts) < 100, (client.peak, len(attempts))
+        print(f"Recovered first and last thumbnail, stable scroll height, peak {client.peak} pending")
+
+
+def windows(runtime):
+    import ctypes
+    import os
+    from wallpaper_atlas.platforms.windows import gallery
+
+    if ctypes.windll.ole32.OleInitialize(None) < 0:
+        raise OSError("A Windows STA is required")
+    try:
+        import clr
+        with ExitStack() as stack:
+            stack.enter_context(os.add_dll_directory(str(runtime)))
+            for assembly in ("System.Drawing", "System.Windows.Forms"):
+                clr.AddReference(assembly)
+            for name in ("Core", "WinForms"):
+                clr.AddReference(str(runtime / f"Microsoft.Web.WebView2.{name}.dll"))
+            from System.Windows.Forms import Application
+            for name in ("WindowsTray", "WallpaperHotkey", "WorkspaceWatcher"):
+                stack.enter_context(patch.object(gallery, name))
+            gallery_controller.UI = runtime / "wallpaper_atlas/gallery"
+            exercise(gallery.WindowsGallery, Application.Run)
+    finally:
+        ctypes.windll.ole32.OleUninitialize()
+
+
+if __name__ == "__main__":
+    if sys.platform == "win32":
+        windows(Path(sys.argv[1]).resolve())
+    else:
+        from wallpaper_atlas.platforms.ubuntu.gallery import Client, Gtk
+        exercise(Client, Gtk.main)
