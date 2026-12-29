@@ -21,6 +21,8 @@ The card shows the title, creator, date, and explanation where the source provid
 
 Browsing leaves the timer running. The countdown shows when the next change is due. While you browse, automatic changes leave your preview in place. Choose **Show current wallpaper** to return to the desktop image. **Set wallpaper** applies the visible preview and starts a full interval.
 
+Starting with 0.5.2, mouse wheel steps in **Catalog** and **Favorites** blend into a smooth motion. Reverse the wheel to change direction immediately. Atlas respects the system preference for reduced motion.
+
 The catalog filters only affect browsing. You can explore another section without changing what plays next. Open **Source and license** in a work's details to check the credit, source and reuse terms.
 
 On Ubuntu, the window opens centered on the primary display at 75% of its width and height. In Settings you can choose the display under the pointer instead.
