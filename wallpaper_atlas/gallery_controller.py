@@ -198,7 +198,12 @@ class GalleryController:
             if self.model.library.preference("gallery_initialized") != __version__:
                 self.model.library.set_preference("gallery_initialized", __version__)
             self.ready = True
-            self.send("toggle")
+            # A cached wallpaper can finish between document creation and the ready message.
+            if self.applied_id is None:
+                self.send("toggle")
+            else:
+                self.send("applied", id=str(self.applied_id), style=self.model.applied_style,
+                          manual=False, previous=False)
             if self.shortcut:
                 self.shortcut_changed()
             logging.info("Gallery ready: %d works, %d eligible, interval %d, active %s",

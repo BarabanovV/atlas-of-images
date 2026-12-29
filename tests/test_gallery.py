@@ -1,6 +1,7 @@
 from concurrent.futures import Future
 from contextlib import closing
 from io import BytesIO
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
@@ -38,6 +39,34 @@ class GalleryTests(TestCase):
         self.addCleanup(loader.stop)
         self.gallery = Gallery(self.directory)
         self.addCleanup(self.gallery.library.close)
+
+    def test_ready_syncs_wallpaper_applied_while_the_gallery_was_loading(self):
+        fresh = self.directory / "loading"
+        fresh.mkdir()
+        client = GalleryController(fresh, Mock())
+        self.addCleanup(client.shutdown)
+        client.evaluate = Mock()
+        client.later = Mock(return_value=0)
+        self.assertIsNone(client.model.profile()["current"])
+        client.model.auto = True
+        desktop = Future()
+        desktop.set_result(None)
+        client.finished(desktop, 1, "blur", True, False, None)
+        client.evaluate.assert_not_called()
+        history = client.model.profile()["previous"]
+        deadline = client.deadline
+
+        client.handle({"action": "ready"})
+
+        script = client.evaluate.call_args.args[0]
+        payload = json.loads(script.removeprefix("receive(").removesuffix(")"))
+        self.assertEqual(payload["action"], "applied")
+        self.assertEqual(payload["id"], "1")
+        self.assertEqual(payload["style"], "blur")
+        self.assertFalse(payload["manual"])
+        self.assertEqual(client.deadline, deadline)
+        self.assertEqual(client.model.profile()["previous"], history)
+        client.apply.assert_not_called()
 
     def test_first_launch_and_restored_timer(self):
         fresh = self.directory / "fresh"
