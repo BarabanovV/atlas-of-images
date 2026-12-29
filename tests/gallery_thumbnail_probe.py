@@ -3,6 +3,7 @@
 from collections import Counter
 from contextlib import ExitStack
 from io import BytesIO
+import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -33,6 +34,44 @@ SCROLL = """
   }, 100);
 })();
 """
+
+
+WHEEL = """
+(() => {
+  const bottom = main.scrollTop;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  main.addEventListener('wheel', (event) => {
+    const positions = new Set();
+    const start = performance.now();
+    function sample() {
+      if (main.scrollTop !== bottom) positions.add(main.scrollTop);
+      if (performance.now() - start < 400) return requestAnimationFrame(sample);
+      send('motion', { reduced, handled: event.defaultPrevented, frames: positions.size,
+                       moved: bottom - main.scrollTop, distance: -event.deltaY, units: event.wheelDeltaY,
+                       cancelable: event.cancelable, mode: event.deltaMode, scale: devicePixelRatio });
+    }
+    requestAnimationFrame(sample);
+  }, { once: true });
+  send('notch', { x: innerWidth / 2, y: innerHeight / 2 });
+})();
+"""
+
+
+def scroll_up(view, data):
+    # Target only this test WebView, without moving the system pointer.
+    if sys.platform == "win32":
+        event = dict(type="mouseWheel", x=data["x"], y=data["y"], deltaX=0, deltaY=-100)
+        view.CoreWebView2.CallDevToolsProtocolMethodAsync("Input.dispatchMouseEvent", json.dumps(event))
+        return
+
+    from gi.repository import Gdk
+    event = Gdk.Event.new(Gdk.EventType.SCROLL)
+    event.window = view.get_window()
+    event.set_device(view.get_display().get_default_seat().get_pointer())
+    event.x = view.get_allocated_width() // 2
+    event.y = view.get_allocated_height() // 2
+    event.direction = Gdk.ScrollDirection.UP
+    view.event(event)
 
 
 def exercise(host, run):
@@ -73,7 +112,22 @@ def exercise(host, run):
                 self.evaluate(SCROLL)
             elif data["action"] == "result":
                 result.update(data)
-                self.later(1, self.quit)
+                self.evaluate(WHEEL)
+            elif data["action"] == "notch":
+                scroll_up(self.view, data)
+            elif data["action"] == "motion":
+                print("Wheel sample:", data, flush=True)
+                if data["reduced"] and sys.platform == "win32" and "tested_reduced" not in result:
+                    # Some hosted desktops turn animations off. Check the opt-out first,
+                    # then opt into motion only in this disposable WebView.
+                    result["tested_reduced"] = not data["handled"]
+                    media = {"features": [{"name": "prefers-reduced-motion", "value": "no-preference"}]}
+                    self.view.CoreWebView2.CallDevToolsProtocolMethodAsync(
+                        "Emulation.setEmulatedMedia", json.dumps(media))
+                    self.later(300, lambda: self.evaluate(WHEEL))
+                else:
+                    result.update(data)
+                    self.later(1, self.quit)
 
     def download(url):
         attempts[url] += 1
@@ -92,6 +146,10 @@ def exercise(host, run):
         run()
         assert result.get("bottom") and result["stable"] and result["paired"], (
             result, client.ready, client.peak, [attempts[url] for url in client.edges])
+        assert result.get("tested_reduced", True), result
+        assert result.get("handled") and result["frames"] > 1, result
+        assert result["distance"] > 0 and abs(result["moved"] - result["distance"]) < 1, result
+        print(f"Wheel moved {result['moved']} px in {result['frames']} frames")
         assert [attempts[url] for url in client.edges] == [2, 2], attempts
         assert 0 < client.peak <= 3 and len(attempts) < 100, (client.peak, len(attempts))
         print(f"Recovered first and last thumbnail, {result['columns']} per row, "

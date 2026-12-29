@@ -26,10 +26,16 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y --no-install-recommends \
             python3-tk python3-pil python3-pil.imagetk python3-psutil python3-gi \
+            gir1.2-webkit2-4.1 gir1.2-ayatanaappindicator3-0.1 \
             gir1.2-gtk-3.0 gnome-settings-daemon-common fonts-dejavu-core \
             snapd desktop-file-utils squashfs-tools bubblewrap xvfb xauth xdotool dbus-x11 dbus-user-session
       - name: Run offline tests with a virtual display
         run: xvfb-run -a "$PYTHON" -m unittest discover -s tests -v
+      - name: Check native wheel motion and thumbnail recovery in WebKitGTK
+        env:
+          WEBKIT_DISABLE_COMPOSITING_MODE: '1'
+          WEBKIT_DISABLE_DMABUF_RENDERER: '1'
+        run: PYTHONPATH="$PWD" dbus-run-session -- xvfb-run -a "$PYTHON" tests/gallery_thumbnail_probe.py
       - name: Measure 100 accelerated hidden rotations with a simulated desktop
         run: PYTHONPATH="$PWD" xvfb-run -a "$PYTHON" tests/profile_rotation.py
       - name: Build preview Snap from the public catalog
