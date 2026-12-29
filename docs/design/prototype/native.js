@@ -308,3 +308,65 @@ function receive(change) {
   }
   if (applying) setBusy(true);
 }
+
+// WebKitGTK can keep scrolling forward after the wheel reverses. Blend overlapping
+// notches over a short interval, dropping unfinished movement on a reversal.
+function enableGalleryWheel() {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const duration = 250;
+  const ticks = [];
+  let frame = 0, grid, start, last;
+
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    ticks.length = 0;
+    grid = null;
+  }
+
+  // Accelerate for a quarter of the step, cruise, then brake symmetrically.
+  function progress(t) {
+    if (t < 0.25) return 8 * t * t / 3;
+    if (t > 0.75) return 1 - 8 * (1 - t) ** 2 / 3;
+    return (4 * t - 0.5) / 3;
+  }
+
+  function advance(now) {
+    if (reduced.matches || !grid.isConnected || main.scrollTop !== last) return stop();
+    while (ticks.length && now - ticks[0].time >= duration) start += ticks.shift().delta;
+    let top = start;
+    for (const tick of ticks) {
+      top += tick.delta * progress(Math.max(0, now - tick.time) / duration);
+    }
+    main.scrollTop = top;
+    last = main.scrollTop;
+    if (!ticks.length || Math.abs(last - top) > 1) return stop();
+    frame = requestAnimationFrame(advance);
+  }
+
+  function wheel(event) {
+    const current = byId('grid');
+    const delta = event.deltaY;
+    if (!current || reduced.matches || !event.cancelable || event.defaultPrevented) return stop();
+    if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey || event.deltaX) return stop();
+    // WebView2 can scale wheel units with display DPI. WebKitGTK may report 120
+    // units for a touchpad too, but the corresponding delta is only 40 CSS pixels.
+    const units = Math.abs(event.wheelDeltaY);
+    const notch = units === 120 || (profile.windows && Math.round(units * devicePixelRatio) === 120);
+    if (!notch || event.deltaMode !== WheelEvent.DOM_DELTA_PIXEL || Math.abs(delta) <= 40) return stop();
+
+    event.preventDefault();
+    if (frame && (grid !== current || last !== main.scrollTop || ticks[0].delta * delta < 0)) stop();
+    if (!frame) {
+      grid = current;
+      start = last = main.scrollTop;
+      frame = requestAnimationFrame(advance);
+    }
+    ticks.push({ time: performance.now(), delta });
+  }
+
+  main.addEventListener('wheel', wheel, { passive: false });
+  document.addEventListener('keydown', stop);
+  document.addEventListener('pointerdown', stop);
+  document.addEventListener('visibilitychange', stop);
+}

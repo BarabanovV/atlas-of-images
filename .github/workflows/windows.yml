@@ -75,7 +75,7 @@ jobs:
               throw "Missing WinRT projection for $ns"
             }
           }
-      - name: Recover missing thumbnails in WebView2 with packaged gallery assets
+      - name: Check wheel motion and thumbnail recovery in WebView2 with packaged assets
         timeout-minutes: 2
         run: |
           $env:PYTHONPATH = $PWD.Path

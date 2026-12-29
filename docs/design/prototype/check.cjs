@@ -343,6 +343,29 @@ async function review(browser) {
   await page.addStyleTag({ path: join(__dirname, 'atlas.css') });
   for (const name of ['labels', 'native', 'atlas'])
     await page.addScriptTag({ path: join(__dirname, name + '.js') });
+
+  await page.evaluate(() => {
+    window.notch = (deltaY, options = {}) => {
+      const event = new WheelEvent('wheel', { cancelable: true, deltaY, ...options });
+      Object.defineProperty(event, 'wheelDeltaY', { value: -120 * Math.sign(deltaY) });
+      return !main.dispatchEvent(event);
+    };
+  });
+  assert.equal(await page.evaluate(() => notch(86)), false);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  assert.deepEqual(await page.evaluate(() => {
+    main.scrollTop = 200;
+    return [notch(40), notch(86, { ctrlKey: true }), notch(86, { deltaX: 1 }), notch(86), notch(86), notch(-86)];
+  }), [false, false, false, true, true, true]);
+  await page.waitForFunction(() => main.scrollTop === 114);
+  await page.evaluate(() => {
+    notch(86);
+    main.scrollTop = 0;
+  });
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  assert.equal(await page.evaluate(() => main.scrollTop), 0);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  console.log('Pass: immediate wheel reversal, touchpad, modifiers, reduced motion and external scroll');
   await click('section', 'space');
   await click('topics');
   assert.equal(await control('pickTopic', 'space/').innerText(), 'All space images');

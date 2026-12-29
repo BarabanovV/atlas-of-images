@@ -901,6 +901,7 @@ window.addEventListener('resize', () => {
   }
 });
 render();
+if (live) enableGalleryWheel();
 if (live) send('ready');
 setInterval(() => {
   if (!live && state.active && Date.now() >= state.deadline) advance();
