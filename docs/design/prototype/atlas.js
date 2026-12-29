@@ -57,6 +57,9 @@ function initial() {
     current: works[0].id,
     preview: works[0].id,
     previous: [],
+    browsed: new Set(),
+    previewBack: [],
+    previewForward: [],
     savedScroll: 0,
     selected: null,
     favorites: new Set(['1947.196', 'PIA15658']),
@@ -371,9 +374,15 @@ function intro(w) {
 function detail() {
   const single = state.page === 'detail',
     w = work(single ? state.selected : state.preview);
+  if (!w) {
+    return `<div class="wrap"><h1>${t('desk')}</h1><div class="empty">
+      ${icon('desk')}<h2>${t('none')}</h2>${button('settings', 'settings', null, 'primary')}</div></div>`;
+  }
   const same = w.id === state.current,
     pending = same && state.appliedStyle !== state.style;
-  const canBrowse = (single ? matches() : works).length > 1;
+  const canBrowse = single
+    ? matches().length > 1
+    : works.some((item) => item.id !== w.id && allowed(item));
   const noAction = same && !pending;
   const excluded = state.excluded.has(w.id),
     mine = state.mine.has(w.id);
@@ -383,7 +392,7 @@ function detail() {
     <div class="detail"><div class="art"><div class="wall ${state.style}" style="--surround:url('${imageURL(w)}')">
       <img alt="${local(w.title)}" src="${imageURL(w, true)}" id="large-image">
       ${canBrowse ? button('prevArt', 'prevArt', 'prev', 'art-arrow ico', 'aria-keyshortcuts="ArrowLeft"') + button('nextArt', 'nextArt', 'next', 'art-arrow ico', 'aria-keyshortcuts="ArrowRight"') : ''}</div>
-      <div class="preview-hint">${canBrowse ? t('browseOnly') : ''}</div></div>
+      <div class="preview-hint">${canBrowse ? t(single ? 'browseOnly' : 'browseSelection') : ''}</div></div>
     <section class="caption"><div class="kicker">${t(w.section)}</div><h1 id="work-title" tabindex="-1">${local(w.title)}</h1>
     ${intro(w)}
     <div class="buttons">${
@@ -604,8 +613,45 @@ function resetFilters() {
   state.section = state.filter = 'all';
   state.query = '';
 }
+// Only the desktop preview is shuffled. Catalog navigation follows the visible grid.
+function drawPreview() {
+  const options = pool().filter((w) => w.id !== state.current && w.id !== state.preview);
+  if (!options.length) return allowed(work(state.current)) ? state.current : null;
+  let unseen = options.filter((w) => !state.browsed.has(w.id));
+  if (!unseen.length) {
+    state.browsed.clear();
+    unseen = options;
+  }
+  const recent = new Set(state.previous);
+  const fresh = unseen.filter((w) => !recent.has(w.id));
+  const choices = fresh.length ? fresh : unseen;
+  return choices[Math.floor(Math.random() * choices.length)].id;
+}
+function stepPreview(backward) {
+  const from = backward ? state.previewBack : state.previewForward;
+  const to = backward ? state.previewForward : state.previewBack;
+  let next;
+  while (from.length) {
+    const id = from.pop();
+    if (id !== state.preview && allowed(work(id))) {
+      next = id;
+      break;
+    }
+  }
+  next ??= drawPreview();
+  if (!next || next === state.preview) return;
+  to.push(state.preview);
+  if (to.length > 100) to.shift();
+  state.preview = next;
+  state.browsed.add(next);
+}
 function navigate(page) {
-  if (page === 'desk') state.preview = state.current || works[0].id;
+  if (page === 'desk') {
+    state.previewBack.length = state.previewForward.length = 0;
+    state.preview = state.current;
+    state.preview ??= drawPreview();
+    if (state.preview) state.browsed.add(state.preview);
+  }
   if (['catalog', 'favorites'].includes(page)) resetFilters();
   state.page = page;
   render();
@@ -665,15 +711,18 @@ function run(action, id, el) {
       return;
     case 'prevArt':
     case 'nextArt': {
-      const data = state.page === 'detail' ? matches() : works;
+      if (state.page === 'desk') {
+        stepPreview(action === 'prevArt');
+        break;
+      }
+      const data = matches();
       const i = data.findIndex((x) => x.id === displayed());
       if (!data.length) {
         back();
         return;
       }
       const offset = action === 'prevArt' ? -1 : 1;
-      state[state.page === 'detail' ? 'selected' : 'preview'] =
-        data[(Math.max(i, -1) + offset + data.length) % data.length].id;
+      state.selected = data[(Math.max(i, -1) + offset + data.length) % data.length].id;
       break;
     }
     case 'about':

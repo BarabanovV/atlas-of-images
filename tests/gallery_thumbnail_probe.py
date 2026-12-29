@@ -57,6 +57,32 @@ WHEEL = """
 """
 
 
+# Keep the native image bridge offline. Exercise the same selection logic as the arrow buttons.
+PREVIEWS = """
+(() => {
+  const ids = works.slice(0, 12).map(w => w.id);
+  state.eligible = new Set(ids);
+  state.excluded.add(ids.pop());
+  state.preview = state.current = ids.shift();
+  state.previous = [ids[0]];
+  const deadline = state.deadline;
+  const previews = ids.map(() => {
+    stepPreview(false);
+    return state.preview;
+  });
+  stepPreview(true);
+  const back = state.preview;
+  stepPreview(false);
+  send('previews', {
+    covered: new Set(previews).size === ids.length && previews.every(id => ids.includes(id)),
+    recentLast: previews.at(-1) === ids[0],
+    retraced: back === previews.at(-2) && state.preview === previews.at(-1),
+    unchanged: state.current === works[0].id && state.deadline === deadline && state.previous.length === 1,
+  });
+})();
+"""
+
+
 def scroll_up(view, data):
     # Target only this test WebView, without moving the system pointer.
     if sys.platform == "win32":
@@ -127,7 +153,10 @@ def exercise(host, run):
                     self.later(300, lambda: self.evaluate(WHEEL))
                 else:
                     result.update(data)
-                    self.later(1, self.quit)
+                    self.evaluate(PREVIEWS)
+            elif data["action"] == "previews":
+                result["previews"] = data
+                self.later(1, self.quit)
 
     def download(url):
         attempts[url] += 1
@@ -150,6 +179,9 @@ def exercise(host, run):
         assert result.get("handled") and result["frames"] > 1, result
         assert result["distance"] > 0 and abs(result["moved"] - result["distance"]) < 1, result
         print(f"Wheel moved {result['moved']} px in {result['frames']} frames")
+        previews = result.get("previews", {})
+        assert all(previews.get(k) for k in ("covered", "recentLast", "retraced", "unchanged")), previews
+        print("Desktop previews covered only the selection, deferred recent work and retraced history")
         assert [attempts[url] for url in client.edges] == [2, 2], attempts
         assert 0 < client.peak <= 3 and len(attempts) < 100, (client.peak, len(attempts))
         print(f"Recovered first and last thumbnail, {result['columns']} per row, "

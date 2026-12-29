@@ -6,6 +6,8 @@ const labels = {
   assign: 'Assign|Назначить|Asignar|Assigna',
   chooseFirst: 'Choose your first wallpaper|Выбрать первые обои|Elige tu primer fondo|Tria el primer fons',
   installed: 'Wallpaper set|Обои установлены|Fondo aplicado|Fons aplicat',
+  browseSelection:
+    'Preview your selection · Wallpaper stays the same|Листайте свою подборку без смены обоев|Explora tu selección sin cambiar el fondo|Explora la teva selecció sense canviar el fons',
   browseOnly:
     'Preview only · Wallpaper stays the same|Листайте без смены обоев|Explora sin cambiar el fondo|Explora sense canviar el fons',
   changeNow: 'Change wallpaper|Сменить обои|Cambiar fondo|Canvia el fons',

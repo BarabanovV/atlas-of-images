@@ -411,6 +411,76 @@ async function review(browser) {
   assert.equal(await control('bind').count(), 0);
   assert.deepEqual(errors, []);
   console.log('Pass: section refinements, collections, unchanged rotation and native shortcut settings');
+
+  // A single eligible work is already on the desktop.
+  await click('desk');
+  assert.equal(await control('nextArt').count(), 0);
+  const [installed, recent, a, b, blocked] = await page.evaluate(() => {
+    const ids = works.slice(0, 5).map((w) => w.id);
+    state.current = ids[0];
+    state.previous = [ids[1]];
+    state.excluded.add(ids[4]);
+    state.eligible = new Set(ids);
+    window.sent.length = 0;
+    navigate('desk');
+    return ids;
+  });
+  const preview = () => page.evaluate(() => state.preview);
+  const deadline = await page.evaluate(() => state.deadline);
+  await keyboard('ArrowRight');
+  const firstPreview = await preview();
+  assert.ok([a, b].includes(firstPreview));
+  await click('prevArt');
+  assert.equal(await preview(), installed);
+  await click('nextArt');
+  assert.equal(await preview(), firstPreview);
+  await click('catalog');
+  await click('desk');
+  assert.equal(await preview(), installed);
+  await click('nextArt');
+  assert.equal(await preview(), firstPreview === a ? b : a);
+  await click('nextArt');
+  assert.equal(await preview(), recent);
+  await keyboard('ArrowRight');
+  assert.ok([a, b].includes(await preview()));
+  assert.deepEqual(await page.evaluate(() => [state.current, state.deadline, state.previous, sent]),
+    [installed, deadline, [recent], []]);
+  await page.evaluate((id) => {
+    state.eligible = new Set([id]);
+    navigate('desk');
+  }, blocked);
+  assert.equal(await control('nextArt').count(), 0);
+  assert.deepEqual(errors, []);
+  await page.evaluate(() => {
+    state.current = null;
+    navigate('desk');
+  });
+  assert.equal(await page.locator('#large-image').count(), 0);
+  assert.equal(await page.locator('main [data-action=settings]').count(), 1);
+  await page.evaluate(([current, only]) => {
+    state.current = current;
+    state.eligible = new Set([only]);
+    navigate('desk');
+  }, [installed, a]);
+  assert.equal(await preview(), installed);
+  await click('nextArt');
+  assert.equal(await preview(), a);
+  assert.equal(await control('nextArt').count(), 0);
+  await click('returnCurrent');
+  assert.equal(await preview(), installed);
+  await page.evaluate(([a, b]) => {
+    state.current = null;
+    state.eligible = new Set([a, b]);
+    navigate('desk');
+  }, [a, b]);
+  const start = await preview();
+  assert.ok([a, b].includes(start));
+  await click('nextArt');
+  assert.equal(await preview(), start === a ? b : a);
+  await click('prevArt');
+  assert.equal(await preview(), start);
+  assert.deepEqual(errors, []);
+  console.log('Pass: shuffled desktop previews, recent works, tab return, history and exclusions');
 }
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
