@@ -39,14 +39,16 @@ SCROLL = """
 WHEEL = """
 (() => {
   const bottom = main.scrollTop;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   main.addEventListener('wheel', (event) => {
     const positions = new Set();
     const start = performance.now();
     function sample() {
       if (main.scrollTop !== bottom) positions.add(main.scrollTop);
       if (performance.now() - start < 400) return requestAnimationFrame(sample);
-      send('motion', { handled: event.defaultPrevented, frames: positions.size,
-                       moved: bottom - main.scrollTop, distance: -event.deltaY, units: event.wheelDeltaY });
+      send('motion', { reduced, handled: event.defaultPrevented, frames: positions.size,
+                       moved: bottom - main.scrollTop, distance: -event.deltaY, units: event.wheelDeltaY,
+                       cancelable: event.cancelable, mode: event.deltaMode, scale: devicePixelRatio });
     }
     requestAnimationFrame(sample);
   }, { once: true });
@@ -114,8 +116,18 @@ def exercise(host, run):
             elif data["action"] == "notch":
                 scroll_up(self.view, data)
             elif data["action"] == "motion":
-                result.update(data)
-                self.later(1, self.quit)
+                print("Wheel sample:", data, flush=True)
+                if data["reduced"] and sys.platform == "win32" and "tested_reduced" not in result:
+                    # Some hosted desktops turn animations off. Check the opt-out first,
+                    # then opt into motion only in this disposable WebView.
+                    result["tested_reduced"] = not data["handled"]
+                    media = {"features": [{"name": "prefers-reduced-motion", "value": "no-preference"}]}
+                    self.view.CoreWebView2.CallDevToolsProtocolMethodAsync(
+                        "Emulation.setEmulatedMedia", json.dumps(media))
+                    self.later(300, lambda: self.evaluate(WHEEL))
+                else:
+                    result.update(data)
+                    self.later(1, self.quit)
 
     def download(url):
         attempts[url] += 1
@@ -134,6 +146,7 @@ def exercise(host, run):
         run()
         assert result.get("bottom") and result["stable"] and result["paired"], (
             result, client.ready, client.peak, [attempts[url] for url in client.edges])
+        assert result.get("tested_reduced", True), result
         assert result.get("handled") and result["frames"] > 1, result
         assert result["distance"] > 0 and abs(result["moved"] - result["distance"]) < 1, result
         print(f"Wheel moved {result['moved']} px in {result['frames']} frames")

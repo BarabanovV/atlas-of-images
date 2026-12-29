@@ -346,14 +346,15 @@ function enableGalleryWheel() {
 
   function wheel(event) {
     const current = byId('grid');
-    const delta = event.deltaY;
     if (!current || reduced.matches || !event.cancelable || event.defaultPrevented) return stop();
     if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey || event.deltaX) return stop();
     // WebView2 can scale wheel units with display DPI. WebKitGTK may report 120
     // units for a touchpad too, but the corresponding delta is only 40 CSS pixels.
     const units = Math.abs(event.wheelDeltaY);
-    const notch = units === 120 || (profile.windows && Math.round(units * devicePixelRatio) === 120);
-    if (!notch || event.deltaMode !== WheelEvent.DOM_DELTA_PIXEL || Math.abs(delta) <= 40) return stop();
+    const scaled = profile.windows && Math.abs(units - 120 / devicePixelRatio) < 1;
+    const delta = scaled && units !== 120 ? event.deltaY * devicePixelRatio : event.deltaY;
+    if (units !== 120 && !scaled) return stop();
+    if (event.deltaMode !== WheelEvent.DOM_DELTA_PIXEL || Math.abs(delta) <= 40) return stop();
 
     event.preventDefault();
     if (frame && (grid !== current || last !== main.scrollTop || ticks[0].delta * delta < 0)) stop();
