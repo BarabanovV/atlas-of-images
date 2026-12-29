@@ -389,12 +389,21 @@ kbd {
   min-width: 0;
 }
 #grid:is(.pair, .solo) {
-  --thumb: max(160px, var(--room) - 154px);
+  /* Reserve two title lines, one byline and two lines of description before layout. */
+  --legend: 166px;
+  --thumb: max(160px, var(--room) - var(--legend));
   gap: 38px;
 }
 :is(.pair, .solo) .strip {
-  min-height: var(--room);
+  min-height: calc(var(--thumb) + var(--legend));
   gap: clamp(22px, 3vw, 48px);
+}
+/* Allow button focus rings and the favorite control to extend beyond the row. */
+@supports (overflow-clip-margin: 16px) {
+  .pair .strip {
+    content-visibility: auto;
+    overflow-clip-margin: 16px;
+  }
 }
 :is(.pair, .solo) .tile {
   flex: 1;

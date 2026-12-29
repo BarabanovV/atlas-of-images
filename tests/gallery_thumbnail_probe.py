@@ -6,7 +6,7 @@ from io import BytesIO
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
-from time import sleep
+from time import monotonic, sleep
 from unittest.mock import patch
 
 from PIL import Image
@@ -47,6 +47,7 @@ def exercise(host, run):
     Image.new("RGB", (240, 160), "teal").save(jpeg, "JPEG")
     attempts = Counter()
     result = {}
+    started = monotonic()
 
     class Probe(host):
         peak = 0
@@ -66,6 +67,9 @@ def exercise(host, run):
         def handle(self, data):
             if data["action"] == "ready":
                 self.ready = True
+                self.cancel(startup_timeout)
+                print(f"Gallery ready after {monotonic() - started:.1f}s", flush=True)
+                self.later(15000, self.quit)
                 self.evaluate(SCROLL)
             elif data["action"] == "result":
                 result.update(data)
@@ -82,10 +86,12 @@ def exercise(host, run):
             patch("wallpaper_atlas.gallery.collection.load", return_value=catalog), \
             patch("wallpaper_atlas.gallery.download_thumbnail", download):
         client = Probe(Path(folder))
+        # A cold WebView2 runtime can take longer than the entire scroll test to start.
+        startup_timeout = client.later(90000, client.quit)
         client.show_window()
-        client.later(25000, client.quit)
         run()
-        assert result.get("bottom") and result["stable"] and result["paired"], result
+        assert result.get("bottom") and result["stable"] and result["paired"], (
+            result, client.ready, client.peak, [attempts[url] for url in client.edges])
         assert [attempts[url] for url in client.edges] == [2, 2], attempts
         assert 0 < client.peak <= 3 and len(attempts) < 100, (client.peak, len(attempts))
         print(f"Recovered first and last thumbnail, {result['columns']} per row, "
