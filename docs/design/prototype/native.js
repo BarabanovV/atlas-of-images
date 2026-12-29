@@ -12,7 +12,7 @@ const send = (action, data = {}) => {
 };
 
 function initialProfile() {
-  const initial = { ...profile, preview: profile.current || works[0].id, deadline: Date.now() + profile.minutes * 60000 };
+  const initial = { ...profile, preview: profile.current, deadline: Date.now() + profile.minutes * 60000 };
   for (const key of ['mine', 'excluded', 'favorites', 'eligible']) initial[key] = new Set(profile[key]);
   return initial;
 }

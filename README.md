@@ -19,6 +19,8 @@ The 0.3 series uses **Settings → Categories**. Store updates can arrive at dif
 
 The card shows the title, creator, date, and explanation where the source provides them. It links back to the source and shows available credits and usage terms. Descriptions use the original language when no translation is available.
 
+Open **Desktop** to see your current wallpaper. Its preview arrows and the left and right keys shuffle through your saved rotation categories or personal selection. They skip excluded works, favor works outside your recent wallpaper history and remember what you have browsed across tab visits in the same session. Reverse direction to retrace your previews. Inside a work opened from **Catalog** or **Favorites**, the arrows follow the list in order.
+
 Browsing leaves the timer running. The countdown shows when the next change is due. While you browse, automatic changes leave your preview in place. Choose **Show current wallpaper** to return to the desktop image. **Set wallpaper** applies the visible preview and starts a full interval.
 
 Starting with 0.5.2, mouse wheel steps in **Catalog** and **Favorites** blend into a smooth motion. Reverse the wheel to change direction immediately. Atlas respects the system preference for reduced motion.
