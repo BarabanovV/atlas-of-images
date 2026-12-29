@@ -480,6 +480,16 @@ async function review(browser) {
   await click('prevArt');
   assert.equal(await preview(), start);
   assert.deepEqual(errors, []);
+  await page.evaluate((id) => {
+    navigate('catalog');
+    receive({ action: 'applied', id, style: state.style, eligible: [...state.eligible],
+              active: true, seconds: 60, manual: false, previous: false });
+  }, a);
+  await click('desk');
+  assert.equal(await preview(), a);
+  assert.equal(await text('#player b'), await text('#work-title'));
+  assert.equal(await control('apply').count(), 0);
+  assert.deepEqual(errors, []);
   console.log('Pass: shuffled desktop previews, recent works, tab return, history and exclusions');
 }
 (async () => {
